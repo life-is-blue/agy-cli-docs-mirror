@@ -63,7 +63,7 @@ Gemini 4 NeonMedium
 
 Model
 
-Gemini 4 Neon _Medium_NewGemini 4 Carbon _Medium_NewGemini 4 Argon _Medium_Leaving SoonGemini 4 Hydrogen _Medium_NewOrchestrator _Gemini 4 Neon Medium_NewGemini 3.8 Flash _Medium_Leaving SoonClaude Sonnet 5.5 _Thinking_NewClaude Opus 5.5 _Thinking_NewGPT-OSS 120B _Medium_
+Gemini 4 Neon _Medium_NewGemini 4 Carbon _Medium_NewGemini 4 Hydrogen _Medium_NewOrchestrator _Gemini 4 Neon Medium_NewClaude Sonnet 5.5 _Thinking_NewClaude Opus 5.5 _Thinking_New
 
 TerminalsProject
 
@@ -172,7 +172,7 @@ Gemini 4 Neon Medium
 
 Model
 
-Gemini 4 NeonMediumNewGemini 4 CarbonMediumNewGemini 4 ArgonMediumLeaving SoonGemini 4 HydrogenMediumNewOrchestratorGemini 4 Neon MediumNewGemini 3.8 FlashMediumLeaving SoonClaude Sonnet 5.5 (Thinking)NewClaude Opus 5.5 (Thinking)NewGPT-OSS 120B (Medium)
+Gemini 4 NeonMediumNewGemini 4 CarbonMediumNewGemini 4 HydrogenMediumNewOrchestratorGemini 4 Neon MediumNewClaude Sonnet 5.5 (Thinking)NewClaude Opus 5.5 (Thinking)New
 
 Preview README.mdproject\_review.md
 
@@ -301,6 +301,8 @@ Experience the model selector directly below. Antigravity lets you adjust reason
 † Available with paid Google AI Pro plans or on trial with eligible premium devices. To switch to a paid Google AI Pro plan, [submit a request](https://one.google.com/support).
 
 ‡ In [Gemini Enterprise](/docs/enterprise#supported-models-in-gemini-enterprise), Orchestrator only runs Gemini 4 Carbon (High) as the planner paired with Gemini 4 Hydrogen (High) as the executor; custom planner and executor selection is available on Google AI Pro and Google AI Ultra only.
+
+Greyed-out models are shown for reference and require a paid Google AI Pro or Google AI Ultra plan. See [Plans](/docs/plans) for details.
 
 * * *
 

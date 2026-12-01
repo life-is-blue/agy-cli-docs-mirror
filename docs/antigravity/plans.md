@@ -24,7 +24,7 @@ All plans receive the following baseline features:
 
 *   A high, generous quota, refreshed every five hours until the weekly limit is reached
 *   A higher weekly rate limit
-*   Access to frontier Gemini models—including Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Argon, and Gemini 4 Hydrogen—within your shared Gemini quota, plus paid-tier third-party models (refer to [Models](/docs/models) for availability)
+*   Access to frontier Gemini models—including Gemini 4 Neon, Gemini 4 Carbon, and Gemini 4 Hydrogen—within your shared Gemini quota, plus paid-tier third-party models (refer to [Models](/docs/models) for availability)
 
 **Google AI Pro trial** subscribers (standard free and promotional trials) receive different entitlements from paid Google AI Pro plans:
 
@@ -36,7 +36,7 @@ All plans receive the following baseline features:
 
 *   A meaningful quota, refreshed weekly
 *   A weekly rate limit
-*   Access to Gemini 4 Hydrogen (and Gemini 3.8 Flash until November 30, 2026)
+*   Access to Gemini 4 Hydrogen
 
 The baseline rate limits are primarily determined by available capacity and exist to prevent abuse. Under the hood, the rate limits correlate with the amount of work done by the agent, which can differ from prompt to prompt. As a result, you receive more prompts when your tasks are straightforward and the agent can complete the work quickly, while more complex tasks consume more quota.
 

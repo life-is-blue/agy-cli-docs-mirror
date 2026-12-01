@@ -32,7 +32,9 @@ Google Workspace plans don’t include Antigravity plans. To compare your option
 Google Antigravity uses a single sign-on (SSO) flow for business accounts. You can use a Gemini Enterprise license or pay as you go with your own Google Cloud project:
 
 1.  Start **Antigravity App** and select **Use Business Account** _(subject to the Google Cloud Terms of Service)_. If you’ve signed in before, select **Other sign-in options** first.
-2.  Select **Continue with Google Cloud** (or select **Use Advanced SSO Config** and enter your organization’s **WIF Configuration String** for Bring Your Own Identity / Workforce Identity Federation).
+2.  Under **Business Account Sign In**, choose your organization’s sign-in method:
+    *   **Standard Google Cloud, Google Workspace, or Cloud Identity accounts**: Click **Continue with Google Cloud**.
+    *   **BYOID / Workforce Identity Federation (WIF)**: Skip **Continue with Google Cloud** (selecting it can route you to the wrong tenant). Expand **Use Advanced SSO Config**, paste your administrator’s provider resource name into **WIF Config**, and click **Sign In with SSO**.
 3.  Complete authentication in your browser.
 4.  In **Select Billing Model**, choose how you pay:
     *   **Subscription**: Select the Gemini Enterprise license linked to your project. If it isn’t listed, select **Other License** to self-assign a license by entering your Google Cloud Project ID and selecting a location (`global`, `us`, or `eu`).
@@ -74,8 +76,11 @@ When launching `agy` on your local machine, the CLI attempts to access your oper
 
 If no saved session is found:
 
-1.  The CLI automatically launches your local default web browser.
-2.  Sign in using your approved account credentials: select **Google OAuth** for a personal Google Account, or **Use a Google Cloud project** → **Continue with Google Cloud** / **Use advanced SSO config** for [Gemini Enterprise](/docs/enterprise) or pay-as-you-go billing. If you use a Google Workspace account without Gemini Enterprise, refer to [Google Workspace accounts](/docs/workspace).
+1.  Run `agy` and select your login method: **Google OAuth** for a personal Google Account, or **Use a Google Cloud project** for [Gemini Enterprise](/docs/enterprise) or pay-as-you-go billing. _(If you’ve signed in before, select **Other sign-in options** first. If you use a Google Workspace account without Gemini Enterprise, refer to [Google Workspace accounts](/docs/workspace).)_
+2.  If you selected **Use a Google Cloud project**, choose your sign-in method:
+    *   **Standard Google Cloud, Google Workspace, or Cloud Identity accounts**: Select **Continue with Google Cloud**.
+    *   **BYOID / Workforce Identity Federation (WIF)**: Skip **Continue with Google Cloud** (selecting it can route you to the wrong tenant). Select **Use advanced SSO config**, enter your administrator’s provider resource name at the **SSO Endpoint:** prompt, and press Enter.
+3.  Complete authentication in the web browser window that opens automatically.
 
 #### Remote SSH OAuth flow
 
@@ -191,7 +196,16 @@ When executing the CLI installation scripts (see [Quickstart](/docs/getting-star
 Antigravity uses a unified authentication system across all [IDE extensions](/docs/ide/extensions) ([Visual Studio Code](/docs/ide/extensions/vscode), [IntelliJ-based IDEs](/docs/ide/extensions/jetbrains), [Visual Studio](/docs/ide/extensions/visual-studio), [Zed](/docs/ide/extensions/zed), [Xcode](/docs/ide/extensions/xcode), and [Eclipse](/docs/ide/extensions/eclipse)), the Antigravity CLI, and Antigravity App.
 
 *   **Individual developers**: Click the Antigravity icon in your editor’s activity bar or tool window (or select **Antigravity** and use the **…** button under **Xcode** > **Settings** > **Intelligence** in Xcode) and click **Sign In** to complete authentication in your default web browser.
-*   **Enterprise teams & organizations**: Click **Sign In** and select **Sign in with Gemini Enterprise** (or choose **Business account** → **Continue with Google Cloud** / BYOID), then select your target **Google Cloud Project** and **Region** (`global`, `us`, or `eu`).
+*   **Enterprise teams & organizations**:
+    *   **[VS Code](/docs/ide/extensions/vscode), [Visual Studio](/docs/ide/extensions/visual-studio), and [Eclipse](/docs/ide/extensions/eclipse)**: Select **Use Business Account**, then under **Business Account Sign In**:
+        
+        *   **Standard Google Cloud, Google Workspace, or Cloud Identity accounts**: Click **Continue with Google Cloud**.
+        *   **BYOID / Workforce Identity Federation (WIF)**: Skip **Continue with Google Cloud**, expand **Use Advanced SSO Config**, paste your administrator’s provider resource name into **WIF Config**, and click **Sign In with SSO**.
+        
+        After authenticating in your browser, select your billing model and license (or your **Google Cloud Project** and **Region** `global`, `us`, or `eu` when prompted).
+        
+    *   **[IntelliJ-based IDEs](/docs/ide/extensions/jetbrains), [Zed](/docs/ide/extensions/zed), and [Xcode](/docs/ide/extensions/xcode)**: Configure your authentication method and Google Cloud project in JSON settings below.
+        
 
 #### Agent configuration (`auth.type`)
 
@@ -306,7 +320,7 @@ Models
 
 Choose a model
 
-Configure Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Hydrogen, Gemini 3.8 Flash, Gemini 3.1 Pro, Claude, and reasoning effort.
+Configure Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, Claude, and reasoning effort.
 
 ](/docs/models)[
 

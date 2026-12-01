@@ -402,7 +402,7 @@ Google
 
 Science
 
-RDKit cheminformatics, reaction and property tools, plus ChEMBL and PubChem, to work with molecules, their properties, and bioactivity data.
+Tools to work with molecules, their properties, and the data associated with them.
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/chemistry "Open Chemistry in the Antigravity App")
 
@@ -618,7 +618,7 @@ Google
 
 Science
 
-Search scientific papers, clinical trials, FDA records, and historical texts.
+Search, synthesize, and review scientific literature, clinical trials, and preprints.
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/scientific-literature "Open Scientific Literature in the Antigravity App")
 
@@ -630,7 +630,7 @@ Google
 
 Science
 
-AlphaFold, 3D visualization tools, and protein databases to explore protein structures, sequences, pathways, and drug interactions.
+Tools to analyze protein sequence, structure, function, interactions, and pathways.
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/structural-biology "Open Structural Biology in the Antigravity App")
 
@@ -827,6 +827,18 @@ Up-to-date documentation lookup. Pull version-specific documentation and code ex
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/context7 "Open Context7 in the Antigravity App")
 
 [Docs](https://context7.com/ "Docs / repository")
+
+### CoreWeave Forge Agent Lens
+
+Partner
+
+Developer Tools
+
+Export Google Antigravity agent, model, tool, and sub-agent spans through the CoreWeave Forge SDK.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/forge-agent-lens "Open CoreWeave Forge Agent Lens in the Antigravity App")
+
+[Docs](https://docs.coreweave.com/products/agent-lens/what-is-agent-lens "Docs / repository")
 
 ### CrowdStrike Falcon
 
@@ -1041,6 +1053,18 @@ Create, run and debug Leapwork Play tests and runlists, build agents, and hand w
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/leapwork-play "Open Leapwork Play in the Antigravity App")
 
 [Docs](https://leapwork.ai/ "Docs / repository")
+
+### Legal Data Hunter
+
+Partner
+
+Business
+
+Search and resolve primary legal sources across 230+ jurisdictions: legislation, case law, and citations, via the Legal Data Hunter MCP.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/legal-data-hunter "Open Legal Data Hunter in the Antigravity App")
+
+[Docs](https://legaldatahunter.com/ "Docs / repository")
 
 ### Levels.fyi
 
@@ -1387,6 +1411,18 @@ Run, debug and triage tests on the TestMu AI cloud, plus Kane CLI for browser an
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/testmu-ai "Open TestMu AI in the Antigravity App")
 
 [Docs](https://www.testmuai.com/mcp/ "Docs / repository")
+
+### Trellis Law
+
+Partner
+
+Business
+
+Direct access to the US state trial court system, enabling legal research and insights on cases, verdicts, judges, attorneys, motions, litigation trends, and more - all grounded and sourced from tr…
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/trellis-law "Open Trellis Law in the Antigravity App")
+
+[Docs](https://trellis.law/ "Docs / repository")
 
 ### Trello
 
