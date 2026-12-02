@@ -146,7 +146,7 @@ Outside an interactive TUI session, the Antigravity CLI exposes the `agy plugin`
     agy plugin install </path/to/local/plugin>
     ```
     
-*   **Import extensions from Gemini CLI or Claude Code**: Migrate existing extensions from `~/.gemini/extensions/` or `~/.claude/plugins/` (or pass a specific directory path):
+*   **Import extensions from Gemini CLI or Claude Code**: Migrate existing extensions from `~/.gemini/extensions/` or `~/.claude/plugins/` (or pass a specific directory path). For full walkthroughs including MCP servers, skills, subagents, and instruction files, see [Migrate from Claude Code](/docs/migration/claude-code) and [Migrating from Gemini CLI](/docs/cli/gcli-migration):
     
     ```bash
     agy plugin import

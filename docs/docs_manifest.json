@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T14:47:05Z",
+  "generated_at": "2026-12-02T20:31:07Z",
   "tool": "scripts/fetch_agy_docs.py",
   "strict_fetch": false,
   "is_degraded": false,
@@ -15,8 +15,8 @@
   "sidebar_file": "docs/starlight_sidebar.json",
   "summary_file": "docs/SUMMARY.md",
   "stats": {
-    "total_pages": 123,
-    "successful_pages": 123,
+    "total_pages": 126,
+    "successful_pages": 126,
     "failed_pages": 0,
     "removed_files": 0,
     "invariants_passed": true
@@ -116,9 +116,9 @@
       "slug": "build-plugins",
       "label": "Build plugins",
       "url": "https://antigravity.google/docs/build-plugins.md",
-      "sha256": "000f47de8c3f68ce7359ed560b032a1ed22ac904075cc73701a2aa36460dee52",
-      "bytes": 36011,
-      "fetched_at": "2026-12-01T14:46:51Z",
+      "sha256": "d69c49bdb78534e25aebb90d419397a3c1a5564ede22b070664d9719be033f49",
+      "bytes": 38625,
+      "fetched_at": "2026-12-02T20:30:53Z",
       "sidebar_label": "Build plugins"
     },
     "antigravity/build-with-google.md": {
@@ -410,9 +410,9 @@
       "slug": "cli/gcli-migration",
       "label": "Migration",
       "url": "https://antigravity.google/docs/cli/gcli-migration.md",
-      "sha256": "47fa69747e94687395b0b1fb38d2f72e6a603a382f0a7c43f00e2f1ae54b4cd6",
-      "bytes": 4873,
-      "fetched_at": "2026-11-22T05:31:50Z",
+      "sha256": "f584ae9ba456cc2e5e8924aa0b2d8342c0bf9afcf0043b72804c25f3188ddc32",
+      "bytes": 5209,
+      "fetched_at": "2026-12-02T20:30:53Z",
       "sidebar_label": "Migration"
     },
     "antigravity/cli/headless.md": {
@@ -802,9 +802,9 @@
       "slug": "getting-started",
       "label": "Get started",
       "url": "https://antigravity.google/docs/getting-started.md",
-      "sha256": "8b56c22effd712bc20f64a07ab298b4fecb45ba2b46b1b008cea0a7b65cc5d24",
-      "bytes": 22885,
-      "fetched_at": "2026-12-01T14:46:51Z",
+      "sha256": "3bda5cff37e99fa49ab730baf2e8eb9d5df6070d19f430753fb31c614aa7b011",
+      "bytes": 22995,
+      "fetched_at": "2026-12-02T20:30:53Z",
       "sidebar_label": "Get started"
     },
     "antigravity/hooks.md": {
@@ -1194,9 +1194,9 @@
       "slug": "marketplace",
       "label": "Marketplace",
       "url": "https://antigravity.google/docs/marketplace.md",
-      "sha256": "75abd0a8d9d5dff50e14b81fde5afeb8acdfae75f8347653dd5f35df0d086cd4",
-      "bytes": 58343,
-      "fetched_at": "2026-12-01T14:46:51Z",
+      "sha256": "dddf7198ed8de4f8d518dd29495968f779a154fabe9572a99bf73c3231df12b7",
+      "bytes": 59935,
+      "fetched_at": "2026-12-02T20:30:53Z",
       "sidebar_label": "Marketplace"
     },
     "antigravity/mcp-apps.md": {
@@ -1222,10 +1222,52 @@
       "slug": "mcp",
       "label": "MCP",
       "url": "https://antigravity.google/docs/mcp.md",
-      "sha256": "78027dc5fe70bb42a2ecd698ff8003703ad842f31ef81d1b70238e384f3da168",
-      "bytes": 23408,
-      "fetched_at": "2026-11-25T07:24:14Z",
+      "sha256": "d19c577d59a7f3880c86a2c31dcb2470e1077b4860bc0c0063e7a4a19133a125",
+      "bytes": 26139,
+      "fetched_at": "2026-12-02T20:30:53Z",
       "sidebar_label": "MCP"
+    },
+    "antigravity/migration/claude-code.md": {
+      "source": "antigravity",
+      "section": "Migration",
+      "category_path": [
+        "Migration"
+      ],
+      "slug": "migration/claude-code",
+      "label": "Migrate from Claude Code",
+      "url": "https://antigravity.google/docs/migration/claude-code.md",
+      "sha256": "2dc627c1ce6bfbd840a6b737b4479aa3ed04509c1d5199149b1367b54d629873",
+      "bytes": 9310,
+      "fetched_at": "2026-12-02T20:30:53Z",
+      "sidebar_label": "Migrate from Claude Code"
+    },
+    "antigravity/migration/codex.md": {
+      "source": "antigravity",
+      "section": "Migration",
+      "category_path": [
+        "Migration"
+      ],
+      "slug": "migration/codex",
+      "label": "Migrate from Codex",
+      "url": "https://antigravity.google/docs/migration/codex.md",
+      "sha256": "2669246df52cfc217582663fc0ea3ace66a6de5c3f9dc67fb2ac2f82f2a5a885",
+      "bytes": 6399,
+      "fetched_at": "2026-12-02T20:30:53Z",
+      "sidebar_label": "Migrate from Codex"
+    },
+    "antigravity/migration/cursor.md": {
+      "source": "antigravity",
+      "section": "Migration",
+      "category_path": [
+        "Migration"
+      ],
+      "slug": "migration/cursor",
+      "label": "Migrate from Cursor",
+      "url": "https://antigravity.google/docs/migration/cursor.md",
+      "sha256": "c9f72772528b01dcba3b70f65a3e1f1e38277a372a7b134dc61c68ef5fd3a1f2",
+      "bytes": 6519,
+      "fetched_at": "2026-12-02T20:30:53Z",
+      "sidebar_label": "Migrate from Cursor"
     },
     "antigravity/migration/workflows-to-skills.md": {
       "source": "antigravity",
@@ -1332,9 +1374,9 @@
       "slug": "plugins",
       "label": "Plugins",
       "url": "https://antigravity.google/docs/plugins.md",
-      "sha256": "a6ce5caa3bdaae7627b10221f7b464a0f81f3e1cdd0ecc283878afe715298d96",
-      "bytes": 14915,
-      "fetched_at": "2026-11-25T07:24:14Z",
+      "sha256": "8728008cb0230d17a1a25bf59bd8765bd05364a2fadd0a0d8b70f83df87941be",
+      "bytes": 15121,
+      "fetched_at": "2026-12-02T20:30:53Z",
       "sidebar_label": "Plugins"
     },
     "antigravity/projects.md": {
@@ -1444,9 +1486,9 @@
       "slug": "sdk/lifecycle",
       "label": "Lifecycle and hooks",
       "url": "https://antigravity.google/docs/sdk/lifecycle.md",
-      "sha256": "eb67883995b0323d7661771cea08dce076a7cd356ff215e43d699be84a0c6758",
-      "bytes": 2997,
-      "fetched_at": "2026-10-23T03:44:36Z",
+      "sha256": "1a85be524fa4e706668ffb900146de770201c5f59958df6405befb0e4b60d400",
+      "bytes": 8052,
+      "fetched_at": "2026-12-02T20:30:53Z",
       "sidebar_label": "Lifecycle and hooks"
     },
     "antigravity/sdk/local-models.md": {
@@ -1542,9 +1584,9 @@
       "slug": "sdk/subagents",
       "label": "Subagents",
       "url": "https://antigravity.google/docs/sdk/subagents.md",
-      "sha256": "c76e52c0e688b38142b42443beaa4eda29bfa08805f6b3d5192bda15ed344e89",
-      "bytes": 2366,
-      "fetched_at": "2026-10-22T03:39:45Z",
+      "sha256": "37e982b6bcbc1c935227151610fd73604f2a3c50c6559b5bb01dde7bd3386763",
+      "bytes": 4694,
+      "fetched_at": "2026-12-02T20:30:53Z",
       "sidebar_label": "Subagents"
     },
     "antigravity/sdk/tools.md": {
@@ -1556,9 +1598,9 @@
       "slug": "sdk/tools",
       "label": "Tools and skills",
       "url": "https://antigravity.google/docs/sdk/tools.md",
-      "sha256": "8d102854c7b21e23a0ae90482904fbbdcebb0cde904a9d07ca5dd2653ec8610e",
-      "bytes": 4320,
-      "fetched_at": "2026-11-22T05:31:50Z",
+      "sha256": "17f81c3f44339bb28c2f8682fc2a0b1c28dff4a746db23c11c36b7cc44e190f4",
+      "bytes": 6459,
+      "fetched_at": "2026-12-02T20:30:53Z",
       "sidebar_label": "Tools and skills"
     },
     "antigravity/search.md": {
@@ -1626,9 +1668,9 @@
       "slug": "skills",
       "label": "Agent skills",
       "url": "https://antigravity.google/docs/skills.md",
-      "sha256": "db3d1d4f7e01a1f33cd53e3fc9027527a2123ae81b5bf63efcf533e305b9cfdc",
-      "bytes": 7555,
-      "fetched_at": "2026-11-25T07:24:14Z",
+      "sha256": "15ac3e9a035e285d4638a6c686c94afb9332877d6a475c90eb65a2b326480d4e",
+      "bytes": 11987,
+      "fetched_at": "2026-12-02T20:30:53Z",
       "sidebar_label": "Agent skills"
     },
     "antigravity/slash-commands.md": {

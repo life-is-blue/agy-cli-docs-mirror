@@ -840,6 +840,30 @@ Export Google Antigravity agent, model, tool, and sub-agent spans through the Co
 
 [Docs](https://docs.coreweave.com/products/agent-lens/what-is-agent-lens "Docs / repository")
 
+### CourtListener
+
+Partner
+
+Business
+
+Search U.S. case law, federal dockets and filings, judges and oral arguments from CourtListener, and verify legal citations.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/courtlistener "Open CourtListener in the Antigravity App")
+
+[Docs](https://wiki.free.law/c/courtlistener/help/api/mcp "Docs / repository")
+
+### Courtroom5
+
+Partner
+
+Business
+
+Civil legal guidance for people handling a U.S. court case without a lawyer: assess a case, find procedural deadlines, and get next steps.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/courtroom5 "Open Courtroom5 in the Antigravity App")
+
+[Docs](https://courtroom5.com/ "Docs / repository")
+
 ### CrowdStrike Falcon
 
 Partner
@@ -970,6 +994,18 @@ Build and debug pipelines, manage deployments, investigate security findings, an
 
 [Docs](https://developer.harness.io/ "Docs / repository")
 
+### Harvey
+
+Partner
+
+Productivity & Project Management
+
+Connect Harvey's legal AI to Antigravity for general legal Q&A, Vault project document analysis, and specialized knowledge source research.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/harvey "Open Harvey in the Antigravity App")
+
+[Docs](https://developers.harvey.ai/guides/harvey_mcp "Docs / repository")
+
 ### incident.io
 
 Partner
@@ -1041,6 +1077,18 @@ Create and edit images with Kling Image 4.0, generate Kling 4.0 and Flash videos
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/kling-ai "Open Kling AI in the Antigravity App")
 
 [Docs](https://kling.ai/ "Docs / repository")
+
+### Lawve
+
+Partner
+
+Business
+
+Use legal methods and guidance shared by practitioners directly in Antigravity. Discover legal agent skills and apply their authors' methodologies.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/lawve "Open Lawve in the Antigravity App")
+
+[Docs](https://lawve.ai/mcp "Docs / repository")
 
 ### Leapwork Play
 
@@ -1218,7 +1266,7 @@ Search the live web and fetch page content with Parallel's hosted MCP server. Fr
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/parallel "Open Parallel in the Antigravity App")
 
-[Docs](https://docs.parallel.ai/search/search-mcp "Docs / repository")
+[Docs](https://docs.parallel.ai/integrations/mcp/quickstart "Docs / repository")
 
 ### Passim AI
 

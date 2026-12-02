@@ -122,6 +122,9 @@
   - [Chrome profile](antigravity/ide/separate-chrome-profile.md)
   - [Workflows](antigravity/ide/workflows.md)
 - Migration
+  - [Migrate from Claude Code](antigravity/migration/claude-code.md)
+  - [Migrate from Codex](antigravity/migration/codex.md)
+  - [Migrate from Cursor](antigravity/migration/cursor.md)
   - [Firebase Studio migration](antigravity/firebase-studio-migration.md)
   - [Workflows to skills migration](antigravity/migration/workflows-to-skills.md)
 - Enterprise

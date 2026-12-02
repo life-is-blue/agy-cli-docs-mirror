@@ -500,6 +500,18 @@
     "collapsed": true,
     "items": [
       {
+        "label": "Migrate from Claude Code",
+        "slug": "antigravity/migration/claude-code"
+      },
+      {
+        "label": "Migrate from Codex",
+        "slug": "antigravity/migration/codex"
+      },
+      {
+        "label": "Migrate from Cursor",
+        "slug": "antigravity/migration/cursor"
+      },
+      {
         "label": "Firebase Studio migration",
         "slug": "antigravity/firebase-studio-migration"
       },

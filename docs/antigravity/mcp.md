@@ -284,19 +284,34 @@ Antigravity automatically handles OAuth 2.0 with Proof Key for Code Exchange (PK
 
 When connecting to an OAuth-protected MCP server, Antigravity discovers the server’s Protected Resource Metadata (`/.well-known/oauth-protected-resource`, whose `resource` value must match the MCP server URL) and the first entry in `authorization_servers` (`/.well-known/oauth-authorization-server` or `/.well-known/openid-configuration`), then resolves client credentials in the following order:
 
-1.  **Manual client credentials**: Uses `oauth.clientId` (and optional `oauth.clientSecret`) if specified in `mcp_config.json`.
-2.  **Client ID Metadata Document (CIMD)**: Uses Antigravity’s hosted metadata URL as the `client_id` if the authorization server metadata includes `"client_id_metadata_document_supported": true` (for a few built-in integrations, Antigravity uses its own pre-registered client before trying CIMD).
-3.  **Dynamic Client Registration (DCR)**: Registers a client dynamically if the authorization server metadata includes a `registration_endpoint`.
+1.  **Manual or pre-registered client credentials**: Uses `oauth.clientId` (and optional `oauth.clientSecret`) if specified in `mcp_config.json`, or a pre-registered OAuth client configured for a built-in or Marketplace integration.
+2.  **Client ID Metadata Document (CIMD)** _(local surfaces only)_: Uses Antigravity’s hosted metadata URL as the `client_id` if the authorization server metadata includes `"client_id_metadata_document_supported": true` (supported in Antigravity App, Antigravity CLI, and Antigravity IDE 2.6.0 or later; not used by [Remote Agents](/docs/remote-agents)).
+3.  **Dynamic Client Registration (DCR)**: Registers a client dynamically via [RFC 7591](https://datatracker.ietf.org/doc/html/rfc7591) if the authorization server metadata includes a `registration_endpoint`.
+
+#### Redirect URIs and Dynamic Client Registration
+
+Antigravity uses different OAuth redirect URIs and DCR client names on local surfaces versus [Remote Agents](/docs/remote-agents):
+
+| Antigravity surface | OAuth redirect URI | DCR `client_name` | Supported client registration |
+| --- | --- | --- | --- |
+| **Antigravity App, CLI, and IDE** (local) | `https://antigravity.google/oauth-callback` | `Google Antigravity` | Manual `oauth` credentials, CIMD, or DCR |
+| **[Remote Agents](/docs/remote-agents)** (`antigravity.google.com`) | `https://antigravity.google.com/oauth/callback` | `Google Antigravity Remote` | Pre-registered OAuth client or DCR |
+
+Configure your OAuth authorization server based on how it handles client registration and redirect URIs:
+
+*   **Open Dynamic Client Registration (RFC 7591)**: If your authorization server exposes a `registration_endpoint` and accepts any `https://` redirect URI, no manual allowlist entry or pre-registered client is needed. Antigravity dynamically registers its own client (`Google Antigravity` locally and `Google Antigravity Remote` on Remote Agents) and sends the matching callback URI automatically.
+*   **Dynamic Client Registration with a redirect URI allowlist**: If your authorization server restricts `redirect_uris` during registration, allowlist **both** `https://antigravity.google/oauth-callback` (local surfaces) and `https://antigravity.google.com/oauth/callback` (Remote Agents) so sign-in succeeds across every surface.
+*   **No Dynamic Client Registration**: Register **both** redirect URIs (`https://antigravity.google/oauth-callback` and `https://antigravity.google.com/oauth/callback`) on your OAuth client. On local surfaces, you can alternatively support [CIMD](#client-id-metadata-document-cimd) or provide manual `oauth` credentials in `mcp_config.json`. Because Remote Agents does not use CIMD, servers without DCR require a pre-registered OAuth client for Remote Agents (for published Marketplace plugins, see [OAuth for local surfaces and Remote Agents](/docs/build-plugins#oauth-for-local-surfaces-and-remote-agents)).
 
 #### Client ID Metadata Document (CIMD)
 
-Antigravity publishes its OAuth Client ID Metadata Document at the following URL. In the Antigravity IDE, CIMD support requires version 2.6.0 or later:
+Antigravity publishes its OAuth Client ID Metadata Document for local surfaces (Antigravity App, Antigravity CLI, and Antigravity IDE 2.6.0 or later) at the following URL (Remote Agents uses Dynamic Client Registration or a pre-registered OAuth client instead of CIMD):
 
 ```text
 https://antigravity.google/oauth/client-metadata.json
 ```
 
-MCP servers and OAuth authorization servers can use CIMD to authenticate Antigravity clients without requiring dynamic client registration or manual per-user `clientId` setup:
+MCP servers and OAuth authorization servers can use CIMD to authenticate local Antigravity clients without requiring dynamic client registration or manual per-user `clientId` setup:
 
 1.  Advertise `"client_id_metadata_document_supported": true`, `"code_challenge_methods_supported": ["S256"]` (PKCE is required), and a non-empty `issuer` in your authorization server metadata (`/.well-known/oauth-authorization-server` or `/.well-known/openid-configuration`).
 2.  When initiating the OAuth flow, Antigravity sends `client_id=https://antigravity.google/oauth/client-metadata.json`, `redirect_uri=https://antigravity.google/oauth-callback`, an `S256` PKCE challenge, and the RFC 8707 `resource` parameter in the authorization and token requests.
@@ -342,10 +357,14 @@ If the server supports neither CIMD nor dynamic client registration, you can pro
 }
 ```
 
-If you provide client credentials manually, ensure the following URL is registered as a redirect URI in your OAuth provider:
+If you provide client credentials manually or register a pre-registered OAuth client, ensure the matching redirect URI is registered in your OAuth provider (register both if your MCP server is also used with [Remote Agents](/docs/remote-agents)):
 
 ```text
+# Antigravity App, Antigravity CLI, and Antigravity IDE
 https://antigravity.google/oauth-callback
+
+# Antigravity Remote Agents (antigravity.google.com)
+https://antigravity.google.com/oauth/callback
 ```
 
 #### Authenticate a server

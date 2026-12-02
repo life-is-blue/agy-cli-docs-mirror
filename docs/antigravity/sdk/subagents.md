@@ -26,7 +26,7 @@ async with Agent(config) as agent:
 
 ## Static custom subagents
 
-You can leverage the SDK to define subagents that have dedicated tools or specific system instructions that are different from the main agent. Note that any custom tools assigned to a subagent must also be registered in the parent agent’s `tools` list.
+You can use the SDK to define subagents with dedicated tools, model overrides, skill configurations, or specific system instructions that differ from the main agent. Custom tools passed to a subagent’s `tools` list are automatically registered with the runtime and scoped to that subagent’s context unless also included in the parent agent’s `tools` list.
 
 For example, you can configure a subagent that specializes in code reviews:
 
@@ -46,7 +46,6 @@ reviewer = types.SubagentConfig(
 )
 
 config = LocalAgentConfig(
-    tools=[my_custom_reviewer_tool],
     subagents=[reviewer],
 )
 
@@ -55,6 +54,56 @@ async with Agent(config) as agent:
         "Check function docstrings in Python files under src/."
     )
     print(await response.text())
+```
+
+### Configuring subagent skills (`skills_config`)
+
+By default, subagents inherit all skills configured on the parent agent. You can control how each subagent discovers and accesses skills by setting `skills_config` on `SubagentConfig` to one of three modes (or wrapping one in `types.SubagentSkillsConfig`):
+
+*   **`types.SubagentInheritSkillsConfig`**: Inherits parent skills, optionally filtered to an allowlist of `skill_names` and augmented with additional filesystem directories in `extra_skills_paths`.
+*   **`types.SubagentOverrideSkillsConfig`**: Replaces parent skills entirely with subagent-specific `skills_paths` or in-memory `inline_skills` (`types.InlineSkill`). At least one of `skills_paths` or `inline_skills` must be non-empty.
+*   **`types.SubagentNoneSkillsConfig`**: Disables all skills for the subagent, isolating its context from parent skills.
+
+```python
+from google.antigravity import Agent, InlineSkill, LocalAgentConfig, types
+
+# 1. Filter inherited parent skills by name and add an extra directory
+security_auditor = types.SubagentConfig(
+    name="security_auditor",
+    description="Audits code using security skills.",
+    skills_config=types.SubagentInheritSkillsConfig(
+        skill_names=["owasp-check"],
+        extra_skills_paths=["/path/to/security-skills"],
+    ),
+)
+
+# 2. Override parent skills with subagent-only paths or inline skills
+style_reviewer = types.SubagentConfig(
+    name="style_reviewer",
+    description="Checks formatting rules with dedicated skills.",
+    skills_config=types.SubagentOverrideSkillsConfig(
+        skills_paths=["/path/to/style-skills"],
+        inline_skills=[
+            InlineSkill(
+                name="docstring-style",
+                description="Google Python docstring conventions.",
+                content="# Docstrings\nRequire Args and Returns sections.",
+            )
+        ],
+    ),
+)
+
+# 3. Disable all skills for a lightweight helper subagent
+summarizer = types.SubagentConfig(
+    name="summarizer",
+    description="Summarizes findings without loading any skills.",
+    skills_config=types.SubagentNoneSkillsConfig(),
+)
+
+config = LocalAgentConfig(
+    skills_paths=["/path/to/parent-skills"],
+    subagents=[security_auditor, style_reviewer, summarizer],
+)
 ```
 
 ## Sample code
