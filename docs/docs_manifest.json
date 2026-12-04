@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T20:31:07Z",
+  "generated_at": "2026-12-04T00:06:16Z",
   "tool": "scripts/fetch_agy_docs.py",
   "strict_fetch": false,
   "is_degraded": false,
@@ -130,9 +130,9 @@
       "slug": "build-with-google",
       "label": "Build with Google",
       "url": "https://antigravity.google/docs/build-with-google.md",
-      "sha256": "acd34306461917831f41bdf631e7f54afa3a712e3e2e38d09e66cc02ea9cef85",
-      "bytes": 21096,
-      "fetched_at": "2026-11-25T07:24:14Z",
+      "sha256": "34b8d6d420dfaaa5153b6799aa960f18f2d508a8a3ec1c7b3eee5e6de613fdc6",
+      "bytes": 21078,
+      "fetched_at": "2026-12-04T00:05:24Z",
       "sidebar_label": "Build with Google"
     },
     "antigravity/changelog.md": {
@@ -144,9 +144,9 @@
       "slug": "changelog",
       "label": "Changelog",
       "url": "https://antigravity.google/docs/changelog.md",
-      "sha256": "ce81039fa32272049ad7f453703002ac9d10258f7c674ce55ce72753516ab320",
-      "bytes": 683347,
-      "fetched_at": "2026-12-01T14:46:51Z",
+      "sha256": "1a185ff03bc09a37847c2770303d4a4b2576454566f80f7535fdc4d3b83625aa",
+      "bytes": 688295,
+      "fetched_at": "2026-12-04T00:05:24Z",
       "sidebar_label": "Changelog"
     },
     "antigravity/cli/acp.md": {
@@ -760,9 +760,9 @@
       "slug": "faq",
       "label": "FAQ",
       "url": "https://antigravity.google/docs/faq.md",
-      "sha256": "af58511b71e1ee7b4105f0bf936bcbd8c9f0b92ddbf6debee67fd23505b611a6",
-      "bytes": 13015,
-      "fetched_at": "2026-12-01T14:46:51Z",
+      "sha256": "b1928ca8e17fe0895afd6f54ba892d0157b225e71d29e96e33f513f483a72ffb",
+      "bytes": 13039,
+      "fetched_at": "2026-12-04T00:05:24Z",
       "sidebar_label": "FAQ"
     },
     "antigravity/features.md": {
@@ -1194,9 +1194,9 @@
       "slug": "marketplace",
       "label": "Marketplace",
       "url": "https://antigravity.google/docs/marketplace.md",
-      "sha256": "dddf7198ed8de4f8d518dd29495968f779a154fabe9572a99bf73c3231df12b7",
-      "bytes": 59935,
-      "fetched_at": "2026-12-02T20:30:53Z",
+      "sha256": "da90d26cf125b1ca510d27bc33de8ed0126e76aae4e85442f970302dddff974c",
+      "bytes": 60341,
+      "fetched_at": "2026-12-04T00:05:24Z",
       "sidebar_label": "Marketplace"
     },
     "antigravity/mcp-apps.md": {

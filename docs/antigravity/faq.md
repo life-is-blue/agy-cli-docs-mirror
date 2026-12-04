@@ -206,7 +206,7 @@ Note
 *   Zambia
 *   Zimbabwe
 
-**Asia (43 countries and territories):**
+**Asia (44 countries and territories):**
 
 *   Bahrain
 *   Bangladesh
@@ -216,6 +216,7 @@ Note
 *   Cambodia
 *   Christmas Island
 *   Cocos (Keeling) Islands
+*   Hong Kong
 *   India
 *   Indonesia
 *   Iraq
@@ -227,6 +228,7 @@ Note
 *   Kyrgyzstan
 *   Laos
 *   Lebanon
+*   Macau
 *   Malaysia
 *   Maldives
 *   Mongolia

@@ -1114,6 +1114,18 @@ Search and resolve primary legal sources across 230+ jurisdictions: legislation,
 
 [Docs](https://legaldatahunter.com/ "Docs / repository")
 
+### LegalQuants
+
+Partner
+
+Business
+
+Search what LegalQuants members know about legal AI: community discussions, curated notes and your member profile. Sign in with your LegalQuants account.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/legalquants "Open LegalQuants in the Antigravity App")
+
+[Docs](https://www.legalquants.com/ "Docs / repository")
+
 ### Levels.fyi
 
 Partner

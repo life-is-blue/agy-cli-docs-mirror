@@ -179,7 +179,7 @@ Example prompt: “Help me set up a new Google Cloud project, link billing, and 
 
 [Google Cloud Agent Skills](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer)
 
-![](https://www.gstatic.com/antigravity/plugins/data-agent-kit-plugin/assets/logo.svg?v=057413350267)
+![](https://www.gstatic.com/antigravity/plugins/dak/assets/logo.svg?v=057413350267)
 
 Cloud & Data
 
