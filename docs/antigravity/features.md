@@ -1,6 +1,6 @@
 # Antigravity features
 
-Available on: Antigravity App, Antigravity CLI
+Available on: Antigravity App, Antigravity CLI, Web
 
 The Antigravity App and the Antigravity CLI run the same agent, so most features work on both. This page starts with the features they share, and then covers the features that are specific to the [Antigravity App](#antigravity-app-features) and the [Antigravity CLI](#antigravity-cli-features).
 
@@ -156,19 +156,21 @@ In **Settings**, open **Application** and turn on **Enable Remote Control**. You
 
 Remote Agents run your agent sessions and tools in an isolated, Google-managed remote environment so tasks continue executing even when your local machine is asleep or offline:
 
-*   **Remote workspaces and resources**: Create remote projects connected to GitHub repositories, Google Drive files, and uploaded files.
+*   **Workspaces and resources**: Connect projects to GitHub repositories, Google Drive files, and uploaded files, and connect [Marketplace plugins](/docs/marketplace) such as GitHub, Google Workspace apps, and partner integrations.
+*   **Repeatable environments, credentials, and skills**: Configure setup scripts via `/env-setup` (`.agents/environment.json` or **Project Settings** > **Environment**), store global or per-project **Network secrets** and **Environment variables**, and use repository rules (`AGENTS.md` / `GEMINI.md`), `.agents/skills`, and uploaded personal skills.
+*   **Source control, terminal, previews, browser, and automations**: Stage, commit, and push Git changes, open an interactive terminal, inspect live app and interactive HTML previews, run browser automation, schedule recurring automations, and coordinate parallel `/swarm` teams.
 *   **Access from anywhere**: Start and monitor remote conversations from the Antigravity App, the Antigravity CLI, or any desktop or mobile browser at [antigravity.google.com](https://antigravity.google.com).
-*   **Availability**: Available to **Google AI Pro** and **Google AI Ultra** subscribers signed in with a personal Google Account.
+*   **Availability**: Available to **Google AI Pro** and **Google AI Ultra** subscribers signed in with a personal Google Account (rolling out gradually).
 
 To start a remote conversation:
 
 ### Antigravity App
 
-In the left sidebar, click **+** next to **Projects** and select **New Remote Project**, or open [antigravity.google.com](https://antigravity.google.com) in any browser.
+In the left sidebar, click the new-project button next to **Projects** to create a remote project, or open [antigravity.google.com](https://antigravity.google.com) in any browser.
 
 ### Antigravity CLI
 
-Start the CLI with the `--remote-agent` flag. Add `--project` to open a specific remote project, and run `/projects` to create remote projects and attach resources.
+Start the CLI with `agy --remote-agent`. Add `--project` to open a specific project, and run `/projects` to create projects and attach resources.
 
 [Learn more about Remote Agents](/docs/remote-agents).
 

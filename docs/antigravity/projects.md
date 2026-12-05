@@ -1,8 +1,14 @@
 # Projects
 
-Available on: Antigravity App, Antigravity CLI
+Available on: Antigravity App, Antigravity CLI, Web
 
 Projects organize multi-folder workspace configurations, isolated agent settings, and conversation histories across Antigravity surfaces.
+
+Remote Agents
+
+In Remote Agents, projects attach external **Resources** (GitHub repositories, Google Drive files, and uploaded files) instead of local folders, and support repeatable environment setup with `/env-setup`.
+
+[Learn more](/docs/remote-agents#projects-and-resources).
 
 ## Antigravity App
 

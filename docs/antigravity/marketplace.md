@@ -1,6 +1,6 @@
 # Marketplace
 
-Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
+Available on: Antigravity App, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
 
 The Marketplace lets you discover, install, and manage curated Google and partner [plugins](/docs/plugins) that extend your agent with reusable [skills](/docs/skills), [MCP servers](/docs/mcp), [rules](/docs/rules), [lifecycle hooks](/docs/hooks), and [subagents](/docs/subagents). Jump straight to the [plugin catalog](#browse-marketplace-plugins) below to open any plugin directly in the Antigravity App or copy its CLI install command.
 
@@ -1303,6 +1303,18 @@ Agent plugin for PingOne multi-tenant. Includes skills and a remote MCP server t
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/ping-identity-pingone "Open PingOne in the Antigravity App")
 
 [Docs](https://developer.pingidentity.com/ "Docs / repository")
+
+### PolicyMate
+
+Partner
+
+Developer Tools
+
+Search legislation, regulation, hearings and transcripts, and read your PolicyMate feed, daily briefings and upcoming events.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/policymate "Open PolicyMate in the Antigravity App")
+
+[Docs](https://policymate.io/ "Docs / repository")
 
 ### Postman
 

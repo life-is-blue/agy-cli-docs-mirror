@@ -4,6 +4,12 @@ Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual 
 
 Plugins package reusable [skills](/docs/skills), [Model Context Protocol (MCP) servers](/docs/mcp), [custom agents and subagents](/docs/subagents), [rules](/docs/rules), and [lifecycle hooks](/docs/hooks) into a single versioned unit. You can install curated plugins from the [Antigravity Marketplace](/docs/marketplace), install plugins from a GitHub repository or local directory, or [build and publish your own plugins](/docs/build-plugins).
 
+Remote Agents
+
+Remote Agents offer supported Marketplace plugins—including **GitHub**, **Google Workspace** apps, and partner integrations (see [Marketplace](/docs/marketplace)). Newly added plugins take effect in new conversations. Local-only plugins (such as local stdio servers or interactive-browser-login plugins) aren’t carried over to remote sessions.
+
+[Learn more](/docs/remote-agents#plugins).
+
 | Goal | Guide |
 | --- | --- |
 | **Browse the Marketplace catalog** | **[Marketplace](/docs/marketplace)** — discover, install, and configure Google and partner plugins in the App and CLI. |

@@ -49,14 +49,53 @@ To manage an MCP server, click **More actions** (**⋮**) next to it, and then c
 
 ### Antigravity CLI
 
-Antigravity CLI supports both local `stdio` processes and remote host MCP server configurations. The simplest path to installing an MCP server on Antigravity CLI is by using the **Interactive MCP Manager**. You can also manually edit your global server setup or workspace-level `mcp_config.json`.
+Antigravity CLI supports both local `stdio` processes and remote Streamable HTTP MCP servers. You can manage MCP servers interactively with `/mcp`, from your terminal with `agy mcp`, or by editing your global or workspace `mcp_config.json` directly.
 
 #### Interactive MCP manager
 
-Type `/mcp` inside the prompt panel and press Enter to open the interactive **MCP Manager Overlay**. This panel lets you perform the following actions:
+Type `/mcp` inside the prompt panel and press Enter to open the interactive **MCP Manager** panel. The panel reloads your configuration and lists servers grouped under **Configured** (`~/.gemini/config/mcp_config.json`) and **Plugins** (`~/.gemini/config/plugins`), displaying each server’s connection status (`✓` connected, `initializing...`, `✗` error, or `-` disabled), authentication badge (`[Authed]` or `[Auth Needed]`), and enabled tools.
 
-*   View live status rings for active, disconnected, or loading servers.
-*   Manually reload server configurations or inspect real-time connection logs.
+Use the following keyboard controls inside `/mcp`:
+
+*   ↑ / ↓: Select a configured or plugin MCP server.
+*   Enter: Open the inline action menu for the selected server, or confirm the highlighted action.
+*   ← / →: Cycle through the available actions for the selected server:
+    *   **Restart**: Reconnect and reload the server (or enable and start a disabled server).
+    *   **Disable** / **Enable**: Toggle the server’s `disabled` state in `mcp_config.json` without removing its configuration.
+    *   **Authenticate**: Start the interactive [OAuth](/docs/mcp#oauth) sign-in flow in your browser (or copy the authorization URL in remote terminals) and paste the authorization code directly in the CLI.
+    *   **Sign Out**: Clear the stored OAuth token for an authenticated server (confirm with y or cancel with n).
+*   Esc: Close the inline action menu or exit the `/mcp` panel.
+
+#### Manage MCP servers from the terminal (`agy mcp`)
+
+You can also add, inspect, enable, disable, or remove MCP servers in `~/.gemini/config/mcp_config.json` directly from your shell using `agy mcp`:
+
+| Subcommand | Description |
+| --- | --- |
+| **`agy mcp add [flags] <name> <commandOrUrl> [args...]`** | Add or update an MCP server in `~/.gemini/config/mcp_config.json`. |
+| **`agy mcp remove <name>`** | Remove a configured MCP server. |
+| **`agy mcp list`** | List all configured MCP servers with their transport type, status, and command or URL. |
+| **`agy mcp enable <name>`** | Enable a disabled MCP server. |
+| **`agy mcp disable <name>`** | Disable an MCP server (including plugin-provided servers) without deleting its entry. |
+
+`agy mcp add` accepts the following flags before `<name>`:
+
+| Flag | Description |
+| --- | --- |
+| **`-t`, `--type <stdio|http>`** | Transport type (`stdio` by default). Targets starting with `http://` or `https://` are detected as `http` automatically. |
+| **`-e`, `--env <KEY=value>`** | Set an environment variable for a local `stdio` server (repeatable). |
+| **`-H`, `--header <Key: Value>`** | Attach an HTTP request header to a remote `http` server (repeatable; accepts `Key: Value` or `Key=Value`). |
+| **`--`** | Stop flag parsing so commands or arguments starting with `-` are passed to the `stdio` server executable. |
+
+For example, to register a local `stdio` server with environment variables and flags, or a remote Streamable HTTP server with a bearer token:
+
+```bash
+# Add a local stdio server (use -- before server arguments that start with -)
+agy mcp add -e GITHUB_PERSONAL_ACCESS_TOKEN=ghp_xxx github -- npx -y @modelcontextprotocol/server-github
+
+# Add a remote Streamable HTTP server with a custom header
+agy mcp add --type http -H "Authorization: Bearer YOUR_API_TOKEN" my-remote-server https://api.example.com/mcp/
+```
 
 #### Global and workspace server configs
 
@@ -85,7 +124,7 @@ Edit either file directly using the standard [MCP server configuration structure
 
 Remote servers
 
-Remote MCP servers must use the Streamable HTTP transport. Set the server’s endpoint in `serverUrl` (`url` also works). The legacy HTTP+SSE transport and the `httpUrl` field aren’t supported.
+Remote MCP servers must use the Streamable HTTP transport. Set the server’s endpoint in `serverUrl` (`url` also works). The legacy HTTP+SSE transport and the `httpUrl` and `sseUrl` fields aren’t supported.
 
 ### Antigravity IDE
 
@@ -237,6 +276,10 @@ To eagerly load specific tools from an MCP server, add a `tools` map to the serv
 
 Any enabled tools on the server not listed with `"eager": true` remain lazy-loaded by default. Eager vs. lazy loading is evaluated after `enabledTools` and `disabledTools` are applied, so `"eager": true` only affects enabled tools; a tool marked `"eager": true` that is also in `disabledTools`, or missing from a non-empty `enabledTools` list, stays hidden.
 
+### Dynamic tool updates
+
+Antigravity listens for MCP `notifications/tools/list_changed` events from connected servers. When a server adds, removes, or updates its tools at runtime and emits `notifications/tools/list_changed`, Antigravity automatically re-fetches `tools/list`, validates the updated schemas, and refreshes the tools available to the agent without requiring you to restart the server.
+
 ## MCP authentication
 
 Connected MCP servers can securely authenticate against external services using built-in Google credentials, automatic OAuth flows, or custom HTTP headers.
@@ -267,6 +310,8 @@ If you previously logged in, ensure your quota project is set by running:
 ```bash
 gcloud auth application-default set-quota-project {QUOTA_PROJECT}
 ```
+
+To protect your credentials, Antigravity only attaches Google Application Default Credentials when `serverUrl` points to a trusted Google domain (such as `*.googleapis.com` or `*.google.com`), `localhost`, or a local `unix://` socket.
 
 ### OAuth
 
@@ -386,7 +431,7 @@ To connect to an OAuth-enabled server:
     ![The bookmarks-docs server in the MCP Servers section with an Enter authorization code field and Submit and Cancel buttons](/assets/image/docs/tools/mcp-oauth-paste-code.png)
     
 
-Once authenticated, the server reconnects automatically.
+Once authenticated, the server reconnects automatically. In **Antigravity CLI**, run `/mcp`, select the server marked `[Auth Needed]`, press Enter, and choose **Authenticate** to launch the browser flow and paste the authorization code directly in your terminal.
 
 ![The bookmarks-docs server in the MCP Servers section with a green status dot, a Sign out button, and 2 tools enabled](/assets/image/docs/tools/mcp-oauth-authenticated.png)
 

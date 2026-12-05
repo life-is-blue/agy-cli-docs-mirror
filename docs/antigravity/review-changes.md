@@ -1,8 +1,14 @@
 # Review changes
 
-Available on: Antigravity App, Antigravity CLI
+Available on: Antigravity App, Antigravity CLI, Web
 
 Check what the agent changed before you keep it. Review the diffs file by file, send line-by-line feedback to the agent, and, in the Antigravity App, commit the result to Git without leaving Antigravity.
+
+Remote Agents
+
+Git source control (status, diffs, staging, discarding, committing, and pushing) also works in projects connected to GitHub repositories in Remote Agents from the Antigravity App and `antigravity.google.com`.
+
+[Learn more](/docs/remote-agents#git-source-control).
 
 ## Antigravity App
 
