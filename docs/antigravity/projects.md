@@ -6,9 +6,7 @@ Projects organize multi-folder workspace configurations, isolated agent settings
 
 Remote Agents
 
-In Remote Agents, projects attach external **Resources** (GitHub repositories, Google Drive files, and uploaded files) instead of local folders, and support repeatable environment setup with `/env-setup`.
-
-[Learn more](/docs/remote-agents#projects-and-resources).
+In Remote Agents, projects attach external **Resources** (GitHub repositories, Google Drive files, and uploaded files) instead of local folders, and support repeatable environment setup with `/env-setup`. [Learn more](/docs/remote-agents#projects-and-resources).
 
 ## Antigravity App
 

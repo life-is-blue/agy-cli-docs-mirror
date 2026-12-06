@@ -4794,7 +4794,7 @@ Initial public release of the Antigravity CLI.
 
 ---
 
-## IDE Extensions
+## IDE extensions
 
 VS CodeVisual StudioJetBrainsZedXcodeEclipse
 

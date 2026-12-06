@@ -6,9 +6,7 @@ Plugins package reusable [skills](/docs/skills), [Model Context Protocol (MCP) s
 
 Remote Agents
 
-Remote Agents offer supported Marketplace plugins—including **GitHub**, **Google Workspace** apps, and partner integrations (see [Marketplace](/docs/marketplace)). Newly added plugins take effect in new conversations. Local-only plugins (such as local stdio servers or interactive-browser-login plugins) aren’t carried over to remote sessions.
-
-[Learn more](/docs/remote-agents#plugins).
+Remote Agents offer supported Marketplace plugins—including **GitHub**, **Google Workspace** apps, and partner integrations (see [Marketplace](/docs/marketplace)). Newly added plugins take effect in new conversations. Local-only plugins (such as local stdio servers or interactive-browser-login plugins) aren’t carried over to remote sessions. [Learn more](/docs/remote-agents#plugins).
 
 | Goal | Guide |
 | --- | --- |
@@ -79,7 +77,7 @@ Follow the instructions below to install, configure, enable, disable, or uninsta
 
 ### Antigravity App
 
-#### Browse and manage plugins in the App
+#### Browse and manage plugins in the app
 
 [Open Marketplace in Antigravity](antigravity://customizations/marketplaces "Open Customizations > Marketplace in the Antigravity App")[Browse all plugins](/docs/marketplace/#browse-marketplace-plugins)
 

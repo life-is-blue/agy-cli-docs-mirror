@@ -4,7 +4,7 @@ Available on: Antigravity App, Antigravity CLI, Web
 
 The Antigravity App and the Antigravity CLI run the same agent, so most features work on both. This page starts with the features they share, and then covers the features that are specific to the [Antigravity App](#antigravity-app-features) and the [Antigravity CLI](#antigravity-cli-features).
 
-## Features in the App and CLI
+## Features in the app and CLI
 
 Where a feature works differently in the App and the CLI, select your surface in the tabs. Your choice applies to every tab on this page and is remembered across the docs.
 

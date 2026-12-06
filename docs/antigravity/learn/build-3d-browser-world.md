@@ -114,19 +114,19 @@ Four reusable guardrails are baked into the starter prompt to avoid common 3D we
 
 Once your archipelago runs, copy and paste any prompt below into your open `skycrest-archipelago` conversation. You can also click **Try in Antigravity** while that project is active:
 
-### Rainstorm mode (Quick tweak)
+### Rainstorm mode (quick tweak)
 
 ```prompt
 /swarm Add a toggleable rainstorm mode with falling rain, dark storm waves, and glowing light trails behind the glider when holding Space to glide. Verify with /browser that frame rate stays smooth and console errors stay at zero.
 ```
 
-### 60-second ring race (Intermediate)
+### 60-second ring race (intermediate)
 
 ```prompt
 /swarm Add 6 floating sky rings linking the four floating islands, a 60-second countdown timer, and a best-time scoreboard in localStorage. Have @verifier add Node unit tests for timer start and reset and verify the HUD stays readable at 390px mobile width with /browser.
 ```
 
-### Save as a 3D file (Export)
+### Save as a 3D file (export)
 
 Export your island as a standard 3D model file you can open in other 3D apps:
 

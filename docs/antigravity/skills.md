@@ -6,9 +6,7 @@ Skills are an [open standard](https://agentskills.io/home) for extending agent c
 
 Remote Agents
 
-Repository skills committed under `.agents/skills` in attached GitHub repositories and personal skills uploaded in **Customizations** > **Skills** load automatically in remote conversations, alongside the built-in `/env-setup` skill. Skills installed only on your local machine aren’t available in remote sessions.
-
-[Learn more](/docs/remote-agents#rules-and-skills).
+Repository skills committed under `.agents/skills` in attached GitHub repositories and personal skills uploaded in **Customizations** > **Skills** load automatically in remote conversations, alongside the built-in `/env-setup` skill. Skills installed only on your local machine aren’t available in remote sessions. [Learn more](/docs/remote-agents#rules-and-skills).
 
 ## What are skills?
 

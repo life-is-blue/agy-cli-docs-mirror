@@ -2,7 +2,7 @@
 
 Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode)
 
-Antigravity uses a unified authentication layer across **Antigravity App**, **Antigravity CLI**, **Antigravity for IDEs**, and the **Antigravity SDK**. Signing in on one local surface shares your credentials across your local environment.
+Antigravity uses a unified authentication layer across **Antigravity App**, **Antigravity CLI**, and **Antigravity for IDEs**, so signing in on one local surface shares your credentials across your local environment. The **Antigravity SDK** authenticates per application using API keys, Google Cloud Application Default Credentials (ADC), or local models.
 
 Need to install Antigravity first?
 
@@ -27,7 +27,7 @@ Signing in with a Google Workspace account?
 
 Google Workspace plans don’t include Antigravity plans. To compare your options, including paying as you go with your own Google Cloud project, refer to [Google Workspace accounts](/docs/workspace).
 
-#### Gemini Enterprise & Google Cloud Account
+#### Gemini Enterprise and Google Cloud account
 
 Google Antigravity uses a single sign-on (SSO) flow for business accounts. You can use a Gemini Enterprise license or pay as you go with your own Google Cloud project:
 
@@ -271,15 +271,26 @@ Authenticate with Gemini Enterprise using an API Key or Application Default Cred
 
 #### Programmatic authentication
 
-The **Google Antigravity SDK** (`google-antigravity`) supports the following authentication methods for Python 3.10+ applications (see [SDK Overview](/docs/sdk/overview)):
+The **Google Antigravity SDK** (`google-antigravity`) supports the following authentication methods for Python 3.10+ applications. For endpoint precedence, `GeminiAPIEndpoint`, and `VertexEndpoint` options, see [SDK authentication](/docs/sdk/authentication) and the [SDK overview](/docs/sdk/overview):
 
-1.  **Gemini API Key**: Set your Gemini API key in the environment before initializing `Agent`:
+1.  **Gemini Developer API key**: Export `GEMINI_API_KEY` in your environment (or pass `LocalAgentConfig(api_key="...")`) before initializing `Agent`:
     
     ```bash
     export GEMINI_API_KEY="your_api_key_here"
     ```
     
-2.  **Gemini Enterprise (Google Cloud / Vertex AI)**: Set `vertex=True` in `LocalAgentConfig` alongside your GCP `project` and `location` to route requests through the Gemini Enterprise API (`aiplatform.googleapis.com`):
+2.  **Gemini Enterprise Agent Platform (Express Mode)**: Pass `vertex=True` with an `api_key` on `LocalAgentConfig` (or configure `VertexEndpoint(api_key="...")` inside `ModelTarget`) to authenticate without setting a Google Cloud project, location, or Application Default Credentials:
+    
+    ```python
+    from google.antigravity import Agent, LocalAgentConfig
+    
+    config = LocalAgentConfig(
+        vertex=True,
+        api_key="your_api_key_here",
+    )
+    ```
+    
+3.  **Gemini Enterprise Agent Platform (Standard Mode with ADC)**: Pass `vertex=True` with your Google Cloud `project` and `location` on `LocalAgentConfig` (or configure `VertexEndpoint(project="...", location="...")`) to route requests to a regional endpoint using Application Default Credentials:
     
     ```python
     from google.antigravity import Agent, LocalAgentConfig
@@ -291,16 +302,17 @@ The **Google Antigravity SDK** (`google-antigravity`) supports the following aut
     )
     ```
     
-    Or configure Gemini Enterprise via environment variables and Application Default Credentials:
+    You can also configure Standard Mode through environment variables (explicit `LocalAgentConfig` arguments take precedence):
     
     ```bash
+    # Either GOOGLE_GENAI_USE_VERTEXAI or GOOGLE_GENAI_USE_ENTERPRISE enables Gemini Enterprise.
     export GOOGLE_GENAI_USE_VERTEXAI=True
     export GOOGLE_CLOUD_PROJECT="your-gcp-project"
     export GOOGLE_CLOUD_LOCATION="us-central1"
     gcloud auth application-default login
     ```
     
-3.  **Local models (offline, no API key required)**: Run agents directly on-device using `LiteRTAgentConfig` or connect to a local OpenAI-compatible server (`Ollama`, `LM Studio`, `vLLM`) using `LocalOpenAIAgentConfig`. See [Local models](/docs/sdk/local-models).
+4.  **Local models (offline, no API key required)**: Run agents directly on-device using `LiteRTAgentConfig` or connect to a local OpenAI-compatible server (`Ollama`, `LM Studio`, `vLLM`) using `LocalOpenAIAgentConfig`. See [Local models](/docs/sdk/local-models).
 
 * * *
 
@@ -308,7 +320,7 @@ The **Google Antigravity SDK** (`google-antigravity`) supports the following aut
 
 [
 
-Get Started
+Get started
 
 Quickstart
 

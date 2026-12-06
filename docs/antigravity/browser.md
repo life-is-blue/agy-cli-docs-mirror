@@ -139,13 +139,13 @@ In the Antigravity App (`v2.30.0+`), open **Settings** > **Browser** to manage b
 
 ![The Browser page in Antigravity App Settings showing Built-in Browser preferences for Open Links In, Download Location, and Browsing History above Browser Subagent with Browser Actuation Rules](/assets/image/docs/browser/browser-settings.png)
 
-### Built-in Browser
+### Built-in browser
 
 *   **Open Links In**: Choose whether clicking web links in chat opens them in the **Built-in Browser** (default) or your **External Browser**.
 *   **Download Location**: View, **Change…**, or **Reset** the folder where built-in browser downloads are saved (`~/Downloads` by default).
 *   **Browsing History**: Click **Clear** to remove visited URLs and address-bar autocomplete suggestions. (To clear cookies and storage for a specific site, click the security icon in that site’s address bar and choose **Delete cookies and site data**.)
 
-### Browser Subagent
+### Browser subagent
 
 *   **Browser Actuation Rules**: Click **Edit** to open **Browser Actuation Permissions**, where you can add **Allow**, **Ask**, or **Deny** rules under **Execute URLs** (sites the subagent may open) and **Download files** (sites the subagent may download from). For matching rules and enterprise domain restrictions, refer to [Allowlist and denylist](/docs/ide/allowlist-denylist).
 *   **Browser Javascript Execution Policy** _(shown when using Chrome DevTools MCP)_: Controls whether the Chrome-based `/browser` subagent asks before running `evaluate_script` (**Request Review**, default), runs without asking (**Always Proceed**), or blocks custom in-page scripts (**Disabled**). When the built-in browser agent is active, arbitrary in-page JavaScript execution isn’t used, so this setting is hidden.

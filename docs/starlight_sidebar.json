@@ -4,7 +4,7 @@
     "slug": "antigravity/overview"
   },
   {
-    "label": "Get Started",
+    "label": "Get started",
     "collapsed": true,
     "items": [
       {
@@ -388,12 +388,36 @@
         "slug": "antigravity/sdk/overview"
       },
       {
+        "label": "Quickstart",
+        "slug": "antigravity/sdk/quickstart"
+      },
+      {
+        "label": "Authentication",
+        "slug": "antigravity/sdk/authentication"
+      },
+      {
+        "label": "Models and configuration",
+        "slug": "antigravity/sdk/models"
+      },
+      {
         "label": "Local models",
         "slug": "antigravity/sdk/local-models"
       },
       {
-        "label": "Personas",
+        "label": "Personas and instructions",
         "slug": "antigravity/sdk/personas"
+      },
+      {
+        "label": "Streaming and multimodal",
+        "slug": "antigravity/sdk/streaming"
+      },
+      {
+        "label": "Structured output",
+        "slug": "antigravity/sdk/structured-output"
+      },
+      {
+        "label": "Sessions and context",
+        "slug": "antigravity/sdk/sessions"
       },
       {
         "label": "Tools and skills",
@@ -404,20 +428,32 @@
         "slug": "antigravity/sdk/mcp"
       },
       {
-        "label": "Policies",
-        "slug": "antigravity/sdk/policies"
-      },
-      {
         "label": "Subagents",
         "slug": "antigravity/sdk/subagents"
       },
       {
-        "label": "Structured output",
-        "slug": "antigravity/sdk/structured-output"
+        "label": "Workflows",
+        "slug": "antigravity/sdk/workflows"
       },
       {
-        "label": "Lifecycle and hooks",
+        "label": "Lifecycle hooks and triggers",
         "slug": "antigravity/sdk/lifecycle"
+      },
+      {
+        "label": "Policies and sandboxing",
+        "slug": "antigravity/sdk/policies"
+      },
+      {
+        "label": "Observability, evals, and errors",
+        "slug": "antigravity/sdk/observability"
+      },
+      {
+        "label": "API reference",
+        "slug": "antigravity/sdk/reference"
+      },
+      {
+        "label": "Examples",
+        "slug": "antigravity/sdk/examples"
       }
     ]
   },
@@ -542,11 +578,11 @@
     ]
   },
   {
-    "label": "Pay As You Go",
+    "label": "Pay as you go",
     "collapsed": true,
     "items": [
       {
-        "label": "Pay As You Go",
+        "label": "Pay as you go",
         "slug": "antigravity/pay-as-you-go"
       }
     ]

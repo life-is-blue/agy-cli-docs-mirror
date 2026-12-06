@@ -47,7 +47,7 @@ Use Remote Agents without installing a local app:
 
 If you also use [Remote Control](/docs/remote-control) to connect to local machines, use the instance switcher on [antigravity.google.com](https://antigravity.google.com) (below **Settings** in the desktop sidebar, or in the top bar on mobile) to switch between **Remote Conversations** and your connected host machines.
 
-### Start in the App or CLI
+### Start in the app or CLI
 
 ### Antigravity App
 

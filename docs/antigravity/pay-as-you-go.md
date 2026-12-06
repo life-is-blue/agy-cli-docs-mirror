@@ -1,4 +1,4 @@
-# Pay As You Go with a Google Cloud project
+# Pay as you go with a Google Cloud project
 
 With the **Pay As You Go** billing model, Antigravity sends requests to Gemini Enterprise Agent Platform in your own Google Cloud project. You pay only for the tokens you use, billed to the project’s Cloud Billing account at [Agent Platform generative AI pricing](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing). You don’t need a Gemini Enterprise license.
 

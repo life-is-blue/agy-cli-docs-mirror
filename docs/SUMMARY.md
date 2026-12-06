@@ -1,7 +1,7 @@
 # Antigravity Documentation
 
 - [Overview](antigravity/overview.md)
-- Get Started
+- Get started
   - [Get started](antigravity/getting-started.md)
   - [Authenticate](antigravity/install.md)
   - [Choose a model](antigravity/models.md)
@@ -95,14 +95,23 @@
   - [Build a playable 3D browser world](antigravity/learn/build-3d-browser-world.md)
 - Antigravity SDK
   - [Antigravity SDK overview](antigravity/sdk/overview.md)
+  - [Quickstart](antigravity/sdk/quickstart.md)
+  - [Authentication](antigravity/sdk/authentication.md)
+  - [Models and configuration](antigravity/sdk/models.md)
   - [Local models](antigravity/sdk/local-models.md)
-  - [Personas](antigravity/sdk/personas.md)
+  - [Personas and instructions](antigravity/sdk/personas.md)
+  - [Streaming and multimodal](antigravity/sdk/streaming.md)
+  - [Structured output](antigravity/sdk/structured-output.md)
+  - [Sessions and context](antigravity/sdk/sessions.md)
   - [Tools and skills](antigravity/sdk/tools.md)
   - [MCP](antigravity/sdk/mcp.md)
-  - [Policies](antigravity/sdk/policies.md)
   - [Subagents](antigravity/sdk/subagents.md)
-  - [Structured output](antigravity/sdk/structured-output.md)
-  - [Lifecycle and hooks](antigravity/sdk/lifecycle.md)
+  - [Workflows](antigravity/sdk/workflows.md)
+  - [Lifecycle hooks and triggers](antigravity/sdk/lifecycle.md)
+  - [Policies and sandboxing](antigravity/sdk/policies.md)
+  - [Observability, evals, and errors](antigravity/sdk/observability.md)
+  - [API reference](antigravity/sdk/reference.md)
+  - [Examples](antigravity/sdk/examples.md)
 - Antigravity for IDEs
   - [IDE extensions](antigravity/ide/extensions.md)
   - [Visual Studio Code](antigravity/ide/extensions/vscode.md)
@@ -131,8 +140,8 @@
   - [Enterprise](antigravity/enterprise.md)
 - Workspace
   - [Google Workspace accounts](antigravity/workspace.md)
-- Pay As You Go
-  - [Pay As You Go](antigravity/pay-as-you-go.md)
+- Pay as you go
+  - [Pay as you go](antigravity/pay-as-you-go.md)
 - Plans
   - [Plans](antigravity/plans.md)
 - FAQ

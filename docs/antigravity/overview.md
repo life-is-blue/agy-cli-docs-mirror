@@ -451,15 +451,15 @@ Explore the documentation across six core architectural pillars:
 
 [
 
-Start Here
+Start here
 
-Get Started
+Get started
 
 Install the Antigravity App, set up the CLI, integrate the SDK, and configure IDE extensions.
 
 ](/docs/getting-started/)[
 
-Concepts & Guides
+Concepts and guides
 
 Learn
 
@@ -471,7 +471,7 @@ Extensibility
 
 Extend
 
-Author custom Skills (`SKILL.md`), connect MCP Servers, and define Lifecycle Hooks.
+Author custom skills (`SKILL.md`), connect MCP servers, and define lifecycle hooks.
 
 ](/docs/skills/)[
 
@@ -479,7 +479,7 @@ Security
 
 Enterprise
 
-Corporate SSO & BYOID, Regional Data Residency, VPC Service Controls, and Cloud Logging.
+Corporate SSO and BYOID, regional data residency, VPC Service Controls, and Cloud Logging.
 
 ](/docs/enterprise/)[
 
@@ -487,7 +487,7 @@ Ecosystem
 
 Build with Google
 
-Firebase, Chrome DevTools, Android CLI, Dart & Flutter, Science, and Data Agent Kit skills.
+Firebase, Chrome DevTools, Android CLI, Dart and Flutter, Science, and Data Agent Kit skills.
 
 ](/docs/build-with-google/)[
 

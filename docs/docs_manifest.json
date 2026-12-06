@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T06:28:59Z",
+  "generated_at": "2026-12-06T06:15:23Z",
   "tool": "scripts/fetch_agy_docs.py",
   "strict_fetch": false,
   "is_degraded": false,
@@ -15,8 +15,8 @@
   "sidebar_file": "docs/starlight_sidebar.json",
   "summary_file": "docs/SUMMARY.md",
   "stats": {
-    "total_pages": 126,
-    "successful_pages": 126,
+    "total_pages": 135,
+    "successful_pages": 135,
     "failed_pages": 0,
     "removed_files": 0,
     "invariants_passed": true
@@ -102,9 +102,9 @@
       "slug": "browser",
       "label": "Browser use",
       "url": "https://antigravity.google/docs/browser.md",
-      "sha256": "6e503b27b682c9e18a47511fddf13d04f21fae81a216318feb2661901f27135c",
+      "sha256": "e24dd822931e623a2f7d34295045c11165b8d28cf299e67428bc7cccd80876d8",
       "bytes": 19258,
-      "fetched_at": "2026-12-05T06:28:49Z",
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Browser use"
     },
     "antigravity/build-plugins.md": {
@@ -123,9 +123,9 @@
     },
     "antigravity/build-with-google.md": {
       "source": "antigravity",
-      "section": "Get Started",
+      "section": "Get started",
       "category_path": [
-        "Get Started"
+        "Get started"
       ],
       "slug": "build-with-google",
       "label": "Build with Google",
@@ -144,9 +144,9 @@
       "slug": "changelog",
       "label": "Changelog",
       "url": "https://antigravity.google/docs/changelog.md",
-      "sha256": "53665792910c1e00176cb680b96a194a1704f8eb4b3795daf1dbcbcff8ccbbaf",
+      "sha256": "8e1ca6d2a2c5f0dc43b99def8d48692f1dfd2e01551e5558dfd94599c8948e13",
       "bytes": 699281,
-      "fetched_at": "2026-12-05T06:28:49Z",
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Changelog"
     },
     "antigravity/cli/acp.md": {
@@ -466,9 +466,9 @@
       "slug": "cli/reference",
       "label": "CLI commands",
       "url": "https://antigravity.google/docs/cli/reference.md",
-      "sha256": "2456026d6b6411aeca0c96ca9e0ca92f72b719f69094e83a076a414e6d0b842e",
+      "sha256": "da08845078a6b1596737d1e7c3f937dc7e8d4315368f24c1a03a7c37f5a5aa8b",
       "bytes": 24690,
-      "fetched_at": "2026-12-01T14:46:51Z",
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "CLI commands"
     },
     "antigravity/cli/statusline.md": {
@@ -704,9 +704,9 @@
       "slug": "commands/schedule",
       "label": "Schedule command (/schedule)",
       "url": "https://antigravity.google/docs/commands/schedule.md",
-      "sha256": "574d2f02dedc394df1d3c33a6dd621d78dfa9411f94ade31aa08e8545557241f",
+      "sha256": "63409a08a19ac8411df47ad4e9a3a93c6f5f79025e33d490609edd9ff6232a04",
       "bytes": 5427,
-      "fetched_at": "2026-11-24T08:49:34Z",
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Schedule command (/schedule)"
     },
     "antigravity/customization-discovery.md": {
@@ -774,9 +774,9 @@
       "slug": "features",
       "label": "Feature overview",
       "url": "https://antigravity.google/docs/features.md",
-      "sha256": "6f6caee1d8a160cd983be04cebec5d71fa9cdce2e46b8037e3bb5ddae7ce867a",
+      "sha256": "1b2e61da930fc0e4e5b9436e993b7061263f022ed98170beeaffda9877c93992",
       "bytes": 26886,
-      "fetched_at": "2026-12-05T06:28:49Z",
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Feature overview"
     },
     "antigravity/firebase-studio-migration.md": {
@@ -788,23 +788,23 @@
       "slug": "firebase-studio-migration",
       "label": "Firebase Studio migration",
       "url": "https://antigravity.google/docs/firebase-studio-migration.md",
-      "sha256": "80da248119747498a197578874cda89b69d7384c621bdd0a46243b624e4bee79",
+      "sha256": "ef6e15c7923c381d21aec62310413264264dc660e7597ab946e4bd421b71d198",
       "bytes": 6204,
-      "fetched_at": "2026-11-24T08:49:34Z",
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Firebase Studio migration"
     },
     "antigravity/getting-started.md": {
       "source": "antigravity",
-      "section": "Get Started",
+      "section": "Get started",
       "category_path": [
-        "Get Started"
+        "Get started"
       ],
       "slug": "getting-started",
       "label": "Get started",
       "url": "https://antigravity.google/docs/getting-started.md",
-      "sha256": "29f0e9b072a735812f3d4fc11c889394e38864e257bad3c8c3dd2f571ffff0a1",
-      "bytes": 22995,
-      "fetched_at": "2026-12-05T06:28:49Z",
+      "sha256": "37c9945190a6cf2fd30bfb55d06f4869f5c8b15bb43dd916595386be4d601ea0",
+      "bytes": 24748,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Get started"
     },
     "antigravity/hooks.md": {
@@ -1075,16 +1075,16 @@
     },
     "antigravity/install.md": {
       "source": "antigravity",
-      "section": "Get Started",
+      "section": "Get started",
       "category_path": [
-        "Get Started"
+        "Get started"
       ],
       "slug": "install",
       "label": "Authenticate",
       "url": "https://antigravity.google/docs/install.md",
-      "sha256": "a18b22b2e8481426b7f42f61923cb6982a05d20815ee624247de3a2fc4923085",
-      "bytes": 15799,
-      "fetched_at": "2026-12-01T14:46:51Z",
+      "sha256": "d4a369d9d3410d9e870c41b78e99d032a6c036796173c379fd410b463098cb36",
+      "bytes": 16785,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Authenticate"
     },
     "antigravity/jupyter-notebooks.md": {
@@ -1124,9 +1124,9 @@
       "slug": "learn/build-3d-browser-world",
       "label": "Build a playable 3D browser world",
       "url": "https://antigravity.google/docs/learn/build-3d-browser-world.md",
-      "sha256": "257bb0243fb65ebf6afb2cb9bc15ac1afeb234978ae3f18d3f0b94fa12b8434e",
+      "sha256": "eaa68b570327afe5299b4d3df13fe890830c00b5993ecf5468ee215f2b1908f6",
       "bytes": 11299,
-      "fetched_at": "2026-11-25T07:24:14Z",
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Build a playable 3D browser world"
     },
     "antigravity/learn/context-and-tokens.md": {
@@ -1222,9 +1222,9 @@
       "slug": "mcp",
       "label": "MCP",
       "url": "https://antigravity.google/docs/mcp.md",
-      "sha256": "189dc7f1b337c17f97c646e7a1f4b502a41a17c0224204d3d0c725911ca74b38",
-      "bytes": 29872,
-      "fetched_at": "2026-12-05T06:28:49Z",
+      "sha256": "2bec02ef31b0ccca4210b0a4f718e9e8f79a1b5b6c9c10c270dc31a56b1a0508",
+      "bytes": 30068,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "MCP"
     },
     "antigravity/migration/claude-code.md": {
@@ -1285,9 +1285,9 @@
     },
     "antigravity/models.md": {
       "source": "antigravity",
-      "section": "Get Started",
+      "section": "Get started",
       "category_path": [
-        "Get Started"
+        "Get started"
       ],
       "slug": "models",
       "label": "Choose a model",
@@ -1304,24 +1304,24 @@
       "slug": "overview",
       "label": "Overview",
       "url": "https://antigravity.google/docs/overview.md",
-      "sha256": "fa412221b0437b21b8a26aa397527c035bb355b9bcfd4d7646f0fbf9245999fb",
-      "bytes": 14914,
-      "fetched_at": "2026-12-01T14:46:51Z",
+      "sha256": "222e697fd52c67b49312fd0ab85f5161ae597c96d81fa6ebe4d81626a56cecc1",
+      "bytes": 14920,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Overview"
     },
     "antigravity/pay-as-you-go.md": {
       "source": "antigravity",
-      "section": "Pay As You Go",
+      "section": "Pay as you go",
       "category_path": [
-        "Pay As You Go"
+        "Pay as you go"
       ],
       "slug": "pay-as-you-go",
-      "label": "Pay As You Go",
+      "label": "Pay as you go",
       "url": "https://antigravity.google/docs/pay-as-you-go.md",
-      "sha256": "04ed08f9fe09db0e47c137fe73dbc7e38e5c747f52ae8669d526bd6676f01244",
+      "sha256": "7a1f5428af2e6a11b7dd84408c910918b694ad03ad0a654c6263fd445bcda69c",
       "bytes": 4987,
-      "fetched_at": "2026-11-18T06:18:56Z",
-      "sidebar_label": "Pay As You Go"
+      "fetched_at": "2026-12-06T06:15:15Z",
+      "sidebar_label": "Pay as you go"
     },
     "antigravity/permissions.md": {
       "source": "antigravity",
@@ -1332,9 +1332,9 @@
       "slug": "permissions",
       "label": "Permissions",
       "url": "https://antigravity.google/docs/permissions.md",
-      "sha256": "a82394044a08cf240f27c590b3b9328b2f7a17702a8d2d59983850d8821956b6",
-      "bytes": 37314,
-      "fetched_at": "2026-12-05T06:28:49Z",
+      "sha256": "cd67dbf46208b7921b3ed290f40fe7251e22683742b7317dcdda9a4a817433a0",
+      "bytes": 37313,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Permissions"
     },
     "antigravity/plan.md": {
@@ -1374,9 +1374,9 @@
       "slug": "plugins",
       "label": "Plugins",
       "url": "https://antigravity.google/docs/plugins.md",
-      "sha256": "b2acdddba3394d502b28e3bbabd89c8e73a93d65750e0ab7f678e897c2f0e700",
-      "bytes": 15529,
-      "fetched_at": "2026-12-05T06:28:49Z",
+      "sha256": "9364752cf31e2a337da0457e16eb495504d4d1051673db33688af5049d05fa0b",
+      "bytes": 15528,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Plugins"
     },
     "antigravity/projects.md": {
@@ -1388,9 +1388,9 @@
       "slug": "projects",
       "label": "Projects",
       "url": "https://antigravity.google/docs/projects.md",
-      "sha256": "d40b4ce482c619d97a88e5612c64895d5a4109d550bfbd4eeae43d1de510464e",
-      "bytes": 6297,
-      "fetched_at": "2026-12-05T06:28:49Z",
+      "sha256": "116b431a5d2e09a85113bb01765a9cad98897a62ef72780822d03cd8c54ccb00",
+      "bytes": 6296,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Projects"
     },
     "antigravity/remote-agents.md": {
@@ -1402,9 +1402,9 @@
       "slug": "remote-agents",
       "label": "Remote Agents",
       "url": "https://antigravity.google/docs/remote-agents.md",
-      "sha256": "d9262ec83c640fbd255e6c3fcb1208f53b193b2facfa9d69b437933323ba8e29",
+      "sha256": "e37483a878bdbf7ccf5e28648e0447518f81d06923eda176ee84f7c9df600ac3",
       "bytes": 21395,
-      "fetched_at": "2026-12-05T06:28:49Z",
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Remote Agents"
     },
     "antigravity/remote-control.md": {
@@ -1430,9 +1430,9 @@
       "slug": "review-changes",
       "label": "Review changes",
       "url": "https://antigravity.google/docs/review-changes.md",
-      "sha256": "c38ecac60e5bad2c9c1a2684c66408c823ec4ea9e0a3d5d13b6841d71c4bb98a",
-      "bytes": 9807,
-      "fetched_at": "2026-12-05T06:28:49Z",
+      "sha256": "3cda5d4f63fa3b0a0d1c198566eb3743148ff56bf1747f2883c92659e8158316",
+      "bytes": 9806,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Review changes"
     },
     "antigravity/rules.md": {
@@ -1444,9 +1444,9 @@
       "slug": "rules",
       "label": "Rules",
       "url": "https://antigravity.google/docs/rules.md",
-      "sha256": "d6407481594cb7b578c0034139704122ddca6ac5a8483695701a7bf7c4e553a7",
-      "bytes": 11124,
-      "fetched_at": "2026-12-05T06:28:49Z",
+      "sha256": "f535ad4a1305e7fbe2d022c7f5a71fe83bd78b52d7cb3330e1cbb35dc3c07a02",
+      "bytes": 11123,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Rules"
     },
     "antigravity/sandbox.md": {
@@ -1477,6 +1477,34 @@
       "fetched_at": "2026-11-20T06:05:30Z",
       "sidebar_label": "Screenshots"
     },
+    "antigravity/sdk/authentication.md": {
+      "source": "antigravity",
+      "section": "Antigravity SDK",
+      "category_path": [
+        "Antigravity SDK"
+      ],
+      "slug": "sdk/authentication",
+      "label": "Authentication",
+      "url": "https://antigravity.google/docs/sdk/authentication.md",
+      "sha256": "7ecf4247d59d9343935f6f23694fe162ddcf4b3c04f173197de8eee192fb45dc",
+      "bytes": 15052,
+      "fetched_at": "2026-12-06T06:15:15Z",
+      "sidebar_label": "Authentication"
+    },
+    "antigravity/sdk/examples.md": {
+      "source": "antigravity",
+      "section": "Antigravity SDK",
+      "category_path": [
+        "Antigravity SDK"
+      ],
+      "slug": "sdk/examples",
+      "label": "Examples",
+      "url": "https://antigravity.google/docs/sdk/examples.md",
+      "sha256": "f37db70941266c3c1a89ad6371594bbbc78b6681463e6817e0f842aee93f92ff",
+      "bytes": 18655,
+      "fetched_at": "2026-12-06T06:15:15Z",
+      "sidebar_label": "Examples"
+    },
     "antigravity/sdk/lifecycle.md": {
       "source": "antigravity",
       "section": "Antigravity SDK",
@@ -1484,12 +1512,12 @@
         "Antigravity SDK"
       ],
       "slug": "sdk/lifecycle",
-      "label": "Lifecycle and hooks",
+      "label": "Lifecycle hooks and triggers",
       "url": "https://antigravity.google/docs/sdk/lifecycle.md",
-      "sha256": "1a85be524fa4e706668ffb900146de770201c5f59958df6405befb0e4b60d400",
-      "bytes": 8052,
-      "fetched_at": "2026-12-02T20:30:53Z",
-      "sidebar_label": "Lifecycle and hooks"
+      "sha256": "a7949be1bde09e08d5ce79742509fd77d6528aa281168799757549adf9c9e5db",
+      "bytes": 26019,
+      "fetched_at": "2026-12-06T06:15:15Z",
+      "sidebar_label": "Lifecycle hooks and triggers"
     },
     "antigravity/sdk/local-models.md": {
       "source": "antigravity",
@@ -1500,9 +1528,9 @@
       "slug": "sdk/local-models",
       "label": "Local models",
       "url": "https://antigravity.google/docs/sdk/local-models.md",
-      "sha256": "ace41ffb7489b1c6d1ea541aa1ecd3c2ce7a6b38e76fdb056750d20d5cc48c7c",
-      "bytes": 11845,
-      "fetched_at": "2026-11-22T05:31:50Z",
+      "sha256": "7813892dc9e1dcc12e2a7917ef1122114a1a19cdd7d70ca4d4957f49e7323306",
+      "bytes": 17183,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Local models"
     },
     "antigravity/sdk/mcp.md": {
@@ -1514,10 +1542,38 @@
       "slug": "sdk/mcp",
       "label": "MCP",
       "url": "https://antigravity.google/docs/sdk/mcp.md",
-      "sha256": "473a28accc581dca0b8ba0ba4bd731c031b72285143ab222c28efcd27085917b",
-      "bytes": 1593,
-      "fetched_at": "2026-10-22T03:39:45Z",
+      "sha256": "a97176c40a535988fc42ea36730ad3af4ecccaa9be61032c47746d3c826bb07a",
+      "bytes": 14283,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "MCP"
+    },
+    "antigravity/sdk/models.md": {
+      "source": "antigravity",
+      "section": "Antigravity SDK",
+      "category_path": [
+        "Antigravity SDK"
+      ],
+      "slug": "sdk/models",
+      "label": "Models and configuration",
+      "url": "https://antigravity.google/docs/sdk/models.md",
+      "sha256": "4095e46ba19a24975aa90724edfd82fbe5b5a55f91e8608dff02414ec4bd643b",
+      "bytes": 20382,
+      "fetched_at": "2026-12-06T06:15:15Z",
+      "sidebar_label": "Models and configuration"
+    },
+    "antigravity/sdk/observability.md": {
+      "source": "antigravity",
+      "section": "Antigravity SDK",
+      "category_path": [
+        "Antigravity SDK"
+      ],
+      "slug": "sdk/observability",
+      "label": "Observability, evals, and errors",
+      "url": "https://antigravity.google/docs/sdk/observability.md",
+      "sha256": "fbc897bff29783ea61c253c544f783647751eab65156bdbbfa93323a8588ee87",
+      "bytes": 23092,
+      "fetched_at": "2026-12-06T06:15:15Z",
+      "sidebar_label": "Observability, evals, and errors"
     },
     "antigravity/sdk/overview.md": {
       "source": "antigravity",
@@ -1528,9 +1584,9 @@
       "slug": "sdk/overview",
       "label": "Antigravity SDK overview",
       "url": "https://antigravity.google/docs/sdk/overview.md",
-      "sha256": "6fb4afa9b3fb938f7fa38ecdb0a436a41dcf48e177c6601c98bf462eb3479b38",
-      "bytes": 6717,
-      "fetched_at": "2026-10-23T03:44:36Z",
+      "sha256": "d964abed7bbba1f312a18b43b321ec593112b128584d8af4ab0582d5ecd7b278",
+      "bytes": 8893,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Antigravity SDK overview"
     },
     "antigravity/sdk/personas.md": {
@@ -1540,12 +1596,12 @@
         "Antigravity SDK"
       ],
       "slug": "sdk/personas",
-      "label": "Personas",
+      "label": "Personas and instructions",
       "url": "https://antigravity.google/docs/sdk/personas.md",
-      "sha256": "97bb797d915aa05a50172ad1c19a6c9635f72a1f393fe41a04a1ab4a0367fcfa",
-      "bytes": 2021,
-      "fetched_at": "2026-10-22T03:39:45Z",
-      "sidebar_label": "Personas"
+      "sha256": "5f5f1e2615fc43b946fefd5579b2cb90871bd693d9e34d850e5175f2372c540a",
+      "bytes": 16496,
+      "fetched_at": "2026-12-06T06:15:15Z",
+      "sidebar_label": "Personas and instructions"
     },
     "antigravity/sdk/policies.md": {
       "source": "antigravity",
@@ -1554,12 +1610,68 @@
         "Antigravity SDK"
       ],
       "slug": "sdk/policies",
-      "label": "Policies",
+      "label": "Policies and sandboxing",
       "url": "https://antigravity.google/docs/sdk/policies.md",
-      "sha256": "6b16f9fab63e2514a2d69c7e204387f9c9037d133a24c7dc1ad57f5a6b171adf",
-      "bytes": 2644,
-      "fetched_at": "2026-10-22T03:39:45Z",
-      "sidebar_label": "Policies"
+      "sha256": "808967410c5f6c1b759c17c7a9f2c870842c53a5166f522647d4d08ef6e53f06",
+      "bytes": 24316,
+      "fetched_at": "2026-12-06T06:15:15Z",
+      "sidebar_label": "Policies and sandboxing"
+    },
+    "antigravity/sdk/quickstart.md": {
+      "source": "antigravity",
+      "section": "Antigravity SDK",
+      "category_path": [
+        "Antigravity SDK"
+      ],
+      "slug": "sdk/quickstart",
+      "label": "Quickstart",
+      "url": "https://antigravity.google/docs/sdk/quickstart.md",
+      "sha256": "cd64c1aba42bb726ae739a37fd9cbccc9bf0884ac0fca5213dd3b3203709e912",
+      "bytes": 10466,
+      "fetched_at": "2026-12-06T06:15:15Z",
+      "sidebar_label": "Quickstart"
+    },
+    "antigravity/sdk/reference.md": {
+      "source": "antigravity",
+      "section": "Antigravity SDK",
+      "category_path": [
+        "Antigravity SDK"
+      ],
+      "slug": "sdk/reference",
+      "label": "API reference",
+      "url": "https://antigravity.google/docs/sdk/reference.md",
+      "sha256": "14d2aeac5d4f84d60d102850625d6c997b6fc44288aa272ce643e36f462223f6",
+      "bytes": 44171,
+      "fetched_at": "2026-12-06T06:15:15Z",
+      "sidebar_label": "API reference"
+    },
+    "antigravity/sdk/sessions.md": {
+      "source": "antigravity",
+      "section": "Antigravity SDK",
+      "category_path": [
+        "Antigravity SDK"
+      ],
+      "slug": "sdk/sessions",
+      "label": "Sessions and context",
+      "url": "https://antigravity.google/docs/sdk/sessions.md",
+      "sha256": "feaefdef291c0dac558e66bf9dd0bd5ab2c3d41cc54e1bcbfcc8d1bfc483f040",
+      "bytes": 23198,
+      "fetched_at": "2026-12-06T06:15:15Z",
+      "sidebar_label": "Sessions and context"
+    },
+    "antigravity/sdk/streaming.md": {
+      "source": "antigravity",
+      "section": "Antigravity SDK",
+      "category_path": [
+        "Antigravity SDK"
+      ],
+      "slug": "sdk/streaming",
+      "label": "Streaming and multimodal",
+      "url": "https://antigravity.google/docs/sdk/streaming.md",
+      "sha256": "4c4dca0ed07d423cd93a6606953524a766864e32a191e4f2142eb8f4ff1c657a",
+      "bytes": 18009,
+      "fetched_at": "2026-12-06T06:15:15Z",
+      "sidebar_label": "Streaming and multimodal"
     },
     "antigravity/sdk/structured-output.md": {
       "source": "antigravity",
@@ -1570,9 +1682,9 @@
       "slug": "sdk/structured-output",
       "label": "Structured output",
       "url": "https://antigravity.google/docs/sdk/structured-output.md",
-      "sha256": "818101315a70da8ee62c6e690b006c8a3115ed9ef889b62c90dea0cc2c94c19e",
-      "bytes": 2989,
-      "fetched_at": "2026-11-20T06:05:30Z",
+      "sha256": "90e9a849b6b5dfce022f5d4c4cf9d9f647a6d45df4935640dc4cb4096407d6ef",
+      "bytes": 11922,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Structured output"
     },
     "antigravity/sdk/subagents.md": {
@@ -1584,9 +1696,9 @@
       "slug": "sdk/subagents",
       "label": "Subagents",
       "url": "https://antigravity.google/docs/sdk/subagents.md",
-      "sha256": "37e982b6bcbc1c935227151610fd73604f2a3c50c6559b5bb01dde7bd3386763",
-      "bytes": 4694,
-      "fetched_at": "2026-12-02T20:30:53Z",
+      "sha256": "86300b2d177ff11f8d874c741f6aea47f0095a8449ce8e89943ed551a94fba2c",
+      "bytes": 20411,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Subagents"
     },
     "antigravity/sdk/tools.md": {
@@ -1598,10 +1710,24 @@
       "slug": "sdk/tools",
       "label": "Tools and skills",
       "url": "https://antigravity.google/docs/sdk/tools.md",
-      "sha256": "17f81c3f44339bb28c2f8682fc2a0b1c28dff4a746db23c11c36b7cc44e190f4",
-      "bytes": 6459,
-      "fetched_at": "2026-12-02T20:30:53Z",
+      "sha256": "3cc416d4f5ad47a18bebcb47dd3628c5cca1b3663233eac78d0ff75375bdf493",
+      "bytes": 29065,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Tools and skills"
+    },
+    "antigravity/sdk/workflows.md": {
+      "source": "antigravity",
+      "section": "Antigravity SDK",
+      "category_path": [
+        "Antigravity SDK"
+      ],
+      "slug": "sdk/workflows",
+      "label": "Workflows",
+      "url": "https://antigravity.google/docs/sdk/workflows.md",
+      "sha256": "c1396578b7a26eb70d03bc24bc0d1bebd63492eeefe802697b58924fb1194be7",
+      "bytes": 22823,
+      "fetched_at": "2026-12-06T06:15:15Z",
+      "sidebar_label": "Workflows"
     },
     "antigravity/search.md": {
       "source": "antigravity",
@@ -1668,9 +1794,9 @@
       "slug": "skills",
       "label": "Agent skills",
       "url": "https://antigravity.google/docs/skills.md",
-      "sha256": "852c77401de4c480de9ae901e539f2edaa6fcafd4628baaae1c87c074557ee35",
-      "bytes": 12378,
-      "fetched_at": "2026-12-05T06:28:49Z",
+      "sha256": "684556a74f8a51aaffb7df9809f5d5ca8372408e1ec0ac6e4ac6f32b9394e34c",
+      "bytes": 12377,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Agent skills"
     },
     "antigravity/slash-commands.md": {
@@ -1752,9 +1878,9 @@
       "slug": "voice-mode",
       "label": "Voice mode",
       "url": "https://antigravity.google/docs/voice-mode.md",
-      "sha256": "50e7d5c0818d7655ca473bea57b4f651f08539c612c7c3b2e5c6606b713b4888",
-      "bytes": 23665,
-      "fetched_at": "2026-12-05T06:28:49Z",
+      "sha256": "f05626279de8399afb79c4b633c8370cac32335238de1f39c158e973cffb21d7",
+      "bytes": 23664,
+      "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Voice mode"
     },
     "antigravity/walkthrough.md": {

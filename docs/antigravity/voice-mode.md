@@ -6,9 +6,7 @@ Talk with the agent out loud, and hear it answer in real time. With **voice mode
 
 Remote Agents
 
-Voice mode (`/voice live`) and voice dictation (`/voice dictate`, `/record`) aren’t available in remote CLI sessions yet.
-
-[Learn more](/docs/remote-agents#current-limitations).
+Voice mode (`/voice live`) and voice dictation (`/voice dictate`, `/record`) aren’t available in remote CLI sessions yet. [Learn more](/docs/remote-agents#current-limitations).
 
 ## Antigravity App
 

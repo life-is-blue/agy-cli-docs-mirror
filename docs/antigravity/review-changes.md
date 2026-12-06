@@ -6,9 +6,7 @@ Check what the agent changed before you keep it. Review the diffs file by file, 
 
 Remote Agents
 
-Git source control (status, diffs, staging, discarding, committing, and pushing) also works in projects connected to GitHub repositories in Remote Agents from the Antigravity App and `antigravity.google.com`.
-
-[Learn more](/docs/remote-agents#git-source-control).
+Git source control (status, diffs, staging, discarding, committing, and pushing) also works in projects connected to GitHub repositories in Remote Agents from the Antigravity App and `antigravity.google.com`. [Learn more](/docs/remote-agents#git-source-control).
 
 ## Antigravity App
 
