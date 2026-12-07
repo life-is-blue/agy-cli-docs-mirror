@@ -7767,11 +7767,11 @@ January 23, 2026
 
 ### Terminal Sandboxing
 
-MacOS users can now execute agent terminal commands within [a sandbox](/docs/cli/sandbox) to prevent damage to files outside the workspace.
+macOS users can now execute agent terminal commands within [a sandbox](/docs/cli/sandbox) to prevent damage to files outside the workspace.
 
 **Improvements:**
 
-*   Terminal commands can now be executed within a sandbox for MacOS users.
+*   Terminal commands can now be executed within a sandbox for macOS users.
 
 ---
 

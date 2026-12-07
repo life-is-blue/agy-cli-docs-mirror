@@ -101,4 +101,4 @@ While interacting in an active session, you can copy and continue your current c
 /fork <project_id>
 ```
 
-When executed, the CLI forks your current conversation and associates the newly created conversation with `<project_id>`.
+When executed, the CLI forks your current conversation and associates the newly created conversation with `<project_id>`. For details on switching between branches and forking in the Antigravity App, see [Fork conversations](/docs/fork?tab=cli).

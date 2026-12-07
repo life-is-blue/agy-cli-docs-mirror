@@ -53,9 +53,19 @@ Once you exhaust the baseline quota for a particular model, credit usage is cont
 
 You can view baseline quota usage across models on the **Settings** page.
 
+## Bring your own Gemini API key
+
+If you have a personal Google Account, you can use your own Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) to bill local conversation model usage directly at Gemini Developer API pricing instead of using your Antigravity plan quota:
+
+*   **Antigravity App (desktop, `v2.38.0+`)**: Add your key in **Settings** > **Models** > **API Keys** and relaunch the app. Applies to local conversations and commit message generation only (Gemini models); cloud conversations and other features continue using your Antigravity plan. Refer to [Bring your own Gemini API key](/docs/models#bring-your-own-gemini-api-key) for setup steps and limitations.
+*   **Antigravity CLI**: Configure `modelProvider: "gemini"` and `GEMINI_API_KEY`. Refer to [Using a Gemini API key](/docs/install?tab=cli#using-a-gemini-api-key).
+
+Personal Gemini API keys aren’t supported for Google Workspace, [Gemini Enterprise](/docs/enterprise), or managed enterprise accounts.
+
 ## Other
 
 There is currently no support for the following options:
 
-*   Bring-your-own-key (BYOK) or bring-your-own-endpoint for additional rate limits
+*   Bring-your-own-key (BYOK) for enterprise or Google Workspace accounts, third-party model providers, or cloud conversations
+*   Bring-your-own-endpoint in the Antigravity App (custom Gemini-compatible endpoints are supported in [Antigravity CLI](/docs/install?tab=cli#point-the-cli-to-a-custom-endpoint) only)
 *   Organizational tiers through a custom contract

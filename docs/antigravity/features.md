@@ -23,7 +23,7 @@ Agents work in **projects**, which define the folders an agent can access and th
 
 *   **Default project**: Conversations run in the `default-cli-project` unless you start the CLI with `--project=<project_id>` or `--new-project`.
 *   **Resumed conversations**: When you resume a conversation with `/resume` or `--conversation`, the CLI uses that conversation’s project.
-*   **Fork a conversation**: Run `/fork <project_id>` to continue a copy of the current conversation in another project.
+*   **Fork a conversation**: Run [`/fork <project_id>`](/docs/fork?tab=cli) to continue a copy of the current conversation in another project.
 
 [Learn more about projects](/docs/projects).
 

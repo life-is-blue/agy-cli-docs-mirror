@@ -27,6 +27,10 @@ Signing in with a Google Workspace account?
 
 Google Workspace plans don’t include Antigravity plans. To compare your options, including paying as you go with your own Google Cloud project, refer to [Google Workspace accounts](/docs/workspace).
 
+Bring your own Gemini API key
+
+After signing in with a personal Google Account in the desktop **Antigravity App** (`v2.38.0+`), you can optionally add a personal Gemini API key under **Settings** > **Models** > **API Keys** to bill local conversations to your Gemini Developer API account instead of your Antigravity plan quota. This option is for personal Google Accounts only and isn’t available for Google Workspace or Gemini Enterprise accounts. Refer to [Bring your own Gemini API key](/docs/models#bring-your-own-gemini-api-key) for setup steps and limitations.
+
 #### Gemini Enterprise and Google Cloud account
 
 Google Antigravity uses a single sign-on (SSO) flow for business accounts. You can use a Gemini Enterprise license or pay as you go with your own Google Cloud project:

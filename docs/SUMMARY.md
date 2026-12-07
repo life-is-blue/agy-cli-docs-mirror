@@ -12,6 +12,7 @@
   - [Voice mode](antigravity/voice-mode.md)
   - [Browser use](antigravity/browser.md)
   - [Projects](antigravity/projects.md)
+  - [Fork conversations](antigravity/fork.md)
   - [Search and command palette](antigravity/search.md)
   - [Side panel and Overview panel](antigravity/side-panel.md)
   - [Remote Agents](antigravity/remote-agents.md)

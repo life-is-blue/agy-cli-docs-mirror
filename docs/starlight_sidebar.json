@@ -50,6 +50,10 @@
         "slug": "antigravity/projects"
       },
       {
+        "label": "Fork conversations",
+        "slug": "antigravity/fork"
+      },
+      {
         "label": "Search and command palette",
         "slug": "antigravity/search"
       },

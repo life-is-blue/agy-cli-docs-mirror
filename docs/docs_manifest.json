@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T06:15:23Z",
+  "generated_at": "2026-12-07T06:43:58Z",
   "tool": "scripts/fetch_agy_docs.py",
   "strict_fetch": false,
   "is_degraded": false,
@@ -15,8 +15,8 @@
   "sidebar_file": "docs/starlight_sidebar.json",
   "summary_file": "docs/SUMMARY.md",
   "stats": {
-    "total_pages": 135,
-    "successful_pages": 135,
+    "total_pages": 136,
+    "successful_pages": 136,
     "failed_pages": 0,
     "removed_files": 0,
     "invariants_passed": true
@@ -144,9 +144,9 @@
       "slug": "changelog",
       "label": "Changelog",
       "url": "https://antigravity.google/docs/changelog.md",
-      "sha256": "8e1ca6d2a2c5f0dc43b99def8d48692f1dfd2e01551e5558dfd94599c8948e13",
+      "sha256": "5b1ce9ef4065cffb936ff64497bb95bde0c8605091ac3cebc275ed424935d948",
       "bytes": 699281,
-      "fetched_at": "2026-12-06T06:15:15Z",
+      "fetched_at": "2026-12-07T06:43:42Z",
       "sidebar_label": "Changelog"
     },
     "antigravity/cli/acp.md": {
@@ -382,9 +382,9 @@
       "slug": "cli/conversations",
       "label": "Managing conversations",
       "url": "https://antigravity.google/docs/cli/conversations.md",
-      "sha256": "70e4cbddfc5c8f569f94bb999557943bcaf31f87ab0162ed0a5b6ea9a7f3a479",
-      "bytes": 15591,
-      "fetched_at": "2026-12-01T14:46:51Z",
+      "sha256": "82a72a58c136a158ebf680bc3641d70e8b1e75ec6a855c39651c36f4b3c99b73",
+      "bytes": 15719,
+      "fetched_at": "2026-12-07T06:43:42Z",
       "sidebar_label": "Managing conversations"
     },
     "antigravity/cli/credits.md": {
@@ -466,9 +466,9 @@
       "slug": "cli/reference",
       "label": "CLI commands",
       "url": "https://antigravity.google/docs/cli/reference.md",
-      "sha256": "da08845078a6b1596737d1e7c3f937dc7e8d4315368f24c1a03a7c37f5a5aa8b",
-      "bytes": 24690,
-      "fetched_at": "2026-12-06T06:15:15Z",
+      "sha256": "daed8c082edbd4c685eabfdd06750b31de8a314bb60788185a8e329f45e08cc6",
+      "bytes": 24774,
+      "fetched_at": "2026-12-07T06:43:42Z",
       "sidebar_label": "CLI commands"
     },
     "antigravity/cli/statusline.md": {
@@ -606,9 +606,9 @@
       "slug": "commands/btw",
       "label": "Side question command (/btw)",
       "url": "https://antigravity.google/docs/commands/btw.md",
-      "sha256": "94a93f47a56009b3313d308569b00f546e6883e25fc2bb325df456804df0fb3a",
-      "bytes": 10185,
-      "fetched_at": "2026-11-22T05:31:50Z",
+      "sha256": "61db555bb4a10f59ff4862814e65492d15c30eabf5e1505749a93ff8aac8be43",
+      "bytes": 10340,
+      "fetched_at": "2026-12-07T06:43:42Z",
       "sidebar_label": "Side question command (/btw)"
     },
     "antigravity/commands/compact.md": {
@@ -620,9 +620,9 @@
       "slug": "commands/compact",
       "label": "Compact command (/compact)",
       "url": "https://antigravity.google/docs/commands/compact.md",
-      "sha256": "130582dd6eed5cd7392542a749d7b1ae0cedac7598dba8417e6b27957377a0e5",
-      "bytes": 8217,
-      "fetched_at": "2026-11-25T07:24:14Z",
+      "sha256": "a296943420d10bb56cb630b84231a53a13edf6fc5109265d36a8f9d829fbeb5b",
+      "bytes": 8410,
+      "fetched_at": "2026-12-07T06:43:42Z",
       "sidebar_label": "Compact command (/compact)"
     },
     "antigravity/commands/generative-ui.md": {
@@ -774,9 +774,9 @@
       "slug": "features",
       "label": "Feature overview",
       "url": "https://antigravity.google/docs/features.md",
-      "sha256": "1b2e61da930fc0e4e5b9436e993b7061263f022ed98170beeaffda9877c93992",
-      "bytes": 26886,
-      "fetched_at": "2026-12-06T06:15:15Z",
+      "sha256": "b416852ab02a7e60e853cd4ffdcc48bca0cb18e0f8840625f0685190bae1acf6",
+      "bytes": 26908,
+      "fetched_at": "2026-12-07T06:43:42Z",
       "sidebar_label": "Feature overview"
     },
     "antigravity/firebase-studio-migration.md": {
@@ -792,6 +792,20 @@
       "bytes": 6204,
       "fetched_at": "2026-12-06T06:15:15Z",
       "sidebar_label": "Firebase Studio migration"
+    },
+    "antigravity/fork.md": {
+      "source": "antigravity",
+      "section": "Antigravity App",
+      "category_path": [
+        "Antigravity App"
+      ],
+      "slug": "fork",
+      "label": "Fork conversations",
+      "url": "https://antigravity.google/docs/fork.md",
+      "sha256": "1887a406d79880f7898b2fb47381f243a970c293b1fb32456923074a4d19d32d",
+      "bytes": 14064,
+      "fetched_at": "2026-12-07T06:43:42Z",
+      "sidebar_label": "Fork conversations"
     },
     "antigravity/getting-started.md": {
       "source": "antigravity",
@@ -816,9 +830,9 @@
       "slug": "hooks",
       "label": "Hooks",
       "url": "https://antigravity.google/docs/hooks.md",
-      "sha256": "e0dae9cc42450f234c49328a1261b7ddff37d8d3a1422d27c7266a287086ac42",
-      "bytes": 22221,
-      "fetched_at": "2026-12-01T14:46:51Z",
+      "sha256": "c9b442c8a5d9d9a2a7f3855cc3075fdd0f3f4be1f261241973e82b005102dc7c",
+      "bytes": 22233,
+      "fetched_at": "2026-12-07T06:43:42Z",
       "sidebar_label": "Hooks"
     },
     "antigravity/ide/agent-side-panel.md": {
@@ -1082,9 +1096,9 @@
       "slug": "install",
       "label": "Authenticate",
       "url": "https://antigravity.google/docs/install.md",
-      "sha256": "d4a369d9d3410d9e870c41b78e99d032a6c036796173c379fd410b463098cb36",
-      "bytes": 16785,
-      "fetched_at": "2026-12-06T06:15:15Z",
+      "sha256": "aa674f2c30c59da89f1f0f1f714db1a4983ed675d2259b08442000722791242d",
+      "bytes": 17356,
+      "fetched_at": "2026-12-07T06:43:42Z",
       "sidebar_label": "Authenticate"
     },
     "antigravity/jupyter-notebooks.md": {
@@ -1292,9 +1306,9 @@
       "slug": "models",
       "label": "Choose a model",
       "url": "https://antigravity.google/docs/models.md",
-      "sha256": "374e24701a7521ba856baffcf467d7dfe8b42cfd475d493fb6de07123df6a152",
-      "bytes": 14931,
-      "fetched_at": "2026-12-05T06:28:49Z",
+      "sha256": "fbff22377543d07b79d5bd6b0f3f0ebbbcf08f5fea61d5aec065beb68eec8b4f",
+      "bytes": 22206,
+      "fetched_at": "2026-12-07T06:43:42Z",
       "sidebar_label": "Choose a model"
     },
     "antigravity/overview.md": {
@@ -1318,9 +1332,9 @@
       "slug": "pay-as-you-go",
       "label": "Pay as you go",
       "url": "https://antigravity.google/docs/pay-as-you-go.md",
-      "sha256": "7a1f5428af2e6a11b7dd84408c910918b694ad03ad0a654c6263fd445bcda69c",
-      "bytes": 4987,
-      "fetched_at": "2026-12-06T06:15:15Z",
+      "sha256": "8bb35251ac14e480cd74e26492c77a68285e4724cee01a0107b246f9996b0ba0",
+      "bytes": 5162,
+      "fetched_at": "2026-12-07T06:43:42Z",
       "sidebar_label": "Pay as you go"
     },
     "antigravity/permissions.md": {
@@ -1360,9 +1374,9 @@
       "slug": "plans",
       "label": "Plans",
       "url": "https://antigravity.google/docs/plans.md",
-      "sha256": "db804955fa8f1583dd17bdbdb36ad4754044797aa4ff6e606a74cdfd67cc8edc",
-      "bytes": 4182,
-      "fetched_at": "2026-12-01T14:46:51Z",
+      "sha256": "7a058300be0a539ed24d3fafdbd4eff6c7c5200f8a66a3b912ac12f4435708ca",
+      "bytes": 5414,
+      "fetched_at": "2026-12-07T06:43:42Z",
       "sidebar_label": "Plans"
     },
     "antigravity/plugins.md": {
@@ -1388,9 +1402,9 @@
       "slug": "projects",
       "label": "Projects",
       "url": "https://antigravity.google/docs/projects.md",
-      "sha256": "116b431a5d2e09a85113bb01765a9cad98897a62ef72780822d03cd8c54ccb00",
-      "bytes": 6296,
-      "fetched_at": "2026-12-06T06:15:15Z",
+      "sha256": "7e2d0891a5f09a2bcac0824d5184b5233685c82bfce741b952697d44b537c49a",
+      "bytes": 6420,
+      "fetched_at": "2026-12-07T06:43:42Z",
       "sidebar_label": "Projects"
     },
     "antigravity/remote-agents.md": {
@@ -1752,9 +1766,9 @@
       "slug": "settings",
       "label": "Settings",
       "url": "https://antigravity.google/docs/settings.md",
-      "sha256": "7648c5113ae21ebda943349c08d3812d6561942ce4e4dd0dc9a5d7aaea8d2f0e",
-      "bytes": 38438,
-      "fetched_at": "2026-12-01T14:46:51Z",
+      "sha256": "b37728f198aed83a2ea357ae5a0227950d845adbe45367b344c0fd25e7cec038",
+      "bytes": 38656,
+      "fetched_at": "2026-12-07T06:43:42Z",
       "sidebar_label": "Settings"
     },
     "antigravity/side-panel.md": {

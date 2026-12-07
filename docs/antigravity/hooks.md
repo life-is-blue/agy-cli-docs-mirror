@@ -238,7 +238,7 @@ All hooks receive the following system metadata fields in their input payload on
 
 * * *
 
-### SessionStart
+### `SessionStart`
 
 Fires once when a new conversation session starts, before the first model invocation.
 
@@ -286,7 +286,7 @@ Fires once when a new conversation session starts, before the first model invoca
 
 * * *
 
-### PreToolUse
+### `PreToolUse`
 
 Fires before a tool is executed.
 
@@ -353,7 +353,7 @@ Fires before a tool is executed.
 
 * * *
 
-### PostToolUse
+### `PostToolUse`
 
 Fires after a tool completes.
 
@@ -398,7 +398,7 @@ Fires after a tool completes.
 
 * * *
 
-### PreInvocation
+### `PreInvocation`
 
 Fires before the model is called.
 
@@ -480,7 +480,7 @@ Note
 
 * * *
 
-### PostInvocation
+### `PostInvocation`
 
 Fires immediately after each model invocation completes.
 
@@ -510,7 +510,7 @@ Fires immediately after each model invocation completes.
 
 * * *
 
-### Stop
+### `Stop`
 
 Fires when the execution loop terminates.
 

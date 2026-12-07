@@ -46,9 +46,9 @@ Use Antigravity App `v2.31.0` or later, or Antigravity CLI `v1.4.11` or later.
 
 To switch to a different project or region later, sign out and sign in again. For headless environments, you can authenticate with [Application Default Credentials](/docs/enterprise#application-default-credentials-adc) instead.
 
-Using the Antigravity CLI only?
+Using a personal Google Account?
 
-The Antigravity CLI can also run with a [Gemini API key](/docs/install?tab=cli#using-a-gemini-api-key) from Google AI Studio, billed at Gemini API pricing.
+Personal Google Accounts can also run Gemini models with a personal Gemini API key from Google AI Studio, billed at Gemini API pricing—either in the desktop [Antigravity App](/docs/models#bring-your-own-gemini-api-key) (`v2.38.0+`, for local conversations) or in [Antigravity CLI](/docs/install?tab=cli#using-a-gemini-api-key).
 
 ## Troubleshooting
 
