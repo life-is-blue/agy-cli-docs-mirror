@@ -22,6 +22,10 @@
       {
         "label": "Build with Google",
         "slug": "antigravity/build-with-google"
+      },
+      {
+        "label": "Commands and keyboard shortcuts cheat sheet",
+        "slug": "antigravity/cheatsheet"
       }
     ]
   },
@@ -380,6 +384,10 @@
       {
         "label": "Build a playable 3D browser world",
         "slug": "antigravity/learn/build-3d-browser-world"
+      },
+      {
+        "label": "Build a live bouncing-ball odds game",
+        "slug": "antigravity/learn/build-live-bouncing-ball-odds-game"
       }
     ]
   },

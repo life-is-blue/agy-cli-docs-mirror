@@ -24,17 +24,17 @@ For the core reasoning model, Antigravity offers leading frontier models. Availa
 
 | Model | Free & Google AI Plus | Google AI Pro | Google AI Ultra | Enterprise |
 | --- | --- | --- | --- | --- |
-| [Gemini 4 Neon](/blog/gemini-4-neon-in-google-antigravity) | ❌ | ✅† | ✅ | ✅ |
-| [Gemini 4 Carbon](/blog/gemini-4-carbon-in-google-antigravity) | ❌ | ✅† | ✅ | ✅ |
-| [Gemini 4 Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity) | ✅ | ✅ | ✅ | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Neon](/blog/gemini-4-neon-in-google-antigravity) | ❌ | ✅† | ✅ | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Carbon](/blog/gemini-4-carbon-in-google-antigravity) | ❌ | ✅† | ✅ | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity) | ✅ | ✅ | ✅ | ✅ |
 | [Orchestrator](/docs/models#orchestrator) | ❌ | ✅† | ✅ | ✅‡ |
-| [Gemini 4 Argon](/blog/gemini-4-argon-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
-| [Gemini 3.8 Flash](/blog/gemini-3-8-flash-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
-| [Gemini 3.7 Flash](/blog/gemini-3-7-flash-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
-| [Gemini 3.6 Flash](/blog/gemini-3-6-flash-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
-| [Gemini 3.1 Pro](/blog/gemini-3-1-pro-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
-| Claude Sonnet 5.5 (thinking)\*\* | ❌ | ✅\*\* | ✅ | ✅ |
-| Claude Opus 5.5 (thinking)\*\* | ❌ | ✅\*\* | ✅ | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Argon](/blog/gemini-4-argon-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 3.8 Flash](/blog/gemini-3-8-flash-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 3.7 Flash](/blog/gemini-3-7-flash-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 3.6 Flash](/blog/gemini-3-6-flash-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 3.1 Pro](/blog/gemini-3-1-pro-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
+| ![](/assets/image/icons/models/claude.svg)Claude Sonnet 5.5 (thinking)\*\* | ❌ | ✅\*\* | ✅ | ✅ |
+| ![](/assets/image/icons/models/claude.svg)Claude Opus 5.5 (thinking)\*\* | ❌ | ✅\*\* | ✅ | ✅ |
 
 \*\* Available on Google AI Pro for non-trial subscriptions only. To cancel your trial and switch to a paid Google AI Pro plan, [submit a request](https://one.google.com/support).
 
@@ -96,7 +96,7 @@ Selecting Orchestrator in the Antigravity App: open the model selector under the
 
 To change the default **Orchestrator Model** and **Executor Model** used across new Orchestrator conversations, open **Settings** > **Models** and update **Orchestrator Settings**:
 
-![Orchestrator Settings under Settings > Models in the Antigravity App, showing default Orchestrator Model and Executor Model selectors.](/assets/image/docs/models/orchestrator-settings-v2.png)
+![Orchestrator Settings under Settings > Models in the Antigravity App, showing default Orchestrator Model and Executor Model selectors.](/assets/image/docs/models/orchestrator-settings-v3.png)
 
 Like any other model, Orchestrator stays selected for the rest of the conversation until you choose a different model. Custom orchestrator and executor model selection in the App applies to local conversations.
 

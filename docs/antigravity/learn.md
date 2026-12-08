@@ -7,7 +7,7 @@ Effective agentic development starts with how you frame problems, manage context
 | Your goal | Start here | What you get |
 | --- | --- | --- |
 | **New to coding agents** | [AI foundations](#ai-foundations) in order | Core mental models for prompting, context hygiene, tools, and verification. |
-| **Learn by building** | [Build a playable 3D browser world](/docs/learn/build-3d-browser-world) | A Three.js game built from an empty folder in one `/swarm` prompt. |
+| **Learn by building** | [Build guides](#build-guides) | Playable 3D worlds and real-time browser games built from an empty folder with runnable prompts. |
 | **Scaling existing workflows** | [Context windows and tokens](/docs/learn/context-and-tokens) and [Verification and guardrails](/docs/learn/verification-and-guardrails) | Antigravity context commands (`/compact`, `/btw`), sandboxing, hooks, and review gates. |
 
 * * *
@@ -71,6 +71,22 @@ Build a playable Three.js archipelago with glider physics and three sky presets 
 Open build guide
 
 ](/docs/learn/build-3d-browser-world/)
+
+[
+
+![BounceOdds dark-glass pegboard game showing a glowing bouncing ball, live Left vs. Right odds sparkline, 50-share trading controls, and automated bot tape feed.](/assets/image/docs/learn/build-live-bouncing-ball-odds-game-poster.webp)
+
+Build guide
+
+Build a live bouncing-ball odds game
+
+Build BounceOdds, a zero-dependency Node.js and HTML5 Canvas prediction market game with live SSE odds and three rival bots, using /plan to lock down architecture and /browser for a targeted smoke check.
+
+1 prompt/plan + /browserApp & CLI
+
+Open build guide
+
+](/docs/learn/build-live-bouncing-ball-odds-game/)
 
 * * *
 

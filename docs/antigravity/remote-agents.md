@@ -221,9 +221,12 @@ Remote Agents use their own permission settings separately from your local machi
 
 Available permission presets:
 
-*   **Default**: Asks for confirmation before sensitive operations.
-*   **Request review**: Asks before every command.
-*   **Always proceed (Turbo)**: Runs all commands without asking.
+*   **Request Review** (_“Run commands in sandbox; ask before sensitive operations.”_): Runs commands in the cloud sandbox and asks for confirmation before sensitive operations.
+*   **Always proceed (Turbo)** (_“Run all commands without restrictions.”_): Runs all commands without asking.
+
+Note
+
+In the Antigravity App’s **Remote** dropdown (**Settings** > **General** > **Permissions**), the sandboxed preset still appears as **Default** until remote dropdown labels finish syncing, and selecting **Request review** there resolves to the same sandboxed preset.
 
 ### Antigravity App
 
@@ -241,10 +244,12 @@ In a `--remote-agent` session, `/config` splits settings into two tabs (press Ta
 *   **TUI**: Your local CLI interface settings (hides **Agent Mode**, **Tool Permission**, **Artifact Review**, **Sandbox Mode**, and **Non-Workspace Access**, which are managed by your remote settings).
 *   **Remote Agent**:
     *   **Agent Mode**: Choose `default`, `accept-edits`, or `plan` (available in CLI `1.5.14+`; you can also switch with Shift + Tab or `--mode`).
-    *   **Permission Preset**: `default`, `request review`, or `always-proceed (turbo)`.
+    *   **Permission Preset**: `proceed-in-sandbox` (runs commands in the remote sandbox and asks before sensitive operations) or `always-proceed (turbo)` (runs all commands without restrictions) in CLI `1.5.24+`. Earlier CLI versions listed `default`, `request review`, and `always-proceed (turbo)`.
     *   **Plan Review Policy**: Controls whether the agent asks you to review documents such as implementation plans (`always ask` or `always proceed`).
 
 ![The Antigravity CLI /config panel with the Remote Agent tab selected, showing Agent Mode, Permission Preset, and Plan Review Policy](/assets/image/docs/remote-agents/cli-config-remote-agent.png)
+
+_Screenshot shows the `/config` panel prior to CLI `1.5.24`, before **Permission Preset** was consolidated to `proceed-in-sandbox` and `always-proceed (turbo)`._
 
 Run `/permissions` in a `--remote-agent` session to manage your remote allow, deny, and ask rules.
 

@@ -13,7 +13,7 @@ Many development tasks end in a browser: confirming that a layout fix rendered, 
 
 Note
 
-Your organization’s administrator can disable browser access, in which case `/browser` doesn’t appear in the command menu. `/browser` is also supported in the Antigravity IDE (`v2.6.0+`) and the Google Antigravity VS Code extension (`v1.9.0+`) for local workspaces; refer to the [IDE browser overview](/docs/ide/browser).
+If you sign in with a Gemini Enterprise license, browser access is off by default. Until your administrator turns on **Browser access** in **Gemini Enterprise > Settings > AI developer tools** in the Google Cloud console, `/browser` doesn’t appear in the command menu, and Chrome DevTools MCP tools, including the Chrome DevTools plugin, fail with a permission error even if you haven’t set any deny rules. `/browser` is also supported in the Antigravity IDE (`v2.6.0+`) and the Google Antigravity VS Code extension (`v1.9.0+`) for local workspaces; refer to the [IDE browser overview](/docs/ide/browser).
 
 ## Run a browser task
 

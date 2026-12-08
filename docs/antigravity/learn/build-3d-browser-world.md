@@ -36,13 +36,22 @@ Availability and prerequisites
 
 To build and verify Skycrest Archipelago from scratch, do the following:
 
-1.  **Create an empty workspace folder** and open it in the Antigravity App (or run `agy` inside it):
+1.  **Create an empty project folder** named `skycrest-archipelago` and open it in Antigravity:
+    
+    **Antigravity App:**
+    
+    Create an empty `skycrest-archipelago` folder using Finder, File Explorer, or the folder picker, then open it as a new project in the **Antigravity App**: click the **New Project** icon in the left sidebar, click **Add Folder** to select `skycrest-archipelago`, and click **Create** (see [Projects](/docs/projects)).
+    
+    **Antigravity CLI:**
+    
+    Create the folder in your terminal and launch `agy` inside it:
     
     ```bash
     mkdir skycrest-archipelago && cd skycrest-archipelago
+    agy
     ```
     
-2.  **Run the starter prompt.** Make sure `skycrest-archipelago` is your active project first. Click **Try in Antigravity** on the card below, or click **Copy prompt** and paste it into your workspace composer or `agy`:
+2.  **Run the starter prompt.** Make sure `skycrest-archipelago` is your active project first. Click **Open in App** on the card below, or click **Copy prompt** and paste it into your workspace composer or `agy`:
     
     ```prompt
     /swarm Build a playable 3D explorer ("Skycrest Archipelago") using a Three.js CDN import map in index.html (no bundler or npm install) in four slices: @world (src/terrain_math.js, src/world.js: island, ocean, pines, rocks, 4 sky islands, clouds, Daylight/Golden Sunset/Starlight presets toggled with T), @physics (src/player.js: glider with WASD or arrow-key movement, Space jump/glide, Shift boost, island landings, terrain-clamped Follow and C-key Orbit camera), @gameplay (src/gameplay.js, index.html, src/main.js: 8 glowing crystals, Web Audio chimes, glass HUD, inline SVG favicon), and @verifier (tests/world_math.test.mjs Node tests for terrain, islands, and crystals, plus local server and /browser check of all 3 sky presets with zero console errors).
@@ -69,21 +78,29 @@ To build and verify Skycrest Archipelago from scratch, do the following:
     
     ![The Antigravity CLI full-screen Swarm board for Skycrest Archipelago showing the six-member Roster on Gemini 4 Carbon Medium, the Posts feed with coordinator briefs and handoffs from world, physics, gameplay, and verifier, and selected Message 8 where verifier confirms 12 passing unit tests and zero browser console errors across all three sky presets](/assets/image/docs/learn/build-3d-swarm-cli-board.webp)
     
-4.  **Run the tests and launch the island locally:**
+4.  **Verify and launch Skycrest Archipelago locally:**
+    
+    **Antigravity App:**
+    
+    `@verifier` already runs the unit tests during the build and can start or restart the local server for you directly from the conversation. If the server isn’t running yet, ask Antigravity to start or restart Skycrest Archipelago on port `4173`.
+    
+    **Antigravity CLI:**
+    
+    Run the unit tests and start the local server from your `skycrest-archipelago` folder:
     
     ```bash
     node --test tests/world_math.test.mjs
     python3 -m http.server 4173
     ```
     
-    Open `http://localhost:4173` in your browser and explore:
+    Open `http://localhost:4173` in your browser (or the built-in browser in the Antigravity App) and explore:
     
     *   w a s d or ↑ ↓ ← → to move
     *   Space to jump, and hold Space to glide
     *   Shift to boost
     *   t to switch between **Daylight**, **Golden Sunset**, and **Starlight**
     *   c to toggle between **Follow** and **Orbit** cameras
-5.  **Run a visual check anytime you edit the scene.** Copy and paste this prompt into your `skycrest-archipelago` conversation (or click **Try in Antigravity** with that project active):
+5.  **Run a visual check anytime you edit the scene.** Copy and paste this prompt into your `skycrest-archipelago` conversation (or click **Open in App** with that project active):
     
     ```prompt
     /browser Open http://localhost:4173, verify zero console errors, cycle through Daylight, Golden Sunset, and Starlight modes with the T key, test WASD and Space gliding, and show screenshots confirming the camera never clips into terrain.
@@ -112,7 +129,7 @@ Four reusable guardrails are baked into the starter prompt to avoid common 3D we
 
 ## Make it yours
 
-Once your archipelago runs, copy and paste any prompt below into your open `skycrest-archipelago` conversation. You can also click **Try in Antigravity** while that project is active:
+Once your archipelago runs, copy and paste any prompt below into your open `skycrest-archipelago` conversation. You can also click **Open in App** while that project is active:
 
 ### Rainstorm mode (quick tweak)
 
@@ -140,8 +157,8 @@ In the Antigravity App built-in browser (`v2.31.0+`), `blob:` file downloads pau
 
 ## Troubleshooting
 
-*   **Site approval prompt for `localhost:4173`**: Under **Default**, **Auto**, or **Request Review**, `/browser` asks **Allow executing actions on this URL?**. Choose **Yes, allow `localhost:4173` in this conversation**.
-*   **Port `4173` is already in use**: `@verifier` may still be serving the folder. Open `http://localhost:4173` directly, or start Python on another port such as `python3 -m http.server 4174`.
+*   **Site approval prompt for `localhost:4173`**: Under **Request Review** or **Auto**, `/browser` asks **Allow executing actions on this URL?**. Choose **Yes, allow `localhost:4173` in this conversation**.
+*   **Port `4173` is already in use**: `@verifier` may still be serving the folder. Open `http://localhost:4173` directly, ask Antigravity in your conversation to restart Skycrest Archipelago on another port, or run `python3 -m http.server 4174` from the terminal.
 *   **CLI or enterprise `/browser` cannot connect**: Open local Google Chrome (`v144+`) and go to `chrome://inspect/#remote-debugging`. Turn on **Allow remote debugging for this browser instance**, then click **Allow** within 60 seconds when prompted.
 *   **Alt + S does not open the CLI board on macOS**: Set your terminal to send Option as Alt (Meta). You can also run `/swarm board`, which works in every terminal.
 

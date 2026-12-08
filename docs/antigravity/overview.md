@@ -59,11 +59,11 @@ Shall I run the checkout test suite to verify?
 
 Ask anything, @ to mention, / for actions
 
-Gemini 4 NeonMedium
+![](/assets/image/icons/models/gemini.png)Gemini 4 NeonMedium
 
 Model
 
-Gemini 4 Neon _Medium_NewGemini 4 Carbon _Medium_NewGemini 4 Hydrogen _Medium_NewOrchestrator _Gemini 4 Neon Medium_NewClaude Sonnet 5.5 _Thinking_NewClaude Opus 5.5 _Thinking_New
+![](/assets/image/icons/models/gemini.png)Gemini 4 Neon _Medium_New![](/assets/image/icons/models/gemini.png)Gemini 4 Carbon _Medium_New![](/assets/image/icons/models/gemini.png)Gemini 4 Hydrogen _Medium_NewOrchestrator _Gemini 4 Neon Medium_New![](/assets/image/icons/models/claude.svg)Claude Sonnet 5.5 _Thinking_New![](/assets/image/icons/models/claude.svg)Claude Opus 5.5 _Thinking_New
 
 TerminalsProject
 
@@ -168,11 +168,11 @@ Project ReviewComprehensive review report for Spring PetClinic application detai
 
 Ask anything, @ to mention, / for actions
 
-Gemini 4 Neon Medium
+![](/assets/image/icons/models/gemini.png)Gemini 4 Neon Medium
 
 Model
 
-Gemini 4 NeonMediumNewGemini 4 CarbonMediumNewGemini 4 HydrogenMediumNewOrchestratorGemini 4 Neon MediumNewClaude Sonnet 5.5 (Thinking)NewClaude Opus 5.5 (Thinking)New
+![](/assets/image/icons/models/gemini.png)Gemini 4 NeonMediumNew![](/assets/image/icons/models/gemini.png)Gemini 4 CarbonMediumNew![](/assets/image/icons/models/gemini.png)Gemini 4 HydrogenMediumNewOrchestratorGemini 4 Neon MediumNew![](/assets/image/icons/models/claude.svg)Claude Sonnet 5.5 (Thinking)New![](/assets/image/icons/models/claude.svg)Claude Opus 5.5 (Thinking)New
 
 Preview README.mdproject\_review.md
 

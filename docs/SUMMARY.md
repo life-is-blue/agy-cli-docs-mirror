@@ -6,6 +6,7 @@
   - [Authenticate](antigravity/install.md)
   - [Choose a model](antigravity/models.md)
   - [Build with Google](antigravity/build-with-google.md)
+  - [Commands and keyboard shortcuts cheat sheet](antigravity/cheatsheet.md)
 - Antigravity App
   - [Feature overview](antigravity/features.md)
   - [Mentions and quoting](antigravity/at-mentions.md)
@@ -94,6 +95,7 @@
   - [How AI agents work](antigravity/learn/how-agents-work.md)
   - [Verification and guardrails](antigravity/learn/verification-and-guardrails.md)
   - [Build a playable 3D browser world](antigravity/learn/build-3d-browser-world.md)
+  - [Build a live bouncing-ball odds game](antigravity/learn/build-live-bouncing-ball-odds-game.md)
 - Antigravity SDK
   - [Antigravity SDK overview](antigravity/sdk/overview.md)
   - [Quickstart](antigravity/sdk/quickstart.md)

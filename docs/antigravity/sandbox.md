@@ -26,8 +26,7 @@ Your **permission preset** controls whether the sandbox is used:
 
 | Preset | Sandbox | Commands |
 | --- | --- | --- |
-| **Request Review** | Off | Always ask |
-| **Default** _(default)_ | On | Allowed in sandbox; ask outside |
+| **Request Review** _(default)_ | On when available | Allowed in sandbox; ask outside _(always ask if no sandbox)_ |
 | **Auto** | On | Allowed in sandbox; safe, reversible commands allowed outside |
 | **Turbo** | Off | Allowed without prompting, unrestricted |
 
@@ -41,13 +40,13 @@ Refer to **[Agent permissions](/docs/permissions)** for the full preset behavior
 
 Note
 
-**Default** is selected by default (**Request Review** if the sandbox isn’t available). **Auto** (shown as **Auto (Preview)** in version 2.29.0 and earlier) is available in `v2.23.0+` on macOS and Linux and `v2.26.0+` on Windows when the sandbox is available. It isn’t currently available for business or enterprise accounts, including [Antigravity in Gemini Enterprise](/docs/enterprise).
+Starting in `v2.39.0`, the separate **Default** and **Request Review** presets are consolidated into **Request Review**, which is selected by default (in `v2.38.0` and earlier, the sandboxed option was labeled **Default**). **Auto** (shown as **Auto (Preview)** in version 2.29.0 and earlier) is available in `v2.23.0+` on macOS and Linux and `v2.26.0+` on Windows when the sandbox is available. It isn’t currently available for business or enterprise accounts, including [Antigravity in Gemini Enterprise](/docs/enterprise).
 
 #### Unsandboxed commands
 
 Some commands cannot work inside the sandbox—for example, those needing network access or talking to system services. The agent can request to run such commands outside the sandbox, where they run on your host with full privileges:
 
-*   **Default**: Requests to run outside the sandbox always pause for your approval, unless the command is already covered by a `command` allow or deny rule.
+*   **Request Review**: Requests to run outside the sandbox always pause for your approval, unless the command is already covered by a `command` allow or deny rule. (On hosts without a terminal sandbox, every command requires approval.)
 *   **Auto** (`v2.23.0+` on macOS and Linux, `v2.26.0+` on Windows): Antigravity automatically checks commands that need to run outside the sandbox so safe, reversible commands run without prompting, while risky or irreversible commands still pause for your approval (unless covered by a `command` allow or deny rule).
 
 To let a specific command run without prompting—inside or outside the sandbox—add a `command` allow rule:

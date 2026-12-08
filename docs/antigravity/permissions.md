@@ -30,21 +30,20 @@ The **permission preset** controls how agent actions are approved. Your configur
 
 | Preset | [Terminal sandbox](/docs/sandbox) | Terminal Commands | File Access | MCP & Web |
 | --- | --- | --- | --- | --- |
-| **Request Review** | Disabled | Always ask | Workspace only | Ask |
-| **Default** _(default)_ | Enabled | Allowed in sandbox; ask outside | Workspace + temp dirs | Ask |
+| **Request Review** _(default)_ | Enabled when available | Allowed in sandbox; ask outside _(every command asks if no sandbox)_ | Workspace + temp dirs _(workspace only if no sandbox)_ | Ask |
 | **Auto** | Enabled | Allowed in sandbox; checked automatically outside | Workspace + temp dirs | Ask |
 | **Turbo** | Disabled | Allowed (unrestricted) | Full filesystem | Allowed |
 
 The two presets that use the sandbox work as follows:
 
-*   **Default** (_“Ask before sensitive operations.”_; default): Terminal commands run inside the isolated **[Terminal sandbox](/docs/sandbox)** with access restricted to your workspace and temp directories and **no network access**. When a command needs network connectivity or host resources, the agent requests to run it outside the sandbox—prompting for your approval unless covered by a `command(...)` allow rule.
+*   **Request Review** _(default)_: When the **[Terminal sandbox](/docs/sandbox)** is available (_“Run commands in sandbox; ask before sensitive operations.”_), terminal commands run inside the isolated sandbox with access restricted to your workspace and temp directories and **no network access**. When a command needs network connectivity or host resources, the agent requests to run it outside the sandbox—prompting for your approval unless covered by a `command(...)` allow rule. On systems where the terminal sandbox isn’t available (_“Every command requires approval.”_), the sandbox is off and every terminal command requires approval.
 *   **Auto** (_“Automatically decide if commands run.”_): Commands also run inside the terminal sandbox by default. When a command needs to run outside the sandbox, Antigravity automatically evaluates it so safe, reversible commands run without prompting, while risky or irreversible commands still ask for your approval.
 
 Refer to **[Agent settings](/docs/agent-settings)** for more detail on each preset.
 
 Note
 
-**Default** is selected by default (**Request Review** if the [Terminal sandbox](/docs/sandbox) isn’t available). **Auto** (shown as **Auto (Preview)** in version 2.29.0 and earlier) is available in `v2.23.0+` on macOS and Linux and `v2.26.0+` on Windows when the sandbox is available. It isn’t currently available for business or enterprise accounts, including [Antigravity in Gemini Enterprise](/docs/enterprise).
+Starting in `v2.39.0`, the separate **Default** and **Request Review** presets are consolidated into **Request Review**, which is selected by default (in `v2.38.0` and earlier, the sandboxed preset was labeled **Default** alongside an unsandboxed **Request Review** option). **Auto** (shown as **Auto (Preview)** in version 2.29.0 and earlier) is available in `v2.23.0+` on macOS and Linux and `v2.26.0+` on Windows when the sandbox is available. It isn’t currently available for business or enterprise accounts, including [Antigravity in Gemini Enterprise](/docs/enterprise).
 
 #### Change your permission preset
 
@@ -56,7 +55,7 @@ To change the preset for all projects, open **Settings** > **General** > **Globa
 
 ![The Permission Preset list open under Global Permissions in Settings > General, with Default checked and the options Request Review, Default, Auto, and Turbo](/assets/image/docs/permissions-preset-settings.png)
 
-The checkmark marks your current global preset.
+_The checkmark marks your current global preset. Screenshot shows the menu prior to `v2.39.0`, before the separate **Default** row was consolidated into **Request Review**._
 
 ##### For a single project
 
@@ -67,6 +66,8 @@ To override the global preset for a single project, change the project’s prese
 In `v2.23.0+`, you can also choose a preset from the permissions picker in the message box:
 
 ![The permissions picker open above the message box, with Default checked and the options Request Review, Default, Auto, and Turbo](/assets/image/docs/permissions-composer-picker.png)
+
+_Screenshot shows the picker prior to `v2.39.0`, before the separate **Default** row was consolidated into **Request Review**._
 
 The picker changes your global preset, or the project’s preset if the project overrides it. To remove a project override, choose **Use Global Settings**.
 
@@ -81,7 +82,7 @@ The following table lists the supported permission actions, their target formats
 | `read_url` | `read_url(domain)` or `read_url(*)` | **Ask** |
 | `execute_url` | `execute_url(domain)` or `execute_url(*)` | **Ask** |
 | `download_url` | `download_url(domain)` or `download_url(*)` | **Ask** |
-| `command` | `command(prefix)`, `command(regex:pattern)`, or `command(*)` | **Ask** (Allowed in sandbox under the Default and Auto presets) |
+| `command` | `command(prefix)`, `command(regex:pattern)`, or `command(*)` | **Ask** (Allowed in sandbox under Request Review and Auto when the sandbox is available) |
 | `mcp` | `mcp(server/tool)`, `mcp(server/*)`, or `mcp(*)` | **Ask** |
 
 Each action matches its target as follows:
@@ -129,7 +130,7 @@ When the agent encounters an operation requiring approval (**Ask** mode), an int
 
 #### Terminal commands and the sandbox
 
-Under the **Auto** and **Default** presets, the agent runs terminal commands inside an isolated [Terminal sandbox](/docs/sandbox), which by default has access only to your workspace and system temp directories, and no network access. Commands can run without manual approval in the sandbox, and your permission grants can further shape what the sandbox can reach:
+When the [Terminal sandbox](/docs/sandbox) is available under the **Request Review** and **Auto** presets, the agent runs terminal commands inside an isolated sandbox, which by default has access only to your workspace and system temp directories, and no network access. Commands can run without manual approval in the sandbox, and your permission grants can further shape what the sandbox can reach:
 
 *   Paths granted under `read_file` dynamically populate the sandbox’s read-only filesystem allowlist.
 *   Paths granted under `write_file` dynamically populate the sandbox’s read-write filesystem allowlist.
@@ -137,14 +138,14 @@ Under the **Auto** and **Default** presets, the agent runs terminal commands ins
 
 Because some commands cannot run in the sandbox—for example, those requiring network access—the agent can still choose to run commands outside the sandbox:
 
-*   **Default** _(default)_: Commands outside the sandbox prompt for your approval unless already allowed or denied by a `command` rule.
+*   **Request Review** _(default)_: Commands outside the sandbox prompt for your approval unless already allowed or denied by a `command` rule. On hosts without a terminal sandbox, every command requires approval.
 *   **Auto**: Antigravity automatically evaluates commands that need to run outside the sandbox so safe, reversible commands proceed without prompting, while risky or irreversible commands still require approval.
 
 #### Default system behaviors and guardrails
 
 When an action isn’t explicitly listed in your Allow, Deny, or Ask lists, Antigravity falls back to secure system defaults:
 
-1.  **Commands**: Under the **Default** preset, commands run without prompting inside the sandbox and require approval to run outside it. Under **Auto**, safe commands outside the sandbox run without prompting, while sensitive or irreversible commands pause for approval.
+1.  **Commands**: Under the **Request Review** preset, commands run without prompting inside the sandbox when available and require approval to run outside it (or require approval for every command if the sandbox isn’t available). Under **Auto**, safe commands outside the sandbox run without prompting, while sensitive or irreversible commands pause for approval.
 2.  **Workspace files**: Reading and writing files inside your active project directory is allowed without prompting, while non-workspace files require approval.
 3.  **Web browsing defaults to Ask**: Actions for `read_url` and `execute_url` default to **Ask**. Before the agent reads or opens a web page, it pauses and prompts for your explicit approval unless an allow rule is configured.
 4.  **MCP tools default to Ask**: Unconfigured MCP tool calls prompt for approval.

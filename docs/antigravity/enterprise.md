@@ -126,17 +126,17 @@ Antigravity in Gemini Enterprise supports included first-party Gemini models and
 
 | Model | CLI / API Identifier | Enterprise |
 | --- | --- | --- |
-| [Gemini 4 Neon](/blog/gemini-4-neon-in-google-antigravity) | `gemini-4-neon` | ✅ |
-| [Gemini 4 Carbon](/blog/gemini-4-carbon-in-google-antigravity) | `gemini-4-carbon` | ✅ |
-| [Gemini 4 Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity) | `gemini-4-hydrogen` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Neon](/blog/gemini-4-neon-in-google-antigravity) | `gemini-4-neon` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Carbon](/blog/gemini-4-carbon-in-google-antigravity) | `gemini-4-carbon` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity) | `gemini-4-hydrogen` | ✅ |
 | [Orchestrator](/docs/models#orchestrator) | `gemini-pro-orchestrator` | ✅† |
-| [Gemini 4 Argon](/blog/gemini-4-argon-in-google-antigravity) | `gemini-4-argon` | ✅ |
-| [Gemini 3.8 Flash](/blog/gemini-3-8-flash-in-google-antigravity) | `gemini-3.8-flash` | ✅ |
-| [Gemini 3.7 Flash](/blog/gemini-3-7-flash-in-google-antigravity) | `gemini-3.7-flash` | ✅ |
-| [Gemini 3.6 Flash](/blog/gemini-3-6-flash-in-google-antigravity) | `gemini-3.6-flash` | ✅ |
-| [Gemini 3.1 Pro](/blog/gemini-3-1-pro-in-google-antigravity) | `gemini-3.1-pro-preview` | ✅ |
-| [Claude Sonnet 5.5 (thinking)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-5-5) | `claude-sonnet-5-5-<level>`\* | ✅\*\* |
-| [Claude Opus 5.5 (thinking)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/opus-5-5) | `claude-opus-5-5-<level>`\* | ✅\*\* |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Argon](/blog/gemini-4-argon-in-google-antigravity) | `gemini-4-argon` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 3.8 Flash](/blog/gemini-3-8-flash-in-google-antigravity) | `gemini-3.8-flash` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 3.7 Flash](/blog/gemini-3-7-flash-in-google-antigravity) | `gemini-3.7-flash` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 3.6 Flash](/blog/gemini-3-6-flash-in-google-antigravity) | `gemini-3.6-flash` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 3.1 Pro](/blog/gemini-3-1-pro-in-google-antigravity) | `gemini-3.1-pro-preview` | ✅ |
+| ![](/assets/image/icons/models/claude.svg)[Claude Sonnet 5.5 (thinking)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-5-5) | `claude-sonnet-5-5-<level>`\* | ✅\*\* |
+| ![](/assets/image/icons/models/claude.svg)[Claude Opus 5.5 (thinking)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/opus-5-5) | `claude-opus-5-5-<level>`\* | ✅\*\* |
 
 \* Available at four thinking levels (<level>): low, medium (default), high, and max (for example, claude-opus-5-5-high or claude-sonnet-5-5-max).
 
@@ -175,7 +175,7 @@ Antigravity uses a hybrid execution architecture: lightweight first-party Gemini
 
 Autonomous tool execution in Antigravity supports **human-in-the-loop** confirmation when using either first-party Gemini models or administrator-enabled third-party Anthropic models (`claude-opus-5-5` and `claude-sonnet-5-5`):
 
-*   **Antigravity App**: Keep **Default** (isolated terminal sandbox) or **Request Review** enabled in **Settings > General > Permission Settings** so unsandboxed shell commands, external file modifications, and MCP tool calls require explicit developer approval. Use unrestricted auto-approval (**Turbo** / **Always proceed**) only in isolated development containers or disposable branches.
+*   **Antigravity App**: Keep **Request Review** enabled in **Settings > General > Permission Settings** (uses the isolated terminal sandbox when available; labeled **Default** in `v2.38.0` and earlier) so unsandboxed shell commands, external file modifications, and MCP tool calls require explicit developer approval. Use unrestricted auto-approval (**Turbo** / **Always proceed**) only in isolated development containers or disposable branches.
 *   **Antigravity CLI (`agy`)**: Keep interactive tool permissions and `--sandbox=true` enabled (`seatbelt` on macOS, `bubblewrap` on Linux), or use read-only plan mode (`--mode plan`) before approving edits. Configure policies with `/permissions` or `/config`.
 
 [Agent permissions](/docs/permissions)Configure allow, ask, and deny rules and permission presets in the Antigravity App and the CLI.
@@ -257,10 +257,17 @@ If your organization restricts outbound developer traffic using corporate firewa
 `us-discoveryengine.mtls.googleapis.com`  
 `eu-discoveryengine.mtls.googleapis.com` |
 | **Cloud Code Telemetry & Client Services** (Standard HTTPS) | `cloudcode-pa.googleapis.com` |
+| **App and CLI updates and installers** (Standard HTTPS) | `antigravity-hub-auto-updater-974169037036.us-central1.run.app`  
+`antigravity-cli-auto-updater-974169037036.us-central1.run.app`  
+`storage.googleapis.com` (path `/antigravity-public/`) |
 
 Note
 
 **Global endpoints required across all regions**: Even when using the `us` or `eu` multi-region location, the client connects to the global endpoints (`businessaicode.googleapis.com` and `cloudcode-pa.googleapis.com`) during sign-in to discover assigned licenses and load the model catalog before routing inference traffic to `*.<location>.rep.googleapis.com`. Ensure both global endpoints remain reachable for all regions.
+
+Note
+
+**Update endpoints**: The Antigravity App checks for updates at `antigravity-hub-auto-updater-974169037036.us-central1.run.app`, and the CLI updates and installs from `antigravity-cli-auto-updater-974169037036.us-central1.run.app`. Both download release files from `storage.googleapis.com/antigravity-public/`. If these are blocked, `agy update` fails with a connection error, and the App stops updating without showing an error.
 
 ### Private Service Connect (PSC) for regional endpoints
 

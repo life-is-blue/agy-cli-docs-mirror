@@ -12,8 +12,7 @@ Configure how the Antigravity agent executes terminal commands, modifies files, 
 
 This setting controls how agent actions—terminal commands, file access, MCP tools, and web page reads—are approved using a **permission preset**:
 
-*   **Request Review** (_“Every command requires approval.”_): The sandbox is off and every terminal command requires approval. The agent can read and write the workspace, and needs approval for anything else.
-*   **Default** (_“Ask before sensitive operations.”_; default): Commands run without prompting inside the [Terminal sandbox](/docs/sandbox); running outside the sandbox requires approval. The agent can read and write the workspace and temp directories, and needs approval for anything else.
+*   **Request Review** _(default)_: When the [Terminal sandbox](/docs/sandbox) is available (_“Run commands in sandbox; ask before sensitive operations.”_), commands run without prompting inside the sandbox, running outside the sandbox requires approval, and the agent can read and write the workspace and temp directories (asking before anything else). When the terminal sandbox isn’t available (_“Every command requires approval.”_), the sandbox is off, every terminal command requires approval, and file access is limited to the workspace without asking.
 *   **Auto** (_“Automatically decide if commands run.”_): Commands run without prompting inside the [Terminal sandbox](/docs/sandbox), and the agent can read and write workspace and temporary directories without asking. When a command needs to run outside the sandbox, Antigravity automatically evaluates it so safe, reversible commands proceed without prompting while risky or irreversible actions still pause for your approval.
 *   **Turbo** (_“Run all commands without restrictions.”_): All commands run without prompting with no isolation or restrictions, and the agent has full read and write access to your filesystem.
 
@@ -21,7 +20,7 @@ Your configured allow, deny, and ask permission rules are layered on top of the 
 
 Note
 
-**Default** is selected by default (**Request Review** if the [Terminal sandbox](/docs/sandbox) isn’t available). **Auto** (shown as **Auto (Preview)** in version 2.29.0 and earlier) is available in `v2.23.0+` on macOS and Linux and `v2.26.0+` on Windows when the sandbox is available. It isn’t currently available for business or enterprise accounts, including [Antigravity in Gemini Enterprise](/docs/enterprise).
+Starting in `v2.39.0`, the separate **Default** and **Request Review** presets are consolidated into **Request Review**, which is selected by default (in `v2.38.0` and earlier, the sandboxed option was labeled **Default** alongside an unsandboxed **Request Review** option). **Auto** (shown as **Auto (Preview)** in version 2.29.0 and earlier) is available in `v2.23.0+` on macOS and Linux and `v2.26.0+` on Windows when the sandbox is available. It isn’t currently available for business or enterprise accounts, including [Antigravity in Gemini Enterprise](/docs/enterprise).
 
 #### Change your permission preset
 

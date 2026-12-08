@@ -1006,6 +1006,18 @@ Connect Harvey's legal AI to Antigravity for general legal Q&A, Vault project do
 
 [Docs](https://developers.harvey.ai/guides/harvey_mcp "Docs / repository")
 
+### Ideals
+
+Partner
+
+Business
+
+Work with your Ideals virtual data rooms: find and read documents, manage rooms, folders, users and permissions, and handle Q&A for due diligence.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/ideals "Open Ideals in the Antigravity App")
+
+[Docs](https://github.com/ideals-vdr/ideals-mcp-plugins/tree/main/antigravity "Docs / repository")
+
 ### incident.io
 
 Partner
@@ -1412,6 +1424,18 @@ Set up Sentry monitoring, investigate production errors, and configure alerts an
 
 [Docs](https://sentry.io/ "Docs / repository")
 
+### Smarter Drafter
+
+Partner
+
+Business
+
+Draft client-ready legal documents through natural conversation. Every document is generated deterministically from your firm's approved precedents in Smarter Drafter.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/smarter-drafter "Open Smarter Drafter in the Antigravity App")
+
+[Docs](https://developers.smarterdrafter.com/reference/mcp-server "Docs / repository")
+
 ### SonarQube
 
 Partner
@@ -1529,6 +1553,18 @@ Developer Tools
 Investigate files, URLs, domains and IP addresses with VirusTotal threat intelligence, analysis and submission recovery.
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/virustotal "Open VirusTotal in the Antigravity App")
+
+### Whenever
+
+Partner
+
+Developer Tools
+
+Build and manage Whenever workflow automations from Antigravity: write and save workflows, turn them on, and read the results of past runs.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/whenever "Open Whenever in the Antigravity App")
+
+[Docs](https://www.whenever.dev/ "Docs / repository")
 
 ### Why Won't AI
 
