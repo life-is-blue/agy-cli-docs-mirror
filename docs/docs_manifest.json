@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T10:06:51Z",
+  "generated_at": "2026-12-09T10:05:56Z",
   "tool": "scripts/fetch_agy_docs.py",
   "strict_fetch": false,
   "is_degraded": false,
@@ -830,9 +830,9 @@
       "slug": "getting-started",
       "label": "Get started",
       "url": "https://antigravity.google/docs/getting-started.md",
-      "sha256": "bf380ba5464fa707504ce2e8ba508107c6874f0e65695739d19523326c589ff6",
-      "bytes": 24748,
-      "fetched_at": "2026-12-08T10:06:41Z",
+      "sha256": "c3f0f7d2f4c77f7d288063aaccf3847424ccfb622e2e1a3c880eaed5fcc63d92",
+      "bytes": 27080,
+      "fetched_at": "2026-12-09T10:05:45Z",
       "sidebar_label": "Get started"
     },
     "antigravity/hooks.md": {
@@ -1346,9 +1346,9 @@
       "slug": "overview",
       "label": "Overview",
       "url": "https://antigravity.google/docs/overview.md",
-      "sha256": "370fa1a842f6565bb728740c7be278477f533fd1347b99d15a47bfd2444c184d",
-      "bytes": 15424,
-      "fetched_at": "2026-12-08T10:06:41Z",
+      "sha256": "51bee863c25e157a83a29437687b159ca8ac38f6d75d96027b0a157ae583717e",
+      "bytes": 17756,
+      "fetched_at": "2026-12-09T10:05:45Z",
       "sidebar_label": "Overview"
     },
     "antigravity/pay-as-you-go.md": {

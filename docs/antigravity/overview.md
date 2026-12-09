@@ -498,3 +498,97 @@ Reference
 CLI command manuals, models specifications, settings schemas, and API references.
 
 ](/docs/cli/reference/)
+
+## Explore by use case
+
+Jump from setup into end-to-end engineering, research, and team workflows across Antigravity App, CLI, IDE, and SDK.
+
+[All 21 use cases→](/use-cases/)
+
+*   *   App
+    *   CLI
+    *   IDE
+    
+    ### Frontend and live browser QA
+    
+    Build responsive UIs, then have the browser subagent click through flows, capture screenshots, and report console errors.
+    
+    Uses
+    
+    *   Browser subagent
+    
+    [View use case→](/use-cases/frontend/)[Browser use guide](/docs/browser/)
+    
+*   *   App
+    *   CLI
+    *   IDE
+    *   SDK
+    
+    ### Full-stack and implementation plans
+    
+    Coordinate multi-file backend and frontend changes with reviewable implementation plans and inline diff reviews.
+    
+    Uses
+    
+    *   Implementation plan
+    
+    [View use case→](/use-cases/fullstack/)[Implementation plan guide](/docs/implementation-plan/)
+    
+*   *   App
+    *   CLI
+    *   SDK
+    
+    ### Legacy migrations and agent swarms
+    
+    Split framework upgrades and multi-module refactors across named swarm workers, with a verifier that runs your tests.
+    
+    Uses
+    
+    *   /swarm
+    
+    [View use case→](/use-cases/legacy-migrations/)[Swarm guide](/docs/swarm/)
+    
+*   *   App
+    *   CLI
+    *   IDE
+    
+    ### Automated testing and sandboxing
+    
+    Run test suites in an OS-level terminal sandbox that keeps agent commands away from your sensitive files.
+    
+    Uses
+    
+    *   Terminal sandbox
+    *   /goal
+    
+    [View use case→](/use-cases/automated-testing/)[Terminal sandbox guide](/docs/sandbox/)
+    
+*   *   App
+    *   CLI
+    *   SDK
+    
+    ### Data pipelines and SQL engineering
+    
+    Write BigQuery SQL and dbt transformations with the Data Agent Kit bundle, then analyze results in Jupyter notebooks.
+    
+    Uses
+    
+    *   Notebooks
+    *   MCP
+    
+    [View use case→](/use-cases/data-pipelines/)[Build with Google guide](/docs/build-with-google/)
+    
+*   *   App
+    *   CLI
+    *   IDE
+    *   SDK
+    
+    ### Enterprise governance and team workflows
+    
+    Roll out across teams with a Gemini Enterprise license, centralized admin controls, and VPC Service Controls on Google Cloud.
+    
+    Uses
+    
+    *   Google Cloud
+    
+    [View use case→](/use-cases/enterprise/)[Enterprise guide](/docs/enterprise/)
