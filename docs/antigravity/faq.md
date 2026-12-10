@@ -345,13 +345,15 @@ Paid **Google AI Pro** and **Google AI Ultra** subscriptions include higher quot
 *   **Free or Google AI Plus users**: Subscribe to a paid **Google AI Pro** or **Google AI Ultra** plan on [Google One](https://one.google.com/ai).
 *   **Google AI Pro trial users**: [Submit a request to cancel your trial](https://one.google.com/support) and switch to a paid **Google AI Pro** plan, or upgrade directly to a paid **Google AI Ultra** plan on [Google One](https://one.google.com/ai). For memberships through third-party partners, Pixel Pass, or Google Fi, [learn how to manage third-party subscriptions](https://support.google.com/googleone/answer/15801606).
 
-## Can I use third-party software (such as Claude Code, OpenClaw, or OpenCode) with my Antigravity account?
+## Can I use third-party software (such as Hermes, OpenClaw, OpenCode, or Claude Code) with my Antigravity account?
+
+A **Google AI Ultra** plan can be used independently of your Antigravity login for Gemini inference in participating third-party apps (such as Hermes, OpenClaw, OpenCode, and others) when signing in with Google. To learn how, refer to [using Google AI Ultra plans in participating apps](https://aistudio.google.com/docs/google-ai-plan-in-other-apps). If you don’t have a Google AI Ultra plan, you can subscribe on [Google One](https://one.google.com/ai), or connect directly to Gemini models using a [Gemini API key](https://aistudio.google.com/apikey) from Google AI Studio or Gemini Enterprise Agent Platform.
 
 Under our [Terms of Service](/terms), you may not use Antigravity entitlements or credentials (such as OAuth tokens) directly inside third-party software, tools, or services outside the official Antigravity runtime. You also may not modify or bypass the Antigravity runtime, repurpose the Antigravity harness as a raw model proxy for an external agent loop or inference backend, or share, pool, or resell individual entitlements across multiple users.
 
 Running the unmodified Antigravity harness through its supported interfaces is permitted—including wrapping it with a third-party UI (for example, via [Agent Client Protocol](/docs/cli/acp)), calling it as a tool or subagent from another harness, using the Antigravity CLI in [headless mode](/docs/cli/headless), or configuring it through supported customization and extension mechanisms (such as custom agents, [MCP servers](/docs/mcp), [skills](/docs/skills), [rules](/docs/rules), [hooks](/docs/hooks), [plugins](/docs/plugins), or supported prompt extensions).
 
-Violations may result in suspension of your Antigravity access with an appeal path for re-enablement, and have no impact on your broader Google account. To connect a third-party coding agent directly to Gemini models outside Antigravity, use a Gemini API key from Google AI Studio or Gemini Enterprise Agent Platform.
+Violations may result in suspension of your Antigravity access with an appeal path for re-enablement, and have no impact on your broader Google account.
 
 ## Can I use Antigravity CLI headless mode from another harness or share accounts?
 

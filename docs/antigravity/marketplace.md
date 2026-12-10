@@ -582,11 +582,13 @@ Connect to your managed Looker MCP server to explore data, run saved Looks, buil
 
 Google
 
-Build with Google
+Science
 
 Collection of tools for tandem mass spectrometry (MS/MS) analysis, including spectrum preprocessing, GNPS and MoNA spectral library search, SIRIUS formula prediction, and MetFrag and MAGMa fragment…
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/mass-spectrometry "Open Mass Spectrometry in the Antigravity App")
+
+[Guide](/docs/build-with-google/#science "View in Build with Google")
 
 ### Modern Web Guidance
 
@@ -647,6 +649,18 @@ Read-only marketing analytics: report spend, conversions, CPA and ROAS across ad
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/adspirer-analytics "Open Adspirer Marketing Analytics in the Antigravity App")
 
 [Docs](https://www.adspirer.com/ "Docs / repository")
+
+### Aiven
+
+Partner
+
+Developer Tools
+
+Easily deploy managed PostgreSQL (pg), Kafka, OpenSearch, Clickhouse and other databases, streaming and apps. Free tier available, up and running in minutes.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/aiven "Open Aiven in the Antigravity App")
+
+[Docs](https://aiven.io/ "Docs / repository")
 
 ### Any.do
 
@@ -731,6 +745,18 @@ Manage your Bigin CRM from Antigravity: review pipelines, find contacts and deal
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/zoho-bigin "Open Bigin in the Antigravity App")
 
 [Docs](https://www.bigin.com/developer/docs/apis/v2/ "Docs / repository")
+
+### BoardWise
+
+Partner
+
+Developer Tools
+
+General guidance for licensed professionals facing licensing-board complaints, investigations, CE audits, deadlines and next steps. Not legal advice.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/boardwise "Open BoardWise in the Antigravity App")
+
+[Docs](https://boardwise.online/mcp "Docs / repository")
 
 ### Browserbase
 
@@ -840,6 +866,18 @@ Export Google Antigravity agent, model, tool, and sub-agent spans through the Co
 
 [Docs](https://docs.coreweave.com/products/agent-lens/what-is-agent-lens "Docs / repository")
 
+### Cortex AppSec
+
+Partner
+
+Developer Tools
+
+Real-time SAST guardrails, supply chain package risk enrichment, and secrets/SCA scanning of agent file edits, powered by Palo Alto Networks Cortex AppSec.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/cortex-appsec "Open Cortex AppSec in the Antigravity App")
+
+[Docs](https://www.paloaltonetworks.com/cortex "Docs / repository")
+
 ### CourtListener
 
 Partner
@@ -900,6 +938,18 @@ Research U.S. case law, statutes, regulations, and court rules. Find authorities
 
 [Docs](https://descrybe.com/user-guide/open-connector "Docs / repository")
 
+### DirectCase Legal Search
+
+Partner
+
+Business
+
+Legal research over national and EU law for lawyers: legislation, case law and regulatory decisions, every result linked to its source.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/directcase-legal-search "Open DirectCase Legal Search in the Antigravity App")
+
+[Docs](https://www.directcase.ai/gb/en/docs/mcp/ "Docs / repository")
+
 ### Docusign
 
 Partner
@@ -957,6 +1007,18 @@ Developer Tools
 Triage Exabeam New-Scale alerts and cases end to end: gather the evidence, map MITRE, reach a verdict, and record it behind an approval step.
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/soc "Open Exabeam Agentic SOC in the Antigravity App")
+
+### Expo
+
+Partner
+
+Developer Tools
+
+Develop, verify, deploy, and monitor mobile apps with Expo and React Native, from Expo docs to EAS builds, TestFlight, and app stores.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/expo "Open Expo in the Antigravity App")
+
+[Docs](https://docs.expo.dev/skills/ "Docs / repository")
 
 ### Grafana Cloud
 
@@ -1214,7 +1276,7 @@ Partner
 
 Design, Creative & Media
 
-Bring Claude, GPT, Muse, Kimi & more into Antigravity. Run a multi-model panel with cross-model reactions, or ask one model for a second opinion.
+Bring Claude, GPT, Kimi & more into Antigravity. Run a multi-model panel with cross-model reactions, or ask one model for a second opinion. US & Canada only.
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/mumo "Open mumo in the Antigravity App")
 
@@ -1364,6 +1426,18 @@ Deploy, configure, monitor, and troubleshoot apps, databases, and infrastructure
 
 [Docs](https://docs.railway.com/agents "Docs / repository")
 
+### Res Ipsa
+
+Partner
+
+Business
+
+Research and note up New Zealand case law and legislation, read judgment text, and search persuasive England & Wales authority. A Res Ipsa account is required.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/res-ipsa "Open Res Ipsa in the Antigravity App")
+
+[Docs](https://app.resipsa.ai/docs/connector "Docs / repository")
+
 ### Scandit SDK
 
 Partner
@@ -1423,6 +1497,18 @@ Set up Sentry monitoring, investigate production errors, and configure alerts an
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/sentry "Open Sentry in the Antigravity App")
 
 [Docs](https://sentry.io/ "Docs / repository")
+
+### Sinch
+
+Partner
+
+Developer Tools
+
+Antigravity CLI plugin for Sinch: Conversation API (SMS, RCS, WhatsApp), Voice, Verification, Fax, Numbers, 10DLC, Email (Mailgun, Mailjet), and more
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/sinch "Open Sinch in the Antigravity App")
+
+[Docs](https://sinch.com/ "Docs / repository")
 
 ### Smarter Drafter
 
@@ -1484,6 +1570,18 @@ Make your coding agent a better engineer
 
 [Docs](https://github.com/obra/superpowers "Docs / repository")
 
+### Syntheia
+
+Partner
+
+Business
+
+Ask questions across your contracts and get answers quoted from the clause text, find provisions, and redline documents in your Syntheia workspace.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/syntheia "Open Syntheia in the Antigravity App")
+
+[Docs](https://syntheia.io/ "Docs / repository")
+
 ### Tavily
 
 Partner
@@ -1543,6 +1641,18 @@ Unity's official plugin for Antigravity, with curated skills for game developmen
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/unity "Open Unity in the Antigravity App")
 
 [Docs](https://unity.com/ "Docs / repository")
+
+### Vasara
+
+Partner
+
+Business
+
+Reliable Polish, Lithuanian and EU legal sources – legal acts and court rulings, including ECJ rulings, plus ECHR case law. Every result has a link your agent can cite.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/vasara "Open Vasara in the Antigravity App")
+
+[Docs](https://vasara.ai/ "Docs / repository")
 
 ### VirusTotal
 

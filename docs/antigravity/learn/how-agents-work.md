@@ -39,17 +39,17 @@ Built-in tools cover local files, code search, terminal commands, and browser ch
 
 ## Choose an agent pattern
 
-Most everyday tasks run best in a single conversation. Reach for specialized orchestrators when work is unusually hard, divides cleanly across files, or needs independent review:
+Most everyday tasks run best in a single conversation. Reach for specialized orchestrators when work is unusually hard, divides cleanly across files, or needs independent review, or see [Choosing an agent pattern](/docs/learn/choosing-an-agent-pattern) for diagrams, side-by-side tie-breakers, and walkthroughs:
 
 | Pattern | How it works | Best for | Surfaces | Plans |
 | --- | --- | --- | --- | --- |
 | **Single agent** | One conversation reads, edits, and verifies sequentially. | Focused bug fixes, single-module edits, and quick prototypes. | All surfaces | All plans |
 | **[Orchestrator](/docs/models#orchestrator)** | Pairs a planner model with a faster executor model inside one conversation. | Everyday feature work and multi-file debugging with lower latency. | App, CLI | Paid Pro, Ultra, Enterprise |
-| **[Subagents](/docs/subagents) (built-in & custom)** | Main agent delegates scoped tasks (`research`, `browser`, or `.agents/agents/*.md`) to isolated child sessions. | Deep codebase research, browser checks, or reusable audit roles. | App, CLI, IDE | All plans |
-| **[Swarm (`/swarm`)](/docs/swarm)** | A coordinator splits work across named workers and a `@verifier` on a shared live board. | Broad tasks that divide cleanly across separate files or packages. | App, CLI | All plans _(Preview)_ |
-| **[Dynamic workflows (`/run-workflow`)](/docs/dynamic-workflows)** | Agent writes and runs a Python script coordinating `parallel()` and `pipeline()` agents. | Fan-out audits across many files or repeatable staged pipelines. | App, CLI | All plans |
-| **[Boost (`/boost`)](/docs/boost)** | Multi-agent pipeline where workers implement, challenge, fix, and re-verify solutions. | Hard bugs, race conditions, and complex algorithms. | App, CLI | Paid plans |
-| **[Teamwork (`/teamwork`)](/docs/teamwork)** | Scoping interview followed by milestone orchestration (`Critic`, `Challenger`, `Auditor`) in `~/teamwork_projects/`. | Multi-milestone migrations, simulations, and multi-day projects. | App, CLI | Paid plans |
+| **[Subagents](/docs/subagents) (built-in & custom)** | Main agent delegates scoped tasks (`research`, `browser`, or `.agents/agents/*.md`) to isolated child sessions. | Deep codebase research, browser checks, or reusable audit roles. | App, CLI, IDE extensions | All plans |
+| **[Swarm (`/swarm`)](/docs/swarm)** | A coordinator splits work across named workers and a `@verifier` on a shared live board. | Broad tasks that divide cleanly across separate files or packages. | App, CLI, Remote Agents | All plans _(Preview)_ |
+| **[Dynamic workflows (`/run-workflow`)](/docs/dynamic-workflows)** | Agent writes and runs a Python script coordinating `parallel()` and `pipeline()` agents. | Fan-out audits across many files or repeatable staged pipelines. | App, CLI, Python SDK | All plans |
+| **[Boost (`/boost`)](/docs/boost)** | Multi-agent pipeline where workers implement, challenge, fix, and re-verify solutions. | Hard bugs, race conditions, and complex algorithms. | App, CLI, IDE extensions | Paid plans |
+| **[Teamwork (`/teamwork`)](/docs/teamwork)** | Scoping interview followed by milestone orchestration (`Critic`, `Challenger`, `Auditor`) in `~/teamwork_projects/`. | Multi-milestone migrations, simulations, and multi-day projects. | App, CLI, IDE extensions | Paid plans |
 
 Parallel agents and quota
 

@@ -35,7 +35,7 @@ Global settings apply across all workspaces:
 *   **Global permissions**: Centralized default tool boundaries that apply to all conversations:
     *   **Permission Preset**: Choose **Request Review** (_default_; consolidated with the former **Default** preset starting in `v2.39.0`), **Auto** (`v2.23.0+` on macOS and Linux, `v2.26.0+` on Windows), or **Turbo**. You can also choose a preset from the permissions picker in the message box composer (`v2.23.0+`), which changes your global preset, or the project’s preset if the project overrides it. To remove a project override, choose **Use Global Settings**.
     *   Fine-grained allow, ask, and deny rules (refer to **[Agent permissions](/docs/permissions)**).
-*   **Appearance**: Customize visual themes and panel layouts.
+*   **Appearance**: Customize visual themes, panel layouts, and opt-in UI controls such as the [context and quota indicator](#context-and-quota-indicator) under **Appearance** > **Advanced Settings** > **Chat Layout**.
 *   **Browser** (`v2.30.0+`): Configure **Open Links In**, **Download Location**, **Browsing History**, and **Browser Actuation Rules** under **Settings** > **Browser** (refer to **[Browser use](/docs/browser#configure-browser-settings)**).
 *   **Models**: View model quota, toggle AI credit overages, configure a personal Gemini API key under **Settings** > **Models** > **API Keys** (`v2.38.0+`, personal Google Accounts only; refer to **[Bring your own Gemini API key](/docs/models#bring-your-own-gemini-api-key)**), and (on Google AI Pro and Ultra) configure default **Orchestrator Model** and **Executor Model** choices, including their thinking levels, under **Settings** > **Models** > **Orchestrator Settings** (refer to **[Choose a model](/docs/models#orchestrator)**).
 
@@ -94,6 +94,26 @@ Switching layouts updates open and new conversations immediately without restart
 | **Side panel and Overview panel** | **Overview** includes **Review**, **Files**, **Terminal**, and **Plugins** rows, a **Customize Sections** menu, and sections for **Subagents**, **Background Tasks**, **Goals**, **Documents**, **Artifacts**, **Links**, **Modified Files**, and **Uploads**. | **Overview** stays hidden until the conversation produces output, omits **Review**, **Terminal**, and **Customize Sections**, labels the **Files** sidebar tree **Folders**, and focuses on **Documents**, **Artifacts**, **Links**, **Uploads**, and **Background Tasks**. |
 | **Customizations (`Installed` tab)** | Lists installed **Plugins**, **Skills & Rules**, **Custom Agents**, and **MCP Servers**. | Lists installed **Plugins** only (installed skills, rules, custom agents, and MCP tools remain active in the background). |
 | **Settings** | Displays developer subsections (**Terminal**, **Workspaces**, and **Labs**) and detailed permission rules directly. | Tucks advanced permission rules and developer subsections behind **Advanced Settings** in **Settings** > **General** and project settings, and hides the **Appearance** > **Conversation Steps** toggle and code syntax preview. |
+
+### Context and quota indicator
+
+When signed in with a personal Google Account, you can enable an opt-in live usage indicator in the conversation composer to monitor context window usage and model quota without leaving your conversation:
+
+1.  Open **Settings** > **Appearance** and expand **Advanced Settings**.
+2.  Under **Chat Layout**, turn on **Context and quota indicator** (off by default).
+
+Once enabled—and after a conversation has at least one model response—a circular progress ring appears next to the send button. The ring turns a warning color when context usage reaches 80% or higher.
+
+Click the ring to open the usage popover:
+
+*   **Context Window**: Displays the percentage used, token count, a segmented progress bar, and a breakdown across **Instructions and tools**, **Conversation**, and **Free** capacity. If the conversation was compacted since the last response, the popover notes that token counts will refresh after the next response.
+*   **Usage**: Shows remaining quota across your model groups (for example, 5-hour and weekly limits). You can also view full model quota cards and manage **AI Credit Overages** at any time under **Settings** > **Models** (refer to **[Plans and quotas](/docs/plans)**).
+
+![Antigravity App composer showing the context and quota ring next to the send button with the usage popover open, displaying Context Window token breakdown and Usage model quota limits](/assets/image/docs/settings-context-quota-indicator.png)
+
+Note
+
+**Context and quota indicator** is available on personal Google Accounts and isn’t shown for business or [Gemini Enterprise](/docs/enterprise) accounts.
 
 ### Data collection settings
 
@@ -245,17 +265,31 @@ Note
 Customize the visual experience of the TUI:
 
 *   **Rendering Mode (`altScreenMode`)**: Controls how the TUI uses your terminal:
+    
     *   `default` (**native terminal (inline)**): Renders the conversation inline in your terminal’s scrollback and opens full-screen views, such as the diff viewer, in the alternate screen.
     *   `always` (**no flickering (altscreen)**): Runs the whole TUI in the alternate screen, with its own scrollback, mouse-wheel scrolling, and scrollbar.
     *   `never` (`settings.json` only): Never uses the alternate screen, even for full-screen views.
 *   **Color Scheme (`colorScheme`)**: Selects the visual theme: `terminal` (default; uses your terminal’s colors), `light`, `solarized light`, `colorblind-friendly light`, `dark`, `solarized dark`, `colorblind-friendly dark`, `tokyo night`, or `adaptive` (`v1.5.23+`). With `adaptive`, the CLI switches between a light scheme (`lightColorScheme`, default `light`) and a dark scheme (`darkColorScheme`, default `dark`) when your terminal’s background changes. Until your terminal reports its background, `adaptive` uses `terminal`. Choosing `adaptive` in `/config` opens a **Color Scheme** page where you pick both.
+    
 *   **Animation Speed (`runningLightSpeed`)**: Adjusts the speed of the progress indicator animation (`fast`, `medium` (default), `slow`, or `off`).
+    
 *   **Verbosity (`verbosity`)**: Controls how much of the agent’s work the conversation shows:
+    
     *   `high`: Shows every tool call, command, and thought in full.
     *   `medium` (default): Groups related tool calls and thoughts into short summaries while keeping commands and responses visible.
     *   `low`: Shows only the agent’s responses and collapses tool activity into a token usage summary.
 *   **Show Active Tasks (`hideActiveItems`)**: Shows active subagents and background tasks below the prompt box. On by default; turning it off saves `"hideActiveItems": true`.
+    
 *   **Copy on Select (`copyOnSelect`)**: In alt-screen mode, copies text to the clipboard when you release a mouse selection. On by default. When it’s off, the artifact viewer uses your terminal’s own text selection.
+    
+*   **Usage Indicators (`usageIndicators`)**: Opt-in live usage readouts around the prompt (off by default, `[]`). In `/config`, select **Usage Indicators**, toggle each checkbox with Space, and press Enter to save (uncheck all items or set `"usageIndicators": []` to turn them off):
+    
+    *   `context` (**Context window**): Shows active conversation context window usage (for example, `ctx 420k/1M`) on the right side of the bottom prompt divider, including when a custom `statusLine` command is configured.
+    *   `quota` (**Model quota**): Shows the active model’s remaining quota bar and percentage (for example, `▇ 82%`) after the model in the built-in status line.
+    *   `reset` (**Quota reset time**): Shows time until the active model’s quota resets (for example, `(3h)` alongside quota, or `resets 3h` standalone) in the built-in status line. `quota` and `reset` are omitted when a custom `statusLine` command replaces the built-in status line unless `stack_with_default` is `true`.
+    
+    ![Antigravity CLI showing opt-in usage indicators with ctx 25.4k/1M on the bottom prompt divider and a 78% quota bar with a 6h reset countdown in the status line](/assets/image/docs/cli/usage-indicators-statusline.png)
+    
 
 #### Editor and notifications
 
@@ -265,6 +299,7 @@ Configure integrations with your host environment:
 *   **Editor Mode (`editorMode`)**: The editing model used inside the CLI prompt itself. Defaults to `default` (flat text editing); set it to `vim` for modal editing. Refer to [Vim editor mode](/docs/cli/vim-editor-mode). This is independent of the `editor` setting above, which only selects an external program.
 *   **Editor Mode › Insert First (`vimInsertFirst`)**: Appears when Editor Mode is `vim`. When enabled, the prompt starts in Insert mode and a bare Enter submits. Off by default.
 *   **Notifications (`notifications`)**: When enabled (`on`), rings the terminal bell and shows a desktop notification when the agent needs your approval or an answer, or finishes its turn. Off by default.
+*   **Terminal progress bar (`AGY_CLI_OSC94`)**: Automatically emits OSC 9;4 progress bar sequences in supported terminals (**Ghostty**, **iTerm2 3.6.6+**, **Windows Terminal**, and **ConEmu** locally; **Ghostty** and **iTerm2 3.6.6+** over SSH) so your terminal tab or taskbar shows when a session needs input, hits an error, or is capturing voice. Skipped inside terminal multiplexers (`tmux`, `screen`, Zellij, `shpool`) and unknown terminals. There is no `/config` setting; override auto-detection with `AGY_CLI_OSC94=on` or `AGY_CLI_OSC94=off`. Refer to [Terminal progress bar (OSC 9;4)](/docs/cli/statusline#terminal-progress-bar-osc-94) for the full state mapping.
 
 #### Conversations
 

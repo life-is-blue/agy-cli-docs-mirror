@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T10:05:56Z",
+  "generated_at": "2026-12-10T13:26:04Z",
   "tool": "scripts/fetch_agy_docs.py",
   "strict_fetch": false,
   "is_degraded": false,
@@ -15,8 +15,8 @@
   "sidebar_file": "docs/starlight_sidebar.json",
   "summary_file": "docs/SUMMARY.md",
   "stats": {
-    "total_pages": 138,
-    "successful_pages": 138,
+    "total_pages": 144,
+    "successful_pages": 144,
     "failed_pages": 0,
     "removed_files": 0,
     "invariants_passed": true
@@ -256,9 +256,9 @@
       "slug": "cli/commands/context",
       "label": "Context command (/context)",
       "url": "https://antigravity.google/docs/cli/commands/context.md",
-      "sha256": "5319663191c544b7eaa641c3a2c2d63d405d7c59278d013e84330d34d3b2162f",
-      "bytes": 5859,
-      "fetched_at": "2026-11-25T07:24:14Z",
+      "sha256": "7ec9fd693a4bc8c73832b2bbc6f0c19d2bd0ad4e63debeb7f02388f00800a389",
+      "bytes": 6147,
+      "fetched_at": "2026-12-10T13:25:50Z",
       "sidebar_label": "Context command (/context)"
     },
     "antigravity/cli/commands/credits.md": {
@@ -368,9 +368,9 @@
       "slug": "cli/commands/usage",
       "label": "Model quotas (/usage)",
       "url": "https://antigravity.google/docs/cli/commands/usage.md",
-      "sha256": "8b8234f5fd4899fba1f54243a6444d562e68fad4f82c0eda16dd72390c8ab825",
-      "bytes": 2352,
-      "fetched_at": "2026-12-08T10:06:41Z",
+      "sha256": "e3b77bada9f502132bb258637a3647e779aa2c5120702baffcbdbad8dbbf3e89",
+      "bytes": 2652,
+      "fetched_at": "2026-12-10T13:25:50Z",
       "sidebar_label": "Model quotas (/usage)"
     },
     "antigravity/cli/commands/voice.md": {
@@ -396,9 +396,9 @@
       "slug": "cli/conversations",
       "label": "Managing conversations",
       "url": "https://antigravity.google/docs/cli/conversations.md",
-      "sha256": "1e71dc9263e6d0203288509cf70699b98bf6e48b30bda6d558ae86eb63ea8dd3",
-      "bytes": 17234,
-      "fetched_at": "2026-12-08T10:06:41Z",
+      "sha256": "261475d0b2d98b0b7da4597f4de93a9f976215b44af3eab56b0a778bc019dc20",
+      "bytes": 17404,
+      "fetched_at": "2026-12-10T13:25:50Z",
       "sidebar_label": "Managing conversations"
     },
     "antigravity/cli/credits.md": {
@@ -480,9 +480,9 @@
       "slug": "cli/reference",
       "label": "CLI commands",
       "url": "https://antigravity.google/docs/cli/reference.md",
-      "sha256": "74c9bbc55c1a72dccb1f0292dad4697babb5e9c423c320b7de229b7f1b0d908b",
-      "bytes": 26067,
-      "fetched_at": "2026-12-08T10:06:41Z",
+      "sha256": "90b3c148d140323387b6b47b74c1f0c0a0b7b86a04298f1d111d2535e81cbd2c",
+      "bytes": 26474,
+      "fetched_at": "2026-12-10T13:25:50Z",
       "sidebar_label": "CLI commands"
     },
     "antigravity/cli/statusline.md": {
@@ -494,9 +494,9 @@
       "slug": "cli/statusline",
       "label": "Status line customization",
       "url": "https://antigravity.google/docs/cli/statusline.md",
-      "sha256": "e66948fb54e5a26a4ab8b0b438cd24e81b8401c92b6517226154ec85587ffdac",
-      "bytes": 8807,
-      "fetched_at": "2026-11-22T05:31:50Z",
+      "sha256": "d181393b2525071cbe844974ec48a9807632114b31bbeaecb62d6fb3f5b1c4d4",
+      "bytes": 12141,
+      "fetched_at": "2026-12-10T13:25:50Z",
       "sidebar_label": "Status line customization"
     },
     "antigravity/cli/title.md": {
@@ -774,9 +774,9 @@
       "slug": "faq",
       "label": "FAQ",
       "url": "https://antigravity.google/docs/faq.md",
-      "sha256": "b1928ca8e17fe0895afd6f54ba892d0157b225e71d29e96e33f513f483a72ffb",
-      "bytes": 13039,
-      "fetched_at": "2026-12-04T00:05:24Z",
+      "sha256": "b29231646a44d504f8b1103f3e4b9888d0a268fabed3483bfac1ef28d1b2d01b",
+      "bytes": 13497,
+      "fetched_at": "2026-12-10T13:25:50Z",
       "sidebar_label": "FAQ"
     },
     "antigravity/features.md": {
@@ -1138,9 +1138,9 @@
       "slug": "learn",
       "label": "Learn overview",
       "url": "https://antigravity.google/docs/learn.md",
-      "sha256": "4c64797e886e4cc611afab42b9f066a0c9bc5957822869823cf0fc95b47dc89b",
-      "bytes": 3556,
-      "fetched_at": "2026-12-08T10:06:41Z",
+      "sha256": "d82b941fc5dde2eeaa8b370c4c53e103fa8fcc778eebf9f64209ad17be08653d",
+      "bytes": 5829,
+      "fetched_at": "2026-12-10T13:25:50Z",
       "sidebar_label": "Learn overview"
     },
     "antigravity/learn/build-3d-browser-world.md": {
@@ -1157,6 +1157,20 @@
       "fetched_at": "2026-12-08T10:06:41Z",
       "sidebar_label": "Build a playable 3D browser world"
     },
+    "antigravity/learn/build-3d-pop-out-poster-studio.md": {
+      "source": "antigravity",
+      "section": "Learn",
+      "category_path": [
+        "Learn"
+      ],
+      "slug": "learn/build-3d-pop-out-poster-studio",
+      "label": "Build a 3D pop-out poster studio",
+      "url": "https://antigravity.google/docs/learn/build-3d-pop-out-poster-studio.md",
+      "sha256": "36618160eaf5e00261e8a3f30da3bd2ddcaf1b852dde0353d2dd568f91458841",
+      "bytes": 16364,
+      "fetched_at": "2026-12-10T13:25:50Z",
+      "sidebar_label": "Build a 3D pop-out poster studio"
+    },
     "antigravity/learn/build-live-bouncing-ball-odds-game.md": {
       "source": "antigravity",
       "section": "Learn",
@@ -1170,6 +1184,34 @@
       "bytes": 13757,
       "fetched_at": "2026-12-08T10:06:41Z",
       "sidebar_label": "Build a live bouncing-ball odds game"
+    },
+    "antigravity/learn/choosing-a-surface.md": {
+      "source": "antigravity",
+      "section": "Learn",
+      "category_path": [
+        "Learn"
+      ],
+      "slug": "learn/choosing-a-surface",
+      "label": "Choosing a surface",
+      "url": "https://antigravity.google/docs/learn/choosing-a-surface.md",
+      "sha256": "dd1e63c7e8c1999b0eeb36c3893a04857f3b62e45d75955c8e910c097e79df67",
+      "bytes": 8646,
+      "fetched_at": "2026-12-10T13:25:50Z",
+      "sidebar_label": "Choosing a surface"
+    },
+    "antigravity/learn/choosing-an-agent-pattern.md": {
+      "source": "antigravity",
+      "section": "Learn",
+      "category_path": [
+        "Learn"
+      ],
+      "slug": "learn/choosing-an-agent-pattern",
+      "label": "Choosing an agent pattern",
+      "url": "https://antigravity.google/docs/learn/choosing-an-agent-pattern.md",
+      "sha256": "2124e0ad47cc31ff72accb0bac25277f0d0ff45eb8e6924e06a240bf7ff58a6f",
+      "bytes": 12501,
+      "fetched_at": "2026-12-10T13:25:50Z",
+      "sidebar_label": "Choosing an agent pattern"
     },
     "antigravity/learn/context-and-tokens.md": {
       "source": "antigravity",
@@ -1185,6 +1227,20 @@
       "fetched_at": "2026-11-25T07:24:14Z",
       "sidebar_label": "Context windows and tokens"
     },
+    "antigravity/learn/extending-antigravity.md": {
+      "source": "antigravity",
+      "section": "Learn",
+      "category_path": [
+        "Learn"
+      ],
+      "slug": "learn/extending-antigravity",
+      "label": "Extending Antigravity",
+      "url": "https://antigravity.google/docs/learn/extending-antigravity.md",
+      "sha256": "a7358b044af41d538ff071c05039a2bd5b0ccf7e0114691c9730be9e8b9c284b",
+      "bytes": 10632,
+      "fetched_at": "2026-12-10T13:25:50Z",
+      "sidebar_label": "Extending Antigravity"
+    },
     "antigravity/learn/how-agents-work.md": {
       "source": "antigravity",
       "section": "Learn",
@@ -1194,10 +1250,24 @@
       "slug": "learn/how-agents-work",
       "label": "How AI agents work",
       "url": "https://antigravity.google/docs/learn/how-agents-work.md",
-      "sha256": "63596ea3cc910fc9d1cbb47445a3d34f21ac24df237a98e900fc5fc523da1384",
-      "bytes": 6350,
-      "fetched_at": "2026-11-25T07:24:14Z",
+      "sha256": "d3658cec0329c39723432de6eae08516f279e3b246fced676fb583c499ce682d",
+      "bytes": 6553,
+      "fetched_at": "2026-12-10T13:25:50Z",
       "sidebar_label": "How AI agents work"
+    },
+    "antigravity/learn/permissions-and-unattended-runs.md": {
+      "source": "antigravity",
+      "section": "Learn",
+      "category_path": [
+        "Learn"
+      ],
+      "slug": "learn/permissions-and-unattended-runs",
+      "label": "Permissions and unattended runs",
+      "url": "https://antigravity.google/docs/learn/permissions-and-unattended-runs.md",
+      "sha256": "2a612dd5796a8f9cf457839a669ab90aa313333f5d006b2549351c38f43ea985",
+      "bytes": 8582,
+      "fetched_at": "2026-12-10T13:25:50Z",
+      "sidebar_label": "Permissions and unattended runs"
     },
     "antigravity/learn/prompting.md": {
       "source": "antigravity",
@@ -1222,10 +1292,24 @@
       "slug": "learn/verification-and-guardrails",
       "label": "Verification and guardrails",
       "url": "https://antigravity.google/docs/learn/verification-and-guardrails.md",
-      "sha256": "a54a49e8e6e045d84bcdf9c875ba56ac715c9f49b0320586ea56be519ebbaeaa",
-      "bytes": 7639,
-      "fetched_at": "2026-12-08T10:06:41Z",
+      "sha256": "13ae7451265f5d9909e8103d3713b461ea21ab977dd4b803c6dba396cd3b5bb5",
+      "bytes": 7618,
+      "fetched_at": "2026-12-10T13:25:50Z",
       "sidebar_label": "Verification and guardrails"
+    },
+    "antigravity/learn/working-remotely.md": {
+      "source": "antigravity",
+      "section": "Learn",
+      "category_path": [
+        "Learn"
+      ],
+      "slug": "learn/working-remotely",
+      "label": "Working remotely",
+      "url": "https://antigravity.google/docs/learn/working-remotely.md",
+      "sha256": "d2f9152623eb9f06d07f0a778fce031d9a0ce743c39e1bc5174eb020d2d08189",
+      "bytes": 5544,
+      "fetched_at": "2026-12-10T13:25:50Z",
+      "sidebar_label": "Working remotely"
     },
     "antigravity/marketplace.md": {
       "source": "antigravity",
@@ -1236,9 +1320,9 @@
       "slug": "marketplace",
       "label": "Marketplace",
       "url": "https://antigravity.google/docs/marketplace.md",
-      "sha256": "97e0be8683e4d8aeee828e6756fab1cadd4256c04863d85358e53d7e5cedf35e",
-      "bytes": 61997,
-      "fetched_at": "2026-12-08T10:06:41Z",
+      "sha256": "6ae99508280847a0e75b09ad402a9ed8a79617606b5b68c0a04535f66bee904d",
+      "bytes": 65678,
+      "fetched_at": "2026-12-10T13:25:50Z",
       "sidebar_label": "Marketplace"
     },
     "antigravity/mcp-apps.md": {
@@ -1794,9 +1878,9 @@
       "slug": "settings",
       "label": "Settings",
       "url": "https://antigravity.google/docs/settings.md",
-      "sha256": "727fd81a0333477ef09e18e86e3fa9e7bbde49ffe1c911c8a6a97d9f7b9a9bc1",
-      "bytes": 39138,
-      "fetched_at": "2026-12-08T10:06:41Z",
+      "sha256": "3a9ff596ef6650a94ca4fee024d23685146a69f17ac555dd345a78806fbd900f",
+      "bytes": 42877,
+      "fetched_at": "2026-12-10T13:25:50Z",
       "sidebar_label": "Settings"
     },
     "antigravity/side-panel.md": {

@@ -382,12 +382,36 @@
         "slug": "antigravity/learn/verification-and-guardrails"
       },
       {
+        "label": "Choosing a surface",
+        "slug": "antigravity/learn/choosing-a-surface"
+      },
+      {
+        "label": "Extending Antigravity",
+        "slug": "antigravity/learn/extending-antigravity"
+      },
+      {
+        "label": "Choosing an agent pattern",
+        "slug": "antigravity/learn/choosing-an-agent-pattern"
+      },
+      {
+        "label": "Working remotely",
+        "slug": "antigravity/learn/working-remotely"
+      },
+      {
+        "label": "Permissions and unattended runs",
+        "slug": "antigravity/learn/permissions-and-unattended-runs"
+      },
+      {
         "label": "Build a playable 3D browser world",
         "slug": "antigravity/learn/build-3d-browser-world"
       },
       {
         "label": "Build a live bouncing-ball odds game",
         "slug": "antigravity/learn/build-live-bouncing-ball-odds-game"
+      },
+      {
+        "label": "Build a 3D pop-out poster studio",
+        "slug": "antigravity/learn/build-3d-pop-out-poster-studio"
       }
     ]
   },
