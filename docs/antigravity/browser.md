@@ -33,6 +33,10 @@ You can also invoke [`/browser`](/docs/commands/browser) explicitly whenever you
 /browser Open http://localhost:3000, switch to a 390px mobile viewport, verify that the navigation drawer opens and closes cleanly, and report any console errors.
 ```
 
+As the task runs, the built-in browser stays open in the side panel beside your conversation—for example, opening `https://antigravity.google` live to verify the hero layout, primary buttons, and navigation links while reporting console and network checks inline:
+
+![Antigravity App verifying antigravity.google live in the built-in browser side panel alongside the agent conversation and Gemini 4 Neon Medium message box](/assets/image/docs/browser/browser-use-antigravity-site.webp)
+
 For quick questions answered by static documentation text, the agent reads pages directly without opening a browser tab. It delegates to the `browser` subagent when a task needs live rendering, clicks or form input, responsive layout checks, visual screenshots, console or network inspection, or pages where you’re signed in.
 
 Note

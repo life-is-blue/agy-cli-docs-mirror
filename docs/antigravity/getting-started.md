@@ -2,37 +2,51 @@
 
 Welcome to Google Antigravity! Follow the instructions in this guide to get started on your preferred surface.
 
-## Choose your surface
-
-## Download and install
+## Setup
 
 ### Antigravity App
 
 1.  Download the Google Antigravity installer for your operating system (or view all builds at [antigravity.google/download](/download)):
     
-    macOSmacOS 13 (Ventura) or later (Apple Silicon or 64-bit Intel)
+    **macOS:**
     
-    [Download for Apple Silicon](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/darwin-arm/Antigravity.dmg)[Download for Intel](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/darwin-x64/Antigravity.dmg)
+    [Download for Apple Silicon](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/darwin-arm/Antigravity.dmg) · [Download for Intel](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/darwin-x64/Antigravity.dmg)
+    
+    **Requirements:** macOS 13 (Ventura) or later (Apple Silicon or 64-bit Intel)
     
     Open the downloaded `Antigravity.dmg` disk image and drag **Antigravity** into your **Applications** folder. If you are upgrading an existing installation, select **Replace** when prompted instead of **Keep Both**.
     
-    WindowsWindows 10 (64-bit) or Windows 11
+    **Windows:**
     
-    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/windows-x64/Antigravity-x64.exe)[Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/windows-arm/Antigravity-arm64.exe)
+    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/windows-x64/Antigravity-x64.exe) · [Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/windows-arm/Antigravity-arm64.exe)
+    
+    **Requirements:** Windows 10 (64-bit) or Windows 11
     
     Run the downloaded `.exe` installer and follow the guided setup wizard.
     
-    Linuxglibc >= 2.28, glibcxx >= 3.4.25 (Ubuntu 20+, Debian 10+, Fedora 36+, RHEL 8+)
+    **Linux:**
     
-    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/linux-x64/Antigravity.tar.gz)[Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/linux-arm/Antigravity.tar.gz)
+    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/linux-x64/Antigravity.tar.gz) · [Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/linux-arm/Antigravity.tar.gz)
+    
+    **Requirements:** Linux with glibc >= 2.28, glibcxx >= 3.4.25 (Ubuntu 20+, Debian 10+, Fedora 36+, RHEL 8+)
     
     Extract the archive with `tar -xzf Antigravity.tar.gz` and launch `./Antigravity`.
     
-    GooglebookGooglebook OS (pre-installed on Googlebooks; update or reinstall via Google Play)
+    **Googlebook:**
     
     [Get it on Google Play](https://play.google.com/store/apps/details?id=com.google.android.apps.antigravity)
     
+    **Requirements:** Googlebook OS (pre-installed on Googlebooks; update or reinstall via Google Play)
+    
     Google Antigravity comes pre-installed on Googlebooks. Open Google Play to install updates or reinstall the application.
+    
+    **Web:**
+    
+    [Open web app](https://antigravity.google.com) · [Remote Agents guide](/docs/remote-agents)
+    
+    **Requirements:** Any modern desktop or mobile browser (Google AI Pro or Google AI Ultra personal account for cloud Remote Agents)
+    
+    Open [antigravity.google.com](https://antigravity.google.com) to start cloud [Remote Agents](/docs/remote-agents) with no local install, or connect to your desktop and CLI sessions via [Remote Control](/docs/remote-control).
     
 2.  Launch Google Antigravity from your applications launcher or menu.
     
@@ -49,6 +63,23 @@ Welcome to Google Antigravity! Follow the instructions in this guide to get star
         No plugins are installed when you pick a role—clicking a starter prompt installs its paired [Marketplace](/docs/marketplace) plugin in the background if needed, prefills `@<Plugin>` and the prompt without sending it, and selects the first `<...>` placeholder so you can edit it first (connected services such as Google Calendar, Drive, Slides, or Figma prompt you to sign in when you run the prompt). Selecting **Software Engineering** also includes **Bring over my setup from other Agentic Developer Tools** to import MCP servers, skills, rules, and instructions from [Claude Code](/docs/migration/claude-code), [Codex](/docs/migration/codex), [Cursor](/docs/migration/cursor), and [Gemini CLI](/docs/cli/gcli-migration). You can dismiss any suggestion or switch layouts anytime in **Settings** > **General** > **[Interface Layout](/docs/settings#interface-layout)**.
         
     *   **Gemini Enterprise & Google Cloud accounts**: Choose **Use Business Account** during [sign-in](/docs/install) and select your assigned license and Google Cloud project, or pay as you go with your own project. Using a Google Workspace account? Refer to [Google Workspace accounts](/docs/workspace).
+
+### Antigravity Web
+
+1.  Open **[antigravity.google.com](https://antigravity.google.com)** in any modern desktop or mobile browser—no local installation required:
+    
+    [Open web app](https://antigravity.google.com)
+    
+    **Requirements:** Any modern desktop or mobile browser. [Remote Agents](/docs/remote-agents) cloud sessions require a personal Google Account on **Google AI Pro** or **Google AI Ultra**; [Remote Control](/docs/remote-control) connects to any local Antigravity App or CLI session.
+    
+2.  Sign in with your Google Account to open the Antigravity Web workspace:
+    
+    ![Antigravity Web workspace showing the left navigation rail, cloud project selector, Set up my environment shortcut, and Gemini 4 Neon Medium in the message box](/assets/image/docs/getting-started-redesign/web-cloud-workspace.webp)
+    
+3.  Choose how you want to run sessions from the browser:
+    
+    *   **Remote Agents (cloud environment)**: Start a prompt right away or create a cloud project—sessions keep running in an isolated, Google-managed cloud environment even if you close your browser tab or switch devices.
+    *   **Remote Control (connected machines)**: If you already run the desktop **Antigravity App** or **Antigravity CLI**, use the instance switcher (below **Settings** in the desktop sidebar, or in the top bar on mobile) to switch between **Remote Conversations** and your connected local machines. On mobile devices, you can also install the web app to your home screen for push notifications.
 
 ### Antigravity CLI
 
@@ -226,6 +257,24 @@ Agents operate within **Projects**, which define the repository boundaries, file
     
     In the **Knowledge Work** [interface layout](/docs/settings#interface-layout), conversations run directly in your project’s folders without prompting for a Git worktree—or you can start chatting directly from **Home** without creating a project first.
 
+### Antigravity Web
+
+Projects in Antigravity Web mount external **Resources** directly into your isolated cloud workspace:
+
+1.  Open the project selector above the message box and choose **Create Project**.
+    
+2.  Click **\+ Add Resource** to connect **GitHub** repositories, **Google Drive** files, or **Upload Files** from your device (or click **Skip** to start with an empty cloud environment):
+    
+    ![Antigravity Web Create Project dialog with Add Resource open showing Google Drive, Upload Files, and GitHub connections](/assets/image/docs/getting-started-redesign/web-create-project.webp)
+    
+3.  Enter a project name and click **Create**.
+    
+4.  _(Optional)_ Click **Set up my environment** (or run `/env-setup`) to automatically configure project packages, runtimes, and `.agents/environment.json`, or browse **Plugins** in the left sidebar to add Google Workspace and Build with Google integrations:
+    
+    ![Antigravity Web Customizations Marketplace showing Featured Firebase alongside Google Workspace and Build with Google plugins](/assets/image/docs/getting-started-redesign/web-plugins-marketplace.webp)
+    
+5.  Type your instruction in the message box, confirm your model (such as **Gemini 4 Neon**) and permissions preset, and press Enter.
+
 ### Antigravity CLI
 
 Navigate to any codebase directory in your terminal and start a session:
@@ -335,6 +384,18 @@ For more about searching conversations, files, and commands, see [Search and com
 | [`/browser`](/docs/commands/browser) | Delegates live UI testing, screenshots, and web inspection to the [browser subagent](/docs/browser) (built-in browser on personal accounts `v2.30.0+`, or Google Chrome). |
 | [`/plugin`](/docs/plugins) | Manages installed [Marketplace](/docs/marketplace) plugins or creates and configures custom plugin bundles. |
 
+### Antigravity Web
+
+#### Core web commands and controls
+
+| Feature / Command | Description |
+| --- | --- |
+| [`/env-setup`](/docs/remote-agents#setup-scripts-and-env-setup) | Inspects attached repositories or files and configures `.agents/environment.json` or your cloud project setup script. |
+| [`/automation`](/docs/commands/automation) | Configures a recurring scheduled automation that runs in the cloud under **Automations**. |
+| [`/swarm`](/docs/swarm) | Splits a complex task across a coordinated team of parallel agents on a shared message board in the cloud environment. |
+| **Plugins** | Browse and add curated Google Workspace and Build with Google integrations directly from the left sidebar. |
+| **Instance switcher** | Switch between cloud **Remote Conversations** and connected local desktop App or CLI machines via [Remote Control](/docs/remote-control). |
+
 ### Antigravity CLI
 
 #### Common CLI commands
@@ -432,6 +493,42 @@ Models
 Choose a model
 
 Reasoning effort levels, thinking budgets, and supported frontier models.
+
+](/docs/models/)
+
+### Antigravity Web
+
+[
+
+Cloud
+
+Remote Agents
+
+Run cloud agent sessions with GitHub repos, Google Drive files, and live previews.
+
+](/docs/remote-agents/)[
+
+Remote
+
+Remote Control
+
+Connect from desktop or mobile browsers to active local App and CLI sessions.
+
+](/docs/remote-control/)[
+
+Plugins
+
+Plugin Marketplace
+
+Add Google Workspace and Build with Google integrations inside Antigravity Web.
+
+](/docs/marketplace/)[
+
+Models
+
+Choose a model
+
+Compare Gemini 4 models, reasoning levels, and plan availability.
 
 ](/docs/models/)
 
@@ -635,4 +732,4 @@ Jump from setup into end-to-end engineering, research, and team workflows across
     
     *   Google Cloud
     
-    [View use case→](/use-cases/enterprise/)[Enterprise guide](/docs/enterprise/)
+    [View use case→](/business/)[Enterprise guide](/docs/enterprise/)

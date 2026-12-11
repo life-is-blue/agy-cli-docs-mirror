@@ -4,6 +4,8 @@ Available on: Antigravity App, Antigravity CLI, Web
 
 Use this page as a quick reference for keyboard shortcuts, CLI launch commands, prompt prefixes, [slash commands](#common-slash-commands), and [customization building blocks](#customize-and-extend) (skills, rules, subagents, plugins, hooks, and MCP) in the **Antigravity App** and **Antigravity CLI**. Select a tab to see shortcuts for each surface.
 
+ 
+
 ## Antigravity App
 
 To view or customize shortcuts for your operating system, open **Settings** (Cmd + , on macOS or Ctrl + , on Windows and Linux) and select **Shortcuts**, or open **Shortcuts** directly with Cmd + Option + / on macOS (Ctrl + Shift + / on Windows and Linux). In the [command palette](/docs/search), the **Commands** category also displays the shortcut next to each command that has one.
@@ -132,7 +134,7 @@ These slash commands are available in the **Antigravity App** (not the CLI), gen
 
 | Command | What it does | Available on |
 | :-- | :-- | :-- |
-| [`/automation`](/docs/commands/automation) | Sets up a recurring background task that you manage in the Automations tab. | App |
+| [`/automation`](/docs/commands/automation) | Sets up a recurring background task that you manage in the Automations tab. | App, Web |
 | [`/generative_ui`](/docs/commands/generative-ui) | Builds an interactive widget, such as a diagram, chart, or explainer, in the side panel or inline in the conversation. | App |
 | [`/mcp-app-development`](/docs/commands/mcp-app-development) | Loads the MCP Apps development guide so the agent can build, theme, package, or debug interactive MCP App plugins. | App |
 
@@ -285,7 +287,7 @@ Type `/` in the message box or prompt box to filter available [slash commands](/
 | [`/grill-me`](/docs/commands/grill-me) | Interviews you one question at a time, with a recommended answer for each, before the agent starts work. | App, CLI, IDE extensions |
 | [`/goal`](/docs/commands/goal) | Keeps working, without pausing for confirmation, until the goal is verified complete. | App, CLI, IDE extensions |
 | [`/boost`](/docs/boost) | Runs multi-agent deep reasoning on hard bugs, race conditions, and algorithms. Paid plans only. | App, CLI, IDE extensions |
-| [`/swarm`](/docs/swarm) | Splits a task between named agents and a verifier that coordinate on a shared message board. All plans. | App, CLI |
+| [`/swarm`](/docs/swarm) | Splits a task between named agents and a verifier that coordinate on a shared message board. All plans. | App, CLI, Web |
 | [`/teamwork`](/docs/teamwork) | Starts a team of agents for multi-day projects, migrations, and research. Paid plans only. | App, CLI, IDE extensions |
 | [`/run-workflow`](/docs/dynamic-workflows) | Writes and runs a script that orchestrates many agents in parallel and sequential phases. All plans. | App, CLI |
 | [`/browser`](/docs/commands/browser) | Hands UI testing, screenshots, and web checks to a browser subagent, in the App’s built-in browser or in Chrome. | App, CLI, IDE extensions |

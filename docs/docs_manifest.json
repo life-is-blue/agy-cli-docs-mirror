@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T13:26:04Z",
+  "generated_at": "2026-12-11T13:59:13Z",
   "tool": "scripts/fetch_agy_docs.py",
   "strict_fetch": false,
   "is_degraded": false,
@@ -102,9 +102,9 @@
       "slug": "browser",
       "label": "Browser use",
       "url": "https://antigravity.google/docs/browser.md",
-      "sha256": "675c2b1b02e04c8517e10b471091cc7eeb8992ac63064ffc09dc8f7e054f479e",
-      "bytes": 19244,
-      "fetched_at": "2026-12-08T10:06:41Z",
+      "sha256": "3289e20644e522e1bb8b5706dc9131c9d3408759b91d21892f279f8b19a62ee6",
+      "bytes": 19732,
+      "fetched_at": "2026-12-11T13:58:57Z",
       "sidebar_label": "Browser use"
     },
     "antigravity/build-plugins.md": {
@@ -158,9 +158,9 @@
       "slug": "cheatsheet",
       "label": "Commands and keyboard shortcuts cheat sheet",
       "url": "https://antigravity.google/docs/cheatsheet.md",
-      "sha256": "c8a03f1ce4534f1e83fa78eb0ba7dca716cc9c50e1f04dcb99375c7bf3f5412f",
-      "bytes": 23034,
-      "fetched_at": "2026-12-08T10:06:41Z",
+      "sha256": "8e00fe32e6171eeec86c6b6460cd38a673fc4fd71cd12cc314da6a823ca15bdf",
+      "bytes": 23047,
+      "fetched_at": "2026-12-11T13:58:57Z",
       "sidebar_label": "Commands and keyboard shortcuts cheat sheet"
     },
     "antigravity/cli/acp.md": {
@@ -592,9 +592,9 @@
       "slug": "commands/automation",
       "label": "Automation command (/automation)",
       "url": "https://antigravity.google/docs/commands/automation.md",
-      "sha256": "4f6ec7da5323f87b24ec5d91bcd4ef033882d17226e5a7f28b59af0e46c01b1a",
-      "bytes": 7079,
-      "fetched_at": "2026-11-22T05:31:50Z",
+      "sha256": "69647931484a1b3c6ca17d3c92f2225596f266054f2edca7d03e84eb5fbe9e82",
+      "bytes": 7510,
+      "fetched_at": "2026-12-11T13:58:57Z",
       "sidebar_label": "Automation command (/automation)"
     },
     "antigravity/commands/browser.md": {
@@ -830,9 +830,9 @@
       "slug": "getting-started",
       "label": "Get started",
       "url": "https://antigravity.google/docs/getting-started.md",
-      "sha256": "c3f0f7d2f4c77f7d288063aaccf3847424ccfb622e2e1a3c880eaed5fcc63d92",
-      "bytes": 27080,
-      "fetched_at": "2026-12-09T10:05:45Z",
+      "sha256": "89a8a6fc22d5bb19cb86dc553f168d347d1bbf08744385fde7ec34b48807e438",
+      "bytes": 31879,
+      "fetched_at": "2026-12-11T13:58:57Z",
       "sidebar_label": "Get started"
     },
     "antigravity/hooks.md": {
@@ -1110,9 +1110,9 @@
       "slug": "install",
       "label": "Authenticate",
       "url": "https://antigravity.google/docs/install.md",
-      "sha256": "aa674f2c30c59da89f1f0f1f714db1a4983ed675d2259b08442000722791242d",
-      "bytes": 17356,
-      "fetched_at": "2026-12-07T06:43:42Z",
+      "sha256": "4fa627520c3ef598a87c70243f4858ac7d798b1563fc2f40a1e774c114778c3f",
+      "bytes": 17341,
+      "fetched_at": "2026-12-11T13:58:57Z",
       "sidebar_label": "Authenticate"
     },
     "antigravity/jupyter-notebooks.md": {
@@ -1320,9 +1320,9 @@
       "slug": "marketplace",
       "label": "Marketplace",
       "url": "https://antigravity.google/docs/marketplace.md",
-      "sha256": "6ae99508280847a0e75b09ad402a9ed8a79617606b5b68c0a04535f66bee904d",
-      "bytes": 65678,
-      "fetched_at": "2026-12-10T13:25:50Z",
+      "sha256": "5ccf88c42b4a8c2939ea6e209b81020ed9632d0fc8bbf12ca0dcae57c9ae51a8",
+      "bytes": 66874,
+      "fetched_at": "2026-12-11T13:58:57Z",
       "sidebar_label": "Marketplace"
     },
     "antigravity/mcp-apps.md": {
@@ -1430,9 +1430,9 @@
       "slug": "overview",
       "label": "Overview",
       "url": "https://antigravity.google/docs/overview.md",
-      "sha256": "51bee863c25e157a83a29437687b159ca8ac38f6d75d96027b0a157ae583717e",
-      "bytes": 17756,
-      "fetched_at": "2026-12-09T10:05:45Z",
+      "sha256": "4f0fd2be79cf6cd4ec4933d328d8603f308369bf612fe8991291697db9ee1d8a",
+      "bytes": 20925,
+      "fetched_at": "2026-12-11T13:58:57Z",
       "sidebar_label": "Overview"
     },
     "antigravity/pay-as-you-go.md": {
@@ -1934,9 +1934,9 @@
       "slug": "slash-commands",
       "label": "Slash commands overview",
       "url": "https://antigravity.google/docs/slash-commands.md",
-      "sha256": "1fd3f37d58f53f502be46948d3f3c8650e829f31c75704fe4bf7338272c4425f",
-      "bytes": 8117,
-      "fetched_at": "2026-12-08T10:06:41Z",
+      "sha256": "6b23f3bcb67322d2800af6db5342f1610568e75aa81e2728ff7d0d7936c827fb",
+      "bytes": 8155,
+      "fetched_at": "2026-12-11T13:58:57Z",
       "sidebar_label": "Slash commands overview"
     },
     "antigravity/ssh.md": {
@@ -1976,9 +1976,9 @@
       "slug": "swarm",
       "label": "Swarm (/swarm)",
       "url": "https://antigravity.google/docs/swarm.md",
-      "sha256": "bb723fad0dad8c9d49be5fa46c8a00839157b2303385cbf23976b340005e00b1",
-      "bytes": 19580,
-      "fetched_at": "2026-12-05T06:28:49Z",
+      "sha256": "5509d3891a77a0bc759f1cba1c9211c9adcb1629d7602fb061abc1f0b0e2ad64",
+      "bytes": 19585,
+      "fetched_at": "2026-12-11T13:58:57Z",
       "sidebar_label": "Swarm (/swarm)"
     },
     "antigravity/teamwork.md": {

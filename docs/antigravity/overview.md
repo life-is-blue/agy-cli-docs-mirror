@@ -1,246 +1,184 @@
 # Choose your Antigravity
 
-Antigravity delivers native agentic assistance across purpose-built product surfaces, with dynamic reasoning controls, multi-agent orchestration, and enterprise-grade security. Evolved from the Agent Manager into a standalone desktop command center (Antigravity App) alongside native terminal, editor, and programmatic SDK interfaces, Antigravity supports both synchronous interactive pair-programming and asynchronous background agent workflows independent of a single IDE. Select any surface below to explore live interface previews, core workflows, and quickstart paths:
+Antigravity delivers native agentic assistance across purpose-built product surfaces, with dynamic reasoning controls, multi-agent orchestration, and enterprise-grade security. Evolved from the Agent Manager into a standalone desktop command center (Antigravity App) and web app ([Antigravity Web](https://antigravity.google.com)) alongside native terminal, editor, and programmatic SDK interfaces, Antigravity supports both synchronous interactive pair-programming and asynchronous cloud or background agent workflows independent of a single IDE. Select any surface below to explore live interface previews, core workflows, and quickstart paths:
 
-Surfaces
+## Antigravity App
 
-v2.5+
+### Overview
 
-Antigravity AppDesktop application
+![Antigravity App workspace showing the left project sidebar, agent conversation with browser verification, message box with Gemini 4 Neon Medium, and the right-hand built-in browser displaying antigravity.google](/assets/image/docs/getting-started-redesign/app-hero-browser-dark.png)
 
-agy · v1.2+
+Main workspace: collapsible project rail on the left, chronological agent verification stream in the center, and the live built-in browser side panel on the right.
 
-Antigravity CLITerminal client
+* **Sidebar and projects:** Switch repositories, start parallel threads, and manage Automations or Customizations. ([Projects guide](/docs/projects/))
+* **Agent stream and browser verifier:** Follow file edits, test runs, and live /browser verification results chronologically in one stream. ([Browser guide](/docs/browser/))
+* **Message box and Orchestrator:** Reference files with @, trigger / workflows, select Gemini 4 or Orchestrator, and set permissions. ([Models and routing](/docs/models/))
+* **Built-in browser and side panel:** Preview live websites in the built-in browser, or switch tabs to inspect diffs, artifacts, and terminal output side by side. ([Side panel docs](/docs/side-panel/))
 
-6 IDEs
+### Side panel and plans
 
-For IDEsEditor extensions
+![Antigravity App workspace showing Gemini 4 Neon (Medium) in the message box alongside the right-hand Overview panel with Review, Files, Terminal, Plugins, and Artifacts](/assets/image/docs/getting-started-redesign/app-side-panel.png)
 
-Python
+Inspect Review diffs, Files, Terminal, Plugins, and generated Walkthrough or Implementation Plan artifacts in the unified Overview side panel.
 
-Antigravity SDKProgrammatic runtime
+* **Overview side panel and plugins:** Switch between Review, Files, Terminal, Plugins, and generated Artifacts in one right-hand rail. ([Side panel docs](/docs/side-panel/))
+* **Implementation plans and walkthroughs:** Review structured Implementation Plans and Walkthrough artifacts directly beside the conversation stream. ([Artifacts guide](/docs/artifacts/))
 
-New Conversation
+### Implementation plans
 
-Conversation History
+![Antigravity App showing an Implementation Plan artifact with proposed code diff beside the conversation stream and Proceed approval button](/assets/image/docs/getting-started-redesign/app-implementation-plan.png)
 
-Scheduled Tasks
+Review proposed changes and inline code diffs in a structured Implementation Plan before clicking Proceed.
 
-Projects
+* **Review before execution:** Approve the plan with Proceed or leave inline comments to refine the approach before code changes run. ([Artifacts guide](/docs/artifacts/))
+* **Proposed file diff:** Inspect exact route, test, and documentation changes side by side in the artifact viewer. ([Reviewing changes](/docs/review-changes/))
 
-checkout-service
+### Swarm board
 
-Discount Code Validationnow
+![Antigravity App multi-agent Swarm board with parallel worker roster and shared feed](/assets/image/docs/getting-started-redesign/app-swarm-board.png)
 
-Stripe Webhook Handler2h
+Coordinate specialist workers on a shared board while reviewing their workspace edits in real time.
 
-inventory-api
-
-Low Stock Alerts1d
-
-web-storefront
-
-Order Summary Drawer
-
-Settings
-
-checkout-service/Discount Code Validation
-
-Add promo code validation and expired coupon checks to the checkout endpoint.
-
-Worked for 11s
-
-I updated `checkout-service` to validate discount codes before creating a payment intent:
-
-*   **PromoValidator**: Check expiration dates and minimum order totals.
-*   **CheckoutController**: Return `400 Bad Request` with a clear message for expired codes.
-
-Shall I run the checkout test suite to verify?
-
-Ask anything, @ to mention, / for actions
-
-![](/assets/image/icons/models/gemini.png)Gemini 4 NeonMedium
-
-Model
-
-![](/assets/image/icons/models/gemini.png)Gemini 4 Neon _Medium_New![](/assets/image/icons/models/gemini.png)Gemini 4 Carbon _Medium_New![](/assets/image/icons/models/gemini.png)Gemini 4 Hydrogen _Medium_NewOrchestrator _Gemini 4 Neon Medium_New![](/assets/image/icons/models/claude.svg)Claude Sonnet 5.5 _Thinking_New![](/assets/image/icons/models/claude.svg)Claude Opus 5.5 _Thinking_New
-
-TerminalsProject
-
-`dev@workstation checkout-service % npm test`
-
-PASS src/discounts.test.ts (14 tests)
-
-✓ rejects expired promo codes (9ms)
-
-Standalone Terminals
-
-Conversations
-
-Discount Code Validation
-
-zsh
-
-Artifacts2 files
-
-Implementation Plan
-
-Promo code validation & unit tests
-
-Verification Report
-
-Checkout test suite results
-
-Proposed Changes
-
-\+ if (promo.isExpired()) return res.status(400);
-
-\+ const discount = applyPromo(cart.subtotal, promo);
-
-Browserlocalhost:3000
-
-http://localhost:3000/checkout/preview
-
-Checkout API · Order Summary
-
-FieldValue
-
-Status200 OK
-
-Promo CodeSPRING20 (-$24.00)
-
-Order Total$96.00
+* **Coordinator and task stream:** Fan out isolated package slices across specialist subagents and verifiers. ([Agent swarms](/docs/swarm/))
+* **Shared Swarm board:** Audit live worker handoffs, verification gates, and completion status in real time. ([Swarm board docs](/docs/swarm/))
 
 A standalone desktop application for launching, orchestrating, and inspecting autonomous agent teams with visual diff and plan inspection.
 
-[Get started with Antigravity App](/docs/getting-started/)[Desktop features guide](/docs/features/)
+[Get started with Antigravity App](/docs/getting-started/) · [Desktop features guide](/docs/features/)
 
-Antigravity CLI
+## Antigravity Web
 
-Antigravity CLI 1.2.14
+### Cloud workspace
 
-developer@example.com (Google AI Pro)
+![Antigravity Web workspace showing the left navigation rail, cloud project selector, Set up my environment shortcut, and Gemini 4 Neon Medium in the message box](/assets/image/docs/getting-started-redesign/web-cloud-workspace.png)
 
-Gemini 4 Neon (Medium)
+Launch Remote Agents in an isolated, Google-managed cloud workspace from any desktop or mobile browser with Automations, Plugins, and Gemini 4 models.
 
-~/projects/checkout-service
+* **Web workspace rail:** Start new cloud conversations, manage scheduled Automations, and browse Plugins directly in your browser. ([Remote Agents guide](/docs/remote-agents/))
+* **Cloud project and message box:** Pick a cloud project, run /env-setup, choose Gemini 4 Neon, and adjust permissions in the browser. ([Remote Agents setup](/docs/remote-agents/#getting-started))
+* **Settings and desktop handoff:** Manage cloud environment settings, install the desktop App anytime, or switch to connected local machines via Remote Control. ([Remote Control](/docs/remote-control/))
 
-\>Run the test suite and fix the failing discount rounding test
+### Cloud projects
 
-▸Thought for 2s, 114 tokens
+![Antigravity Web Create Project dialog with Add Resource open showing Google Drive, Upload Files, and GitHub connections](/assets/image/docs/getting-started-redesign/web-create-project.png)
 
-Running unit tests to reproduce the rounding failure
+Attach GitHub repositories, Google Drive files, or local file uploads to mount directly inside your cloud workspace.
 
-Bash(npm test -- src/discounts.test.ts)(ctrl+o to expand)
+* **Attach cloud resources:** Connect GitHub repositories, Google Drive files, or uploaded files that persist across conversations in your cloud project. ([Projects and resources](/docs/remote-agents/#projects-and-resources))
+* **Model and permission controls:** Choose Gemini 4 models and permission presets per conversation directly from the browser message box. ([Permissions guide](/docs/permissions/))
 
-▸Thought for 3s, 142 tokens
+### Plugins and Marketplace
 
-Updating currency rounding in calculateDiscount
+![Antigravity Web Customizations Marketplace showing Featured Firebase alongside Google Workspace and Build with Google plugins](/assets/image/docs/getting-started-redesign/web-plugins-marketplace.png)
 
-Edit(src/pricing/discounts.ts)(ctrl+o to expand)
+Browse and add Google Workspace and Build with Google plugins directly in Antigravity Web for immediate use in new cloud conversations.
 
-\>
+* **Curated Marketplace plugins:** Install curated integrations with one click and switch between Marketplace and Installed customizations in the browser. ([Plugin Marketplace](/docs/marketplace/))
+* **Google Workspace and Build with Google:** Connect Docs, Sheets, Slides, Drive, Calendar, Gmail, Gemini API, Firebase, and Android CLI directly inside Remote Agents. ([Build with Google](/docs/build-with-google/))
 
-? for shortcutsGemini 4 Neon · medium
+Run cloud Remote Agents directly at antigravity.google.com with no local installation, or connect to your desktop App and CLI sessions with Remote Control.
+
+[Get started with Antigravity Web](/docs/getting-started?tab=web) · [Open web app](https://antigravity.google.com)
+
+## Antigravity CLI
+
+### Interactive session
+
+![Antigravity CLI session showing the full Antigravity pixel logo, live tool stream, inline /btw side question, and Gemini 4 Argon status bar](/assets/image/docs/getting-started-redesign/cli-interactive-session.png)
+
+Run end-to-end tasks from your terminal with live file exploration, test output, and non-blocking /btw side questions.
+
+* **Live agent tool stream:** Watch file reads, git history checks, and test runs execute chronologically inside your terminal. ([CLI commands](/docs/cli/reference/))
+* **Mid-turn /btw side question:** Ask quick codebase questions mid-run without interrupting active commands or edits. ([/btw command](/docs/commands/btw/))
+* **Execution mode and model:** Switch between accept-edits, auto, plan, and default modes alongside Gemini 4 reasoning effort. ([Execution modes](/docs/cli/modes/))
+
+### Swarm TUI
+
+![Antigravity CLI Swarm board inside the terminal showing multi-agent status and board posts](/assets/image/docs/getting-started-redesign/cli-swarm-board.png)
+
+Multi-agent Swarm coordination directly in your terminal with live member roster and message stream.
+
+* **Terminal worker roster:** Track waiting and active workers directly inside SSH, tmux, or cloud shells. ([CLI agents](/docs/cli/commands/agents/))
+* **Board feed and diff summary:** Inspect branch commits, exported APIs, and verifier sign-offs in the TUI. ([Swarm guide](/docs/swarm/))
 
 A keyboard-first terminal client that runs Antigravity workflows in local shells, remote cloud environments, and SSH sessions.
 
-[Get started with Antigravity CLI](/docs/getting-started?tab=cli)[CLI reference manual](/docs/cli/reference/)
+[Get started with Antigravity CLI](/docs/getting-started?tab=cli) · [CLI reference manual](/docs/cli/reference/)
 
-spring-petclinic
+## For IDEs
 
-ANTIGRAVITYVS Code
+### Agent panel
 
-spring-petclinic / Project Analysis And Reporting
+![Antigravity IDE editor tab alongside the right Agent conversation panel and model selector](/assets/image/docs/getting-started-redesign/ide-agent-panel.png)
 
-Please review this project. Investigate how it works and build a report showing important files and data flows.
+Chat with workspace context in the docked right Agent panel while keeping active source tabs open on the left.
 
-*   `BaseEntity`, `NamedEntity`, and `Person` serve as base classes.
-*   `Owner`, `Pet`, `Visit`, `Vet`, `Specialty`, and `PetType` define business models.
+* **Docked agent panel and prompt box:** Chat beside your code with active repository, Git branch, and Gemini 4 model controls. ([Agent side panel](/docs/ide/agent-side-panel/))
+* **Open editor context:** Shares active editor tabs, cursor selections, and workspace diagnostics automatically. ([IDE extensions](/docs/ide/extensions/))
 
-Key System Controllers:
+### Inline diff and review
 
-*   `OwnerController`: Manages owner creation, lookup, and pagination.
-*   `PetController`: Handles pet updates/creation using `PetValidator`.
-*   `VetController`: Provides HTML vet list and cached JSON endpoint.
+![Antigravity IDE displaying inline diff changes with Accept/Reject controls, inline comment composer, and Agent summary panel](/assets/image/docs/getting-started-redesign/ide-inline-diff.png)
 
-Project ReviewComprehensive review report for Spring PetClinic application detailing architecture...
+Line-by-line Accept/Reject diff controls and anchored comment threads synchronized with the Agent side panel.
 
-Ask anything, @ to mention, / for actions
+* **Inline change and comment thread:** Accept or reject individual changes inline or attach a targeted revision comment. ([Editor diff review](/docs/ide/review-changes-editor/))
+* **Docked change summary:** Review aggregated file deltas (+81 -8) and accept all changes from the side panel. ([Agent side panel](/docs/ide/agent-side-panel/))
 
-![](/assets/image/icons/models/gemini.png)Gemini 4 Neon Medium
+### Android Studio and ACP
 
-Model
+![Android Studio showing Google Antigravity installed under Tools > AI > Agents alongside the right-hand Agent tool window with Gemini 4 Neon selected](/assets/image/docs/getting-started-redesign/ide-android-studio-acp.png)
 
-![](/assets/image/icons/models/gemini.png)Gemini 4 NeonMediumNew![](/assets/image/icons/models/gemini.png)Gemini 4 CarbonMediumNew![](/assets/image/icons/models/gemini.png)Gemini 4 HydrogenMediumNewOrchestratorGemini 4 Neon MediumNew![](/assets/image/icons/models/claude.svg)Claude Sonnet 5.5 (Thinking)New![](/assets/image/icons/models/claude.svg)Claude Opus 5.5 (Thinking)New
+Run Antigravity natively inside Android Studio, JetBrains IDEs, Zed, and Xcode via Agent Client Protocol (ACP).
 
-Preview README.mdproject\_review.md
-
-Project ReviewReview ▾
-
-Spring PetClinic - Architectural Review & Technical Analysis
-
-This document provides an architecture review and technical investigation of the **Spring PetClinic** application (`spring-projects/spring-petclinic`).
-
-1\. Project Overview & Tech Stack
-
-Spring PetClinic is a reference application built to showcase modern **Spring Boot** patterns, clean domain-driven architecture, and Java best practices.
-
-*   **Framework:** Spring Boot 4.1.0, Spring MVC, Spring Data JPA, Spring Cache
-*   **Java Toolchain:** Java 17 (`build.gradle`)
-*   **Database & Persistence:** In-memory H2, MySQL, PostgreSQL
-
-2\. Core Domain Model & Entity Hierarchy
-
-The domain model follows standard Object-Relational Mapping (ORM) principles with common base class inheritance.
-
-README.mdMarkdown Preview
-
-Spring PetClinic Sample Application
-
-Built with Spring Boot, Spring MVC, Thymeleaf, and Spring Data JPA (`spring-projects/spring-petclinic`).
-
-Running PetClinic Locally
-
-Clone the repository and start the embedded server using the Maven or Gradle wrapper:
-
-*   **Maven:** `./mvnw spring-boot:run`
-*   **Gradle:** `./gradlew bootRun`
-*   **Local Endpoint:** `http://localhost:8080`
-
-Database Configuration
-
-Uses an in-memory **H2** database by default, with Docker Compose profiles for `mysql` and `postgres`.
-
-main⊗ 0 ⚠ 2 ⓘ 1Java: Ready
-
-Gradle: Build Error
+* **Native Android Studio setup:** Install Google Antigravity directly from Tools > AI > Agents beside your Gradle builds and Android emulators. ([Android Studio setup](/docs/ide/extensions/android-studio/))
+* **ACP Agents tool window:** Connect Antigravity as an ACP agent inside Android Studio and JetBrains with explicit tool approvals. ([ACP integration](/docs/ide/extensions/acp/))
 
 Editor extensions that embed agentic capabilities, inline completions, and side-panel interactions directly in your IDE.
 
-[Get started with IDE extensions](/docs/getting-started?tab=ide)[Supported extensions guide](/docs/ide/extensions/)
+[Get started with IDE extensions](/docs/getting-started?tab=ide) · [Supported extensions guide](/docs/ide/extensions/)
 
-agent\_pipeline.pyPython 3.10+
+## Antigravity SDK
+
+**`hello_agent.py`** (Python SDK · Least-privilege policy)
 
 ```python
-from google.antigravity import Agent, LocalAgentConfig
-from google.antigravity.hooks.policy import allow, deny
-
-# Configure stateful agent harness and safety policies
-config = LocalAgentConfig(
-    policies=[allow("view_file"), deny("run_command")],
-    system_instructions="You are a senior software architect.",
-)
-
-# Execute multi-turn conversation in async context
-async with Agent(config) as agent:
-    response = await agent.chat("Audit the repository architecture.")
-    print(await response.text())
+import asyncio
+from google.antigravity import Agent, LocalAgentConfig, policy
+ 
+async def main():
+    config = LocalAgentConfig(
+        policies=[policy.deny_all(), policy.allow("view_file")],
+    )
+    async with Agent(config) as agent:
+        response = await agent.chat(
+            "Summarize README.md and highlight the main entry points."
+        )
+        print(await response.text())
+ 
+if __name__ == "__main__":
+    asyncio.run(main())
 ```
+
+Sample run output
+
+$ python3 hello\_agent.py
+
+\[policy\] policy.allow("view\_file") active • policy.deny\_all() enforcing read-only workspace access
+
+src/server.py — HTTP API entrypoint and route handlers
+
+tests/test\_api.py — Unit and integration suite for endpoint contracts
+
+Actual quickstart code from the SDK guide: enforce explicit tool policies around an async workspace agent.
+
+* **Explicit policy guardrails:** Combine policy.deny_all() with policy.allow("view_file") for least-privilege execution. ([SDK policies](/docs/sdk/policies/))
+* **Async lifecycle context:** Manage startup, session state, and teardown cleanly via async with Agent(config). ([Agent lifecycle](/docs/sdk/lifecycle/))
+* **Typed response streaming:** Await response.text() or stream structured tool events in CI pipelines. ([Structured output](/docs/sdk/structured-output/))
 
 A programmatic Python SDK for building, customizing, and deploying autonomous AI agents and harnesses in your own applications and CI/CD pipelines.
 
-[Get started with Antigravity SDK](/docs/getting-started?tab=sdk)[Tools and skills API](/docs/sdk/tools/)
+[Get started with Antigravity SDK](/docs/getting-started?tab=sdk) · [Tools and skills API](/docs/sdk/tools/)
 
 * * *
 
@@ -250,9 +188,9 @@ Every Antigravity surface runs on a shared, highly optimized agent harness co-tr
 
 Frontier Gemini models
 
-Gemini 4 & 3.8
+Gemini 4
 
-Co-trained with Google DeepMind. Powering all local agents with frontier speed, configurable reasoning levels, and large context capacity across Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Hydrogen, Gemini 3.8 Flash, and Gemini 3.1 Pro.
+Co-trained with Google DeepMind. Powering all local agents with frontier speed, configurable reasoning levels, and large context capacity across Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Argon, and Gemini 4 Hydrogen.
 
 [Model specifications](/docs/models/)
 
@@ -317,6 +255,10 @@ App
 
  | 
 
+Web
+
+ | 
+
 CLI
 
  | 
@@ -328,120 +270,31 @@ IDE Ext.
 SDK
 
  |
-| --- | --- | --- | --- | --- |
-| Desktop application |  |  |  |  |
-| Terminal user interface (TUI) |  |  |  |  |
-| [Editor extensions (VS Code, JetBrains, VS, Zed, Xcode, Eclipse)](/docs/ide/extensions/) |  |  |  |  |
-| [Programmatic Python SDK](/docs/sdk/overview/) |  |  |  |  |
-| [Remote control & headless execution](/docs/remote-control/) |  |  |  |  |
-| [Workspace & Git worktree isolation](/docs/projects/) |  |  |  |  |
-| [Multi-agent swarms (/teamwork)](/docs/teamwork/) |  |  |  |  |
-| [Deep reasoning mode (/boost)](/docs/boost/) |  |  |  |  |
-| [Interactive visual artifacts & diffs](/docs/artifacts/) |  |  |  |  |
-| [Sandboxed Chromium browser automation](/docs/browser/) |  |  |  |  |
-| [Custom skills (SKILL.md) & rule files](/docs/skills/) |  |  |  |  |
-| [Model Context Protocol (MCP) clients](/docs/mcp/) |  |  |  |  |
-| [Scheduled tasks & cron sidecars](/docs/sidecars/) |  |  |  |  |
-| [Corporate SSO & BYOID (Workforce Identity)](/docs/enterprise/) |  |  |  |  |
-| [Regional data residency (US & EU)](/docs/enterprise/) |  |  |  |  |
-| [VPC Service Controls (VPC-SC)](/docs/enterprise/) |  |  |  |  |
-| [Request, response & telemetry logging](/docs/enterprise/) |  |  |  |  |
+| --- | --- | --- | --- | --- | --- |
+| Desktop application |  |  |  |  |  |
+| [Web application (antigravity.google.com)](/docs/remote-agents/) |  |  |  |  |  |
+| [Remote Agents (cloud environment)](/docs/remote-agents/) |  |  |  |  |  |
+| Terminal user interface (TUI) |  |  |  |  |  |
+| [Editor extensions (VS Code, JetBrains, Android Studio, VS, Zed, Xcode, Eclipse)](/docs/ide/extensions/) |  |  |  |  |  |
+| [Programmatic Python SDK](/docs/sdk/overview/) |  |  |  |  |  |
+| [Remote control & headless execution](/docs/remote-control/) |  |  |  |  |  |
+| [Workspace & Git worktree isolation](/docs/projects/) |  |  |  |  |  |
+| [Agent swarms (/swarm)](/docs/swarm/) |  |  |  |  |  |
+| [Teamwork orchestration (/teamwork)](/docs/teamwork/) |  |  |  |  |  |
+| [Deep reasoning mode (/boost)](/docs/boost/) |  |  |  |  |  |
+| [Interactive visual artifacts & diffs](/docs/artifacts/) |  |  |  |  |  |
+| [Sandboxed Chromium browser automation](/docs/browser/) |  |  |  |  |  |
+| [Custom skills (SKILL.md) & rule files](/docs/skills/) |  |  |  |  |  |
+| [Model Context Protocol (MCP) clients](/docs/mcp/) |  |  |  |  |  |
+| [Scheduled tasks & cron sidecars](/docs/sidecars/) |  |  |  |  |  |
+| [Corporate SSO & BYOID (Workforce Identity)](/docs/enterprise/) |  |  |  |  |  |
+| [Regional data residency (US & EU)](/docs/enterprise/) |  |  |  |  |  |
+| [VPC Service Controls (VPC-SC)](/docs/enterprise/) |  |  |  |  |  |
+| [Request, response & telemetry logging](/docs/enterprise/) |  |  |  |  |  |
 
-Capabilities are tailored to each surface's execution target. Enterprise features under IDE Ext. apply to Antigravity IDE extensions (GA in VS Code, Visual Studio, JetBrains, Zed, Xcode, and Eclipse).
+Capabilities are tailored to each surface's execution target. Remote Agents on Antigravity Web requires a personal Google Account on Google AI Pro or Google AI Ultra and supports cloud Automations (/automation), /swarm, and curated Marketplace plugins (local MCP client configs, local cron sidecars, and /teamwork apply to local surfaces). Enterprise features under IDE Ext. apply to Antigravity IDE extensions (GA in VS Code, Visual Studio, JetBrains, Zed, Xcode, and Eclipse; Preview in Android Studio).
 
 [Features guide](/docs/features/)
-
-* * *
-
-## User and enterprise tiers
-
-Antigravity supports individual developers and enterprise engineering organizations with Google Cloud security, regional data residency, and VPC Service Controls:
-
-Deployment tiers
-
-IndividualEnterprise suitev2.5+
-
-Individual developers
-
-Designed for software engineers, researchers, and open-source contributors who need frontier autonomous coding assistance on their local workstation.
-
-Free tier · Pro & Ultra plans
-
-Desktop & terminal clients
-
-Full access to the native Antigravity App desktop application and the high-speed `agy` command-line interface.
-
-All IDE extensions
-
-Integration with VS Code, JetBrains IDEs, Xcode, Zed, and Visual Studio with dedicated agent panels, interactive plans, and inline diff reviews.
-
-Flexible individual plans & AI credits
-
-Start at $0/month on the Free plan, or upgrade to Google AI Plus, Pro, or Ultra for higher rate limits and optional AI credit overages.
-
-Skills, MCP & rules
-
-Author project-level custom skills (`SKILL.md`), connect stdio/SSE MCP servers, and define behavior rule sets.
-
-[Get started free](/docs/getting-started/)[View AI credits & plans](/docs/plans/)
-
-Enterprise engineering organizations
-
-Engineered for organizations requiring Google Cloud governance, regional data residency, VPC Service Controls, and enterprise identity management.
-
-Google Cloud ToS · VPC-SC
-
-[
-
-Corporate SSO & BYOIDGoogle Cloud & WIF
-
-Authenticate with Google Cloud SSO, Bring Your Own Identity (BYOID) via Workforce Identity Federation (such as Okta), or Application Default Credentials.
-
-
-
-](/docs/enterprise/)[
-
-Regional data residencyUS, EU & Global
-
-Control where model inference and data processing occur across global, US multi-region, and European Union multi-region endpoints.
-
-
-
-](/docs/enterprise/)[
-
-VPC Service ControlsGoogle Cloud
-
-Enforce network service perimeters and private connectivity with Google Cloud VPC Service Controls (VPC-SC) and IAM role governance.
-
-
-
-](/docs/enterprise/)[
-
-Request & telemetry loggingCloud Audit
-
-Configure project telemetry and full request and response logging directly within your Google Cloud project for security and compliance.
-
-
-
-](/docs/enterprise/)[
-
-Flexible enterprise billingLicenses or Pay-as-you-go
-
-Choose consumption-based billing via the Gemini Enterprise Agent Platform API or Gemini Enterprise licenses with included quotas and managed overages.
-
-
-
-](/docs/enterprise/)[
-
-Zero model training guaranteeData privacy
-
-Governed by the Google Cloud Terms of Service. Your prompts, code, and transcripts are never stored outside your private environments or used to train models.
-
-
-
-](/docs/enterprise/)
-
-[Explore enterprise suite](/docs/enterprise/)[Architecture & case studies](/use-cases/enterprise/)
 
 * * *
 
@@ -591,4 +444,4 @@ Jump from setup into end-to-end engineering, research, and team workflows across
     
     *   Google Cloud
     
-    [View use case→](/use-cases/enterprise/)[Enterprise guide](/docs/enterprise/)
+    [View use case→](/business/)[Enterprise guide](/docs/enterprise/)

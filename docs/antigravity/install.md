@@ -188,7 +188,7 @@ Terminating your session clears active credentials and local cache directories. 
 
 #### Installation flags
 
-When executing the CLI installation scripts (see [Quickstart](/docs/getting-started?tab=cli#download-and-install)), you can append the following customization flags:
+When executing the CLI installation scripts (see [Quickstart](/docs/getting-started?tab=cli#setup)), you can append the following customization flags:
 
 *   `--skip-aliases`: Bypasses shell profile alias purging (prevents the script from purging or updating legacy `agy` or `antigravity` shell aliases).
 *   `--skip-path`: Bypasses shell profile `PATH` appending (prevents the script from modifying your shell profile’s dynamic environment variables).

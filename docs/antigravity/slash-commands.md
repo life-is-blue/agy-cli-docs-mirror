@@ -1,10 +1,10 @@
 # Slash commands overview
 
-Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode), Antigravity IDE
+Available on: Antigravity App, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode), Antigravity IDE
 
 Slash commands are shortcuts for agent workflows and tools. Type `/` in the prompt box of the **Antigravity App** or the **Antigravity CLI** to open the command menu, and keep typing to filter it.
 
-The commands below are grouped by what you want to do, and each one links to its guide. **Available on** lists where you can use it: the Antigravity App (App), the Antigravity CLI (CLI), or IDE extensions. IDE extensions means VS Code, Visual Studio, and Eclipse unless noted. The standalone Antigravity IDE has the same commands as the VS Code extension.
+The commands below are grouped by what you want to do, and each one links to its guide. **Available on** lists where you can use it: the Antigravity App (App), the Antigravity CLI (CLI), Antigravity Web (Web), or IDE extensions. IDE extensions means VS Code, Visual Studio, and Eclipse unless noted. The standalone Antigravity IDE has the same commands as the VS Code extension.
 
 For keyboard shortcuts, CLI launch flags, and a single-page quick reference, see the [command cheat sheet](/docs/cheatsheet). For every CLI command, including utilities such as `/clear`, `/help`, and `/model`, see [CLI commands](/docs/cli/reference).
 
@@ -33,11 +33,11 @@ Give the agent more autonomy, deeper reasoning, more agents, a browser, or a sch
 | :-- | :-- | :-- |
 | [`/goal`](/docs/commands/goal) | Keeps working, without pausing for confirmation, until the goal is verified complete. | App, CLI, IDE extensions |
 | [`/boost`](/docs/boost) | Runs multi-agent deep reasoning on hard bugs, race conditions, and algorithms. Paid plans only. | App, CLI, IDE extensions |
-| [`/swarm`](/docs/swarm) | Splits a task between named agents and a verifier that coordinate on a shared message board. All plans. | App, CLI |
+| [`/swarm`](/docs/swarm) | Splits a task between named agents and a verifier that coordinate on a shared message board. All plans. | App, CLI, Web |
 | [`/teamwork`](/docs/teamwork) | Starts a team of agents for multi-day projects, migrations, and research. Paid plans only. | App, CLI, IDE extensions |
 | [`/run-workflow`](/docs/dynamic-workflows) | Writes and runs a script that orchestrates many agents in parallel and sequential phases. All plans. | App, CLI |
 | [`/browser`](/docs/commands/browser) | Hands UI testing, screenshots, and web checks to a browser subagent, in the App’s built-in browser or in Chrome. | App, CLI, IDE extensions |
-| [`/automation`](/docs/commands/automation) | Sets up a recurring background task that you manage in the Automations tab. | App |
+| [`/automation`](/docs/commands/automation) | Sets up a recurring background task that you manage in the Automations tab. | App, Web |
 | [`/schedule`](/docs/commands/schedule) | Wakes the agent later in the same conversation, once or on a recurring schedule. | App, CLI, IDE extensions |
 
 To choose between `/boost`, `/swarm`, and `/teamwork`, see [Choose between Swarm, Teamwork, Boost, and subagents](/docs/swarm#choose-between-swarm-teamwork-boost-and-subagents).
