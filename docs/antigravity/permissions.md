@@ -1,6 +1,6 @@
 # Agent permissions
 
-Available on: Antigravity App, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
+Available on: Antigravity App, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed), Antigravity IDE
 
 Antigravity uses a unified fine-grained permission engine to evaluate sensitive tool operations across Deny, Ask, and Allow access lists. If you are using Antigravity with Gemini Enterprise, see [Antigravity in Gemini Enterprise](/docs/enterprise#autonomous-tool-permissions-and-human-in-the-loop-controls).
 
@@ -324,7 +324,7 @@ mcp(sql/execute_mutation)          # Prompt modifying SQL queries
 
 ### CLI fine-grained permissions
 
-To secure your workstation while enabling autonomous workflows, Antigravity CLI integrates a robust **fine-grained permissions engine**. Every sensitive operation the agent performs is represented as a **permission resource** formatted as `action(target)`.
+To secure your workstation while enabling autonomous workflows, Antigravity CLI integrates a robust **fine-grained permissions engine**. These rules also apply to ACP-based IDE integrations (JetBrains IDEs, Android Studio, Zed, and custom [`agy acp`](/docs/ide/extensions/acp) clients). Every sensitive operation the agent performs is represented as a **permission resource** formatted as `action(target)`.
 
 Permissions are evaluated across three distinct access lists configured inside your global settings (`~/.gemini/antigravity-cli/settings.json`):
 

@@ -21,65 +21,26 @@ Complete the following steps to install the Antigravity extension:
 2.  Open **JetBrains AI** > **Settings** > **Agents**.
 3.  Search for **Antigravity**.
 4.  Click **Install**.
+5.  Open the **AI Chat** tool window, select **Antigravity** from the agent selector, and sign in when prompted with your Google Account or **Gemini Enterprise** credentials.
 
 ![Antigravity in JetBrains IDEs](/assets/image/blog/jetbrains-extension-marketplace.png)
 
+Note
+
+**Upgrading from an earlier ACP extension release?** JetBrains IDEs now run on the Antigravity CLI ACP server (`agy acp`). Sign in once when prompted after updating; your existing conversations are imported automatically when you reopen them.
+
 * * *
 
-## Authentication and licensing
+## Permissions and file access
 
-### Google Accounts
+Antigravity in JetBrains IDEs uses the Antigravity CLI permission model to control which files, directories, and tools the agent can access.
 
-For individual Google AI subscription plans (including Free, Pro, and Ultra):
+To configure allow/deny rules or restrict access to sensitive files, see [Permissions](/docs/permissions?tab=cli).
 
-```json
-{
-  "auth": {
-    "type": "oauth-personal"
-  }
-}
-```
+* * *
 
-### Gemini Enterprise
+## Next steps
 
-Reach out to your cloud administrator for your GCP Project ID and Region:
-
-```json
-{
-  "auth": {
-    "type": "oauth-business"
-  },
-  "gcp": {
-    "project": "<YOUR_GCP_PROJECT_ID>",
-    "location": "<YOUR_GCP_REGION>"
-  }
-}
-```
-
-### Gemini API
-
-Authenticate using a Gemini API key:
-
-```json
-{
-  "auth": {
-    "type": "gemini-api-key"
-  }
-}
-```
-
-### API / ADC
-
-Authenticate with Gemini Enterprise using an API Key or Application Default Credentials (ADC) (Preview). When using ADC, specify your GCP Project ID and Region:
-
-```json
-{
-  "auth": {
-    "type": "agent-platform"
-  },
-  "gcp": {
-    "project": "<YOUR_GCP_PROJECT_ID>",
-    "location": "<YOUR_GCP_REGION>"
-  }
-}
-```
+*   **[Agent Client Protocol (ACP)](/docs/ide/extensions/acp)**: Learn about ACP sessions, hooks, flags, custom `agy acp` setup, and troubleshooting.
+*   **[Hooks](/docs/hooks?tab=cli)**: Run custom scripts before or after tool calls, model invocations, and turns.
+*   **[Gemini Enterprise](/docs/enterprise)**: Configure enterprise sign-in, license selection, and governance.

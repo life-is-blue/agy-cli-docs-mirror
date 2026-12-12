@@ -34,7 +34,7 @@ You can inspect all loaded and active hooks interactively inside the TUI by typi
 /hooks
 ```
 
-For Antigravity CLI, `<app_data_dir>` in hook payloads resolves to `~/.gemini/antigravity-cli`.
+For Antigravity CLI, `<app_data_dir>` in hook payloads resolves to `~/.gemini/antigravity-cli`. ACP-based IDE integrations (JetBrains IDEs, Android Studio, Zed, and custom `agy acp` clients) use the same hook locations and execution model; see [ACP hooks](/docs/ide/extensions/acp#hooks).
 
 ## Antigravity IDE
 

@@ -197,79 +197,12 @@ When executing the CLI installation scripts (see [Quickstart](/docs/getting-star
 
 #### Unified sign-in across IDE extensions
 
-Antigravity uses a unified authentication system across all [IDE extensions](/docs/ide/extensions) ([Visual Studio Code](/docs/ide/extensions/vscode), [IntelliJ-based IDEs](/docs/ide/extensions/jetbrains), [Visual Studio](/docs/ide/extensions/visual-studio), [Zed](/docs/ide/extensions/zed), [Xcode](/docs/ide/extensions/xcode), and [Eclipse](/docs/ide/extensions/eclipse)), the Antigravity CLI, and Antigravity App.
+Antigravity uses a unified authentication system across all [IDE extensions](/docs/ide/extensions), the Antigravity CLI, and Antigravity App.
 
-*   **Individual developers**: Click the Antigravity icon in your editor’s activity bar or tool window (or select **Antigravity** and use the **…** button under **Xcode** > **Settings** > **Intelligence** in Xcode) and click **Sign In** to complete authentication in your default web browser.
-*   **Enterprise teams & organizations**:
-    *   **[VS Code](/docs/ide/extensions/vscode), [Visual Studio](/docs/ide/extensions/visual-studio), and [Eclipse](/docs/ide/extensions/eclipse)**: Select **Use Business Account**, then under **Business Account Sign In**:
-        
-        *   **Standard Google Cloud, Google Workspace, or Cloud Identity accounts**: Click **Continue with Google Cloud**.
-        *   **BYOID / Workforce Identity Federation (WIF)**: Skip **Continue with Google Cloud**, expand **Use Advanced SSO Config**, paste your administrator’s provider resource name into **WIF Config**, and click **Sign In with SSO**.
-        
-        After authenticating in your browser, select your billing model and license (or your **Google Cloud Project** and **Region** `global`, `us`, or `eu` when prompted).
-        
-    *   **[IntelliJ-based IDEs](/docs/ide/extensions/jetbrains), [Zed](/docs/ide/extensions/zed), and [Xcode](/docs/ide/extensions/xcode)**: Configure your authentication method and Google Cloud project in JSON settings below.
-        
+*   **Individual developers**: Sign in with your personal Google Account from your editor’s Antigravity panel or AI agent settings to complete authentication in your default web browser.
+*   **Enterprise teams & organizations**: Sign in with your **Gemini Enterprise** or Google Cloud account (including BYOID / Workforce Identity Federation).
 
-#### Agent configuration (`auth.type`)
-
-In editors that configure external agents via JSON settings ([IntelliJ-based IDEs](/docs/ide/extensions/jetbrains), [Zed](/docs/ide/extensions/zed), and [Xcode](/docs/ide/extensions/xcode)), configure your authentication method using the following settings:
-
-### Google Accounts
-
-For individual Google AI subscription plans (including Free, Pro, and Ultra):
-
-```json
-{
-  "auth": {
-    "type": "oauth-personal"
-  }
-}
-```
-
-### Gemini Enterprise
-
-Reach out to your cloud administrator for your GCP Project ID and Region:
-
-```json
-{
-  "auth": {
-    "type": "oauth-business"
-  },
-  "gcp": {
-    "project": "<YOUR_GCP_PROJECT_ID>",
-    "location": "<YOUR_GCP_REGION>"
-  }
-}
-```
-
-### Gemini API
-
-Authenticate using a Gemini API key:
-
-```json
-{
-  "auth": {
-    "type": "gemini-api-key"
-  }
-}
-```
-
-### API / ADC
-
-Authenticate with Gemini Enterprise using an API Key or Application Default Credentials (ADC) (Preview). When using ADC, specify your GCP Project ID and Region:
-
-```json
-{
-  "auth": {
-    "type": "agent-platform"
-  },
-  "gcp": {
-    "project": "<YOUR_GCP_PROJECT_ID>",
-    "location": "<YOUR_GCP_REGION>"
-  }
-}
-```
+For step-by-step sign-in instructions for your editor, see [Authentication and licensing on IDE extensions](/docs/ide/extensions#authentication-and-licensing).
 
 ### Antigravity SDK
 

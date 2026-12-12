@@ -444,4 +444,4 @@ Jump from setup into end-to-end engineering, research, and team workflows across
     
     *   Google Cloud
     
-    [View use case→](/business/)[Enterprise guide](/docs/enterprise/)
+    [View use case→](/use-cases/enterprise/)[Enterprise guide](/docs/enterprise/)

@@ -60,11 +60,16 @@ Agentic workflows, multi-step task execution, and diff reviews inside Eclipse on
 
 [Install & Eclipse Guide](/docs/ide/extensions/eclipse)
 
-### Other editors and tools (ACP)
+Antigravity integrates with editors in two ways:
 
-Antigravity also works in other editors that support the [Agent Client Protocol (ACP)](https://agentclientprotocol.com). Antigravity CLI includes an ACP server, `agy acp`, that these editors launch to run the agent in their own chat panel. Available features depend on the editor.
+*   **Built-in panel extensions** (**Visual Studio Code**, **Visual Studio**, and **Eclipse**): Run the Antigravity App agent interface directly inside your editor.
+*   **Agent Client Protocol (ACP) integrations** (**JetBrains IDEs**, **Android Studio**, **Zed**, and **Xcode**): Connect through the [Agent Client Protocol (ACP)](https://agentclientprotocol.com) inside your editor’s native AI chat panel. JetBrains IDEs, Android Studio, and Zed run on Antigravity CLI’s ACP server (`agy acp`), sharing your CLI [permissions](/docs/permissions?tab=cli) and [hooks](/docs/hooks?tab=cli).
 
-[Other editors (ACP)](/docs/ide/extensions/acp)Connect VS Code, Zed, JetBrains IDEs, Android Studio, Xcode, and other ACP clients to Antigravity CLI.
+### Agent Client Protocol (ACP) and other editors
+
+Antigravity also works in other editors that support the [Agent Client Protocol (ACP)](https://agentclientprotocol.com). Antigravity CLI includes an ACP server, `agy acp`, which JetBrains IDEs, Android Studio, Zed, and other ACP clients launch—either through the ACP Registry or by configuring `agy acp` directly—to run the agent in their own chat panel. Available features depend on the editor.
+
+[Agent Client Protocol (ACP)](/docs/ide/extensions/acp)Connect JetBrains IDEs, Android Studio, Zed, and other ACP clients to Antigravity CLI.
 
 * * *
 
@@ -72,11 +77,15 @@ Antigravity also works in other editors that support the [Agent Client Protocol 
 
 Antigravity uses a unified authentication system across all IDE extensions, the Antigravity CLI, and the Antigravity App (desktop). Your sign-in determines your model entitlements, quota limits, and data privacy policies.
 
+Note
+
+**Upgrading from an earlier ACP extension release?** JetBrains IDEs, Android Studio, and Zed now run on the Antigravity CLI ACP server (`agy acp`). Previously stored credentials don’t carry over—sign in once when prompted after updating. Your existing conversations are imported automatically when you reopen them.
+
 ### Individual developers
 
 If you are an individual developer, you can sign in with any personal Google Account:
 
-1.  Click the Antigravity icon in your editor’s activity bar or tool window and click **Sign In**.
+1.  Open the Antigravity panel (or select **Antigravity** in your editor’s AI agent panel or settings) and click **Sign In**.
 2.  Complete authentication in your default web browser.
 3.  Your session automatically connects to your account to use your plan’s model credits and rate limits (including the free tier).
 
@@ -84,9 +93,9 @@ If you are an individual developer, you can sign in with any personal Google Acc
 
 ### Enterprise teams and organizations
 
-For enterprise developers, Antigravity integrates directly with **Gemini Enterprise** and Google Cloud governance (currently in **Preview** for Android Studio):
+For enterprise developers, Antigravity integrates directly with **Gemini Enterprise** and Google Cloud governance:
 
-1.  In VS Code, Visual Studio, or Eclipse, open the Antigravity panel and select **Use Business Account**. _(For IntelliJ-based IDEs, Zed, and Xcode, configure your authentication method in JSON settings instead — see [Agent configuration](/docs/install?tab=ide#agent-configuration-authtype).)_
+1.  In VS Code, Visual Studio, or Eclipse, open the Antigravity panel and select **Use Business Account**. In IntelliJ-based IDEs, Android Studio, and Zed, choose **Continue with Google** when prompted to open the browser sign-in page, then select **Use Business Account** (or choose **Gemini Enterprise Agent Platform** for ADC). In Xcode, select **Antigravity** under **Xcode** > **Settings** > **Intelligence** and click **…** to sign in.
 2.  Under **Business Account Sign In**, choose your organization’s sign-in method:
     *   **Standard Google Cloud, Google Workspace, or Cloud Identity accounts**: Click **Continue with Google Cloud**.
     *   **BYOID / Workforce Identity Federation (WIF)**: Skip **Continue with Google Cloud**, expand **Use Advanced SSO Config**, paste your administrator’s provider resource name into **WIF Config**, and click **Sign In with SSO**.

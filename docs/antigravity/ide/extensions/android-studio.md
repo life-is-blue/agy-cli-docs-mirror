@@ -1,6 +1,6 @@
 # Android Studio
 
-In **Android Studio**, Antigravity is available directly via the [ACP Registry](https://agentclientprotocol.com/get-started/registry).
+In **Android Studio**, Antigravity is available directly from the [ACP Registry](https://agentclientprotocol.com/get-started/registry).
 
 * * *
 
@@ -9,7 +9,7 @@ In **Android Studio**, Antigravity is available directly via the [ACP Registry](
 Ensure that you meet the following prerequisites before installing the agent:
 
 *   **Android Studio**: An Android Studio release with [Bring Your Own Agent](https://developer.android.com/studio/releases#bring-your-own-agent) (ACP) support.
-*   **Antigravity entitlement**: A Google Account with any Antigravity plan (including the free tier) or **Gemini Enterprise** (enterprise support is in Preview).
+*   **Antigravity entitlement**: A Google Account with any Antigravity plan (including the free tier) or **Gemini Enterprise**.
 
 * * *
 
@@ -24,66 +24,26 @@ To start a session:
 
 You can also install and manage agents in **Settings > Tools > AI > Agents**, on the **Marketplace** tab. To learn more, refer to [Bring Your Own Agent](https://developer.android.com/studio/releases#bring-your-own-agent) in the Android Studio documentation.
 
+Note
+
+**Upgrading from an earlier ACP extension release?** Android Studio now runs on the Antigravity CLI ACP server (`agy acp`). Sign in once when prompted after updating; your existing conversations are imported automatically when you reopen them.
+
 * * *
 
-## Authentication and licensing
+## Permissions and file access
+
+Antigravity in Android Studio uses the Antigravity CLI permission model to control which files, directories, and tools the agent can access.
+
+To configure allow/deny rules or restrict access to sensitive files, see [Permissions](/docs/permissions?tab=cli).
 
 Note
 
-Gemini Enterprise authentication for Android Studio is currently in **Preview**.
+`.aiexclude` files are not used by the Antigravity agent’s built-in tools. Use [Antigravity permission rules](/docs/permissions?tab=cli) to restrict file access instead.
 
-### Google Accounts
+* * *
 
-For individual Google AI subscription plans (including Free, Pro, and Ultra):
+## Next steps
 
-```json
-{
-  "auth": {
-    "type": "oauth-personal"
-  }
-}
-```
-
-### Gemini Enterprise
-
-Reach out to your cloud administrator for your GCP Project ID and Region:
-
-```json
-{
-  "auth": {
-    "type": "oauth-business"
-  },
-  "gcp": {
-    "project": "<YOUR_GCP_PROJECT_ID>",
-    "location": "<YOUR_GCP_REGION>"
-  }
-}
-```
-
-### Gemini API
-
-Authenticate using a Gemini API key:
-
-```json
-{
-  "auth": {
-    "type": "gemini-api-key"
-  }
-}
-```
-
-### API / ADC
-
-Authenticate with Gemini Enterprise using an API Key or Application Default Credentials (ADC) (Preview). When using ADC, specify your GCP Project ID and Region:
-
-```json
-{
-  "auth": {
-    "type": "agent-platform"
-  },
-  "gcp": {
-    "project": "<YOUR_GCP_PROJECT_ID>",
-    "location": "<YOUR_GCP_REGION>"
-  }
-}
-```
+*   **[Agent Client Protocol (ACP)](/docs/ide/extensions/acp)**: Learn about ACP sessions, hooks, flags, custom `agy acp` setup, and troubleshooting.
+*   **[Hooks](/docs/hooks?tab=cli)**: Run custom scripts before or after tool calls, model invocations, and turns.
+*   **[Gemini Enterprise](/docs/enterprise)**: Configure enterprise sign-in, license selection, and governance.

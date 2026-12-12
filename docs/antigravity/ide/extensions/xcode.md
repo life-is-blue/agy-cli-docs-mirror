@@ -27,60 +27,7 @@ Complete the following steps to install Antigravity in Xcode:
 
 * * *
 
-## Authentication and licensing
+## Next steps
 
-### Google Accounts
-
-For individual Google AI subscription plans (including Free, Pro, and Ultra):
-
-```json
-{
-  "auth": {
-    "type": "oauth-personal"
-  }
-}
-```
-
-### Gemini Enterprise
-
-Reach out to your cloud administrator for your GCP Project ID and Region:
-
-```json
-{
-  "auth": {
-    "type": "oauth-business"
-  },
-  "gcp": {
-    "project": "<YOUR_GCP_PROJECT_ID>",
-    "location": "<YOUR_GCP_REGION>"
-  }
-}
-```
-
-### Gemini API
-
-Authenticate using a Gemini API key:
-
-```json
-{
-  "auth": {
-    "type": "gemini-api-key"
-  }
-}
-```
-
-### API / ADC
-
-Authenticate with Gemini Enterprise using an API Key or Application Default Credentials (ADC) (Preview). When using ADC, specify your GCP Project ID and Region:
-
-```json
-{
-  "auth": {
-    "type": "agent-platform"
-  },
-  "gcp": {
-    "project": "<YOUR_GCP_PROJECT_ID>",
-    "location": "<YOUR_GCP_REGION>"
-  }
-}
-```
+*   **[Authentication and licensing](/docs/ide/extensions#authentication-and-licensing)**: Review individual and enterprise sign-in flows across IDE extensions.
+*   **[Gemini Enterprise](/docs/enterprise)**: Configure enterprise sign-in, license selection, and governance.

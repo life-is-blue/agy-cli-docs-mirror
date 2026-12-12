@@ -756,6 +756,18 @@ Manage your Bigin CRM from Antigravity: review pipelines, find contacts and deal
 
 [Docs](https://www.bigin.com/developer/docs/apis/v2/ "Docs / repository")
 
+### Bird
+
+Partner
+
+Developer Tools
+
+Bird is the communications infrastructure AI agents operate: email, SMS, and WhatsApp Business, with a delivery timestamp or the exact failure reason.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/bird "Open Bird in the Antigravity App")
+
+[Docs](https://bird.com/ "Docs / repository")
+
 ### BoardWise
 
 Partner
@@ -1339,6 +1351,18 @@ Build and deploy on Netlify: functions, edge functions, blobs, database, identit
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/netlify "Open Netlify in the Antigravity App")
 
 [Docs](https://docs.netlify.com/ "Docs / repository")
+
+### Obsidian
+
+Partner
+
+Developer Tools
+
+Work with local Obsidian vaults using the Obsidian CLI and skills for Markdown, Bases, Canvas, Sync and Publish, web extraction, and templates.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/obsidian "Open Obsidian in the Antigravity App")
+
+[Docs](https://obsidian.md/help/skills "Docs / repository")
 
 ### Orca Security
 

@@ -6,7 +6,7 @@ Using a Google Workspace account without Gemini Enterprise?
 
 You don’t need Gemini Enterprise to use Antigravity with a Workspace account. To compare other options, such as a personal Google Account or paying as you go with your own Google Cloud project, refer to [Google Workspace accounts](/docs/workspace).
 
-Supported products: [Antigravity App](/product/antigravity-2) [Antigravity CLI](/product/antigravity-cli) [Visual Studio Code](/docs/ide/extensions/vscode) [Visual Studio](/docs/ide/extensions/visual-studio) [JetBrains](/docs/ide/extensions/jetbrains) [Zed](/docs/ide/extensions/zed) [Xcode](/docs/ide/extensions/xcode) [Eclipse](/docs/ide/extensions/eclipse)
+Supported products: [Antigravity App](/product/antigravity-2) [Antigravity CLI](/product/antigravity-cli) [Visual Studio Code](/docs/ide/extensions/vscode) [Visual Studio](/docs/ide/extensions/visual-studio) [JetBrains](/docs/ide/extensions/jetbrains) [Android Studio](/docs/ide/extensions/android-studio) [Zed](/docs/ide/extensions/zed) [Xcode](/docs/ide/extensions/xcode) [Eclipse](/docs/ide/extensions/eclipse)
 
 Note
 
@@ -44,7 +44,7 @@ After installing the [Antigravity App](/docs/getting-started), the [Antigravity 
 Google Antigravity uses a single sign-on (SSO) flow that automatically detects your assigned license tier:
 
 1.  Launch the **Antigravity App**, run `agy` (or run `/logout` inside `agy` to switch accounts) in the **Antigravity CLI**, or open your **[IDE extension](/docs/ide/extensions)**.
-2.  Start a business sign-in _(subject to the Google Cloud Terms of Service)_: select **Use Business Account** in the Antigravity App (or in VS Code, Visual Studio, or Eclipse), or **Use a Google Cloud project** in the CLI. _(If you’ve signed in before, select **Other sign-in options** first.)_ For IntelliJ-based IDEs, Zed, or Xcode, refer to [IDE extensions](/docs/ide/extensions#enterprise-teams-and-organizations).
+2.  Start a business sign-in _(subject to the Google Cloud Terms of Service)_: select **Use Business Account** in the Antigravity App (or in VS Code, Visual Studio, or Eclipse), or **Use a Google Cloud project** in the CLI. _(If you’ve signed in before, select **Other sign-in options** first.)_ For IntelliJ-based IDEs, Android Studio, Zed, or Xcode, refer to [IDE extensions](/docs/ide/extensions#enterprise-teams-and-organizations).
 3.  Select **Continue with Google Cloud** and complete authentication in your browser.
 4.  In **Select Billing Model**, select **Subscription** (**Subscriptions** in the CLI).
 5.  Select the license linked to your Google Cloud project. If your license isn’t listed, select **Other License** in the App, or **Can’t find your subscription? Enter a Google Cloud project** in the CLI, to self-assign a license by entering your project ID and selecting a location (`global`, `us`, or `eu`). In the CLI, your project and location are saved under [`gcp`](/docs/settings?tab=cli#custommodelsconfig-and-gcp) in `~/.gemini/antigravity-cli/settings.json` to pre-fill future sign-ins.
@@ -67,7 +67,7 @@ Skip “Continue with Google Cloud” for BYOID / WIF
 
 If your organization authenticates through an external identity provider (such as Okta or Microsoft Entra ID), **do not** select **Continue with Google Cloud**. That button is only for standard Google Cloud, Google Workspace, or Cloud Identity accounts and can route you to the wrong tenant or trigger `PERMISSION_DENIED` errors. Use **Use Advanced SSO Config** (App and IDE extensions) or **Use advanced SSO config** (CLI) instead.
 
-1.  Start a business sign-in: select **Use Business Account** in the Antigravity App (or in VS Code, Visual Studio, or Eclipse), or **Use a Google Cloud project** in the CLI. _(If you’ve signed in before, select **Other sign-in options** first.)_
+1.  Start a business sign-in: select **Use Business Account** in the Antigravity App (or in VS Code, Visual Studio, or Eclipse), or **Use a Google Cloud project** in the CLI. _(If you’ve signed in before, select **Other sign-in options** first.)_ For IntelliJ-based IDEs, Android Studio, Zed, or Xcode, refer to [IDE extensions](/docs/ide/extensions#enterprise-teams-and-organizations).
 2.  Skip **Continue with Google Cloud**. Under **Business Account Sign In**, expand **Use Advanced SSO Config** in the App, or select **Use advanced SSO config** in the CLI.
 3.  Paste the Workforce Identity Provider resource name provided by your administrator (for example, `locations/global/workforcePools/POOL_ID/providers/PROVIDER_ID`) into the **WIF Config** field in the App, or at the **SSO Endpoint:** prompt in the CLI.
 4.  Click **Sign In with SSO** in the App (or press Enter in the CLI), then complete sign-in through your federated identity provider in your browser.

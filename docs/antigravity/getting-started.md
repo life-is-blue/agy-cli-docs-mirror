@@ -10,7 +10,7 @@ Welcome to Google Antigravity! Follow the instructions in this guide to get star
     
     **macOS:**
     
-    [Download for Apple Silicon](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/darwin-arm/Antigravity.dmg) · [Download for Intel](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/darwin-x64/Antigravity.dmg)
+    [Download for Apple Silicon](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/darwin-arm/Antigravity.dmg) · [Download for Intel](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/darwin-x64/Antigravity.dmg)
     
     **Requirements:** macOS 13 (Ventura) or later (Apple Silicon or 64-bit Intel)
     
@@ -18,7 +18,7 @@ Welcome to Google Antigravity! Follow the instructions in this guide to get star
     
     **Windows:**
     
-    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/windows-x64/Antigravity-x64.exe) · [Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/windows-arm/Antigravity-arm64.exe)
+    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/windows-x64/Antigravity-x64.exe) · [Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/windows-arm/Antigravity-arm64.exe)
     
     **Requirements:** Windows 10 (64-bit) or Windows 11
     
@@ -26,7 +26,7 @@ Welcome to Google Antigravity! Follow the instructions in this guide to get star
     
     **Linux:**
     
-    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/linux-x64/Antigravity.tar.gz) · [Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.39.0-6460267027103744/linux-arm/Antigravity.tar.gz)
+    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/linux-x64/Antigravity.tar.gz) · [Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.40.0-5902526466359296/linux-arm/Antigravity.tar.gz)
     
     **Requirements:** Linux with glibc >= 2.28, glibcxx >= 3.4.25 (Ubuntu 20+, Debian 10+, Fedora 36+, RHEL 8+)
     
@@ -191,7 +191,7 @@ For authentication options or enterprise configurations, consult the **[Authenti
     
     ![The Antigravity IDE editor with the Agent side panel open on the right, showing a new conversation with Gemini 4 Argon Medium selected in the model picker](/assets/image/docs/editor-open-agent-manager.png)
     
-2.  Sign in with your personal Google Account or **Gemini Enterprise** credentials (Enterprise support is available in IDE extensions—GA in VS Code, Visual Studio, JetBrains, Zed, Xcode, and Eclipse, and in **Preview** for Android Studio) when prompted in the Antigravity panel or settings.
+2.  Sign in with your personal Google Account or **Gemini Enterprise** credentials (Enterprise support is available across IDE extensions—VS Code, Visual Studio, JetBrains, Android Studio, Zed, Xcode, and Eclipse) when prompted in the Antigravity panel or settings.
 
 ### Antigravity SDK
 
@@ -309,7 +309,7 @@ Navigate to any codebase directory in your terminal and start a session:
 ### For IDEs
 
 1.  Open your workspace folder, repository, or solution in your preferred editor.
-2.  Open the Antigravity panel or agent view in your IDE (for example, click the Antigravity icon in the VS Code Activity Bar, press Ctrl + \\, Ctrl + Alt + L in Visual Studio, select **Antigravity** > **Toggle Chat** in Eclipse, or select Antigravity in JetBrains AI, Zed External Agents, or Xcode Intelligence).
+2.  Open the Antigravity panel or agent view in your IDE (for example, click the Antigravity icon in the VS Code Activity Bar, press Ctrl + \\, Ctrl + Alt + L in Visual Studio, select **Antigravity** > **Toggle Chat** in Eclipse, or select Antigravity in JetBrains AI, Android Studio, Zed External Agents, or Xcode Intelligence).
 3.  Enter a task prompt in the conversation panel to start an agent session that shares context and [customizations](/docs/skills) with the rest of the Antigravity ecosystem.
 4.  Inspect interactive implementation plans, review granular inline diffs, and execute multi-step engineering tasks directly inside your editor.
 
@@ -431,17 +431,13 @@ For more about searching conversations, files, and commands, see [Search and com
 | **Visual Studio** | Ctrl + \\, Ctrl + Alt + L | Open the Antigravity tool window |
 | **Zed** | Cmd + Shift + P / Ctrl + Shift + P → `agent: open settings` | Open Agent settings to configure **External Agents** |
 | **JetBrains** | **JetBrains AI** > **Settings** > **Agents** | Install or configure the **Antigravity** agent |
+| **Android Studio** | **Agent** tool window | Select **Google Antigravity** from the agent picker |
 | **Xcode** | Cmd + , → **Intelligence** | Manage and authenticate **Antigravity** in Xcode Settings |
 | **Eclipse** | Cmd + Option + E / Ctrl + Alt + K | Toggle the **Antigravity** chat view |
 
-#### Authentication configuration
+#### Authentication
 
-| Auth type (`auth.type`) | Account tier | Description |
-| --- | --- | --- |
-| `"oauth-personal"` | Individual Google Accounts | Authenticates personal Free, Pro, and Ultra plans. |
-| `"oauth-business"` | Gemini Enterprise (Preview) | Authenticates corporate identity with `gcp.project` and `gcp.location`. |
-| `"gemini-api-key"` | Gemini API | Authenticates using a Gemini API key. |
-| `"agent-platform"` | Agent Platform (Preview) | Authenticates with Gemini Enterprise Agent Platform via API key or ADC. |
+Sign in directly from your editor’s Antigravity panel or AI agent settings using a personal Google Account or **Gemini Enterprise** credentials. For editor-specific setup and enterprise sign-in steps, see [Authentication and licensing](/docs/ide/extensions#authentication-and-licensing).
 
 ### Antigravity SDK
 
@@ -732,4 +728,4 @@ Jump from setup into end-to-end engineering, research, and team workflows across
     
     *   Google Cloud
     
-    [View use case→](/business/)[Enterprise guide](/docs/enterprise/)
+    [View use case→](/use-cases/enterprise/)[Enterprise guide](/docs/enterprise/)

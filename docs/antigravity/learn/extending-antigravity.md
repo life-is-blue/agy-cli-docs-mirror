@@ -87,6 +87,10 @@ A **[plugin](/docs/plugins)** isn’t a new tool running on your computer. It’
 
 Start in one project folder. When you’re ready to share your setup on GitHub or the [Marketplace](/docs/marketplace), follow [Build plugins](/docs/build-plugins) to package your own plugin. Plugins installed in the App update and sync to the CLI automatically.
 
+Submit a plugin to the Marketplace
+
+Want to publish a plugin for other Antigravity users? Follow the [validation and publishing checklist](/docs/build-plugins#validating-and-publishing-plugins), then submit your plugin using the [Antigravity Marketplace partner intake form](https://forms.gle/2EX5RFYPoJe1UgxR9).
+
 * * *
 
 ## Fastest way to start

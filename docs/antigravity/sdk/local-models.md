@@ -7,7 +7,7 @@ Run Antigravity agents on your own hardware using local models without a cloud A
 
 ## On-device execution with LiteRT (`LiteRTAgentConfig`)
 
-`LiteRTAgentConfig` loads your `.litertlm` checkpoint into an in-process `litert_lm.Engine` and binds a managed local loopback server (`127.0.0.1`) for the duration of the `Agent` session. By default, inference runs on `LiteRTBackend.GPU` (Metal on Apple Silicon, CUDA on Linux and Windows), and you can switch to `LiteRTBackend.NPU` or `LiteRTBackend.CPU` through `backend`.
+`LiteRTAgentConfig` loads your `.litertlm` checkpoint into an in-process `litert_lm.Engine` and binds a managed local loopback server (`127.0.0.1`) for the duration of the `Agent` session. By default, inference runs on `LiteRTBackend.GPU` (Metal on Apple Silicon, CUDA on Linux and Windows). You can switch to `LiteRTBackend.NPU` (including [NVIDIA TensorRT-RTX (preview)](#nvidia-tensorrt-rtx-preview) on Linux and Windows RTX GPUs) or `LiteRTBackend.CPU` through `backend`.
 
 If you start `LiteRTAgentConfig` with the default GPU backend on a host where Metal or CUDA acceleration is not detected, the SDK logs a startup warning because quantized local inference on CPU can be slow. Pass `backend=LiteRTBackend.CPU` (or `"cpu"`) when running intentionally on CPU, or export `ANTIGRAVITY_ALLOW_CPU=1` to suppress the warning.
 
@@ -15,7 +15,7 @@ If you start `LiteRTAgentConfig` with the default GPU backend on a host where Me
 
 Recommended hardware
 
-Use a machine with at least 24 GB of VRAM or unified memory to run the Gemma 4 26B A4B checkpoint with a 64k KV cache. Importing the checkpoint downloads about 16.8 GB of weights.
+Use a machine with at least 24 GB of VRAM or unified memory to run the Gemma 4 26B A4B checkpoint with a 64k KV cache. Importing the checkpoint downloads about 16.8 GB of weights. **New (preview):** On Linux (`x86_64`) and Windows 11 (`x64`) machines with an NVIDIA RTX 30 series GPU or newer (16 GB VRAM minimum), you can also use [NVIDIA TensorRT-RTX (preview)](#nvidia-tensorrt-rtx-preview) for faster decode and optional Multi-Token Prediction (MTP) speculative decoding.
 
 1.  Create and activate a Python 3.10+ virtual environment:
     
@@ -39,7 +39,7 @@ Use a machine with at least 24 GB of VRAM or unified memory to run the Gemma 4 2
       gemma4-26b
     ```
     
-    This command registers the checkpoint at `~/.litert-lm/models/gemma4-26b/model.litertlm`. Use the `gemma-4-26B-A4B-it-gpu.litertlm` checkpoint for local GPU and vision workflows.
+    This command registers the checkpoint at `~/.litert-lm/models/gemma4-26b/model.litertlm`. Use the `gemma-4-26B-A4B-it-gpu.litertlm` checkpoint from the [LiteRT-LM Hugging Face repository](https://huggingface.co/litert-community/gemma-4-26B-A4B-it-litert-lm) for standard GPU and vision workflows, or see [NVIDIA TensorRT-RTX (preview)](#nvidia-tensorrt-rtx-preview) for the unified `gemma-4-26B-A4B-it.litertlm` checkpoint.
     
     macOS SSL certificate errors
     
@@ -137,6 +137,56 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
+### NVIDIA TensorRT-RTX (preview)
+
+New (preview)
+
+NVIDIA TensorRT-RTX support is a new early preview distributed through LiteRT-LM nightly builds. Package names, model checkpoints, and setup steps may evolve before general availability.
+
+On Linux (`x86_64`) and Windows 11 (`x64`) machines with an NVIDIA RTX 30 series GPU or newer (16 GB VRAM minimum), setting `backend=LiteRTBackend.NPU` (or `backend="npu"`) runs inference through LiteRT’s NVIDIA TensorRT-RTX integration. Compared to the standard GPU backend, TensorRT-RTX delivers roughly 3x faster decode (for example, on an RTX 5080), plus an additional 1.2x to 1.45x speedup when you enable Multi-Token Prediction (MTP) speculative decoding. See the [Hugging Face model card](https://huggingface.co/litert-community/gemma-4-26B-A4B-it-litert-lm) for full benchmarks.
+
+TensorRT-RTX and MTP use the unified [`gemma-4-26B-A4B-it.litertlm`](https://huggingface.co/litert-community/gemma-4-26B-A4B-it-litert-lm/blob/main/gemma-4-26B-A4B-it.litertlm) checkpoint (supporting text, vision, and MTP) and require the LiteRT-LM nightly builds on Python 3.11 or later.
+
+Use a clean Python 3.11+ environment
+
+`litert-lm-nightly` shares module paths with the stable `litert-lm` release. Use a fresh Python 3.11+ virtual environment, or uninstall `litert-lm`, `litert-lm-api`, and `litert-lm-builder` before installing the nightly packages, to avoid package collisions.
+
+1.  Install the SDK along with the LiteRT-LM and NVIDIA nightly packages in a fresh Python 3.11+ virtual environment:
+    
+    ```bash
+    pip install --pre google-antigravity litert-lm-nightly ai-edge-litert-sdk-nvidia-nightly
+    ```
+    
+2.  Import the unified `gemma-4-26B-A4B-it.litertlm` checkpoint:
+    
+    ```bash
+    litert-lm import \
+      --from-huggingface-repo=litert-community/gemma-4-26B-A4B-it-litert-lm \
+      gemma-4-26B-A4B-it.litertlm \
+      gemma4-26b
+    ```
+    
+    If you previously imported `gemma-4-26B-A4B-it-gpu.litertlm` under the `gemma4-26b` alias, pass `gemma-4-26B-A4B-it.litertlm` explicitly as shown above (or choose a separate local alias) so you don’t reuse the GPU-only checkpoint.
+    
+3.  Configure `LiteRTAgentConfig` with `backend="npu"` (or `LiteRTBackend.NPU`) and optionally enable MTP speculative decoding with `enable_speculative_decoding=True`:
+    
+    ```python
+    import os
+    
+    from google.antigravity import LiteRTAgentConfig
+    
+    config = LiteRTAgentConfig(
+        model_path=os.path.expanduser(
+            "~/.litert-lm/models/gemma4-26b/model.litertlm"
+        ),
+        backend="npu",  # NVIDIA TensorRT-RTX
+        enable_speculative_decoding=True,  # Optional: enable MTP speculative decoding
+    )
+    ```
+    
+
+On first load, LiteRT-LM compiles TensorRT-RTX engines for your GPU and caches them next to `model_path` (`litert_nvidia_tensorrt_aot_cache` and `litert_nvidia_dispatch_runtime_cache`). For system requirements and troubleshooting, see [NVIDIA TensorRT-RTX with LiteRT-LM](https://developers.google.com/edge/litert/next/nvidia).
+
 ### On-device vision support
 
 Use `LiteRTAgentConfig` to analyze images locally with vision-capable `.litertlm` checkpoints such as Gemma 4 26B A4B. This enables offline UI verification, screenshot debugging, and diagram inspection without sending images over the network.
@@ -177,7 +227,7 @@ if __name__ == "__main__":
 
 Vision requirements
 
-On-device vision requires `google-antigravity >= 0.1.24`, `litert-lm >= 0.19.1` (`pip install -U google-antigravity litert-lm`), and a vision-capable `.litertlm` checkpoint. If you imported `gemma4-26b` before vision support was added, re-run `litert-lm import` with `gemma-4-26B-A4B-it-gpu.litertlm` to download the updated weights.
+On-device vision requires `google-antigravity >= 0.1.24`, `litert-lm >= 0.19.1` (`pip install -U google-antigravity litert-lm`, or `litert-lm-nightly` for [NVIDIA TensorRT-RTX (preview)](#nvidia-tensorrt-rtx-preview)), and a vision-capable `.litertlm` checkpoint from the [LiteRT-LM Hugging Face repository](https://huggingface.co/litert-community/gemma-4-26B-A4B-it-litert-lm). If you imported `gemma4-26b` before vision support was added, run `litert-lm import` with `gemma-4-26B-A4B-it-gpu.litertlm` (standard GPU) or `gemma-4-26B-A4B-it.litertlm` (unified checkpoint for TensorRT-RTX) to download the updated weights.
 
 ### Multi-turn KV prefix caching
 
@@ -212,11 +262,11 @@ In addition to standard [`LocalAgentConfig` runtime fields](/docs/sdk/models#loc
 | Key | Type | Default | Allowed values | Description |
 | --- | --- | --- | --- | --- |
 | **`model_path`** | `str` | _Required_ | Expanded `.litertlm` file path | Path to the local `.litertlm` model checkpoint file. Tilde (`~`) is not expanded automatically; use `os.path.expanduser()`. |
-| **`backend`** | `LiteRTBackend` or `str` | `LiteRTBackend.GPU` | `'gpu'`, `'cpu'`, `'npu'` | Hardware backend used for primary model inference (case-insensitive when passed as a string). |
+| **`backend`** | `LiteRTBackend` or `str` | `LiteRTBackend.GPU` | `'gpu'`, `'cpu'`, `'npu'` | Hardware backend used for primary model inference (case-insensitive when passed as a string). Use `'npu'` to run [NVIDIA TensorRT-RTX (preview)](#nvidia-tensorrt-rtx-preview) on supported Linux and Windows RTX GPUs. |
 | **`vision_backend`** | `LiteRTBackend`, `str`, or `None` | `None` (auto-detected) | `'gpu'`, `'cpu'`, `'npu'`, `None` | Hardware backend override for vision processing. When `None`, inspects `litert_lm.ModelInfo` and selects `'gpu'` or `'cpu'` if the checkpoint supports vision. |
 | **`audio_backend`** | `LiteRTBackend`, `str`, or `None` | `None` | `'gpu'`, `'cpu'`, `'npu'`, `None` | Hardware backend override for audio processing. |
-| **`enable_speculative_decoding`** | `bool` | `False` | `True`, `False` | Enables multi-token prediction (speculative decoding) for faster token generation on supported checkpoints. |
-| **`cache_dir`** | `str` or `None` | `None` | Existing expanded directory path or `None` | Overrides the on-disk compilation cache directory (defaults to alongside `model_path`). Must be an expanded path to an existing writable directory. |
+| **`enable_speculative_decoding`** | `bool` | `False` | `True`, `False` | Enables Multi-Token Prediction (MTP) speculative decoding for faster token generation on supported checkpoints (such as `gemma-4-26B-A4B-it.litertlm` with [NVIDIA TensorRT-RTX (preview)](#nvidia-tensorrt-rtx-preview)). |
+| **`cache_dir`** | `str` or `None` | `None` | Existing expanded directory path or `None` | Overrides the on-disk compilation cache directory (defaults to alongside `model_path`). Must be an expanded path to an existing writable directory. Does not redirect NVIDIA TensorRT-RTX engine caches, which are stored next to `model_path`. |
 | **`port`** | `int` | `0` | `0` or TCP port | Local loopback (`127.0.0.1`) port for the managed LiteRT server (`0` picks an available port automatically). |
 | **`download_if_missing`** | `bool` | `False` | `True`, `False` | Reserved flag for automatic weight downloads (currently has no effect in `v0.1.24`; a missing `model_path` always raises `AntigravityValidationError`, so import checkpoints ahead of time with `litert-lm import`). |
 | **`compaction_config`** | `CompactionConfig` or `None` | `token_threshold=40960` | `CompactionConfig` or `None` | Overrides the auto-derived compaction ceiling (`65,536` KV cache minus `16,384` max output minus `8,192` buffer). |

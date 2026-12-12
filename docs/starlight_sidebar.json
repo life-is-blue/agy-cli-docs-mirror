@@ -260,7 +260,7 @@
         "slug": "antigravity/cli/headless"
       },
       {
-        "label": "Agent Client Protocol (ACP)",
+        "label": "ACP server (agy acp)",
         "slug": "antigravity/cli/acp"
       },
       {
@@ -530,7 +530,7 @@
         "slug": "antigravity/ide/extensions/xcode"
       },
       {
-        "label": "Other editors (ACP)",
+        "label": "Agent Client Protocol (ACP)",
         "slug": "antigravity/ide/extensions/acp"
       },
       {
