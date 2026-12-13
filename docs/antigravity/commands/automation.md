@@ -10,7 +10,7 @@ Note
 
 ## Overview
 
-Background automations (formerly called Scheduled Tasks) run an agent prompt on a recurring schedule, such as a daily digest, weekly pull request check, or nightly test report. Each run starts a fresh agent conversation with no memory of previous runs.
+Background automations (formerly called Scheduled Tasks) run an agent prompt on a recurring schedule, such as a daily digest, weekly pull request check, or nightly test report. In Antigravity App, local automations created in the **Automations** tab continue in the same agent conversation across runs by default (**Same conversation each run**, reusing the automation’s latest unarchived conversation), or you can select **New conversation each run** from the conversation dropdown when creating one—or from the **Runs in** dropdown when editing an existing local automation. Automations created with `/automation` start a fresh conversation each run unless you ask to reuse the same conversation, and cloud automations on Antigravity Web always start a fresh conversation on each run.
 
 The `/automation` command has the agent walk you through creating one. You can also start the same flow from the **Automations** tab by selecting **Create with Prompt**, which opens a new conversation with the `/automation` command filled in for you to send. The agent:
 
@@ -105,7 +105,7 @@ Both `/automation` and [`/schedule`](/docs/commands/schedule) run agent work on 
 | **Surfaces** | Antigravity App and Antigravity Web ([Remote Agents](/docs/remote-agents#automations-and-swarm)) | Antigravity App, Antigravity CLI, and Antigravity IDE |
 | **Schedule** | Cron expression pinned with `CRON_TZ=<IANA zone>` | One-time timer or cron loop |
 | **Lifetime** | Persists across sessions and restarts until you turn it off | Current conversation |
-| **Context** | Starts a fresh agent conversation on each run | Wakes the existing agent with its full conversation history |
+| **Context** | Local automations in Antigravity App can continue in the same conversation (**Same conversation each run**, default in the **Automations** tab) or start a fresh one (**New conversation each run**); cloud automations on Antigravity Web start a fresh conversation on each run | Wakes the existing agent with its full conversation history |
 | **Where it lives** | `~/.gemini/config/sidecars/<automation-id>/sidecar.json` locally in Antigravity App, or in your cloud environment on Antigravity Web—both managed in the **Automations** tab | A tool call the agent makes for you |
 | **Permissions** | Scoped `agent_permissions` recorded after a test run | The current conversation’s permissions |
 

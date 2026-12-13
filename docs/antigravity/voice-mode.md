@@ -213,6 +213,8 @@ To read what you and the agent said, click **Open** on the card. The **Voice tra
 
 ![The Voice transcript pane: the spoken request The tag filter isn't clearing when I hit clear. Can you fix it and just let me know when it's done? at 8 PM, the agent's reply I'll look into the code to see why the tag filter isn't clearing properly., a Worked for 2m row, and the spoken result, with a Copy transcript button at the top](/assets/image/docs/voice-mode/voice-mode-transcript-pane.png)
 
+You can also rate the call using the thumbs up and thumbs down buttons below the **Voice transcript** card.
+
 The transcript is saved on your computer, and it’s deleted when you delete the conversation.
 
 ### Antigravity CLI

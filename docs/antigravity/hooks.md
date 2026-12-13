@@ -235,6 +235,7 @@ All hooks receive the following system metadata fields in their input payload on
 | `lastUserInput` | string | The most recent user prompt in the conversation. |
 | `hookEventName` | string | The hook event being run, as written in `hooks.json` (for example, `"PreToolUse"`). |
 | `cwd` | string | The agent’s default working directory for commands (not the hook process’s working directory). Empty when the conversation has no workspace. |
+| `rootConversationId` | string | The ID of the top-level conversation. In a subagent, this is the ID of the top-level conversation it belongs to, so you can treat a conversation and all of its subagents as one unit. Equal to `conversationId` in a top-level conversation. Sent by Antigravity App `v2.38.0` and later and Antigravity CLI `v1.5.22` and later. |
 
 * * *
 
@@ -246,7 +247,7 @@ Fires once when a new conversation session starts, before the first model invoca
 
 | Field | Type | Description |
 | --- | --- | --- |
-| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, and `cwd`. |
+| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, `cwd`, and `rootConversationId` (App `v2.38.0+`, CLI `v1.5.22+`). |
 
 **Output fields (stdout)**:
 
@@ -299,7 +300,7 @@ Fires before a tool is executed.
 | `toolCall.name` | string | The name of the tool being executed (for example, `run_command`). |
 | `toolCall.args` | object | Arguments passed to the tool call. |
 | `stepIdx` | integer | The 0-based index of the current step in the trajectory. |
-| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, and `cwd`. |
+| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, `cwd`, and `rootConversationId` (App `v2.38.0+`, CLI `v1.5.22+`). |
 
 **Output fields (stdout)**:
 
@@ -363,10 +364,15 @@ Fires after a tool completes.
 | --- | --- | --- |
 | `toolCall` | object | Details of the executed tool call (`id`, `name`, and `args`). |
 | `stepIdx` | integer | The 0-based index of the completed step. |
+| `result` | string | The text output of the tool call, or empty for tools that return no text. If an earlier `PostToolUse` hook replaced the output, this is the replaced text. Sent by Antigravity App `v2.38.0` and later and Antigravity CLI `v1.5.22` and later. |
 | `error` | string | Optional. The detailed runtime error message if the tool call failed. Empty if successful. |
-| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, and `cwd`. |
+| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, `cwd`, and `rootConversationId` (App `v2.38.0+`, CLI `v1.5.22+`). |
 
-**Output fields (stdout)**: Returns an empty JSON object `{}`.
+**Output fields (stdout)**: Return an empty JSON object `{}` to leave the tool output unchanged.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `overwriteResult` | string | **Optional.** Replaces the tool output before the agent sees it, for example to redact a secret. Set it to `""` to remove the output entirely. If several `PostToolUse` hooks match the same tool call, each one receives the current output and the last hook that sets this field wins. Supported in Antigravity App `v2.38.0` and later and Antigravity CLI `v1.5.21` and later. |
 
 **Example**:
 
@@ -378,15 +384,17 @@ Fires after a tool completes.
     "id": "toolu_01",
     "name": "run_command",
     "args": {
-      "CommandLine": "npm test",
+      "CommandLine": "printenv API_TOKEN",
       "WaitMsBeforeAsync": 5000
     }
   },
   "stepIdx": 5,
-  "error": "exit status 1",
+  "result": "Command exited with code 0.\n\nCommand output:\nexample-token-123\n",
+  "error": "",
   "hookEventName": "PostToolUse",
   "cwd": "/workspace/project",
   "conversationId": "ec33ebf9-0cba-4100-8142-c61503f6c587",
+  "rootConversationId": "ec33ebf9-0cba-4100-8142-c61503f6c587",
   "workspacePaths": ["/workspace/project"],
   "transcriptPath": "~/.gemini/antigravity/brain/ec33ebf9-0cba-4100-8142-c61503f6c587/.system_generated/logs/transcript.jsonl",
   "artifactDirectoryPath": "~/.gemini/antigravity/brain/ec33ebf9-0cba-4100-8142-c61503f6c587",
@@ -394,7 +402,13 @@ Fires after a tool completes.
 }
 ```
 
-*   **Output (stdout)**: `{}`
+*   **Output (stdout)**: `{}` to keep the output as is, or replace it:
+
+```json
+{
+  "overwriteResult": "[API token redacted by hook]"
+}
+```
 
 * * *
 
@@ -408,7 +422,7 @@ Fires before the model is called.
 | --- | --- | --- |
 | `invocationNum` | integer | The 0-indexed sequence number of the current model invocation (the first invocation is 0). |
 | `initialNumSteps` | integer | The number of steps currently in the trajectory. |
-| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, and `cwd`. |
+| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, `cwd`, and `rootConversationId` (App `v2.38.0+`, CLI `v1.5.22+`). |
 
 **Output fields (stdout)**:
 
@@ -523,7 +537,7 @@ Fires when the execution loop terminates.
 | `error` | string | Optional. The error message if termination was caused by a system error. |
 | `fullyIdle` | boolean | **Required.** `true` if the agent is completely finished and all background commands or asynchronous tasks have completed. `false` if active background tasks are still running. |
 | `continuationActive` | boolean | `true` when this turn is already a continuation triggered by an earlier `Stop` hook (`executionNum > 0`). Check this field before returning `{"decision": "continue"}` to avoid infinite loops. |
-| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, and `cwd`. |
+| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, `cwd`, and `rootConversationId` (App `v2.38.0+`, CLI `v1.5.22+`). |
 
 **Output fields (stdout)**:
 

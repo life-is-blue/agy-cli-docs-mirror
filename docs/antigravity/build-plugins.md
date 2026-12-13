@@ -510,7 +510,7 @@ Command hooks run with their working directory (`cwd`) set to `<plugin-root>`, r
 | `PreInvocation` | Before the model processes a user turn | _(none — flat handler array)_ | Return `{"injectSteps": [...]}` to attach dynamic context before model generation. |
 | `PostInvocation` | After the model finishes its response turn | _(none — flat handler array)_ | Return `{"injectSteps": [...], "terminationBehavior": "force_continue"}` for post-turn checks. |
 | `PreToolUse` | Before a tool executes | Tool name regex (`"run_command"`, `"edit_file|write_file"`, `"call_mcp_tool|mcp_.*"`) | Return `{"decision": "deny", "reason": "..."}` to block, `"ask"` / `"force_ask"` to prompt, or `"overwrite": {...}` to rewrite arguments. |
-| `PostToolUse` | After a tool completes | Tool name regex | Receives the tool call and any error (not the tool output). Use it to log or audit tool calls, and return `{}`. |
+| `PostToolUse` | After a tool completes | Tool name regex | Receives the tool call and any error. In Antigravity App `v2.38.0` and later and Antigravity CLI `v1.5.22` and later, it also receives the tool output (`result`). Return `{}`, or return `{"overwriteResult": "..."}` (App `v2.38.0+`, CLI `v1.5.21+`) to replace the output the agent sees. |
 | `Stop` | Before the agent loop finishes | _(none — flat handler array)_ | Return `{"decision": "continue", "reason": "..."}` to prevent completion and keep the agent running until checks pass, or `{}` to allow the stop. |
 
 * * *

@@ -10,55 +10,55 @@ Antigravity IDE extensions bring Google’s agentic development platform directl
 
 Lightweight extension in the VS Code Marketplace for macOS, Linux, and Windows.
 
-[Install & VS Code Guide](/docs/ide/extensions/vscode)
+[Install & VS Code Guide](/docs/ide/extensions/vscode/)
 
-![Antigravity in Visual Studio Code](/assets/image/blog/vscode-extension-marketplace.png)
+![Antigravity in Visual Studio Code](/assets/image/blog/vscode-extension-marketplace.png?v=1c2434db)
 
 ### Visual Studio
 
 Official VSIX extension for Visual Studio 2026 and .NET solution architectures.
 
-[Install & Visual Studio Guide](/docs/ide/extensions/visual-studio)
+[Install & Visual Studio Guide](/docs/ide/extensions/visual-studio/)
 
-![Antigravity in Visual Studio 2026](/assets/image/blog/visual-studio-extension-marketplace.png)
+![Antigravity in Visual Studio 2026](/assets/image/blog/visual-studio-extension-marketplace.png?v=df21f46c)
 
 ### JetBrains
 
 One-click installation for IntelliJ IDEA, PyCharm, WebStorm, GoLand, CLion, Rider, and more.
 
-[Install & JetBrains Guide](/docs/ide/extensions/jetbrains)
+[Install & JetBrains Guide](/docs/ide/extensions/jetbrains/)
 
-![Antigravity in JetBrains IDEs](/assets/image/blog/jetbrains-extension-marketplace.png)
+![Antigravity in JetBrains IDEs](/assets/image/blog/jetbrains-extension-marketplace.png?v=f6fde823)
 
 ### Android Studio
 
 Agentic coding with Google Antigravity inside the Android Studio Agent tool window via the ACP Registry.
 
-[Install & Android Studio Guide](/docs/ide/extensions/android-studio)
+[Install & Android Studio Guide](/docs/ide/extensions/android-studio/)
 
-![Antigravity in Android Studio](/assets/image/blog/android-studio-extension-marketplace.png)
+![Antigravity in Android Studio](/assets/image/blog/android-studio-extension-marketplace.png?v=22f845fd)
 
 ### Zed
 
 High-performance, native agentic editing in the Zed editor.
 
-[Install & Zed Guide](/docs/ide/extensions/zed)
+[Install & Zed Guide](/docs/ide/extensions/zed/)
 
-![Antigravity in Zed](/assets/image/blog/zed-extension-marketplace.png)
+![Antigravity in Zed](/assets/image/blog/zed-extension-marketplace.png?v=e61d6346)
 
 ### Xcode
 
 Native agentic development inside Xcode for macOS, iOS, iPadOS, watchOS, and visionOS.
 
-[Install & Xcode Guide](/docs/ide/extensions/xcode)
+[Install & Xcode Guide](/docs/ide/extensions/xcode/)
 
-![Antigravity in Xcode](/assets/image/blog/xcode-extension-marketplace.png)
+![Antigravity in Xcode](/assets/image/blog/xcode-extension-marketplace.png?v=6b889a1b)
 
 ### Eclipse
 
 Agentic workflows, multi-step task execution, and diff reviews inside Eclipse on macOS, Linux, and Windows.
 
-[Install & Eclipse Guide](/docs/ide/extensions/eclipse)
+[Install & Eclipse Guide](/docs/ide/extensions/eclipse/)
 
 Antigravity integrates with editors in two ways:
 

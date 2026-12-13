@@ -124,7 +124,7 @@ December 3, 2026
 
 ### Continuing automations, account privacy toggle, and context quota indicator
 
-This release lets scheduled automations continue in the same conversation, adds a Hide name and email toggle for screen-sharing, and enables the context and quota indicator setting on personal plans. It also adds built-in browser tab muting and per-site cookie controls, and includes 12 improvements and 23 fixes.
+This release lets scheduled automations continue in the same conversation, adds a Hide name and email toggle for screen-sharing, and enables the context and quota indicator setting on personal plans. It also adds built-in browser tab muting and per-site cookie controls, and includes 12 improvements and 22 fixes.
 
 **Improvements:**
 
@@ -158,7 +158,6 @@ This release lets scheduled automations continue in the same conversation, adds 
 *   Fixed an issue where the Send Immediately option under Queued Messages incorrectly stated that it interrupts the agent instead of clarifying that it sends after the current tool call.
 *   Fixed an issue where following a Markdown heading or footnote link could jump to a matching target in an earlier message or fail on percent-encoded anchors.
 *   Fixed an issue where the Reconnect and Disconnect buttons on expired plugin accounts looked identical, making the primary recovery action hard to distinguish.
-*   Fixed an issue where Agent Plugins 1.1.0 plugins silently dropped their MCP servers or allowed pre-tool hooks to bypass confirmation prompts.
 *   Fixed an issue where rules excluded in a subdirectory's rules configuration could still be re-injected mid-conversation when the agent read files in that folder.
 *   Fixed an issue where deleting a conversation during an active Live Voice call could recreate local voice debug files and keep returning deleted call history, and restricted local voice recording and debug folders to user-only permissions.
 *   Fixed an issue where accounts blocked during a model request did not see the full-screen appeal page while cached sign-in status was still active.

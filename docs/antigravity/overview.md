@@ -6,7 +6,7 @@ Antigravity delivers native agentic assistance across purpose-built product surf
 
 ### Overview
 
-![Antigravity App workspace showing the left project sidebar, agent conversation with browser verification, message box with Gemini 4 Neon Medium, and the right-hand built-in browser displaying antigravity.google](/assets/image/docs/getting-started-redesign/app-hero-browser-dark.png)
+![Antigravity App workspace showing the left project sidebar, agent conversation with browser verification, message box with Gemini 4 Neon Medium, and the right-hand built-in browser displaying antigravity.google](/assets/image/docs/getting-started-redesign/app-hero-browser-dark.png?v=41ffc0be)
 
 Main workspace: collapsible project rail on the left, chronological agent verification stream in the center, and the live built-in browser side panel on the right.
 
@@ -17,7 +17,7 @@ Main workspace: collapsible project rail on the left, chronological agent verifi
 
 ### Side panel and plans
 
-![Antigravity App workspace showing Gemini 4 Neon (Medium) in the message box alongside the right-hand Overview panel with Review, Files, Terminal, Plugins, and Artifacts](/assets/image/docs/getting-started-redesign/app-side-panel.png)
+![Antigravity App workspace showing Gemini 4 Neon (Medium) in the message box alongside the right-hand Overview panel with Review, Files, Terminal, Plugins, and Artifacts](/assets/image/docs/getting-started-redesign/app-side-panel.png?v=a2f33eb0)
 
 Inspect Review diffs, Files, Terminal, Plugins, and generated Walkthrough or Implementation Plan artifacts in the unified Overview side panel.
 
@@ -26,7 +26,7 @@ Inspect Review diffs, Files, Terminal, Plugins, and generated Walkthrough or Imp
 
 ### Implementation plans
 
-![Antigravity App showing an Implementation Plan artifact with proposed code diff beside the conversation stream and Proceed approval button](/assets/image/docs/getting-started-redesign/app-implementation-plan.png)
+![Antigravity App showing an Implementation Plan artifact with proposed code diff beside the conversation stream and Proceed approval button](/assets/image/docs/getting-started-redesign/app-implementation-plan.png?v=e2db9eff)
 
 Review proposed changes and inline code diffs in a structured Implementation Plan before clicking Proceed.
 
@@ -35,7 +35,7 @@ Review proposed changes and inline code diffs in a structured Implementation Pla
 
 ### Swarm board
 
-![Antigravity App multi-agent Swarm board with parallel worker roster and shared feed](/assets/image/docs/getting-started-redesign/app-swarm-board.png)
+![Antigravity App multi-agent Swarm board with parallel worker roster and shared feed](/assets/image/docs/getting-started-redesign/app-swarm-board.png?v=d43361ae)
 
 Coordinate specialist workers on a shared board while reviewing their workspace edits in real time.
 
@@ -50,7 +50,7 @@ A standalone desktop application for launching, orchestrating, and inspecting au
 
 ### Cloud workspace
 
-![Antigravity Web workspace showing the left navigation rail, cloud project selector, Set up my environment shortcut, and Gemini 4 Neon Medium in the message box](/assets/image/docs/getting-started-redesign/web-cloud-workspace.png)
+![Antigravity Web workspace showing the left navigation rail, cloud project selector, Set up my environment shortcut, and Gemini 4 Neon Medium in the message box](/assets/image/docs/getting-started-redesign/web-cloud-workspace.png?v=20bef171)
 
 Launch Remote Agents in an isolated, Google-managed cloud workspace from any desktop or mobile browser with Automations, Plugins, and Gemini 4 models.
 
@@ -60,7 +60,7 @@ Launch Remote Agents in an isolated, Google-managed cloud workspace from any des
 
 ### Cloud projects
 
-![Antigravity Web Create Project dialog with Add Resource open showing Google Drive, Upload Files, and GitHub connections](/assets/image/docs/getting-started-redesign/web-create-project.png)
+![Antigravity Web Create Project dialog with Add Resource open showing Google Drive, Upload Files, and GitHub connections](/assets/image/docs/getting-started-redesign/web-create-project.png?v=a39ca907)
 
 Attach GitHub repositories, Google Drive files, or local file uploads to mount directly inside your cloud workspace.
 
@@ -69,7 +69,7 @@ Attach GitHub repositories, Google Drive files, or local file uploads to mount d
 
 ### Plugins and Marketplace
 
-![Antigravity Web Customizations Marketplace showing Featured Firebase alongside Google Workspace and Build with Google plugins](/assets/image/docs/getting-started-redesign/web-plugins-marketplace.png)
+![Antigravity Web Customizations Marketplace showing Featured Firebase alongside Google Workspace and Build with Google plugins](/assets/image/docs/getting-started-redesign/web-plugins-marketplace.png?v=5979116c)
 
 Browse and add Google Workspace and Build with Google plugins directly in Antigravity Web for immediate use in new cloud conversations.
 
@@ -84,7 +84,7 @@ Run cloud Remote Agents directly at antigravity.google.com with no local install
 
 ### Interactive session
 
-![Antigravity CLI session showing the full Antigravity pixel logo, live tool stream, inline /btw side question, and Gemini 4 Argon status bar](/assets/image/docs/getting-started-redesign/cli-interactive-session.png)
+![Antigravity CLI session showing the full Antigravity pixel logo, live tool stream, inline /btw side question, and Gemini 4 Argon status bar](/assets/image/docs/getting-started-redesign/cli-interactive-session.png?v=8a0e25b6)
 
 Run end-to-end tasks from your terminal with live file exploration, test output, and non-blocking /btw side questions.
 
@@ -94,7 +94,7 @@ Run end-to-end tasks from your terminal with live file exploration, test output,
 
 ### Swarm TUI
 
-![Antigravity CLI Swarm board inside the terminal showing multi-agent status and board posts](/assets/image/docs/getting-started-redesign/cli-swarm-board.png)
+![Antigravity CLI Swarm board inside the terminal showing multi-agent status and board posts](/assets/image/docs/getting-started-redesign/cli-swarm-board.png?v=de1690c0)
 
 Multi-agent Swarm coordination directly in your terminal with live member roster and message stream.
 
@@ -109,7 +109,7 @@ A keyboard-first terminal client that runs Antigravity workflows in local shells
 
 ### Agent panel
 
-![Antigravity IDE editor tab alongside the right Agent conversation panel and model selector](/assets/image/docs/getting-started-redesign/ide-agent-panel.png)
+![Antigravity IDE editor tab alongside the right Agent conversation panel and model selector](/assets/image/docs/getting-started-redesign/ide-agent-panel.png?v=a84e24f4)
 
 Chat with workspace context in the docked right Agent panel while keeping active source tabs open on the left.
 
@@ -118,7 +118,7 @@ Chat with workspace context in the docked right Agent panel while keeping active
 
 ### Inline diff and review
 
-![Antigravity IDE displaying inline diff changes with Accept/Reject controls, inline comment composer, and Agent summary panel](/assets/image/docs/getting-started-redesign/ide-inline-diff.png)
+![Antigravity IDE displaying inline diff changes with Accept/Reject controls, inline comment composer, and Agent summary panel](/assets/image/docs/getting-started-redesign/ide-inline-diff.png?v=68019cbe)
 
 Line-by-line Accept/Reject diff controls and anchored comment threads synchronized with the Agent side panel.
 
@@ -127,7 +127,7 @@ Line-by-line Accept/Reject diff controls and anchored comment threads synchroniz
 
 ### Android Studio and ACP
 
-![Android Studio showing Google Antigravity installed under Tools > AI > Agents alongside the right-hand Agent tool window with Gemini 4 Neon selected](/assets/image/docs/getting-started-redesign/ide-android-studio-acp.png)
+![Android Studio showing Google Antigravity installed under Tools > AI > Agents alongside the right-hand Agent tool window with Gemini 4 Neon selected](/assets/image/docs/getting-started-redesign/ide-android-studio-acp.png?v=a62e4ca3)
 
 Run Antigravity natively inside Android Studio, JetBrains IDEs, Zed, and Xcode via Agent Client Protocol (ACP).
 
@@ -238,9 +238,9 @@ Experience the model selector directly below. Antigravity lets you adjust reason
 
 † Available with paid Google AI Pro plans or on trial with eligible premium devices. To switch to a paid Google AI Pro plan, [submit a request](https://one.google.com/support).
 
-‡ In [Gemini Enterprise](/docs/enterprise#supported-models-in-gemini-enterprise), Orchestrator only runs Gemini 4 Carbon (High) as the planner paired with Gemini 4 Hydrogen (High) as the executor; custom planner and executor selection is available on Google AI Pro and Google AI Ultra only.
+‡ In [Gemini Enterprise](/docs/enterprise/#supported-models-in-gemini-enterprise), Orchestrator only runs Gemini 4 Carbon (High) as the planner paired with Gemini 4 Hydrogen (High) as the executor; custom planner and executor selection is available on Google AI Pro and Google AI Ultra only.
 
-Greyed-out models are shown for reference and require a paid Google AI Pro or Google AI Ultra plan. See [Plans](/docs/plans) for details.
+Greyed-out models are shown for reference and require a paid Google AI Pro or Google AI Ultra plan. See [Plans](/docs/plans/) for details.
 
 * * *
 

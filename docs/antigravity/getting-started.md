@@ -42,11 +42,11 @@ Welcome to Google Antigravity! Follow the instructions in this guide to get star
     
     **Web:**
     
-    [Open web app](https://antigravity.google.com) · [Remote Agents guide](/docs/remote-agents)
+    [Open web app](https://antigravity.google.com) · [Remote Agents guide](/docs/remote-agents/)
     
     **Requirements:** Any modern desktop or mobile browser (Google AI Pro or Google AI Ultra personal account for cloud Remote Agents)
     
-    Open [antigravity.google.com](https://antigravity.google.com) to start cloud [Remote Agents](/docs/remote-agents) with no local install, or connect to your desktop and CLI sessions via [Remote Control](/docs/remote-control).
+    Open [antigravity.google.com](https://antigravity.google.com) to start cloud [Remote Agents](/docs/remote-agents/) with no local install, or connect to your desktop and CLI sessions via [Remote Control](/docs/remote-control/).
     
 2.  Launch Google Antigravity from your applications launcher or menu.
     

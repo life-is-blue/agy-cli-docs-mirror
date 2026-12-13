@@ -126,7 +126,7 @@ For `"builtin": "schedule"`, keep `restart_policy` at `always` (the default). `o
 
 ### Automations
 
-Automations are scheduled sidecars that start a new agent conversation on each run. The [`/automation`](/docs/commands/automation) command creates them at `~/.gemini/config/sidecars/<automation-id>/sidecar.json`, and they’re listed in the **Automations** tab.
+Automations are scheduled sidecars that run an agent prompt on a schedule, either continuing the automation’s latest unarchived conversation or starting a new conversation on each run. The [`/automation`](/docs/commands/automation) command creates them at `~/.gemini/config/sidecars/<automation-id>/sidecar.json`, and they’re listed in the **Automations** tab.
 
 An automation combines the `schedule` builtin with `agentapi new-conversation` and adds two optional fields:
 
