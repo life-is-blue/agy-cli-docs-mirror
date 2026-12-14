@@ -31,13 +31,13 @@ The **permission preset** controls how agent actions are approved. Your configur
 | Preset | [Terminal sandbox](/docs/sandbox) | Terminal Commands | File Access | MCP & Web |
 | --- | --- | --- | --- | --- |
 | **Request Review** _(default)_ | Enabled when available | Allowed in sandbox; ask outside _(every command asks if no sandbox)_ | Workspace + temp dirs _(workspace only if no sandbox)_ | Ask |
-| **Auto** | Enabled | Allowed in sandbox; checked automatically outside | Workspace + temp dirs | Ask |
+| **Auto** | Enabled | Allowed in sandbox; checked automatically outside | Workspace, temp dirs, safe VCS repos, and non-replacing additions | Ask |
 | **Turbo** | Disabled | Allowed (unrestricted) | Full filesystem | Allowed |
 
 The two presets that use the sandbox work as follows:
 
 *   **Request Review** _(default)_: When the **[Terminal sandbox](/docs/sandbox)** is available (_“Run commands in sandbox; ask before sensitive operations.”_), terminal commands run inside the isolated sandbox with access restricted to your workspace and temp directories and **no network access**. When a command needs network connectivity or host resources, the agent requests to run it outside the sandbox—prompting for your approval unless covered by a `command(...)` allow rule. On systems where the terminal sandbox isn’t available (_“Every command requires approval.”_), the sandbox is off and every terminal command requires approval.
-*   **Auto** (_“Automatically decide if commands run.”_): Commands also run inside the terminal sandbox by default. When a command needs to run outside the sandbox, Antigravity automatically evaluates it so safe, reversible commands run without prompting, while risky or irreversible commands still ask for your approval.
+*   **Auto** (_“Automatically decide if commands run.”_): Commands also run inside the terminal sandbox by default. When a command needs to run outside the sandbox, Antigravity automatically evaluates it so safe, reversible commands run without prompting, while risky or irreversible commands still ask for your approval. For file edits outside your project, **Auto** also automatically approves safe edits inside other version-controlled repositories and non-replacing additions (creating new files, appending, or pure insertions that don’t delete or replace existing content) on safe, non-hidden, non-system paths; overwriting non-VCS files or modifying hidden, system, or configuration paths (such as `.git`, `.vscode`, `hooks.json`, or `mcp_config.json`) still prompts for approval.
 
 Refer to **[Agent settings](/docs/agent-settings)** for more detail on each preset.
 
@@ -69,7 +69,7 @@ In `v2.23.0+`, you can also choose a preset from the permissions picker in the m
 
 _Screenshot shows the picker prior to `v2.39.0`, before the separate **Default** row was consolidated into **Request Review**._
 
-The picker changes your global preset, or the project’s preset if the project overrides it. To remove a project override, choose **Use Global Settings**.
+Picking a preset from the message box applies to the **active conversation** (or the next conversation started from the home screen) without changing your global or project default. The picker marks your configured default with **From settings** and switches its header to **This Conversation** while overridden. To return the conversation to your configured default, select the preset marked **From settings**.
 
 #### Supported actions and matching rules
 
@@ -101,9 +101,9 @@ Note
 
 ##### When commands require an exact match
 
-Certain shell constructs can hide arbitrary command execution behind an otherwise benign prefix, such as command or process substitution (`$(...)`, backticks, `<(...)`), arithmetic contexts (`$((...))`), brace expansion (`{a,b}`), non-literal command names, network or file descriptor redirections, and developer-tool flags that execute subcommands (such as `git -c core.pager=<cmd>` or `tar --to-command`). All commands executed in Windows shells (`PowerShell`, `pwsh`, and Command Prompt) also require an exact match (`v2.33.0+`), because their quoting and statement-chaining rules differ from POSIX shells. When Antigravity detects any of these (or cannot cleanly parse the command), it disables prefix matching for the entire command line: the command runs without prompting only if a rule matches the full line **character-for-character** (or across the full raw line for `regex:` rules, such as `command(regex:git( .*)?)`), and otherwise falls back to **Ask**.
+Certain shell constructs can hide arbitrary command execution behind an otherwise benign prefix, such as command or process substitution (`$(...)`, backticks, `<(...)`), arithmetic contexts (`$((...))`), brace expansion (`{a,b}`), non-literal command names, network or file descriptor redirections, developer-tool flags that execute subcommands (such as `git -c core.pager=<cmd>` or `tar --to-command`), and commands on POSIX shells that set or export execution-hijacking environment variables (such as `PATH`, `HOME`, `LD_*`, `DYLD_*`, `BASH_ENV`, `GIT_CONFIG*`, `GIT_SSH_COMMAND`, `GIT_EXTERNAL_DIFF`, `NODE_OPTIONS`, `PYTHONPATH`, or `LESSOPEN`) directly or through wrappers such as `env`. All commands executed in Windows shells (`PowerShell`, `pwsh`, and Command Prompt) also require an exact match (`v2.33.0+`), because their quoting and statement-chaining rules differ from POSIX shells. When Antigravity detects any of these (or cannot cleanly parse the command), it disables prefix matching for the entire command line: the command runs without prompting only if a rule matches the full line **character-for-character** (or across the full raw line for `regex:` rules, such as `command(regex:git( .*)?)`), and otherwise falls back to **Ask**.
 
-Standard shell composition still prefix-matches normally: pipelines, `&&`/`||`/`;` chains, quoted literals, plain `$VAR` arguments, simple file redirects, and transparent wrappers (`timeout`, `nohup`, `nice`, `env`, whose inner command is evaluated on its own). For example, with `command(git)` in your Allow list, `git status && git log` runs without prompting, while `git log $(whoami)` prompts for approval.
+Standard shell composition still prefix-matches normally: pipelines, `&&`/`||`/`;` chains, quoted literals, benign environment variable assignments, plain `$VAR` arguments, simple file redirects, and transparent wrappers (`timeout`, `nohup`, `nice`, `env`, whose inner command is evaluated on its own unless it sets an execution-hijacking variable). For example, with `command(git)` in your Allow list, `git status && git log` runs without prompting, while `git log $(whoami)` or `GIT_SSH_COMMAND=/tmp/script.sh git fetch` prompts for approval.
 
 ##### Understanding read\_url and execute\_url across the platform
 
@@ -141,12 +141,19 @@ Because some commands cannot run in the sandbox—for example, those requiring n
 *   **Request Review** _(default)_: Commands outside the sandbox prompt for your approval unless already allowed or denied by a `command` rule. On hosts without a terminal sandbox, every command requires approval.
 *   **Auto**: Antigravity automatically evaluates commands that need to run outside the sandbox so safe, reversible commands proceed without prompting, while risky or irreversible commands still require approval.
 
+#### Plugin permissions and trusted CLIs
+
+Antigravity scopes plugin permissions to avoid unnecessary prompts while isolating plugin credentials:
+
+*   **Marketplace plugin upgrades**: Upgrading an installed Marketplace plugin only re-prompts for setup or permission review if the updated version adds or modifies `hooks.json`, declares additional MCP server environment variables, or changes declared sidecar permissions (arguments, argument types or defaults, workspaces, or access grants).
+*   **Pinned trusted CLIs for personal Google Accounts**: On macOS, Linux, and Windows (`v2.38.0+`) with the terminal sandbox enabled, authenticated plugins—including Google Workspace plugins—run their pinned, digest-verified CLIs as **trusted CLIs**. Each trusted CLI runs in its own isolated sandbox with access only to that plugin’s credentials, while the main terminal sandbox is denied direct access to those credentials and provider domains. If a pinned binary is missing or fails its digest check, Antigravity withholds its credentials and hosts. Granular permission rules control the operations these trusted CLIs perform.
+
 #### Default system behaviors and guardrails
 
 When an action isn’t explicitly listed in your Allow, Deny, or Ask lists, Antigravity falls back to secure system defaults:
 
 1.  **Commands**: Under the **Request Review** preset, commands run without prompting inside the sandbox when available and require approval to run outside it (or require approval for every command if the sandbox isn’t available). Under **Auto**, safe commands outside the sandbox run without prompting, while sensitive or irreversible commands pause for approval.
-2.  **Workspace files**: Reading and writing files inside your active project directory is allowed without prompting, while non-workspace files require approval.
+2.  **Workspace files**: Reading and writing files inside your active project directory is allowed without prompting. Non-workspace files require approval, except under **Auto**, which also approves safe edits in other version-controlled repositories and non-replacing additions on safe, non-hidden, non-system paths.
 3.  **Web browsing defaults to Ask**: Actions for `read_url` and `execute_url` default to **Ask**. Before the agent reads or opens a web page, it pauses and prompts for your explicit approval unless an allow rule is configured.
 4.  **MCP tools default to Ask**: Unconfigured MCP tool calls prompt for approval.
 
@@ -236,9 +243,9 @@ Note
 
 ##### When commands require an exact match
 
-Certain shell constructs can hide arbitrary command execution behind an otherwise benign prefix, such as command or process substitution (`$(...)`, backticks, `<(...)`), arithmetic contexts (`$((...))`), brace expansion (`{a,b}`), non-literal command names, network or file descriptor redirections, and developer-tool flags that execute subcommands (such as `git -c core.pager=<cmd>` or `tar --to-command`). All commands executed in Windows shells (`PowerShell`, `pwsh`, and Command Prompt) also require an exact match (`v2.33.0+`), because their quoting and statement-chaining rules differ from POSIX shells. When Antigravity detects any of these, it disables prefix matching for the entire command line: the command runs without prompting only if a rule matches the full line **character-for-character** (or across the full raw line for `regex:` rules, such as `command(regex:git( .*)?)`), and otherwise falls back to **Ask**.
+Certain shell constructs can hide arbitrary command execution behind an otherwise benign prefix, such as command or process substitution (`$(...)`, backticks, `<(...)`), arithmetic contexts (`$((...))`), brace expansion (`{a,b}`), non-literal command names, network or file descriptor redirections, developer-tool flags that execute subcommands (such as `git -c core.pager=<cmd>` or `tar --to-command`), and commands on POSIX shells that set or export execution-hijacking environment variables (such as `PATH`, `HOME`, `LD_*`, `DYLD_*`, `BASH_ENV`, `GIT_CONFIG*`, `GIT_SSH_COMMAND`, `GIT_EXTERNAL_DIFF`, `NODE_OPTIONS`, `PYTHONPATH`, or `LESSOPEN`) directly or through wrappers such as `env`. All commands executed in Windows shells (`PowerShell`, `pwsh`, and Command Prompt) also require an exact match (`v2.33.0+`), because their quoting and statement-chaining rules differ from POSIX shells. When Antigravity detects any of these, it disables prefix matching for the entire command line: the command runs without prompting only if a rule matches the full line **character-for-character** (or across the full raw line for `regex:` rules, such as `command(regex:git( .*)?)`), and otherwise falls back to **Ask**.
 
-Standard shell composition still prefix-matches normally: pipelines, `&&`/`||`/`;` chains, quoted literals, plain `$VAR` arguments, simple file redirects, and transparent wrappers (`timeout`, `nohup`, `nice`, `env`, whose inner command is evaluated on its own). For example, with `command(git)` in your Allow list, `git status && git log` runs without prompting, while `git log $(whoami)` prompts for approval.
+Standard shell composition still prefix-matches normally: pipelines, `&&`/`||`/`;` chains, quoted literals, benign environment variable assignments, plain `$VAR` arguments, simple file redirects, and transparent wrappers (`timeout`, `nohup`, `nice`, `env`, whose inner command is evaluated on its own unless it sets an execution-hijacking variable). For example, with `command(git)` in your Allow list, `git status && git log` runs without prompting, while `git log $(whoami)` or `GIT_SSH_COMMAND=/tmp/script.sh git fetch` prompts for approval.
 
 ##### Understanding read\_url and execute\_url across the platform
 
@@ -383,6 +390,8 @@ Antigravity ensures your permission rules work consistently whether you’re dev
 
 #### CLI cross-platform command matching
 
+On POSIX shells, prefix allow rules require a full-line exact match whenever a command sets or exports execution-hijacking environment variables (such as `PATH`, `HOME`, `LD_*`, `DYLD_*`, `BASH_ENV`, `GIT_CONFIG*`, `GIT_SSH_COMMAND`, `GIT_EXTERNAL_DIFF`, `NODE_OPTIONS`, `PYTHONPATH`, or `LESSOPEN`) directly or through wrappers such as `env`, while benign variable assignments continue to prefix-match normally.
+
 On Windows shells (`PowerShell`, `pwsh`, and Command Prompt), all commands require a full-line exact match by default (`v1.5.8+`), because their quoting and statement-chaining rules differ from POSIX shells. To match a command and its subcommands on Windows, use the `regex:` prefix across the full command line (for example, `command(regex:git( .*)?)` to allow `git` and any `git` subcommand).
 
 * * *
@@ -400,7 +409,7 @@ When an action isn’t explicitly listed in your `allow`, `deny`, or `ask` lists
 
 Your fine-grained `allow`, `ask`, and `deny` rules always take precedence (`Deny > Ask > Allow`). For operations not covered by an explicit rule, Antigravity CLI evaluates your active [execution mode](/docs/cli/modes) (`--mode` or `agentMode` in `settings.json`) and `toolPermission` policy:
 
-*   **`auto` mode (`--mode=auto` or `"agentMode": "auto"`, default where available in `v1.5.7+`)**: Automatically approves workspace file edits, allows reading files outside your workspace without prompting (`v1.5.14+`; creating or editing files outside your workspace still asks for approval, and protected configuration files such as `mcp_config.json`, other projects’ conversations, and organization policies requiring outside-workspace file review still apply), and runs terminal commands inside the [Terminal sandbox](/docs/sandbox) by default. When a command needs to run outside the sandbox, Antigravity CLI automatically evaluates it so safe, reversible commands run without prompting, while risky or irreversible commands still pause for your approval. When active, the bottom-right status bar displays `auto` and the prompt placeholder reads `Auto mode: edits & safe commands auto-approved (shift+tab to cycle)`.
+*   **`auto` mode (`--mode=auto` or `"agentMode": "auto"`, default where available in `v1.5.7+`)**: Automatically approves workspace file edits, allows reading files outside your workspace without prompting (`v1.5.14+`), automatically approves safe outside-workspace edits inside other version-controlled repositories and non-replacing additions (creating new files, appending, or pure insertions) on safe, non-hidden, non-system paths (overwriting non-VCS files, touching hidden or protected paths such as `.git`, `hooks.json`, or `mcp_config.json`, accessing other projects’ conversations, or triggering organization review policies still asks for approval), and runs terminal commands inside the [Terminal sandbox](/docs/sandbox) by default. When a command needs to run outside the sandbox, Antigravity CLI automatically evaluates it so safe, reversible commands run without prompting, while risky or irreversible commands still pause for your approval. When active, the bottom-right status bar displays `auto` and the prompt placeholder reads `Auto mode: edits & safe commands auto-approved (shift+tab to cycle)`.
 *   **`accept-edits` mode (`--mode=accept-edits`)**: Automatically approves workspace file edits and creations while continuing to evaluate shell commands against your `toolPermission` policy and fine-grained rules.
 *   **`default` mode (select `default` in `/config`, or set `agentMode` to `""`)**: Prompts for interactive diff review before modifying or creating files, and evaluates shell commands against your `toolPermission` policy (`request-review` by default).
 *   **`toolPermission` overrides**: `strict` and `always-proceed` (`--dangerously-skip-permissions`) take precedence over `auto` mode. Outside `auto` mode, `proceed-in-sandbox` runs sandboxed commands without prompting and asks before commands outside the sandbox. Starting in `v1.4.4`, if the sandbox isn’t available on your machine, `proceed-in-sandbox` behaves like `request-review` (refer to [Terminal sandbox](/docs/sandbox)).

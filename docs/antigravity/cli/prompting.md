@@ -71,4 +71,4 @@ After mastering interaction patterns, explore prompting fundamentals and verific
 *   **[Verification and guardrails](/docs/learn/verification-and-guardrails)**: Pair fast tests, browser checks, and sandbox rules before accepting diffs.
 *   **[Reviewing artifacts](/docs/cli/artifacts)**: Learn to inspect and manage file edits, plans, and test executions.
 *   **[Managing conversations](/docs/cli/conversations)**: Resume prior threads and fork active sessions.
-*   **[Background tasks and subagents](/docs/cli/subagents)**: Monitor asynchronous background agents.
+*   **[Background tasks and subagents](/docs/subagents?tab=cli)**: Monitor asynchronous background agents.

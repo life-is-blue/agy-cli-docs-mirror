@@ -26,7 +26,7 @@ Type `@` in the message box, followed by part of a file or folder name. A bare `
 
 Press ↑ or ↓ to highlight a result, and then press Enter or Tab to select it, or click it. The mention appears in your prompt as a chip with its icon and name. To start a mention without typing `@`, click **Add Context** (**+**) in the message box and select **Mentions**.
 
-The agent receives the full path of each file or folder that you mention, so it knows exactly which one you mean and reads it when it needs to.
+The agent receives the full path of each file or folder that you mention, so it knows exactly which one you mean and reads it when it needs to. You can also drag and drop or attach local files (including `.zip` archives) into the message box; inline images have a 20 MB maximum size, while larger local files are referenced by path.
 
 #### Attach a rule
 

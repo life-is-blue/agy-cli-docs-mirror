@@ -162,4 +162,4 @@ Explore the following guides to learn more about managing sessions and settings:
 
 *   **[Managing conversations](/docs/cli/conversations)**: Learn about workspace scoping, branching with `/fork`, and listing, cleaning, or compacting saved conversations with `agy conversations`.
 *   **[CLI reference](/docs/cli/reference)**: View all available slash commands and default keybindings.
-*   **[Settings, rendering, and keybindings](/docs/cli/settings)**: Configure rendering modes and customize keyboard shortcuts.
+*   **[Settings, rendering, and keybindings](/docs/settings?tab=cli)**: Configure rendering modes and customize keyboard shortcuts.

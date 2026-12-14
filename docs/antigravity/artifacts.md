@@ -14,14 +14,18 @@ Artifacts are primarily generated during the agent’s **Planning mode** and are
 
 The desktop app features a visual sidebar and review pane specifically optimized for displaying, organizing, and managing rich artifacts:
 
-*   **Capabilities**: You can inspect interactive plans, review visual code diffs, and play back browser recordings of the agent’s UI actions directly within the app interface.
-*   **Interactive HTML**: You can open interactive widgets that the agent builds, for example with [`/generative_ui`](/docs/commands/generative-ui), and use them in the side panel.
+*   **Plans, diffs, and media**: Inspect interactive plans, review visual code diffs, read PDFs in the built-in viewer, and play back audio, video, and browser recordings (up to 200 MB per streamed file) directly in the side panel.
+*   **Export as PDF**: On rendered Markdown artifacts, open the overflow menu in the artifact header and choose **Export as PDF** to save or print a formatted copy.
+*   **Interactive HTML**: Open interactive widgets that the agent builds, for example with [`/generative_ui`](/docs/commands/generative-ui), and use them in the side panel. Press Cmd + F (macOS) or Ctrl + F (Windows and Linux) to search inside the view, or select text to choose **Comment** or **Add to Chat**.
+*   **Refresh from disk**: Click **Refresh** in the artifact header to reload the latest contents after external edits.
 
 ### Antigravity CLI
 
-In the lightweight terminal interface, you manage artifacts using a fast, keyboard-driven review panel:
+In the terminal interface, run `/artifacts` to browse and review artifacts in a keyboard-driven panel:
 
 *   **Workflow**: When the agent generates or modifies files that require your approval, a notification appears in your terminal status bar.
+*   **Heading outline**: While viewing a Markdown artifact, press t to open the heading outline overlay and jump directly to a section.
+*   **Rich Markdown and diagrams**: The viewer renders Markdown alert callouts, flattens carousel blocks into labeled slides, and displays inline Mermaid diagrams as images in terminals that support the Kitty graphics protocol (such as Kitty and Ghostty).
 
 ## Interactive steering and feedback
 

@@ -9,20 +9,20 @@ Antigravity loads your rules, skills, custom agents, plugins, hooks, and MCP ser
 Antigravity reads customizations from two scopes:
 
 *   **Workspace**: the `.agents/` folder in your project, plus `AGENTS.md` and `GEMINI.md` files. Commit these files to share them with your team.
-*   **Personal**: the `~/.gemini/config/` folder in your home directory, plus `~/.gemini/AGENTS.md` and `~/.gemini/GEMINI.md`. These customizations apply to every project, in both the Antigravity App and the Antigravity CLI.
+*   **Personal**: the `~/.gemini/config/` folder in your home directory, `~/.gemini/AGENTS.md` and `~/.gemini/GEMINI.md`, and `~/.agents/skills/` for cross-tool Agent Skills. These customizations apply to every project, in both the Antigravity App and the Antigravity CLI.
 
 Both scopes use the same layout. The following table lists where each type of customization lives inside `.agents/` or `~/.gemini/config/`:
 
 | Customization | Path inside `.agents/` or `~/.gemini/config/` |
 | --- | --- |
 | [Rules](/docs/rules) | `rules/*.md`, `AGENTS.md`, `GEMINI.md` |
-| [Skills](/docs/skills) | `skills/<name>/SKILL.md` |
+| [Skills](/docs/skills) | `skills/<name>/SKILL.md` or `skills/<package>/<version>/SKILL.md` |
 | [Custom agents](/docs/subagents) | `agents/<name>.md` or `agents/<name>/agent.md` |
 | [Plugins](/docs/plugins) | `plugins/<plugin-folder>/` |
 | [Hooks](/docs/hooks) | `hooks.json` |
 | [MCP servers](/docs/mcp) | `mcp_config.json` |
 
-Plugins can also bundle their own skills, rules, custom agents, hooks, and MCP servers, which load while the plugin is enabled. The Antigravity CLI also loads skills from `~/.gemini/antigravity-cli/skills/` and `~/.gemini/skills/`, which the Antigravity App doesn’t read.
+Plugins can also bundle their own skills, rules, custom agents, hooks, and MCP servers, which load while the plugin is enabled. For skills, Antigravity also scans `~/.agents/skills/` globally (with lower priority than `~/.gemini/config/skills/`). The Antigravity CLI also loads skills from `~/.gemini/antigravity-cli/skills/` and `~/.gemini/skills/`, which the Antigravity App doesn’t read.
 
 Note
 
@@ -35,7 +35,7 @@ Your workspace folder is the folder you work in:
 *   **Antigravity App**: each folder that you add to a project.
 *   **Antigravity CLI**: the folder where you start `agy`, plus any folder that you add with `--add-dir` or `/add-dir`.
 
-Antigravity checks the workspace folder and each parent folder up to the root of its repository, such as the folder that contains `.git`. At each level, it reads `AGENTS.md`, `GEMINI.md`, and the `.agents/` folder. For example, if you start the CLI in `services/api/`, Antigravity loads the customizations in `services/api/.agents/` and in the `.agents/` folder at the repository root.
+Antigravity checks the workspace folder and each parent folder up to the root of its repository, such as the folder that contains `.git` or a non-colocated Jujutsu `.jj` directory (including secondary workspaces created with `jj workspace add` without a `.git` folder). At each level, it reads `AGENTS.md`, `GEMINI.md`, and the `.agents/` folder. For example, if you start the CLI in `services/api/`, Antigravity loads the customizations in `services/api/.agents/` and in the `.agents/` folder at the repository root.
 
 Antigravity doesn’t search beyond these folders:
 
@@ -72,7 +72,7 @@ bookmarks-api/
             └── SKILL.md
 ```
 
-To load a nested item, move it up one level or name it in a discovery manifest. Custom agents follow the same rule: Antigravity loads `agents/<name>.md` and `agents/<name>/agent.md`, but not files in deeper folders.
+To load a nested item, move it up one level or name it in a discovery manifest. Custom agents follow the same rule: Antigravity loads `agents/<name>.md` and `agents/<name>/agent.md`, but not files in deeper folders. For versioned skill packages (`skills/<package>/<version>/SKILL.md`, where `<version>` is a SemVer directory name such as `1.0.0` or `v2.1.0`), Antigravity automatically resolves the `stable` channel when defined, or the highest SemVer version otherwise.
 
 ## Discovery manifests
 
@@ -122,8 +122,8 @@ Each object in `entries` and `inherits` supports these fields:
 Antigravity resolves the `path` field as follows:
 
 *   **In a project’s manifest**: relative paths start at the folder that contains the `.agents/` folder, such as the repository root for `.agents/skills.json`. If a relative path doesn’t exist there, Antigravity tries it from the repository root.
-*   **In a personal manifest**: relative paths in `entries` start at `~/.gemini/config/`. Use absolute paths in `inherits`.
-*   **Absolute paths** work in both. Antigravity doesn’t expand `~`, so write folders in your home directory as absolute paths.
+*   **In a personal manifest**: relative paths in `entries` start at `~/.gemini/config/`. Use absolute or `~`\-prefixed paths in `inherits`.
+*   **Absolute and home-relative (`~`) paths** work in both global and workspace manifests (`skills.json`, `plugins.json`, `rules.json`, `agents.json`, and `workflows.json`). Leading `~` and `~/` (and `~\` on Windows) expand to your home directory; forms such as `~user/...` aren’t expanded.
 
 The `include_only` and `exclude` lists match items by name or by relative path:
 
@@ -179,7 +179,8 @@ When two skills or two custom agents have the same name, Antigravity keeps one o
 1.  Your personal folder inside the repository, if the repository sets one up. For details, see [Personal folders in a shared repository](#personal-folders-in-a-shared-repository).
 2.  The workspace, including the manifests in its `.agents/` folders.
 3.  Your personal `~/.gemini/config/` folder, including personal manifests.
-4.  Built-in skills and agents.
+4.  Your personal `~/.agents/skills/` folder (for skills only; `~/.gemini/config/skills/` wins on name conflicts).
+5.  Built-in skills and agents.
 
 In the Antigravity CLI, skills in `~/.gemini/antigravity-cli/skills/` and `~/.gemini/skills/` take priority over all of these, and manifest `exclude` lists don’t hide them.
 

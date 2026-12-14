@@ -152,4 +152,4 @@ Explore the following guides to learn more about CLI commands and interaction:
 
 *   **[CLI reference](/docs/cli/reference)**: View all available slash commands and keybindings.
 *   **[Prompting and interaction](/docs/cli/prompting)**: Multiline editing, interrupts, and pasting media into the prompt.
-*   **[Installation and auth](/docs/cli/install)**: Sign-in flows, including the remote SSH OAuth loop.
+*   **[Installation and auth](/docs/install?tab=cli)**: Sign-in flows, including the remote SSH OAuth loop.

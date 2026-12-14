@@ -2024,9 +2024,580 @@ Antigravity 2.0 Launch bug fixes.
 
 ## Antigravity CLI
 
-### [v1.5.16](/releases?tab=cli&version=1.5.16 "View release 1.5.16")
+### [v1.5.30](/releases?tab=cli&version=1.5.30 "View release 1.5.30")
 
 Latest
+
+December 12, 2026
+
+### Bundled Python fallback for MCP plugins, percentage context indicator, and security hardening
+
+Antigravity CLI 1.5.30 adds automatic fallback to the bundled Python runtime for local MCP servers in official first-party and organization-managed plugins, updates the opt-in `Context window` indicator to a rounded percentage aligned with the auto-compaction ceiling, enables live Google Cloud default-config fetching for `AGY_ADC_AUTH` sessions, updates the default MCP `User-Agent` to `antigravity-client/<version>`, and improves shell, browser MCP, and `agy install` security alongside hook, ACP, and Remote Control fixes.
+
+**Improvements:**
+
+*   Added automatic fallback to the CLI's bundled Python runtime on Linux, macOS, and Windows for local MCP servers in official first-party Marketplace plugins and organization-managed plugins when no usable `python3` or `python` interpreter is on `PATH` (skipping uninstalled Windows Store aliases and unconfigured macOS Command Line Tools shims without opening OS install prompts, while still preferring an installed Python on `PATH`).
+*   Changed the opt-in `Context window` prompt divider (`Usage Indicators` in `/config`) from raw token counts to a rounded percentage (such as `ctx 42%`), and aligned `/context` and `context_window.used_percentage`/`remaining_percentage` in custom `statusLine` JSON payloads with the active auto-compaction ceiling (resolving the model's server-default ceiling before the first turn and across `/model` switches, honoring `AGY_CLI_AUTO_COMPACT_OVERRIDE`, and keeping `context_window.context_window_size` at the model's raw capacity).
+*   Changed Google Cloud pay-as-you-go and Application Default Credentials (`AGY_ADC_AUTH`) sessions to fetch their live model catalog and feature configuration from the Google Cloud default-config endpoint by default (previously `AGY_ADC_AUTH` sessions used a static built-in model list and embedded feature snapshot unless explicitly opted in), with `AGY_ADC_AUTH` sessions automatically falling back to the built-in catalog and snapshot per project when the service is disabled.
+*   Changed the default HTTP `User-Agent` header on outbound Streamable HTTP MCP and MCP OAuth requests from `Go-http-client` to `antigravity-client/<version>` while continuing to honor custom `User-Agent` headers configured for a server on same-origin requests.
+*   Improved `Usage Indicators` in `/config` to preview `Context window`, `Model quota`, and `Quota reset time` live on the bottom prompt divider and built-in status line as you toggle them with `Space` (restoring the saved state on `Esc`), and to fetch account quota automatically when a quota indicator is enabled without a cached snapshot.
+*   Improved shell command permission security on POSIX shells by requiring an exact full-command match instead of matching a saved prefix allow rule whenever a command sets or exports execution-hijacking environment variables (such as `PATH`, `HOME`, `LD_*`, `DYLD_*`, `BASH_ENV`, `GIT_CONFIG*`, `GIT_SSH_COMMAND`, `GIT_EXTERNAL_DIFF`, `NODE_OPTIONS`, `PYTHONPATH`, or `LESSOPEN`) directly or through wrappers such as `env`, while keeping benign variable assignments prefix-matchable.
+*   Improved browser MCP and enterprise URL-policy security by declaring `execute_url` permission targets on both eager and lazy calls across Chrome DevTools and browser-automation MCP servers (including Playwright, Puppeteer, Selenium, Browserbase, and `browser-use`), enforcing administrator browser-access (`browser_enabled`) and allowed-site (`actuation_allowed_urls`) policies directly across MCP tool calls, resource reads, tab switches, and post-navigation outputs (failing closed when policy cannot be verified), and preventing non-canonical or percent-encoded hostnames from widening URL grants past an organization's allowed sites.
+*   Improved browser-launch security by validating URLs before passing them to the OS launcher, rejecting non-`http`/`https` schemes, embedded credentials, missing hostnames, control or Unicode format characters, and unencoded shell metacharacters.
+*   Improved `agy install` shell-profile safety when writing `PATH` entries to POSIX and Fish startup files by escaping shell metacharacters and rejecting `--dir` paths containing newlines, NUL bytes, or `:`.
+
+**Fixes:**
+
+*   Fixed `PreToolUse` hooks in `hooks.json` that exit `0` with JSON omitting `decision` (such as `{}` or a payload setting only `overwrite` or `reason`) denying the tool call instead of defaulting to `"allow"` with normal permission checks, while keeping explicit legacy deny fields and organization-required hooks fail-closed.
+*   Fixed `agy acp` ignoring saved `permissions` rules (`allow`, `deny`, and `ask`) in `settings.json`, and isolated per-field decoding so an unrelated malformed setting no longer resets permission and sandbox settings to defaults.
+*   Fixed leading `~` and `~/` (and `~\` on Windows) paths in customization JSON config files (such as `skills.json`, `plugins.json`, `rules.json`, `agents.json`, and `workflows.json`) being ignored in global configs or resolved as a literal `~` subdirectory in workspace configs instead of expanding to your home directory.
+*   Fixed built-in skills counting against the 20,000-token user customization budget, which could cause user skills and other customizations to be truncated early or evict built-in skills when the budget filled up.
+*   Fixed repository root detection in non-colocated Jujutsu (`.jj`\-only) repositories and secondary workspaces created with `jj workspace add` without a top-level `.git` directory, restoring repository-scoped customization discovery and workspace tracking without running failing `git` probes.
+*   Fixed open-time alerts and notices (such as the `"Conversation already open"` warning and `/fork` confirmation output) appearing scrolled above replayed history instead of at the bottom above the prompt when opening or switching into an idle conversation.
+*   Fixed `/resume` (in both local and `--remote-agent` sessions) and `--continue` listing or resuming archived conversations, surfaced local storage errors when deleting a conversation in `/resume` instead of silently succeeding, and rejected path separators and `.`/`..` segments in local `/resume` ID lookups.
+*   Fixed `agy usage` and headless `-p "/usage"` printing empty text output on plans whose quota summary contains only informational groups without metered buckets (such as shared-pool Google Workspace plans).
+*   Fixed headless `-p "/config"` and `-p "/settings"` printing a configured `sandboxProxy.http.password` in plain text instead of `"[REDACTED]"` in text and JSON output.
+*   Fixed headless `-p "/plugin enable"`, `-p "/plugin disable"`, and `-p "/plugin uninstall"` targeting the wrong plugin or failing when using `<plugin>@<marketplace>` and two installed plugins from different marketplaces share the same display name.
+*   Fixed pressing `Enter` repeatedly on the startup `"Overwrite settings.json?"` recovery prompt triggering concurrent resets that could overwrite the backup copy of the corrupt `settings.json` with default values.
+*   Fixed a race where a finishing `run_workflow` run could append a stale completion row after switching conversations or rewinding, and fixed the workflow detail view in `/tasks` staying stuck on a blank panel when the inspected workflow step was removed.
+*   Fixed Kitty terminal graphics detection when opening `/artifact` or `/swarm board` probing `/dev/tty` mid-session instead of reusing the cached startup terminal probe, and restricted the `CONOUT$` terminal fallback to Windows so Linux and macOS never probe a relative `CONOUT$` file when `/dev/tty` is unavailable.
+*   Fixed oversized clustered Mermaid flowcharts in `/artifact` allocating unbounded image canvases on Kitty-graphics terminals by capping canvas dimensions and falling back cleanly to ASCII rendering.
+*   Fixed `agy conversations compact` (and `--undo`) leaving files split across original and backup paths when removing the source `-shm` file fails mid-swap by rolling back both the renamed SQLite database and its `-wal` file.
+*   Fixed voice dictation (`/voice` and `/record`) stalling when flushing trailing audio into a stalled transcription stream times out by closing the stream and preserving the draft transcript, kept audio MIME parameters during normalization, lowered the idle stream timeout below the server deadline while retaining finalized text, and redacted raw transcript text from verbose diagnostic logs.
+*   Fixed custom models in direct `GEMINI_API_KEY` sessions so omitted `maxOutputTokens` clamps to a smaller configured `maxTokens`, custom entries stay deterministically sorted in `/model`, subagents pinned to a custom model no longer fail after switching to a built-in model, and switching between distinct custom models strips prior thinking blocks instead of replaying incompatible thought signatures.
+*   Fixed the local plugin credential proxy for unsandboxed commands and shimmed plugin CLIs failing to refresh expired OAuth tokens or prompt to reconnect after HTTP 401 responses on requests using `Authorization: token` (such as `gh`) or configured HTTP Basic auth (such as `git` over HTTPS), upgrading replayed and subsequent requests within the command without modifying unrelated credentials.
+*   Fixed `--remote-agent` model loading so signing out or switching accounts immediately clears cached remote models without caching transient auth errors, disjoint local and remote catalogs still list enabled remote models while honoring local and admin disables, and ineligible auth modes fail closed locally without contacting the consumer remote-agent endpoint.
+*   Fixed `--remote-control` and `/remote-control` keeping a previous account's reverse tunnel or cached Remote Control settings active across `/logout`, account switches, or personal-to-business plan changes by immediately disconnecting the tunnel, rejecting in-flight requests from the replaced session, staying disconnected while plan selection is pending, and reconnecting cleanly on eligible new accounts.
+*   Fixed `agy remote-control start` background daemon sessions omitting local cross-process conversation presence locks, so conversations open in both the Remote Control browser view and a local CLI instance now display the open-elsewhere warning on both sides and are recognized as active by `--continue` and `agy conversations` cleanup.
+*   Fixed `agy remote-control start` on Linux writing unescaped `systemd` user-service `ExecStart=` entries when the binary path or arguments (such as `--name`) contain `%`, `$`, `;`, or newlines.
+*   Fixed the side-panel file viewer in the Remote Control browser view discarding loaded file contents and in-progress Markdown comments on a transient connection drop; it now keeps the last loaded version visible under a `"Connection lost. Showing the last loaded version while reconnecting…"` banner and refreshes automatically once the connection returns.
+*   Fixed clicking a skill under `"Skills Used"` in the Remote Control browser view's Overview side panel failing with `"Failed to read file content"` by recording and normalizing POSIX, Windows drive, and Windows UNC skill paths as `file://` URIs, including upgrading bare-path entries from older conversations.
+
+---
+
+### [v1.5.29](/releases?tab=cli&version=1.5.29 "View release 1.5.29")
+
+December 11, 2026
+
+### `/diff` file-path filters, transcript prompt copy, inline `<agent-embed>` rendering, and security hardening
+
+Antigravity CLI 1.5.29 adds `f:` and `-f:` file-path filters to `/diff` search, a `c` shortcut to copy the focused prompt in full-screen transcript mode, inline Markdown rendering for local HTML `<agent-embed>` widgets, and `additionalAllowedUnauthenticatedHTTPHosts` for plugin `auth.json`, tightens `mcp_config.json`, `--json-schema`, `run_workflow`, and Remote Control security, and fixes `GEMINI_API_KEY` Flash-Lite 404s, `/usage` display, and permission and path-validation edge cases.
+
+**Improvements:**
+
+*   Added `f:` and `-f:` file-path filters (supporting case-insensitive substring and `*`/`?` wildcard matching) to `/diff` search, usable alone to highlight and step through matching files with `n`/`N` and `Enter` or combined with a content query across both All Changes and Per Turn views.
+*   Added a `c` keyboard shortcut in full-screen transcript mode to copy the currently focused prompt to the clipboard, displaying a `"Copied prompt"` confirmation without leaving transcript mode.
+*   Added inline Markdown rendering for local HTML `<agent-embed>` artifact widgets emitted in chat so static reports and tables display directly in the terminal instead of being dropped as blank space, falling back to an `"Interactive widget"` notice with a clickable `file://` link for interactive widgets.
+*   Added `additionalAllowedUnauthenticatedHTTPHosts` to plugin `auth.json` provider entries so sandboxed plugin CLIs can reach exact or wildcard redirect hosts (such as `*.sharepoint.com`) without forwarding credentials or disabling policy enforcement, and fixed mixed-case exact host matching in proxy rules.
+*   Changed the client-side per-file inline attachment limit in `--remote-agent` cloud conversations from 20 MB to 8 MiB to match the server limit, so oversized attachments fail immediately with an error message before reading from disk, provisioning a cloud environment, or uploading (voice-turn audio clips remain exempt).
+*   Improved `/swarm board` open latency in `--remote-agent` sessions by displaying buffered board snapshots immediately while refreshing in the background, preempting passive polls, and reading swarm files in parallel.
+*   Improved local credential security by writing `mcp_config.json` with owner-only `0600` permissions (previously `0644`) to protect stored MCP secrets and `Authorization` headers and avoid loosening existing `0600` files on edit.
+*   Improved `--json-schema` validation security by blocking external `file://`, relative-path, and remote `$ref` and `$schema` loads while keeping embedded metaschemas and internal `#/$defs/...` references working.
+*   Improved `run_workflow` local file security by canonicalizing script paths, including sibling `workflow.json` manifests in permission checks, verifying that scripts and manifests have not changed between approval and execution, bounding local reads to regular files up to 1 MiB (avoiding stalls on named pipes), and confining workflow library reads within verified customization roots.
+*   Improved Remote Control safety by blocking sign-in, sign-out, and plan-switching actions over Remote Control to prevent accidental host self-lockout, hiding plan-management controls in `Settings` > `Account` (while keeping read-only plan details visible), and changing the `"Authentication expired"` card to fall back to `Retry` instead of signing out the host.
+*   Improved diff performance in the Remote Control browser view by fetching only visible viewport files when opening large multi-file diffs and guarding very large single-file diffs (fast-pathing identical files, trimming unchanged leading and trailing lines, and falling back to linear blocks when the changed middle is oversized) to prevent browser freezes.
+
+**Fixes:**
+
+*   Fixed HTTP 404 errors on web search, conversation titles, and commit messages in direct `GEMINI_API_KEY` (`modelProvider: "gemini"`) sessions by updating the default Flash-Lite model ID from the retired `gemini-3.1-flash-lite-preview` to `gemini-3.1-flash-lite`.
+*   Fixed the `always-proceed` permission mode (`Tool Permission` in `/config`) still prompting for approval on browser file downloads while continuing to honor user and administrator deny rules.
+*   Fixed the interactive `/usage` panel showing `0.00%` and `"Quota exhausted"` for quota buckets with missing data or count-based remaining balances; it now displays `"Quota info unavailable"` when data is absent and `"<N> remaining"` for counted buckets.
+*   Fixed launching with `--remote-control` displaying `"Remote control on for this session."` and a companion link when Remote Control is disabled for the account; it now prints `"Remote control is not enabled for your account."`, matching `/remote-control`.
+*   Fixed `/artifact` overcounting pending reviews and failing to auto-submit after reviewing the last reviewable artifact when non-reviewable files (`task.md`, `walkthrough.md`, or non-Markdown files) were also present.
+*   Fixed pressing `Esc` failing to close the `/model` picker when no model configuration is loaded (`"No models available"`).
+*   Fixed a crash in `/agents` when reopening or shrinking the agent list after scrolling, and scrolled the default agent row into view on load when many subagents are listed.
+*   Fixed `/tasks` leaking hidden agent tasks across conversation switches and fixed a race where killing or removing a task could target a newly switched conversation.
+*   Fixed `/permissions` silently ignoring disk write failures when saving permission rules to `settings.json`, and serialized conversation permission updates so concurrent adds and clears cannot leave stale rules active.
+*   Fixed headless print-mode (`-p`) streaming leaking partial `<thought>` tag prefixes or dropping subsequent response text when a streamed chunk ended mid-tag.
+*   Fixed live response streaming stalling or jumping ahead when the currently streaming reply was replaced after a reconnect or rollback by resetting the streaming character offset to the start.
+*   Fixed `file://` links inside fenced code blocks, inline code spans, and backslash-escaped brackets being turned into clickable OSC 8 terminal hyperlinks.
+*   Fixed single-line and built-in status line truncation splitting multi-codepoint emoji clusters, overflowing narrow rows, corrupting OSC 8 terminal hyperlinks, and mishandling zero or negative terminal widths.
+*   Fixed a race during MCP server authentication where a late OAuth completion from a canceled or superseded sign-in attempt could overwrite a newly opened server's status.
+*   Fixed an in-flight quota refresh retaining or displaying the previous account's quota after signing out or switching accounts.
+*   Fixed authentication state races where concurrent OAuth startup or Google Cloud setup completion could overwrite a finished sign-in or resurrect a signed-out session after `/logout`.
+*   Fixed Google Cloud sign-in and restored sessions triggering a duplicate token-change reset on the first background request, which canceled in-flight refreshes and could drop the plan tier name from the UI.
+*   Fixed enterprise browser URL allowlist (`actuation_allowed_urls`) and browser-access (`browser_enabled`) admin policies so they are enforced as an unoverridable permission ceiling ahead of user grants, hook overrides, and autonomous permission modes, failing closed on malformed or non-HTTP(S) URLs and policy fetch errors.
+*   Fixed plugin authentication endpoints and remote plugin catalog queries bypassing enterprise admin controls and disabled-feature checks: when an administrator disables plugins, provider listings return empty and sign-in or account-update requests are rejected (while local sign-out stays allowed), and remote catalog lookups are skipped when remote features are off.
+*   Fixed Windows multi-volume path validation and customization discovery by rejecting NTFS alternate data streams, reserved device names, trailing dots or spaces, device-prefix escapes, malformed UNC paths, and loopback admin shares (and two-slash Windows drive URIs on Unix), while fixing case-insensitive parent-directory matching, cross-volume handling, and duplicate or cyclic customization discovery on Windows.
+*   Fixed file-permission matching across `read_file`, `write_file`, `edit_file`, and sandbox rules so restrictive `deny` and `ask` rules cannot be bypassed by symlink loops, symlinked or junctioned subdirectories, or symlinked ancestors, while allowing relative `allow` rules to match in-workspace symlinks and failing closed on malformed paths.
+*   Fixed `write_file` treating permission errors, cancellations, and transient filesystem stat errors as missing files, which could skip overwrite checks and clobber existing files on create or append.
+*   Fixed the `schedule` tool crashing the process on bare `TZ=` or `CRON_TZ=` prefixes missing a cron expression (such as `TZ=UTC`), and rejected empty timezone prefixes (such as `TZ= * * * * *`) instead of silently falling back to UTC.
+*   Fixed `manage_task` returning an error when asked to kill a background task that has already finished; it now succeeds as a no-op with a `"Skipped killing"` label instead of triggering unnecessary follow-up tool calls.
+*   Fixed `PreInvocation` hooks returning `terminationBehavior: "terminate"` with string map metadata (such as `systemMessage.metadata.user_markdown`) panicking during response processing and failing open instead of stopping the turn.
+*   Fixed `/swarm` coordinator turns ending silently without a visible reply when calling `swarm_wait` after a direct user message by prompting the coordinator once to respond before parking.
+*   Fixed `/swarm` leaving worker `scratch/` directories behind on disk after local workers are killed while preserving directories still needed by live forked workers and files referenced by board screenshots.
+*   Fixed subagents and hidden `run_workflow` child agents stalling on unseen MCP plugin sign-in prompts by reporting required sign-ins back to the parent agent so the prompt surfaces in the main conversation.
+*   Fixed active MCP server connections, pending OAuth flows, and stale admin policies outliving a sign-out, account switch, or plan switch in `agy remote-control` daemon sessions by resetting and reloading MCP and plugin MCP servers under the active session's controls.
+*   Fixed Remote Control treating legacy business CLI sign-ins as personal consumer sessions, tearing down or reconciling tunnels synchronously under lock on plan or token-source changes, and retaining cached relay server entries after receiving an empty ICE configuration.
+*   Fixed plugin archive checksum-mismatch errors during `agy remote-control` daemon startup auto-upgrades and Remote Control browser view installs, upgrades, and previews when the cached `marketplace.json` lags a freshly updated archive by revalidating the live catalog and retrying once.
+*   Fixed `--remote-agent` cloud-scoped conversation searches (`/resume` and `@conversation:`) running without a timeout by applying the remote search timeout, and scoped `@conversation:` autocomplete in the Remote Control browser view to the active composer's own backend and machine.
+*   Fixed repeated or concurrent conversation deletions exhausting open file descriptors and saturating CPU and disk I/O by capping concurrent artifact-directory removals at 2 process-wide.
+
+---
+
+### [v1.5.28](/releases?tab=cli&version=1.5.28 "View release 1.5.28")
+
+December 10, 2026
+
+### `agy login` and `agy logout`, OSC 9;4 progress indicators, and opt-in `Usage Indicators`
+
+Antigravity CLI 1.5.28 adds `agy login` and `agy logout` subcommands, OSC 9;4 terminal progress bar indicators, opt-in `Usage Indicators` in `/config`, dynamic Orchestrator model selection for enterprise and Google Cloud sessions, live `/swarm board` support in `--remote-agent` sessions, and per-turn session forking in `agy acp`, alongside `agy plugin validate` bundle warnings, MCP OAuth security improvements, and proxy, startup, and session fixes.
+
+**Improvements:**
+
+*   Added top-level `agy login` (`--no-browser`, `--status`) and `agy logout` subcommands to sign in (via browser OAuth with automatic paste-code fallback over SSH or headless Linux), check authentication status (exiting `0` when signed in or `1` otherwise), and clear saved OAuth credentials directly from the shell without opening the interactive TUI.
+*   Added OSC 9;4 terminal progress bar indicators in supported terminals when a session needs attention (override with `AGY_CLI_OSC94=on|off`).
+*   Added an opt-in multi-select `Usage Indicators` setting in `/config` (`usageIndicators` in `settings.json`, `off` by default) with three options: `Context window` (`"context"`) to show context usage on the bottom prompt divider (such as `ctx 420k/1M`), `Model quota` (`"quota"`) to show the active model's remaining quota bar and percentage in the built-in status line, and `Quota reset time` (`"reset"`) to show time until the active model's quota resets on personal accounts.
+*   Added Orchestrator planner and executor model selection for Gemini Enterprise, Vertex AI pay-as-you-go, and ADC sessions, dynamically resolving eligible roles from your account's enabled model catalog so Orchestrator stays available when an administrator disables the default planner or executor model.
+*   Added live `/swarm board` and active-items swarm tray support in `--remote-agent` sessions, tailing the remote sandbox's swarm board incrementally without waking stopped sandboxes during background polling.
+*   Added per-turn session forking in `agy acp` by attaching step-keyed `messageId` values to `agent_message_chunk` and `agent_thought_chunk` updates and honoring `_meta.jetbrains.air.fork` (`messageId`) in `session/fork` to branch after the turn containing that message (rejecting unknown or malformed IDs with JSON-RPC `-32602`).
+*   Removed `/codesearch` and its aliases `/cs` and `/search` from `/help`, `/` autocomplete, and startup tips.
+*   Improved CPU and memory usage on multi-core machines by capping the CLI process's default in-process `GOMAXPROCS` at `4` (matching `agy acp`) without changing the `GOMAXPROCS` environment variable inherited by shell commands or MCP subprocesses.
+*   Improved subagent detail views to open scrolled to the bottom of the conversation and follow new steps automatically until you scroll up, while keeping pending tool-approval prompts visible.
+*   Improved opening, switching, and rewinding conversations (`/resume`, `/rewind`, `--conversation`, and `--continue`) by displaying the `"Loading conversation"` status line and suppressing the brief startup banner flash until history loads.
+*   Improved `agy plugin validate` to warn when plugin components, path-config entries, or relative hook and context-provider scripts sit under dot-prefixed (`.`) or `__pycache__` paths that are dropped from Marketplace bundles.
+*   Improved slash-command, workflow, and skill discovery responsiveness by running scans concurrently, coalescing overlapping requests, and skipping unused plugin sub-kinds during scoped listings.
+*   Improved MCP OAuth security by binding pre-registered OAuth clients to their canonical HTTPS MCP server and authorization server URLs and validating discovered authorization and token endpoints against allowlisted hosts.
+
+**Fixes:**
+
+*   Fixed mouse text selection and copying in full-screen (`altscreen`) mode and artifact detail views highlighting and copying decorative left border bars on Markdown block quotes, `/btw` cards, alert cards, and expanded tool traces.
+*   Fixed `agy acp` (including `--process-per-session` workers) automatically resuming unrelated interrupted conversations from earlier sessions in the background on startup, which could race with `session/resume`.
+*   Fixed interactive CLI startup stalling for up to 1 second over SSH on terminals or multiplexers that do not reply to terminal identity probes by restoring the 250 ms timeout and skipping blocking probes when `TERM_PROGRAM` is already known or inside `tmux` and `screen`.
+*   Fixed custom `statusLine` and window `title` command JSON payloads omitting pending tool approvals from subagents, `/swarm` workers, and `run_workflow` agents; `tool_confirmation_pending` is now `true` when any child approval is queued, and waiting subagents report `"waiting"` in `subagents[].status`.
+*   Fixed new CLI sessions staying untitled until restart or `/rename` by applying the auto-generated conversation title as soon as it arrives, updating `conversation_title` in custom `statusLine` and window `title` commands and OSC 7501 terminal status.
+*   Fixed proxy resolution ignoring `ALL_PROXY`/`all_proxy` (and disabling macOS/Windows OS system-proxy fallback when `ALL_PROXY` or only one of `HTTP_PROXY`/`HTTPS_PROXY` was set), applied OS proxy fallback across the CLI's default HTTP transport, and fixed macOS/Windows proxy parsing edge cases.
+*   Fixed `agy usage`, headless `-p "/usage"`, and custom `statusLine` JSON payloads reporting `0` remaining (`remaining_amount: 0`) when a quota bucket's remaining count is missing; text output now prints `"quota info unavailable"` and JSON output omits `remaining_amount` and `remaining_fraction` when absent.
+*   Fixed Remote Control tunnel connections, GitHub requests, and the headless browser proxy bypassing macOS and Windows OS system proxies when `HTTP_PROXY`/`HTTPS_PROXY` are unset, and fixed Remote Control rewriting local proxy addresses and timing out.
+*   Fixed queued follow-up prompts getting stuck indefinitely after canceling a turn while subagents or background tasks remained active (or after an execution error); those prompts now run immediately instead of staying stranded.
+*   Fixed resumed conversations, queued prompts, and background-task or subagent wakeups failing with unknown-model errors when a conversation's previous model is removed from the catalog by falling back to an available default model.
+*   Fixed non-retryable quota-exceeded responses (`NON_RETRYABLE_QUOTA_EXCEEDED`) being repeatedly retried as transient rate limits instead of failing immediately.
+*   Fixed model response handling (including `GEMINI_API_KEY` sessions) dropping or misclassifying malformed-response, image-policy, and unknown finish reasons, which previously allowed aborted responses to skip retries.
+*   Fixed shell command startup stalls caused by redundant symlink resolution across saved file-permission grants by skipping sandbox file-rule setup when sandboxing is disabled and caching Unix symlink lookups per command.
+*   Fixed reading image or binary media files on slow or unresponsive filesystems stalling a turn indefinitely while copying media into temporary storage by timing out and falling back to compressed inline media.
+*   Fixed command approval prompts triggered by `force_ask` in `PreToolUse` hooks still offering session and global "always allow" choices so confirmation stays one-time per command.
+*   Fixed permission prompt persistence validating only the first allow entry in saved grant lists instead of checking every persisted grant before saving.
+*   Fixed Streamable HTTP and plugin MCP OAuth sessions unnecessarily rotating or losing credentials during transient non-auth failures or concurrent sessions by restricting forced refreshes to HTTP 401/403 responses, coordinating refreshes across processes with file locks, and writing the MCP token store atomically.
+*   Fixed plugin MCP servers keeping the previous account's live sessions, credentials, and admin restrictions active after signing out or switching accounts by disconnecting prior sessions and verifying the active account scope on every request.
+*   Fixed startup and config-reload cleanup deleting the `plugin_data/` (`PLUGIN_DATA`) directory for plugins loaded through the global `plugins.json` manifest, and skipped cleanup passes when the manifest cannot be read completely.
+*   Fixed `run_workflow` leaking forked `branch` and `share` workspaces when child workflow agents finish, fail, or are canceled, and validated agent configuration before forking.
+*   Fixed subagents stalling indefinitely on unanswered MCP tool elicitation prompts by enforcing the subagent interaction timeout and canceling expired prompts while leaving interactive root sessions unbounded.
+*   Fixed voice dictation (`/voice` and `/record`) inserting double spaces between words across pauses.
+*   Fixed `--remote-agent` cloud terminal routing and buffered input state staying cached across `/logout`, account switches, and conversation or project deletions, while keeping live terminals intact across routine same-account token refreshes.
+*   Fixed active agent turns and background tasks continuing to run under stale credentials after signing out or switching accounts or plans in `agy remote-control` daemon sessions.
+*   Fixed an unhandled panic inside a multiplexed WebSocket RPC handler (such as in the Remote Control browser view) crashing the entire `agy` process instead of failing only the affected stream.
+*   Fixed voice dictation in the Remote Control browser view collapsing backend failures into generic reconnect loops and misclassifying server permission-denied or daily quota errors as blocked browser microphone permissions or busy sessions.
+
+---
+
+### [v1.5.27](/releases?tab=cli&version=1.5.27 "View release 1.5.27")
+
+December 9, 2026
+
+### Multimodal ACP prompts, faster `/plugin`, `/resume`, and `/diff`, and security fixes
+
+Antigravity CLI 1.5.27 adds multimodal audio, video, and PDF prompt support in `agy acp`, improves responsiveness in `/plugin`, `/resume`, `/diff`, and the Remote Control browser view, hardens local server access against shell commands and plugin sidecars, and fixes `/theme` `adaptive` selection, `PreToolUse` hook enforcement, OAuth credential storage races, and Windows `file://` drive URIs.
+
+**Improvements:**
+
+*   Added multimodal audio, video, and PDF prompt support in `agy acp`, advertising `promptCapabilities.audio` in `initialize`, accepting inline `audio` content blocks and embedded `audio/*`, `video/*`, and `application/pdf` resources in `session/prompt`, and rejecting malformed or oversized media up front with JSON-RPC `-32602`.
+*   Improved `/plugin` open, search, and scroll responsiveness by reusing the cached marketplace catalog within its TTL, showing locally installed plugins immediately before marketplace fetches finish, scanning installed plugins in parallel, and caching `Discover` search results.
+*   Improved conversation switching responsiveness in `/resume` (for both local and `--remote-agent` sessions) by loading conversation details once per switch instead of repeating the lookup multiple times.
+*   Improved scrolling and cursor responsiveness in `/diff` on large diffs and files with inline comments by caching line layout offsets instead of re-measuring and re-rendering every line on each keypress.
+*   Improved opening the Diff tab for heavily rewritten or reformatted files in the Remote Control browser view by filtering one-sided lines before computing the diff.
+*   Improved responsiveness and memory use in the Remote Control browser view by capping multi-megabyte inline tool outputs at 64 KiB for display while keeping persisted conversation history and full terminal output intact.
+*   Improved local security by preventing shell commands and plugin sidecars from invoking account sign-in, plan or project selection, and user-data deletion actions on the CLI's local server.
+
+**Fixes:**
+
+*   Fixed `/theme` omitting the `adaptive` color scheme from its picker, tab completion, and `/theme adaptive` command, which previously left `adaptive` unhighlighted when active and overwrote it with `terminal` on `Enter`.
+*   Fixed `/plugin` jumping and re-centering the list scroll position on keypresses.
+*   Fixed CLI startup overwriting `~/.gemini/config/projects/default-cli-project.json` and dropping saved workspace folders and permission grants whenever the cached `default_project_id.txt` file was missing or cleared.
+*   Fixed long conversations (over 64 steps) becoming permanently stuck with `tool call id ... not found in map` errors and failing `/compact` after reloading an evicted step whose type changed.
+*   Fixed `PreToolUse` hooks in `hooks.json` returning `ask`, `force_ask`, `deny_unless_prior_grant`, or `deny` being silently allowed on tools without static permission resources; those calls now prompt for a one-time approval in interactive sessions and are denied in headless (`-p`) or autonomous runs.
+*   Fixed non-scope HTTP 403 and permission-denied responses being misclassified as missing OAuth scopes and prompting you to `/logout` and `/login`, and stopped queued prompts or mid-turn messages from retrying non-transient permission-denied send failures indefinitely.
+*   Fixed concurrent updates to file-backed OAuth credential storage (used when the OS keyring is unavailable, over SSH, or in background `agy remote-control` daemons) racing or writing non-atomically, which could leave a 0-byte token file and sign you out, and added transient file-lock retries on Windows.
+*   Fixed cached feature and model flags carrying over across sign-out or account switches when a refresh failed, and fixed active Remote Control connections staying open after switching to a Business or Enterprise plan or when an administrator disables Remote Control.
+*   Fixed non-ADC Gemini Enterprise CLI sessions omitting the `X-Goog-User-Project` billing header on enterprise requests, and fixed switching enterprise licenses, Google Cloud projects, or Personal and Business plans leaving cached remote routing state pointed at the previous account or tenant.
+*   Fixed enterprise browser-access policies (`browser_enabled: false` in Gemini Enterprise admin controls and `browserControls.browserEnabled: false` in managed `admin_settings.json`) failing to disable `/browser` and browser-agent features consistently across sessions and Remote Control.
+*   Fixed Windows two-slash `file://C:/...` drive URIs being misinterpreted as network UNC paths (`\\C:\...`), which caused command execution to fail with `"no such directory"`, and fixed project imports and URI migrations generating malformed Windows drive URIs.
+*   Fixed shell commands failing before spawning a shell when `$HOME` is out of disk space or quota (blocking cleanup commands such as `rm` or `df`), and stopped rewriting an unchanged `agentapi` helper on every command.
+*   Fixed background task, subagent, and scheduled timer notifications being silently dropped when disk space or quota is exhausted by buffering undelivered messages in memory and writing read-state files atomically.
+*   Fixed voice dictation (`/voice` and `/record`) stalling for 5 to 22 seconds at startup or stalling on cancel on networks that drop or time out DNS `TXT` queries by disabling unused gRPC service-config DNS lookups.
+*   Fixed `/swarm` workers inheriting `<subagents>` prompt instructions despite not having subagent tools, which could cause workers to attempt unavailable subagent calls.
+*   Fixed `/swarm` workers missing older unread `@mention` messages when paging or reading the latest board posts by holding the read cursor before any skipped unread mention.
+*   Fixed custom Markdown agent files misreading `#` comments or headings inside fenced or indented code blocks as top-level section dividers.
+*   Fixed `/hooks` silently ignoring disk write failures while keeping unsaved edits active in memory; failed saves now report an error in the status bar, roll back the failed file's in-memory state, and serialize concurrent edits and reloads.
+*   Fixed `/context` wrapping token counts to huge values when reported system-prompt sub-category estimates exceeded the parent total or when a token count was negative.
+*   Fixed `/tasks` showing an empty list, losing selection, or placing the cursor on a section header when background tasks finish while scrolled down, and fixed bottom entries being clipped when multiple task sections are displayed.
+*   Fixed `/diff` dropping removed lines that start with `--` (such as SQL comments or CLI flags) and splitting files in the middle of a diff section into bogus entries when added lines start with `++`.
+*   Fixed low-verbosity tool-group headers double-counting or skipping step tokens whenever a non-step item (such as slash-command output or an alert) preceded the group, and guarded conversation rendering against out-of-bounds crashes on stale indices.
+*   Fixed inline file-edit diffs containing tabs, CJK characters, or multi-codepoint emoji overflowing the terminal width, and fixed multiline step truncation and non-ASCII tool names corrupting multi-byte UTF-8 characters mid-rune.
+*   Fixed syntax-highlighted Markdown code blocks with Windows CRLF (`\r\n`) line endings misaligning wrapped lines, dropping characters, or splitting multi-byte UTF-8 characters across lines.
+*   Fixed closing the subagent detail view with `Esc`, stopping the subagent, or switching directly to another panel leaking the background subagent event stream for the rest of the session.
+*   Fixed potential crashes in `/usage` and `agy usage` when a quota bucket has no reset timestamp or no account client is configured, and fixed concurrency races in `/btw` side-question timeouts and concurrent conversation starts or `/fork` operations.
+*   Fixed a data race during live response streaming where concurrent conversation rendering could read mutated pending-step slices and retain truncated step objects in memory.
+*   Fixed streaming RPC error trailers being treated as successful completions and dropping structured error details (such as quota exhaustion metadata) in the Remote Control browser view.
+*   Fixed failed plugin account disconnects silently closing the plugin detail page and fixed MCP authentication error banners staying hidden on the default Overview tab in the Remote Control browser view.
+
+---
+
+### [v1.5.26](/releases?tab=cli&version=1.5.26 "View release 1.5.26")
+
+December 8, 2026
+
+### Single-process ACP HTTP MCP, remote `/credentials` command, and `run_workflow` conversation IDs
+
+Antigravity CLI 1.5.26 adds HTTP MCP server support in single-process `agy acp`, the `/credentials` command and remote conversation search in `--remote-agent` sessions, and a read-only `conversation_id` property on `run_workflow` `agent()` handles, switches client-configured ACP MCP servers to lazy loading by default, and fixes remote `/plugin` routing, ACP credential isolation, model stream idle timeouts, and Remote Control daemon reconnection.
+
+**Improvements:**
+
+*   Added HTTP MCP server support (`mcpCapabilities.http`) in `agy acp`'s default single-process mode (previously available only with `--process-per-session`), isolating same-named servers with different URLs or headers per session and keeping explicit `Authorization` headers separate from the shared OAuth token store.
+*   Added the `/credentials` (alias `/creds`) slash command and in-chat credential prompt rendering for `--remote-agent` sessions, letting you list, add, rotate (`r`), and delete (`d`) cloud credentials through a masked interactive panel (or `/credentials list` and `/credentials delete <id>`) without saving secrets to prompt history or transcripts.
+*   Added remote conversation search in `/resume` and `@conversation:` completions during `--remote-agent` sessions, automatically reconnected remote conversation summary streams after disconnects, and warmed up the remote environment when switching to an existing conversation in `/resume` so the first prompt runs without waiting.
+*   Added a read-only `conversation_id` property on `agent()` handles in `run_workflow` Python scripts so concurrent workflows can map finished (or post-creation failed) child agents directly to their child conversation IDs.
+*   Changed client-configured MCP servers in `agy acp` to load tools lazily through `call_mcp_tool` by default instead of loading every tool schema eagerly into the prompt; previously, attaching large MCP servers could exceed the customization token budget and drop tools across the session. Editors that need eager schemas can opt in via `_meta.antigravity.eagerMcpServers`, `_meta.antigravity.forceAllToolsEager`, or per-tool `_meta["antigravity/alwaysLoad"]`.
+*   Changed `Permission Preset` on the `Remote Agent` tab of `/config` in `--remote-agent` sessions to consolidate options down to `proceed-in-sandbox` and `always-proceed (turbo)`, retiring the separate `request review` preset.
+*   Improved file-target summaries in medium-verbosity step rollups to include enough parent directory segments (such as `api/index.ts` and `web/index.ts`) to distinguish files that share the same basename across different directories.
+*   Improved the machine switcher and instances list in the Remote Control browser view by listing online machines ahead of offline ones sorted by most recent activity and showing the top 3 by default (always keeping the active machine visible) with a `"Show all (N)"` / `"Show less"` toggle.
+
+**Fixes:**
+
+*   Fixed `/plugin` in `--remote-agent` sessions being hidden when no local marketplace was configured and routing subcommands to local disk; `/plugin` now routes `list` and `disconnect` through remote APIs, refuses local-disk subcommands, lists keyless and configured credential-backed plugins under `Installed` with an inline masked configuration form, and shows sync-latency guidance during browser OAuth sign-in.
+*   Fixed `agy acp` persisting client-provided MCP server environment variables, HTTP headers, and tokens into saved conversations and forks, and prevented client MCP server names from colliding with or hiding `mcp_config.json` or plugin servers while preserving enterprise MCP allowlist matching on renamed servers.
+*   Fixed `agy acp`'s JSON-RPC reader dropping a final newline-delimited message without a trailing newline at EOF and rejecting case-varied `Content-Length` headers.
+*   Fixed long-running model generations stalling and entering retry loops behind 6-minute corporate proxies by restoring the default model stream idle timeout from 10 minutes to 5 minutes.
+*   Fixed a running `agy remote-control` daemon staying detached until restart after you signed back in from another CLI session while the daemon was signed out; it now detects the new credentials, validates them, and reconnects the Remote Control tunnel automatically.
+*   Fixed failed writes to conversation transcript logs (`transcript.jsonl` and `transcript_full.jsonl`) on a full disk leaving truncated JSON fragments that fused with the next write and corrupted transcript search and `/fork` pruning; failed appends now roll back cleanly and pre-existing partial tails heal automatically.
+*   Fixed the cursor jumping to the wrong line after accepting an `@`\-mention completion inside a wrapped multiline prompt.
+*   Fixed ANSI line wrapping splitting OSC 8 terminal hyperlink URLs across lines and counting hidden URL characters as visible width, which broke clickable links and wrapped lines prematurely.
+*   Fixed plain-text path tokens in agent responses being turned into broken clickable terminal hyperlinks.
+*   Fixed viewing an artifact with 11 or more diagrams or math blocks in `/artifact` replacing later blocks with an earlier block's content.
+*   Fixed `/plugin` autocomplete ghost text corrupting multi-byte UTF-8 characters in plugin names by slicing on rune boundaries instead of byte offsets.
+*   Fixed `/codesearch` result snippets truncating multi-byte UTF-8 characters mid-rune and misaligning match highlights when a match exceeds the snippet width.
+*   Fixed signing out with `/logout` leaving the previous organization account's admin permission and feature overrides active in the CLI until restart.
+*   Fixed delayed tool-approval and agent question prompt responses applying to a different conversation after switching conversations or accounts, cleared stale logged-out state on re-login, and isolated deferred command outputs per conversation.
+
+---
+
+### [v1.5.25](/releases?tab=cli&version=1.5.25 "View release 1.5.25")
+
+December 5, 2026
+
+### `tmux` Kitty graphics passthrough, remote project setup scripts, and ACP `autoReview` metadata
+
+Antigravity CLI 1.5.25 adds opt-in Kitty graphics passthrough inside `tmux`, optional setup scripts for `--remote-agent` cloud projects, and `autoReview` metadata in `agy acp`, renames `CLI_GRAPHICS` to `AGY_CLI_GRAPHICS`, updates `PreToolUse` hook error handling, improves `/theme` live preview, SSH truecolor detection, and `agy plugin validate` MCP prefix checks, and fixes OS proxy fallback, token-file refreshes, and Remote Control keepalives.
+
+**Improvements:**
+
+*   Added opt-in Kitty graphics protocol passthrough inside `tmux` (3.3+ with `set -g allow-passthrough on`) when `AGY_CLI_GRAPHICS=kitty` is set, enabling inline artifact images, diagrams, math, and `/swarm board` images locally and over SSH.
+*   Added an optional `Setup Script` step when creating or editing cloud projects in `/projects` during `--remote-agent` sessions, letting you preview, edit `setup.sh` in your configured editor, or clear the script while keeping existing project settings intact.
+*   Added `autoReview` metadata in `agy acp` (advertised via `agentCapabilities._meta.antigravity.autoReview` in `initialize` and attached to `tool_call` notifications and `session/request_permission` requests in `auto` and `accept-edits` modes) so ACP clients can distinguish auto-approved tool calls from escalated ones and inspect the escalation trigger.
+*   Changed the terminal graphics override environment variable from `CLI_GRAPHICS` to `AGY_CLI_GRAPHICS` (`kitty`, `iterm2`, or `off`/`none`/`false`/`0`); `CLI_GRAPHICS` is no longer read.
+*   Changed user and workspace `PreToolUse` hooks in `hooks.json` to fail open on execution errors (missing binaries, timeouts, invalid JSON, or unrecognized decisions) instead of blocking every matching tool call; safety gates must now exit `0` with `{"decision": "deny"}`, while explicit policy decisions and organization-required hooks remain fail-closed.
+*   Improved `/theme` so navigating options live-previews the hovered color scheme across the entire CLI without saving to disk and restores the previous scheme when you press `Esc`.
+*   Improved SSH terminal capability detection by expanding 24-bit truecolor detection (when `COLORTERM` is unset) to 15 terminals (adding iTerm2, WezTerm, Alacritty, Konsole, foot, Warp, and VTE-based terminals) even with `AGY_CLI_GRAPHICS=off` or inside `shpool` and `zellij`, batching terminal background detection into the single startup round trip, and fixing macOS `/dev/tty` probe failures and swallowed startup keystrokes.
+*   Improved `agy plugin validate` to check plugin MCP server tool-name prefixes (`mcp_<plugin>_<server>_`) against the 64-character and character-set limits, reporting errors when a prefix prevents tools from loading and warnings when little room remains for tool names.
+*   Improved `/swarm` coordination reliability by rejecting unquoted placeholder mentions (such as `@mention` or `@name`) and warning on unknown, killed, or inactive member `@mentions` in swarm posts and briefs instead of silently stalling.
+*   Improved multimodal requests on consumer and Vertex AI pay-as-you-go accounts by including video, audio, spreadsheet, Office document, and tool-response media processing and resolution metadata that external builds previously dropped.
+*   Improved the organization prepaid AI credits exhausted banner in the Remote Control browser view with updated copy (`"Organization prepaid AI credits are empty"`) and a `"Learn more"` link to prepaid credits documentation.
+
+**Fixes:**
+
+*   Fixed OAuth sign-in and API requests timing out on Windows and macOS when an OS system proxy is configured without `HTTP_PROXY` or `HTTPS_PROXY` environment variables by falling back to system proxy settings while continuing to honor explicit proxy variables, `NO_PROXY`, and loopback bypasses.
+*   Fixed interactive keyring token refreshes deleting an existing fallback OAuth token file, which previously caused background `agy remote-control` daemons to sign out and stranded SSH sessions when the OS keyring was locked.
+*   Fixed Remote Control connections stalling for up to 15 minutes after brief router or network drops by enabling HTTP/2 keepalive pings and evicting wedged sockets so tunnels recover within roughly a minute.
+*   Fixed Remote Control sending repeated or spurious `"Agent finished"` push notifications when a conversation ends in an error (such as quota exhaustion), is interrupted, or transitions idle without new progress.
+*   Fixed rolling 5-hour usage limit errors being retried as transient errors in the CLI and showing an upgrade prompt instead of `"5-hour usage limit reached"` with a `"Select another model"` action in the Remote Control browser view.
+*   Fixed `GEMINI_API_KEY` sessions printing raw API error payloads instead of the server's user-facing message above the appeal link on HTTP 403 terms-of-service responses.
+*   Fixed text inputs inside panels (such as `/config` search and comment fields) rendering a low-contrast light-gray cursor on light themes by switching to reverse video.
+*   Fixed `/rewind` message previews corrupting multi-byte UTF-8 characters (such as CJK text and emoji), overflowing line widths on wide characters, or leaking raw terminal escape sequences.
+*   Fixed Markdown URLs splitting across lines at hyphens or punctuation when they fit on one line, keeping links intact and clickable in terminals without hyperlink support.
+*   Fixed copying wrapped prose paragraphs and long URLs from the full-screen conversation inserting hard line breaks at terminal wrap boundaries instead of rejoining soft-wrapped text.
+*   Fixed copying text from the full-screen conversation including the Markdown renderer's leading left margin while preserving relative code indentation.
+*   Fixed `PreToolUse` hooks that overwrite tool arguments rounding integers larger than `2^53` (such as 64-bit IDs) and mishandling JSON `null` payloads.
+*   Fixed an in-flight background permissions fetch overwriting newly saved global permission rules in `--remote-agent` sessions.
+*   Fixed syntax-highlighting and diff-computation Web Workers failing with HTTP 404 under Remote Control's versioned URL path, restoring off-thread syntax highlighting in the file viewer and off-thread diff computation on desktop (with automatic main-thread fallback) in the Remote Control browser view.
+*   Fixed switching conversations crashing the composer and leaving the previous conversation's draft stuck in the input box when a browser extension mutates composer text nodes in the Remote Control browser view.
+*   Fixed clicking Undo (or `"Undo to Here"`) on a newly sent message before server confirmation failing with a race error by keeping Undo disabled until the message is confirmed in the Remote Control browser view.
+*   Fixed copying raw Windows filesystem paths (such as skill paths in Settings) stripping the drive letter prefix (such as `C:`) in the Remote Control browser view.
+*   Fixed in-progress `[/]` task markers rendering as literal text instead of checkboxes inside loose Markdown lists (separated by blank lines or inside `<details>` blocks) in the Remote Control browser view.
+*   Fixed wrapped Markdown web links stranding their leading site icon or trailing external-link arrow on a separate line in the Remote Control browser view.
+
+---
+
+### [v1.5.24](/releases?tab=cli&version=1.5.24 "View release 1.5.24")
+
+December 4, 2026
+
+### `/theme` command, remote-agent voice dictation, and SSH startup improvements
+
+Antigravity CLI 1.5.24 adds the `/theme` slash command, voice dictation in `--remote-agent` sessions, and Kitty graphics and truecolor support for the Rex terminal emulator, improves remote-agent command routing, SSH startup latency, customization budget truncation, and memory usage, and fixes sensitive-path protections and unexpected background conversation resumes.
+
+**Improvements:**
+
+*   Added the `/theme` slash command to open the `Color Scheme` picker directly with live preview, or switch schemes immediately with `/theme <scheme>` and tab completion.
+*   Added voice dictation support (`/voice`, `/record`, and dictation shortcuts) in `--remote-agent` sessions.
+*   Added Kitty graphics protocol (inline images) and 24-bit truecolor support for the Rex terminal emulator, including over SSH when `COLORTERM` is unset and inside `/swarm board`.
+*   Improved `--remote-agent` sessions to route all slash commands and skills through the remote agent instead of falling back to local ones, surfacing remote built-in commands and grouping `/skills` into remote workspace, personal, cloud plugin, remote, and built-in sections.
+*   Improved startup latency and capability detection over SSH by batching terminal identity probes into a single cached round trip with a timeout.
+*   Improved prompt-budget truncation for customizations (rules, skills, workflows, agents, and MCP tools) to evict lower-precedence global (`~/.gemini`) entries before workspace entries and isolate same-named customizations across scopes.
+*   Improved memory usage and responsiveness when opening, resuming, or polling long conversations by keeping historical step scans from evicting the active step cache or pinning all historical execution metadata in memory.
+*   Improved multi-repo project listing and Git branch loading when running the CLI as a Remote Control host by inspecting repositories in parallel.
+
+**Fixes:**
+
+*   Fixed non-strict CLI modes (`default`, `accept-edits`, and `auto`) bypassing built-in protections on sensitive workspace paths (such as `.env`, `.git`, `.vscode`, and `~/.gemini`), explicit user `Ask` rules, and `force_ask` hooks during file reads and writes.
+*   Fixed interactive and print-mode (`-p`) CLI launches automatically resuming unrelated interrupted conversations from previous sessions in the background; restart auto-resume now runs only in headless server modes.
+*   Fixed raw terminal escape sequences (such as mouse hover events or `Ctrl+C`/`Ctrl+D` key-release codes) leaking into your shell prompt on exit by disabling active terminal input modes and draining in-flight replies before quitting.
+*   Fixed mid-turn HTTP 403 errors (such as account suspension or billing action notices) hiding appeal links or displaying raw streaming error payloads instead of the actionable error message and link.
+*   Fixed `/config` search ignoring visible option labels (such as searching `inline`, `altscreen`, `adaptive`, `tokyo`, or `emacs`) so typing an option name matches its setting row.
+*   Fixed concurrent permission rule edits or project switches dropping changes or mixing rules across projects, and fixed adding a permission rule under `--settings` clearing empty session permission lists.
+*   Fixed enterprise admin MCP allowlists (`mcp_allowlist`) ignoring remote servers configured with `serverUrl` or `server_url` and failing open instead of failing closed when allowlist JSON is malformed.
+*   Fixed `agy plugin import` overwriting an already-imported local plugin's files on disk before checking whether it was already imported when `--force` is omitted.
+*   Fixed updating account metadata with file-based OAuth token storage wiping credentials saved in the legacy token file format.
+*   Fixed a crash in `/mcp` when opening or reloading the panel after the MCP server list shrinks while scrolled down.
+*   Fixed `/agents` triggering an unnecessary conversation fork when pressing `Esc` after switching back to the default agent.
+*   Fixed prompt history silently dropping long truncated entries (over 8 KB) across restarts and splitting multi-byte UTF-8 characters at the truncation boundary.
+*   Fixed multi-byte UTF-8 characters (such as CJK text and emoji) being corrupted when truncating long workspace paths in `/resume` and checkpoint summaries in `/context` (which now also strip raw newlines and escape sequences).
+*   Fixed custom `statusLine` commands briefly reverting to stale output or errors when an older superseded run finished out of order.
+*   Fixed artifact outlines misparsing code comments inside fenced code blocks or CRLF files as headings.
+*   Fixed code blocks in the artifact viewer rendering blank instead of falling back to plain text when syntax highlighting fails.
+*   Fixed ANSI line wrapping dropping trailing escape sequences and replaying non-SGR control sequences onto wrapped lines.
+*   Fixed agent responses rendering an empty `Sources:` block when all citations lack URIs.
+*   Fixed background conversation listing and startup summary reconciliation blocking new or opened conversations on large conversation histories.
+*   Fixed deleting conversations failing to remove artifact directories containing read-only files or racing with active executors and subagents.
+*   Fixed a single 0-byte or truncated JSON file from an interrupted write breaking subagent tracking or agent message loading for a conversation by automatically quarantining corrupt files.
+*   Fixed local skill, plugin, and agent discovery saturating CPU and timing out in directories with many entries by bounding concurrent filesystem probes.
+*   Fixed `/swarm` board lookup races where a canceled poll or concurrent lookup could fail `Create` or `Join` calls with `context.Canceled` or `"a swarm is being created or opened"`.
+*   Fixed clicking inside an open inline comment editor in the file viewer clearing the editing caret and right-clicking inside inline comments showing stale code context-menu items in the Remote Control browser view.
+*   Fixed voice dictation leaking live microphone tracks when canceled before startup finishes, continuing to stream silence after unplugging a microphone or revoking permission, and recording silence from multi-channel USB audio interfaces feeding channel 2 in the Remote Control browser view.
+*   Fixed submitting a message while microphone startup is pending leaving dictation recording into the cleared composer, and stopped `Ctrl+M` from starting dictation while the composer is hidden, unfocused, or covered by a modal such as Settings in the Remote Control browser view.
+*   Fixed switching between Settings screens on desktop retaining the previous screen's scroll offset instead of starting at the top in the Remote Control browser view.
+*   Fixed pressing `ArrowLeft`, `ArrowRight`, or `Shift`+Arrow after selecting across an `@`\-mention chip (such as after Select All) snapping the cursor beside the chip instead of moving to the edge of the selection in the Remote Control browser view.
+
+---
+
+### [v1.5.23](/releases?tab=cli&version=1.5.23 "View release 1.5.23")
+
+December 3, 2026
+
+### Adaptive color scheme, ACP `session/fork`, and remote-agent `!` bash mode
+
+Antigravity CLI 1.5.23 adds the `adaptive` color scheme option, ACP `session/fork` support, and `!` bash mode in `--remote-agent` sessions, improves `agy plugin validate` for Agent Plugins 1.1.0 manifests and workspace rule frontmatter handling, and fixes full-screen scrolling, `/btw` expansion, and `/permissions` saving.
+
+**Improvements:**
+
+*   Added an `adaptive` option to `Color Scheme` in `/config` (and `colorScheme: "adaptive"` in `settings.json`) that automatically switches between configurable `Light` and `Dark` color schemes (`lightColorScheme` and `darkColorScheme`, defaulting to `light` and `dark`) when your terminal's background changes.
+*   Added support for the standard ACP `session/fork` method in `agy acp` (advertised via `sessionCapabilities.fork` in `initialize`), letting clients branch an existing conversation into a new active session that is immediately ready for prompts without replaying inherited history.
+*   Added `!` bash mode support in `--remote-agent` sessions, running commands in a fresh remote sandbox terminal with streamed output and cancellation.
+*   Improved `agy plugin validate` to support Agent Plugins 1.1.0 manifests, validating `mcp.json` against the declared specification version and checking 1.1.0 portable `hooks.json` files (including `UserPromptSubmit` and missing local script paths).
+*   Improved `Editor Mode` in `/config` to stay as a directly editable row while set to `default`, opening the `Editor Mode` sub-page only when switched to `vim` and returning to the top-level row when switched back.
+*   Improved standalone `AGENTS.md` and `GEMINI.md` workspace rule files to read optional YAML frontmatter `description` (or `summary`) fields so the agent sees rule summaries when large rule sets exceed the rules budget and are listed as pointers.
+
+**Fixes:**
+
+*   Fixed mouse wheel and trackpad scrolling in `full screen (altscreen)` rendering mode feeling sluggish or accelerating unpredictably; scroll events now coalesce cleanly and advance 3 lines per tick while bottom panels such as `/help` continue stepping one item per tick.
+*   Fixed expanding a `/btw` side-question card with `Tab` pushing the prompt, queued messages, running task tray, or status line off screen, made long tool-step trails on `/btw` cards scrollable, and hid `/btw` temporarily while another command panel is open.
+*   Fixed editing shared permission rules in `/permissions` erasing unrecognized fields from `~/.gemini/config/config.json` and failing to save shared rules on fresh CLI-only installs where `config.json` did not yet exist.
+*   Fixed permission prompts raised by a user `Ask` rule or a `force_ask` hook saving persistent allow rules or broader targets; approvals now apply only to that single call (preserving conversation-scoped allows for `Ask` rules), and compound commands enforce the `Ask` rule of any protected subcommand.
+*   Fixed `agy acp` returning error code `-32602` (invalid params) instead of `-32002` (resource not found) when `session/prompt`, `session/set_model`, `session/set_mode`, or `session/set_config_option` is called with an unknown `sessionId`, and validated the session before checking option IDs in `session/set_config_option`.
+*   Fixed reasoning models repeatedly failing output retries when internal thinking exhausted the output token limit; retry guidance and the exhausted-retry message now explicitly cover combined reasoning and output tokens.
+*   Fixed interactive input prompts (elicitations) from stateless HTTP MCP servers failing or being dropped when the server omits or changes its progress token by binding elicitation requests directly to the active tool call.
+*   Fixed Remote Control sending spurious completion push notifications when you cancel a turn or when subagents and other background conversations finish; completion notifications now fire only for your main conversation once its running subagents have finished.
+*   Fixed editing an unsandboxed command approval prompt in the Remote Control browser view to save a command prefix (such as shortening `python3 -c "..."` to `python3`) being rejected when the command contained an inline script or redirection.
+*   Fixed long unbroken tokens (such as URLs and import paths) clipping horizontally instead of wrapping in the file viewer in the Remote Control browser view.
+*   Fixed the Review pane freezing on repositories with thousands of changed or untracked files in the Remote Control browser view by showing 200 rows initially with a `"Show N more"` button.
+*   Fixed Markdown heading and footnote fragment links jumping to matching IDs in earlier messages or nested previews instead of the current document in the Remote Control browser view.
+*   Fixed tapping the model picker or other message-box menus doing nothing while the composer is focused on touch devices using the desktop layout (such as unfolded foldables) in the Remote Control browser view, and enlarged touch targets for footer pickers and menu rows.
+
+---
+
+### [v1.5.22](/releases?tab=cli&version=1.5.22 "View release 1.5.22")
+
+December 2, 2026
+
+### `agy usage` subcommand, atomic multi-edit `edit_file`, and long-conversation responsiveness
+
+Antigravity CLI 1.5.22 adds the `agy usage` subcommand, improves `edit_file` with atomic multi-edit support, improves Windows PowerShell 5.1 command execution and long-conversation responsiveness, and fixes SSH truecolor detection, full-screen scrolling, and `/permissions` list rendering.
+
+**Improvements:**
+
+*   Added the `agy usage` subcommand to check account quota from the command line without starting a conversation, matching `agy -p "/usage"` across terminal, piped, and structured output with `--output-format` (`text`, `json`, `stream-json`) and `--json`.
+*   Improved the built-in `edit_file` tool to apply multiple non-overlapping edits to a file in a single atomic call with zero partial writes, and updated `agy acp` permission prompts to preview one diff per edit section.
+*   Improved command execution on Windows machines using Windows PowerShell 5.1 (when PowerShell 7+ `pwsh` is unavailable) by guiding the agent to use PowerShell cmdlets and `;` with `$LASTEXITCODE` or `$?` instead of `&&`/`||` chaining or POSIX utilities.
+*   Improved responsiveness in long conversations by keeping evicted step sizes cached in memory instead of reloading full step payloads from disk after every step.
+
+**Fixes:**
+
+*   Fixed kitty and Ghostty terminals falling back to 256 colors instead of 24-bit true color over SSH when `COLORTERM` is stripped and `TERM` is `xterm-256color`, while still honoring `COLORTERM`, `NO_COLOR`, `CLI_GRAPHICS=off`, `tmux`, and GNU `screen`.
+*   Fixed scrolling and tapping in `full screen (altscreen)` rendering mode where swiping or using the mouse wheel cycled through prompt history instead of scrolling the conversation.
+*   Fixed `/permissions` showing a blank rule list after deleting entries from the bottom of a scrolled list or exiting the rule editor when other rules remained.
+*   Fixed `agy mcp add` rejecting server commands starting with `-` after a `--` separator and stripping any later `--` intended for the server command's own arguments.
+*   Fixed headless `/model` (`agy -p "/model"`) printing an empty first column in text output and an empty `id` field in JSON output for custom models that only set a label.
+*   Fixed Vim-mode counted bracket, brace, parenthesis, and angle-bracket text objects (such as `2di(` or `2da(`) selecting unbalanced ranges when preceded by adjacent sibling pairs like `((a)(x))`.
+*   Fixed `/agents` crashing on narrow terminals (16–17 columns wide) and corrupting or overflowing multi-byte UTF-8 paths when truncating the `Workspace` and `Global` header lines.
+*   Fixed `/skills` leaving the cursor on the top group header instead of selecting the first skill when opened, and flattened and width-truncated multi-line, ANSI-styled, or wide-character skill descriptions so rows no longer wrap or overflow.
+*   Fixed explicit `/<skill>` slash-command invocations omitting the skill's `SKILL.md` path, which prevented the agent from resolving relative files inside skills excluded from the system prompt.
+*   Fixed print mode (`-p` with `--output-format json` or `stream-json`) overwriting terminal run errors such as `--print-timeout` with an earlier error from the conversation in `result.error`.
+*   Fixed sandboxed shell commands failing to start when `read_file` or `write_file` permission rules use relative paths (such as `.env` or `.git/`) or unsupported glob and symlink patterns by resolving relative paths against workspace roots and filtering unsupported entries.
+*   Fixed a crash during Google Cloud Application Default Credentials (ADC) authentication when loaded credentials lack a token source or return an empty token, returning an error instead.
+*   Fixed custom `hooks.json` command hooks omitting `rootConversationId` (including inside subagents) and `PostToolUse result` fields from their JSON input payloads.
+*   Fixed subagents stopping idle without reporting back to their parent conversation after sending a message to a child subagent or a peer agent.
+*   Fixed dynamically defined subagents ignoring the stop-hook continuation limit (default 10) and looping indefinitely when a stop hook repeatedly blocked completion.
+*   Fixed `run_workflow` child agents deadlocking, running read-only, or failing to initialize when invoked inside an Orchestrator (plan-and-execute) session.
+*   Fixed headless runs and session usage/cost totals missing active `run_workflow` child agents by linking workflow worker conversations to their parent session.
+*   Fixed unbounded memory growth in long sessions where finished shell commands and their full output stayed in memory for the lifetime of the session by retaining only compact summaries.
+*   Fixed canceled and interrupted steps being omitted from `transcript.jsonl` and `transcript_full.jsonl` conversation logs.
+*   Fixed voice dictation leaving the microphone active when switching conversations, maximizing the side pane, or closing an artifact comment popup in the Remote Control browser view, awaited final transcription on comment and question submits, canceled dictation on manual question write-in edits, and added a dismissible `"Voice dictation error"` banner when microphone capture or streaming fails.
+*   Fixed voice dictation in the Remote Control browser view overwriting highlighted text when recording starts, pulling the cursor back after you move it while a segment commits, and failing to scroll long multi-line transcripts into view.
+*   Fixed live HTTP 403 account-suspension responses during model requests not opening the full-screen appeal page in the Remote Control browser view, while keeping non-ban 403 action-link errors (such as billing alerts) as inline notification cards instead of locking the account out.
+*   Fixed archiving a conversation in split view replacing the browser history entry in the Remote Control browser view so the browser Back button reopens the archived pane with its `"This chat is archived."` and `Restore` banner.
+
+---
+
+### [v1.5.21](/releases?tab=cli&version=1.5.21 "View release 1.5.21")
+
+December 1, 2026
+
+### Mouse support in `/diff`, `PostToolUse` `overwriteResult`, and faster startup and sign-in
+
+Antigravity CLI 1.5.21 adds mouse support to `/diff` and full-screen file-edit diffs, adds `overwriteResult` support for `PostToolUse` hooks, improves startup and sign-in latency and reliability, updates versioned skill directory discovery, and fixes prompt character handling, symlink resolution, and terminal hyperlinks.
+
+**Improvements:**
+
+*   Added mouse support to `/diff` and the full-screen diff opened with `f` from file-edit confirmation prompts: click tabs, files, commits, lines, or fold dividers, scroll lists and diffs with the wheel or by dragging, and drag across a file diff to select and copy clean code (without line numbers or diff markers) when `Copy on Select` is enabled. Hold `Shift` while dragging for native terminal selection.
+*   Added support for returning `overwriteResult` from `PostToolUse` hooks in `hooks.json` so hooks can replace or redact tool output before the model sees it, and so Agent Plugins `PostToolUse` hooks that return `additional_context` now take effect instead of being stripped.
+*   Improved startup and sign-in latency by fetching user profile, model configuration, and account status concurrently and reusing cached account metadata when onboarding is not needed.
+*   Improved sign-in reliability by automatically retrying transient network errors right after browser OAuth completes and sharing a single in-flight request across concurrent account-status checks instead of failing sign-in and asking you to authenticate again.
+*   Changed skill discovery for versioned skill directories (`<package>/<version>/SKILL.md`) to load only one version — `stable`, or the highest SemVer version — instead of loading every version subfolder as a separate skill.
+
+**Fixes:**
+
+*   Fixed user prompts sent to the agent stripping zero-width non-joiner (`U+200C`) and zero-width joiner (`U+200D`) characters, which broke multi-part emoji and words in scripts such as Persian, Urdu, Hindi, and Malayalam.
+*   Fixed false `symlink loop detected` errors on macOS and Linux when resolving non-existent or dangling paths whose target crosses an ancestor symlink (such as `/tmp` or `/var` on macOS, or symlinked workspace directories on Linux).
+*   Fixed `conversation://` Markdown links and `<conversation://...>` autolinks in agent replies rendering as dead clickable terminal hyperlinks; they now display as plain text with the 8-character short conversation ID matching `/resume`, while keeping code blocks, `/copy`, print mode (`-p`), `agy acp`, and Remote Control unchanged.
+*   Fixed agent replies in CLI sessions referencing desktop-only links or UI controls that are unavailable in the terminal, steering responses toward terminal-appropriate actions instead.
+*   Fixed the viewport drifting in `full screen (altscreen)` rendering mode when auto-scroll is paused and you are viewing a step whose height changes, switching conversations, or toggling `/thinking`.
+*   Fixed Vim mode splitting multi-codepoint grapheme clusters (such as ZWJ, flag, and skin-tone emoji or characters with combining marks) during `p` paste, `f`/`F`/`t`/`T` (and `;`/`,`) character searches, and inclusive operators or Visual-mode selections such as `de`, `ce`, `ye`, `df`, and `dt`.
+*   Fixed context compaction failing with HTTP 400 `Invalid signature in thinking block` or losing prompt-cache reuse after switching models mid-conversation (such as between Gemini and Claude) by serializing history against the checkpoint target model instead of the incoming turn's model.
+*   Fixed direct `GEMINI_API_KEY` sessions (and `gemini-api:` custom models) dropping finish reasons and triggering repeated empty-output retries when the API returns a candidate with empty content on safety or policy blocks.
+*   Fixed direct `GEMINI_API_KEY` sessions summing prompt and cache-read token counts across automatic multi-hop response continuations, which inflated reported context usage and triggered premature auto-compaction.
+*   Fixed reading, compressing, or resizing crafted, truncated, or extreme-aspect-ratio images (including TIFF and WebP) allocating unbounded memory and crashing the session by capping decoded images at 32,768 pixels per axis and bounding concurrent full-frame decodes.
+*   Fixed Agent Swarm's `read_board` tool advancing its read cursor past messages trimmed by the 10 KB output cap, which skipped unseen messages and `@mentions`; `read_board` now trims pages to fit the limit and notes how to fetch the remaining messages.
+*   Fixed corporate proxy `407` responses and HTML captive-portal pages clearing saved OAuth tokens and signing you out; out-of-band sign-in code exchange now uses your configured proxy and reports proxy, TLS, and network errors distinctly instead of blaming the authorization code, and auth network checks now enforce timeouts instead of stalling indefinitely.
+*   Fixed switching accounts in place (or hitting a forced sign-out) leaving the previous user's saved credential scope and cached account metadata on disk, which could cause MCP server or plugin credential lookups to briefly fall back to the prior account.
+*   Fixed Gemini Enterprise automatic license self-assignment failing when the backend adds new fields to the license response by ignoring unknown fields.
+*   Fixed `--remote-agent` conversations dropping trailing steps or prompt cards and corrupting history pagination when a live replay update from the server reports a smaller total step count than the history already loaded.
+*   Fixed repository-relative paths inside customization manifests placed in a singular `.agent/` directory resolving from inside `.agent/` instead of the repository root, matching `.agents/`.
+*   Fixed Remote Control peer-to-peer WebRTC connections failing on Android hosts due to restricted network-interface lookups.
+*   Fixed voice dictation in the Remote Control browser view cutting off your last words when you press Send or Stop right after speaking.
+
+---
+
+### [v1.5.20](/releases?tab=cli&version=1.5.20 "View release 1.5.20")
+
+November 29, 2026
+
+### Conversation compaction command, collapsible `/config` groups, and custom model reasoning efforts
+
+Antigravity CLI 1.5.20 adds `agy conversations compact` to shrink idle saved conversations, collapses multi-setting groups in `/config`, expands reasoning effort support for custom models, and fixes `agy acp` session listing, headless unknown-conversation handling, and inline rendering redraws.
+
+**Improvements:**
+
+*   Added `agy conversations compact` to shrink idle saved conversations by deduplicating repeated turn metadata while keeping the original files as backups, with `--dry-run`, `--yes`, `--undo`, and `--delete-backups` to preview, restore, or free backup space; `agy conversations list` now reports backup disk usage and `agy conversations clean` removes backups alongside deleted conversations.
+*   Improved `/config` by collapsing multi-setting groups (`Editor Mode` and `Voice`) into single summary rows that open `Settings › <Group>` sub-pages with `Enter` or `→` (and return with `Esc`), while typing in the root search box still searches every nested setting directly.
+*   Improved custom models (`customModels` entries and model URLs such as `gemini-api://...`) to accept `xhigh` and `max` reasoning efforts via `--effort` and `thinkingLevel`, and mapped `max` in the Gemini Developer API request codec instead of rejecting it locally.
+
+**Fixes:**
+
+*   Fixed `agy acp` listing conversations saved by other apps (such as the Antigravity desktop app) in `session/list` and accepting them in `session/load` and `session/resume` only to fail with `trajectory not found` on the next prompt; `session/list` now hides other apps' sessions and `session/load` and `session/resume` reject them upfront with JSON-RPC error `-32002`.
+*   Fixed headless sessions (`-p` and `--input-format stream-json`) silently starting a new conversation with exit code `0` when passed an unknown `--conversation` ID; they now exit immediately with a non-zero `conversation "<id>" not found` error before creating a session.
+*   Fixed inline rendering mode erasing reprinted conversation lines when the CLI clears and redraws the conversation without a terminal resize, such as after changing the color scheme in `/config`.
+
+---
+
+### [v1.5.19](/releases?tab=cli&version=1.5.19 "View release 1.5.19")
+
+November 28, 2026
+
+### Conversation cleanup commands, full-screen transcript mode, and quick prompt rewind
+
+Antigravity CLI 1.5.19 adds `agy conversations list` and `agy conversations clean`, full-screen transcript mode with search, and quick `r` prompt rewind, improves `/rename`, Gemini API key conversation search and auto-compaction, and long-conversation responsiveness, and fixes admin-removed permission rules and `agy acp` tool call output updates.
+
+**Improvements:**
+
+*   Added `agy conversations list` to show saved conversations and their disk usage, and `agy conversations clean` (with `--dry-run`, `--older-than`, `--keep-recent`, `--min-size`, or explicit conversation IDs) to delete old or oversized conversations together with their subagents.
+*   Added transcript mode: press `Esc` twice on an empty prompt in full-screen mode to browse the conversation, search it with `/`, and jump between your prompts with `[` and `]`.
+*   Added a quick way to rewind the conversation: in transcript mode, press `r` to go back to a prompt and load it into the input box to edit and resend, leaving your files untouched. In inline mode, pressing `Esc` twice on an empty prompt opens the same chat-only rewind picker.
+*   Improved `/rename` so it works before you send your first message: it creates an empty conversation and names it instead of failing with "no active conversation".
+*   Improved conversation search for Gemini API key sessions: the `/resume` picker and `@conversation:` completions now match the text of past conversations, not just their titles.
+*   Improved the default auto-compaction behavior for Gemini API key sessions.
+*   Improved sessions that go quiet while background tasks or subagents are still running, so they now resume on their own instead of stalling indefinitely.
+*   Improved how the CLI explains that Auto mode can't run because the terminal sandbox is unavailable: `Agent Mode` in `/config` now shows a warning with the reason (for example, an AppArmor restriction on unprivileged user namespaces), and `-p --mode auto` includes that reason in its fallback warning.
+*   Improved responsiveness in long conversations when you background a shell command with `Ctrl+B` or a shell or slash command finishes: the CLI now redraws only that command's output instead of the whole transcript.
+*   Improved the `↓ N lines` scroll indicator in full-screen mode: clicking it now jumps straight back to the bottom of the conversation.
+
+**Fixes:**
+
+*   Fixed saved "Always allow" permission rules that an admin policy had removed coming back mid-turn and auto-approving actions the admin settings should have blocked or required approval for.
+*   Fixed `agy acp` leaving the output of successful MCP tool calls and file reads out of tool call updates, both live and when a session is reloaded, and stopped timestamp headers from leaking into MCP tool output shown in the terminal.
+
+---
+
+### [v1.5.18](/releases?tab=cli&version=1.5.18 "View release 1.5.18")
+
+November 26, 2026
+
+### Fixes for corrupt image attachments, Windows cross-drive plugins, `file:///` permissions, and Remote Control rendering
+
+Antigravity CLI 1.5.18 fixes corrupt or truncated image attachments, Windows plugin loading across drives, file permission checks on `file:///` URIs, and Remote Control browser view issues affecting code copying, LaTeX math rendering, shell variables, and model quota loading.
+
+**Fixes:**
+
+*   Fixed the agent attaching truncated or corrupt images to the conversation when viewing files; it now rejects them with an error, so a half-written image no longer makes later model requests fail and retry.
+*   Fixed plugins not loading on Windows when your workspace is on a different drive than your Antigravity configuration directory.
+*   Fixed file permission rules and approval prompts not applying to files the agent reads or edits through `file:///` URIs; those paths now resolve to the real file before permissions are checked.
+*   Fixed copying from code blocks and from raw Markdown or code file views in the Remote Control browser view dropping blank lines, so pasted text keeps its original spacing.
+*   Fixed LaTeX equations in subagent replies showing as raw TeX in the Remote Control browser view; they now render as formatted math like the rest of the conversation.
+*   Fixed shell variables in chat text in the Remote Control browser view, such as `cp $src_dir/$name .` or `http://$host:$port/api`, being rendered as LaTeX math; they now show as plain text and links keep their correct addresses.
+*   Fixed the model quota section of the Remote Control browser view's settings spinning forever when quota fails to load; it now shows an empty state or the last known quota, and `Refresh` works again.
+
+---
+
+### [v1.5.17](/releases?tab=cli&version=1.5.17 "View release 1.5.17")
+
+November 25, 2026
+
+### Full-screen prompt mouse selection, `run_command` timeout wakeups, and OAuth refresh fixes
+
+Antigravity CLI 1.5.17 adds mouse cursor placement and text selection in the full-screen prompt box, improves background shell command tracking, `Orchestrator` model selection, `/usage` countdown formatting, and MCP OAuth `offline_access` requests, and fixes slash-command `Tab` completion, long-running turn OAuth refreshes, and Remote Control issues.
+
+**Improvements:**
+
+*   Added mouse cursor placement and text selection inside the prompt box in the `full screen (altscreen)` rendering mode: click to move the cursor, or drag and double-click (and double-click-drag by word) to highlight text for typing or paste replacement, `Backspace`/`Delete`, `Ctrl+C` copy, and `Ctrl+X` cut without overwriting your clipboard on release. When Vim mode is on, mouse selections outside Insert mode enter characterwise Visual mode so Vim operators and motions act on the selection, and Normal-mode clicks past the end of a line land on the last character.
+*   Improved background shell command tracking by letting `run_command` set a `NotificationTimeoutSeconds` wakeup, so the CLI automatically notifies the agent when a long-running command is still running instead of spending extra turns on separate polling timers.
+*   Improved the `Orchestrator` row in `/model` so that picking the same model and thinking `Effort` for both `Planner` and `Executor` runs single-agent directly on that model — showing it in the status line, inheriting it in `/btw`, and using its context window in `/context` — while distinct `Effort` levels of the same model family continue to run two-phase plan-and-execute.
+*   Improved the `Orchestrator` row in `/model` by bracketing the focused thinking `Effort` choice (such as `[high]`) and labeling `Tab` as `tab Next Field` instead of `tab Effort`.
+*   Improved `/usage` to format quota refresh countdowns of 24 hours or longer in days, hours, and minutes (such as `in 3d 3h 59m` instead of `in 75h 59m`).
+*   Improved MCP server OAuth sign-in in `/mcp` and `/plugin` to request `offline_access` when the server specifies scopes and its authorization server advertises `offline_access`, so remote MCP servers such as Vercel's issue refresh tokens instead of disconnecting when the initial access token expires.
+
+**Fixes:**
+
+*   Fixed pressing `Tab` in the `/` slash-command autocomplete menu doing nothing when multiple commands shared what you typed, after navigating with `↑` or `↓`, or right after a `plugin:` prefix; `Tab` now completes the highlighted command and closes the menu whenever no longer common prefix can be extended.
+*   Fixed mouse-wheel scrolling over an open bottom panel or `/`, `@`, or argument dropdown — and `PgUp`, `PgDn`, `Shift+↑`, or `Shift+↓` in panels that page themselves (such as `/help`, `/permissions`, `/skills`, `/context`, and `/usage`) — scrolling the conversation behind the panel instead of the panel itself in the `full screen (altscreen)` rendering mode.
+*   Fixed `agy update` printing status lines with staircase indentation when run in a terminal with raw output mode enabled, while keeping newline-only output when piped or redirected to a file.
+*   Fixed long-running agent turns failing with an `UNAUTHENTICATED` (`401`) error when a Google OAuth access token crossed its one-hour expiry; the CLI now refreshes tokens ahead of expiry and retries a pre-stream `401` automatically.
+*   Fixed long, multi-part streaming model responses discarding their progress and restarting or failing the turn when a continuation request hit a temporary model capacity (`503` / `MODEL_CAPACITY_EXHAUSTED`) error; the CLI now retries and resumes from where the response left off.
+*   Fixed turns on Gemini Enterprise accounts with an empty prepaid wallet retrying repeatedly and reporting `You have exhausted your quota on this model.`; the CLI now stops right away and tells you `Your organization's prepaid balance is insufficient. Contact your administrator to add funds.` (with an `Organization prepaid wallet is empty` notice in the Remote Control browser view).
+*   Fixed Gemini Enterprise and enterprise model-gateway sessions with non-workspace file access allowed bypassing built-in approval and deny protections on sensitive files such as `.git`, `.env`, `config.json`, `hooks.json`, and `mcp_config.json`.
+*   Fixed plugin CLI tools on Windows running without their configured authentication token when the terminal sandbox is off and your workspace is on a different drive letter than your user profile.
+*   Fixed the model picker in the message box of the Remote Control browser view being locked while a turn is running; you can now switch models mid-turn for `/btw` side questions and messages sent after the current turn.
+*   Fixed LaTeX math blocks containing `\label{...}` failing to render with `Failed to render LaTeX` in the Remote Control browser view.
+
+---
+
+### [v1.5.16](/releases?tab=cli&version=1.5.16 "View release 1.5.16")
 
 November 24, 2026
 

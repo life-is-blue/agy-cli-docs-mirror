@@ -34,7 +34,7 @@ You can change your preset in three places:
 
 *   **For all projects**: Open **Settings** > **General** > **Global Permissions** > **Permission Preset** (**Permissions** > **This Computer** if remote agents are available to you).
 *   **For a single project**: Override the global preset under **Settings** > **Projects**. Projects default to **Inherit Global** upon creation, which follows your global preset.
-*   **From the message box** (`v2.23.0+`): Choose a preset from the permissions picker. The picker changes your global preset, or the project’s preset if the project overrides it. To remove a project override, choose **Use Global Settings**.
+*   **From the message box** (`v2.23.0+`): Choose a preset from the permissions picker. Picking a preset applies to the **active conversation** (or the next conversation started from the home screen) without changing your global or project default. To return the conversation to your configured default, select the preset marked **From settings**.
 
 Refer to **[Agent permissions](/docs/permissions)** for the full preset behavior, including file access, MCP tools, and web page reads.
 

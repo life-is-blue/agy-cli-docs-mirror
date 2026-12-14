@@ -241,7 +241,7 @@ Run `agy conversations clean ... --dry-run` or `agy conversations compact --dry-
 
 Explore how the agent handles complex, asynchronous operations and parallel tasks:
 
-*   **[Background tasks and subagents](/docs/cli/subagents)**: Monitor subagents and handle fast-path approvals.
-*   **[Settings, rendering, and keybindings](/docs/cli/settings)**: Configure rendering buffers and override JSON preferences.
-*   **[Permissions and sandbox](/docs/cli/sandbox)**: Manage security profiles and system command lists.
+*   **[Background tasks and subagents](/docs/subagents?tab=cli)**: Monitor subagents and handle fast-path approvals.
+*   **[Settings, rendering, and keybindings](/docs/settings?tab=cli)**: Configure rendering buffers and override JSON preferences.
+*   **[Permissions and sandbox](/docs/sandbox?tab=cli)**: Manage security profiles and system command lists.
 *   **[Build a 3D pop-out poster studio](/docs/learn/build-3d-pop-out-poster-studio)**: Practice `/rewind`, `/btw`, and `/copy btw` end to end in a hands-on build guide.

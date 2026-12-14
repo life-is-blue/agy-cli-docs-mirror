@@ -59,7 +59,7 @@ Ask a side question, search your code, talk to the agent or dictate, get a visua
 | Command | What it does | Available on |
 | :-- | :-- | :-- |
 | [`/btw`](/docs/commands/btw) | Answers a side question in a read-only fork of the conversation, without interrupting the agent or adding to its history. | App, CLI, IDE extensions |
-| [`/codesearch`](/docs/cli/commands/codesearch) | Searches the code in your workspace without leaving the session. | CLI |
+| [`/codesearch`](/docs/cli/commands/codesearch) | Removed from Antigravity CLI; ask the agent to search your workspace instead. | CLI |
 | [`/voice`](/docs/cli/commands/voice) | Talks with the agent out loud in voice mode, or dictates a prompt with a live transcript. | CLI |
 | [`/generative_ui`](/docs/commands/generative-ui) | Builds an interactive widget, such as a diagram, chart, or explainer, in the side panel or inline in the conversation. | App |
 | [`/antigravity-guide`](/docs/commands/antigravity-guide) | Answers questions about using and configuring Antigravity from the official documentation. | App, CLI |
@@ -119,6 +119,32 @@ Check your quota and credits, and see what’s new in the CLI.
 | [`/usage`](/docs/cli/commands/usage) | Shows how much of your model quota you’ve used. | CLI, IDE extensions (JetBrains, Android Studio, Zed, Xcode) |
 | [`/credits`](/docs/cli/commands/credits) | Shows your AI credit balance, with links to buy more. | CLI |
 | [`/changelog`](/docs/cli/commands/changelog) | Opens the Antigravity CLI release notes in your terminal. | CLI |
+
+## Custom and plugin skill commands
+
+User, workspace, and installed plugin [skills](/docs/skills) automatically appear in the `/` menu as `/<skill-name>`. Plugin skills use their skill name directly (`/<skill-name>`), without a `/<plugin>:<skill>` prefix.
+
+When you invoke `/<skill-name>`, Antigravity directs the agent to read and follow that skill’s `SKILL.md` instructions. Skills can’t override built-in system commands or `/plugin`.
+
+To hide a skill from the `/` menu and `/<skill-name>` resolution while keeping it available for the agent to discover and use on its own, set `disable-slash-command: true` in its `SKILL.md` frontmatter:
+
+```yaml
+---
+name: internal-helper
+description: Formats error codes during code generation.
+disable-slash-command: true
+---
+```
+
+## Chain multiple commands
+
+You can combine multiple leading slash commands—including both built-in commands and skills—in a single prompt by separating them with spaces or newlines. Antigravity parses and activates each consecutive command in the order you type it, and treats everything starting at the first non-command word as your prompt:
+
+```prompt
+/plan /grill-me Design the webhook retry queue for billing events
+```
+
+## Quick reference
 
 ## Next steps
 

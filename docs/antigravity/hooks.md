@@ -211,6 +211,17 @@ Each item in the `hooks` array supports the following fields:
 | `command` | string | Required. The shell command to execute. |
 | `timeout` | integer | Optional. Timeout in seconds. Defaults to `30`. |
 
+## Timeouts and failure behavior
+
+Every hook handler is bounded by its `timeout` (default `30` seconds). Antigravity handles policy decisions and execution failures differently:
+
+*   **Policy decisions (exit `0`)**: To block a tool call in `PreToolUse`, stop a turn in `PreInvocation` or `PostInvocation`, or keep the loop running in `Stop`, your hook must exit with code `0` and write a valid JSON decision to `stdout`.
+*   **Execution failures (fail open)**: For user and workspace `hooks.json` hooks across all event types (including `PreToolUse`), execution failures are logged and ignored so the agent continues as if the hook produced no output. Execution failures include a missing or non-executable binary, a non-zero exit code, a timeout, invalid JSON output, or an unrecognized `decision` string in `PreToolUse`.
+
+Caution
+
+**Safety gates must exit `0` with `{"decision": "deny"}`.** Because user and workspace `PreToolUse` hooks fail open on execution errors, a crashing or timed-out script does not block the tool call. If your hook enforces a safety gate, wrap it so that internal errors or missing dependencies still exit `0` and print `{"decision": "deny", "reason": "..."}` to `stdout`. Organization-required `PreToolUse` hooks configured by enterprise administrators remain fail-closed.
+
 ## Input and output contract
 
 Hooks receive input through **stdin** as JSON and return output through **stdout** as JSON. Field names use camelCase.
@@ -306,8 +317,8 @@ Fires before a tool is executed.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `decision` | string | **Required.** Controls how the tool call is gated:  
-\- `"allow"`: Allows the tool call to proceed, delegating to the next hook or default policy.  
+| `decision` | string | **Optional.** Defaults to `"allow"` when omitted (for example, `{}` or a payload setting only `overwrite` or `reason`). Controls how the tool call is gated:  
+\- `"allow"`: Allows the tool call to proceed, delegating to remaining hooks and normal permission checks.  
 \- `"auto_approve"`: Automatically approves the tool call when the default policy would otherwise prompt, while honoring explicit user-configured rules.  
 \- `"deny"`: Hard blocks execution immediately.  
 \- `"ask"`: Prompts you for approval, but respects “Always Allow” settings.  

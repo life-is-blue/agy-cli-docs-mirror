@@ -2,7 +2,7 @@
 
 Available on: Antigravity App, Antigravity CLI
 
-Find a past conversation, a file, or a command without leaving the keyboard. In the Antigravity App, the command palette searches the full text of your conversations, including your prompts and the agent’s responses. In the Antigravity CLI, `/resume` finds past conversations and `/codesearch` searches the code in your workspace.
+Find a past conversation, a file, or a command without leaving the keyboard. In the Antigravity App, the command palette searches the full text of your conversations, including your prompts and the agent’s responses. In the Antigravity CLI, `/resume` finds past conversations, and you can ask the agent directly to search the code in your workspace.
 
 ## Antigravity App
 
@@ -127,13 +127,11 @@ To learn how to rename, delete, and import conversations, see [Resume command (`
 
 ### Search code
 
-Run `/codesearch` (or its aliases `/cs` and `/search`) followed by your query to search the code in your workspace:
+Ask the agent directly in the prompt box to search for symbols, strings, or patterns across your workspace.
 
-```text
-/codesearch requireApiKey
-```
+Note
 
-The **Code Search** panel lists the matches grouped by file. Press Enter to open the selected match in the file viewer at the matching line. To learn about the query syntax, path filters, and line comments, see [Code search command (`/codesearch`)](/docs/cli/commands/codesearch).
+The `/codesearch` slash command (and its aliases `/cs` and `/search`) was removed in Antigravity CLI `v1.5.28`. For older CLI versions, refer to [Code search command (`/codesearch`)](/docs/cli/commands/codesearch).
 
 ## Next steps
 
@@ -141,5 +139,5 @@ Explore related documentation:
 
 *   [Projects](/docs/projects): Organize folders, settings, and conversations into projects.
 *   [Resume command (`/resume`)](/docs/cli/commands/resume): Browse, rename, delete, and import conversations in the Antigravity CLI.
-*   [Code search command (`/codesearch`)](/docs/cli/commands/codesearch): Search your workspace code from the Antigravity CLI.
+*   [Code search command (`/codesearch`)](/docs/cli/commands/codesearch): Reference for the removed `/codesearch` command in older Antigravity CLI versions.
 *   [Settings](/docs/settings): Configure the Antigravity App and the Antigravity CLI.

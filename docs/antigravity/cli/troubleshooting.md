@@ -191,6 +191,6 @@ Try any of the following steps to resolve the updater lock:
 Access the quick reference sheets or configure advanced permissions:
 
 *   **[CLI reference](/docs/cli/reference)**: Reference tables listing all slash commands and visual settings keys.
-*   **[Permissions](/docs/cli/permissions)**: Configure fine-grained allowed and denied action policies.
-*   **[Sandbox](/docs/cli/sandbox)**: Enforce OS-level container isolation boundaries.
-*   **[Plugins and skills](/docs/cli/plugins)**: Create your own custom skills.
+*   **[Permissions](/docs/permissions?tab=cli)**: Configure fine-grained allowed and denied action policies.
+*   **[Sandbox](/docs/sandbox?tab=cli)**: Enforce OS-level container isolation boundaries.
+*   **[Plugins and skills](/docs/plugins?tab=cli)**: Create your own custom skills.

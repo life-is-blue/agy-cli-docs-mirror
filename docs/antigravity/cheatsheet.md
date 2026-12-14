@@ -122,11 +122,14 @@ Note
 
 **Using Antigravity on the web**: Installing as a standalone desktop PWA uses the same shortcuts above. In a regular browser tab, browser-reserved keys switch to these alternates:
 
-*   **Focus, quote, or mention**: Cmd + I (Ctrl + I) instead of L.
-*   **New conversation**: Cmd + Shift + O or L (Ctrl + Shift + O or L) instead of N.
-*   **Show or hide side panel**: Cmd + Option + B (Ctrl + Alt + B).
-*   **Next or previous side panel tab**: Cmd + Shift + . and , (Ctrl + Shift + . and ,) instead of Ctrl + Tab.
-*   **Browser-owned in a tab**: New/reopen/close tab (T, Shift + T, W), maximize side panel (Shift + M), back/forward, and zoom are handled by your browser.
+| Action | macOS (browser tab) | Windows and Linux (browser tab) |
+| --- | --- | --- |
+| Focus, quote, or mention | Cmd + I | Ctrl + I |
+| New conversation | Cmd + Shift + O / L | Ctrl + Shift + O / L |
+| Show or hide side panel | Cmd + Option + B | Ctrl + Alt + B |
+| Next or previous side panel tab | Cmd + Shift + . / , | Ctrl + Shift + . / , |
+
+Browser tab management (new, reopen, or close tab), maximize side panel, back/forward navigation, and zoom stay handled by your browser.
 
 ### Antigravity App slash commands
 
@@ -148,7 +151,7 @@ In Antigravity App `v2.29.0` and later, you can edit shortcuts directly in **Set
 
 To see the active list of shortcuts, press ? in an empty prompt box. The **Keyboard Shortcuts** list reflects the keys currently bound, including any that you changed, except for basic navigation keys such as arrow keys. Press ↑ and ↓ to scroll the list, and press Esc to close it.
 
-CLI shortcuts are the same on macOS, Windows, and Linux. On macOS, shortcuts that use Alt work only when your terminal sends Option as Alt (Meta), for example with **Use Option as Meta key** in Terminal or the **Esc+** setting for the Option key in iTerm2.
+CLI shortcuts use the same Ctrl bindings on macOS, Windows, and Linux (macOS terminals reserve Cmd for terminal actions, though Cmd + V also pastes clipboard images alongside Ctrl + V). On macOS, Alt shortcuts use the Option key and work out of the box without enabling **Use Option as Meta key** in your terminal (set `AGY_CLI_MAC_OPTION_AS_ALT=0` to restore default macOS Option symbols).
 
 ### Launch commands and flags
 
@@ -257,7 +260,7 @@ These slash commands are available in the **Antigravity CLI** (not the App), gen
 
 | Command | What it does | Available on |
 | :-- | :-- | :-- |
-| [`/codesearch`](/docs/cli/commands/codesearch) | Searches the code in your workspace without leaving the session. | CLI |
+| [`/codesearch`](/docs/cli/commands/codesearch) | Removed from Antigravity CLI; ask the agent to search your workspace instead. | CLI |
 | [`/voice`](/docs/cli/commands/voice) | Talks with the agent out loud in voice mode, or dictates a prompt with a live transcript. | CLI |
 | [`/diff`](/docs/cli/commands/diff) | Shows workspace changes, commit history, and the agent’s turns in an interactive diff viewer. | CLI |
 | [`/context`](/docs/cli/commands/context) | Shows how much of the model’s context window the conversation uses. | CLI |

@@ -89,7 +89,8 @@ The first time you run `--remote-agent` on a machine, the CLI creates a default 
 | **Create a project named after your current folder** | `agy --remote-agent --new-project` |
 | **Switch projects mid-session** | Run `/projects`, select a project, press Enter, and choose **Switch to project** |
 | **Continue your most recent remote conversation** | `agy --remote-agent -c` |
-| **Resume a remote conversation by ID** | `agy --remote-agent --conversation=<conversation_id>` (or run `/resume` in session) |
+| **Search or resume a remote conversation** | Run `/resume` in session to search and switch (warming up the remote environment automatically), or pass `agy --remote-agent --conversation=<conversation_id>` |
+| **Reference another remote conversation in a prompt** | Type `@conversation:` in the prompt box to search and attach past remote conversations |
 
 Note
 
@@ -107,23 +108,26 @@ While local [projects](/docs/projects) mount folders from your workstation, proj
 
 *   **GitHub**: Authorize GitHub with OAuth and select one or more repositories to attach. Conversations clone and mount your connected repositories into the cloud workspace automatically. All private repositories within the same project must belong to the same GitHub user or organization owner; to work with private repositories from multiple owners, create a separate project for each owner.
 *   **Google Drive**: Attach files or folders from Google Drive (such as Google Docs, Sheets, Slides, PDFs, or folders). The agent reads attached Drive files on demand during conversations.
-*   **Uploaded files**: Upload local files from your device (up to 8 MiB per file, 50 files and 100 MiB per project, and 2 GiB total across your account), including source code, text and data files, images, PDFs, and `.zip` archives. Uploaded files persist across conversations in the project and are available to the agent at `/home/antigravity/upload`.
+*   **Uploaded files**: Upload local files from your device (up to 8 MiB per file, 50 files and 100 MiB per project, and 2 GiB total across your account), including source code, text and data files, images, PDFs, and `.zip` archives. Uploaded files persist across conversations in the project and are available to the agent at `/home/antigravity/upload`. Inline files and images attached directly to a remote conversation prompt are also limited to 8 MiB per file (checked before upload; voice recordings are exempt).
 
 ### Antigravity App
 
 Attach or remove resources when creating a project in the Antigravity App or on the web, or at any time under **Project Settings** > **Resources** by clicking **Add Resource**.
 
+To reorganize existing remote conversations in the Antigravity App, open a conversation’s menu and select **Move to Project**—or drag and drop the conversation in the sidebar—to move it to another remote project, create a project (**New Project…**), or return it to standalone (**Remove from Project**).
+
 ### Antigravity CLI
 
-To create a project with resources from the CLI:
+To create a project with resources and an optional setup script from the CLI:
 
 1.  Run `/projects` and select **\+ New project…** at the top of the list.
-2.  Enter a project name, then press Right Arrow to attach **GitHub** repositories, **Google Drive** links, or **Upload Files** from your machine.
-3.  Press Ctrl + S to create the project.
+2.  Enter a project name, then press → to attach **GitHub** repositories, **Google Drive** links, or **Upload Files** from your machine.
+3.  _(Optional)_ Press → again to open the **Setup Script** step, where you can preview the script, open `setup.sh` in your configured editor, or clear it.
+4.  Press Ctrl + S to create the project.
 
 ![The Antigravity CLI New Project Connections screen showing Google Drive, GitHub, and Upload Files resource options](/assets/image/docs/remote-agents/cli-projects-connections.png)
 
-To update resources on an existing project, run `/projects`, select the project, press Enter, and choose **Edit**.
+To update resources or the setup script on an existing project, run `/projects`, select the project, press Enter, and choose **Edit**.
 
 * * *
 
@@ -134,7 +138,7 @@ To update resources on an existing project, run `/projects`, select the project,
 Each new remote conversation starts in a fresh environment. To install your project’s packages, runtimes, and build tools automatically in every new conversation, configure a setup script in one of two ways:
 
 *   **Repository setup (`.agents/environment.json`)**: Recommended for GitHub repositories shared with collaborators. Define an `install` command (`{"install": "<command>"}`)—and an optional `terminals` array (`[{"name": "<tab>", "command": "<command>"}]`) for dev servers or watchers that should start automatically in background terminals after install—in `<repo>/.agents/environment.json`.
-*   **Project setup script**: A bash script saved to your project under **Project Settings** > **Environment** > **Setup script**. It runs at `/home/antigravity/env-setup.sh` after any repository `.agents/environment.json` commands.
+*   **Project setup script**: A bash script saved to your project under **Project Settings** > **Environment** > **Setup script** (or under the **Setup Script** step when creating or editing a project with `/projects` in the Antigravity CLI). It runs at `/home/antigravity/env-setup.sh` after any repository `.agents/environment.json` commands.
 
 Run `/env-setup` in any remote chat to have the agent inspect your attached repositories, uploaded files, or Google Drive files, verify the install commands, and save either `.agents/environment.json` (opening a pull request) or your project setup script interactively.
 
@@ -144,12 +148,26 @@ Don’t hardcode secrets, API keys, or tokens in `.agents/environment.json` or i
 
 ### Network secrets and environment variables
 
-Configure credentials globally under **Settings** > **Environment** (applied across all projects) or per project under **Project Settings** > **Environment** (which inherits global entries and lets you override them for a specific project):
+Store credentials globally (applied across all remote projects) or per project (inheriting global entries while letting you override them for a specific project):
+
+*   **Network secrets**: Never exposed inside your remote environment. The proxy injects the secret only on outbound HTTP requests to the allowed hosts you specify (using a Bearer token, custom header, Basic auth, cookie, or query parameter). Use network secrets for API keys and tokens whenever possible.
+*   **Environment variables**: Available directly inside your remote environment as shell environment variables (`KEY=VALUE`). Code and commands running in the environment can read these values.
+
+### Antigravity App
+
+Configure global credentials under **Settings** > **Environment** or per-project credentials under **Project Settings** > **Environment** in the Antigravity App or on [antigravity.google.com](https://antigravity.google.com). Click **\+ Add secret** to add a network secret or **\+ Add variable** to add environment variables (with `.env` paste support).
 
 ![The Environment settings screen showing Network secrets with an Add secret button and Environment variables with an Add variable button](/assets/image/docs/remote-agents/environment-settings.png)
 
-*   **Network secrets** (**\+ Add secret**): Never exposed inside your remote environment. The proxy injects the secret only on outbound HTTP requests to the allowed hosts you specify (via Bearer token, custom header, Basic auth, cookie, or query parameter). Use network secrets for API keys and tokens whenever possible.
-*   **Environment variables** (**\+ Add variable**): Available directly inside your remote environment as shell environment variables (`KEY=VALUE`, with `.env` paste support). Code and commands running in the environment can read these values.
+### Antigravity CLI
+
+In a `--remote-agent` session, run `/credentials` (alias `/creds`) to open the masked interactive credentials panel—secrets entered in the panel aren’t saved to prompt history or conversation transcripts:
+
+*   Select the top row and press Enter to add a host-scoped network secret or an environment variable (global or scoped to the active project).
+*   Select an existing credential and press Enter to inspect details, r to rotate its secret value, or d to delete it.
+*   Run `/credentials list` to print saved credentials or `/credentials delete <credential-id>` to remove one directly.
+
+When a remote agent prompts for a credential mid-conversation, the CLI renders the credential prompt inline in chat.
 
 * * *
 
@@ -173,7 +191,9 @@ In projects connected to GitHub repositories, inspect Git status and diffs, stag
 
 ### Interactive terminal
 
-Once a remote conversation’s environment is running, click **Terminal** in the **Overview** panel on the right (or click **+** > **Terminal** once the side panel is open) to launch an interactive shell inside the cloud environment. You can run commands, inspect files, or interact with background dev servers started by `.agents/environment.json` `terminals` directly alongside the agent.
+Once a remote conversation’s environment is running, click **Terminal** in the **Overview** panel on the right (or click **+** > **Terminal** once the side panel is open) in the Antigravity App or on [antigravity.google.com](https://antigravity.google.com) to launch an interactive shell inside the cloud environment. You can run commands, inspect files, or interact with background dev servers started by `.agents/environment.json` `terminals` directly alongside the agent.
+
+In Antigravity CLI `--remote-agent` sessions, press ! on an empty prompt to enter bash mode and run shell commands in a fresh remote terminal with streamed output and cancellation (send one message first so the remote environment has started).
 
 ### Previews
 
@@ -182,9 +202,9 @@ Once a remote conversation’s environment is running, click **Terminal** in the
 
 ### Browser use
 
-Remote Agents include a built-in browser agent that runs inside the cloud environment so the agent can open web pages, interact with running apps, inspect console and network activity, and verify visual changes as part of a task. On desktop browsers at [antigravity.google.com](https://antigravity.google.com), you can watch the remote browser live as the agent navigates and tests pages. See [Browser use](/docs/browser) for general browser agent capabilities.
+Remote Agents include a built-in browser agent that runs inside the cloud environment so the agent can open web pages, interact with running apps, inspect console and network activity, and verify visual changes as part of a task. In the Antigravity App and on desktop browsers at [antigravity.google.com](https://antigravity.google.com), you can watch the remote browser live as the agent navigates and tests pages. See [Browser use](/docs/browser) for general browser agent capabilities.
 
-_(Source control UI, interactive terminal tabs, previews, and live browser view aren’t displayed in the Antigravity CLI.)_
+_(Source control UI, interactive terminal tabs, previews, and live browser view aren’t displayed in the Antigravity CLI; use ! bash mode to run shell commands in the remote environment from the CLI.)_
 
 * * *
 
@@ -202,7 +222,11 @@ In the Antigravity App or on [antigravity.google.com](https://antigravity.google
 
 ### Antigravity CLI
 
-In a `--remote-agent` session, run `/plugin` to add supported plugins from the **Discover** tab and manage installed plugins in the **Installed** tab.
+In a `--remote-agent` session, run `/plugin` to open the cloud plugins panel:
+
+*   **Discover**: Browse supported remote plugins and connect OAuth plugins in your browser or configure credential-backed plugins with an inline masked form.
+*   **Installed**: View connected OAuth plugins, keyless plugins, and configured credential-backed plugins, inspect details, or disconnect an account.
+*   **Subcommands**: Run `/plugin list` to list cloud plugins and their status, or `/plugin disconnect <plugin-id>` to disconnect one. Local-disk subcommands (`install`, `uninstall`, `enable`, and `disable`) aren’t used in remote sessions.
 
 Newly added plugins take effect in new conversations. Your OAuth credentials are encrypted at rest and supplied securely when the agent makes requests to authorized services.
 
@@ -210,8 +234,8 @@ Newly added plugins take effect in new conversations. Your OAuth credentials are
 
 ## Automations and Swarm
 
-*   **Scheduled Automations**: Run recurring prompts on a schedule in a remote environment—even when your local machine is asleep or offline. Manage schedules from **Automations**, or run [`/automation`](/docs/commands/automation) in chat to have the agent configure a schedule and prompt for you.
-*   **Swarm (`/swarm`)**: Run [`/swarm`](/docs/swarm) in a remote conversation to split a task across a coordinated team of parallel agents on a shared message board inside your cloud environment.
+*   **Scheduled Automations**: Run recurring prompts on a schedule in a remote environment—even when your local machine is asleep or offline. Manage schedules from **Automations**, or run [`/automation`](/docs/commands/automation) in chat to have the agent configure a schedule and prompt for you. In the Antigravity App, you can authorize cloud automations directly from the app using a Google sign-in prompt that opens in your system browser.
+*   **Swarm (`/swarm`)**: Run [`/swarm`](/docs/swarm) in a remote conversation to split a task across a coordinated team of parallel agents on a shared message board inside your cloud environment. In the Antigravity App and on the web, monitor the swarm in the **Swarm** panel (or click **Open the Swarm UI** below a swarm reply). In Antigravity CLI `--remote-agent` sessions, open the live board with `/swarm board` or track progress in the active-items swarm tray (background polling reads updates incrementally without waking stopped cloud environments).
 
 * * *
 
@@ -265,11 +289,9 @@ The following CLI features aren’t available in `--remote-agent` sessions yet:
 
 *   Print mode (`--print`) and `--conversation-path`
 *   `GEMINI_API_KEY` authentication (Google Account sign-in is required)
-*   Code search (`/codesearch`)
 *   `/diff`, `/fork`, `/rewind`, and `/btw`
-*   Voice dictation (`/voice dictate`, `/record`) and voice mode (`/voice live`)
-*   Running local shell commands with `!`
-*   Sending messages to subagents with `@` (referencing files in the cloud environment with `@` is supported)
+*   Live voice mode (`/voice live`); voice dictation with `/voice`, `/voice dictate`, and `/record` is supported
+*   Sending messages to subagents with `@` (referencing files in the cloud environment with `@` and past remote conversations with `@conversation:` is supported)
 *   MCP servers, plugins, and agent skills installed only on your local machine (repository `AGENTS.md`, `GEMINI.md`, `.agents/skills`, and uploaded personal skills are supported)
 
 If you run an unsupported slash command, the CLI reports that it isn’t available in remote agent sessions.

@@ -35,7 +35,7 @@ Satisfies private networking (VPC Service Controls). Regional data residency con
 
 ## Sign in and license selection
 
-After installing the [Antigravity App](/docs/getting-started), the [Antigravity CLI (`agy`)](/docs/cli/install), or a supported [IDE extension](/docs/ide/extensions), choose your organization’s authentication method to connect to Gemini Enterprise:
+After installing the [Antigravity App](/docs/getting-started), the [Antigravity CLI (`agy`)](/docs/install?tab=cli), or a supported [IDE extension](/docs/ide/extensions), choose your organization’s authentication method to connect to Gemini Enterprise:
 
 ### Google Cloud SSO
 
@@ -296,7 +296,7 @@ Enforce private networking security perimeters by adding the Business AI Code AP
 Review the following solutions for common sign-in and license issues:
 
 *   **No licenses appear during setup**: Licenses are assigned by your organization’s Google Cloud administrator. If no licenses appear when you sign in, contact your administrator to ensure your account has been granted access to a Gemini Enterprise Standard or Plus license and that [AI developer tools are enabled](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings#enable-ai-developer-tools) for your region (`global`, `us`, or `eu`).
-*   **Missing BYOID sign-in option**: Ensure you are running the latest release of the **[Antigravity App](/download)**, the **[Antigravity CLI](/docs/cli/install)**, or your **[IDE extension](/docs/ide/extensions)**, as enterprise authentication and BYOID support are included natively in all recent releases.
+*   **Missing BYOID sign-in option**: Ensure you are running the latest release of the **[Antigravity App](/download)**, the **[Antigravity CLI](/docs/install?tab=cli)**, or your **[IDE extension](/docs/ide/extensions)**, as enterprise authentication and BYOID support are included natively in all recent releases.
 *   **TLS certificate or connection errors in `us` or `eu` regions**: Global Private Google Access VIPs (`private.googleapis.com` and `restricted.googleapis.com`) serve a single-level `*.googleapis.com` wildcard certificate that does not match `*.<location>.rep.googleapis.com` subdomains. If connecting to `us` or `eu` fails with an `x509` certificate mismatch or connection error, ensure `businessaicode.googleapis.com` and the regional `*.rep.googleapis.com` domains are allowlisted, and that the regional domains are routed through a Private Service Connect regional endpoint (with `businessaicode.googleapis.com` routed through your global endpoint). See [Private Service Connect (PSC) for regional endpoints](#private-service-connect-psc-for-regional-endpoints).
 
 ### Important API provisioning advisory

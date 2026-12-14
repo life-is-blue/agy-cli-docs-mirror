@@ -281,6 +281,8 @@ Ready to create a custom plugin for your team or publish a partner integration t
 
 *   **[Quickstart: create your first plugin](/docs/build-plugins#quickstart-create-your-first-plugin)**
 *   **[`plugin.json` manifest reference and full JSON schema](/docs/build-plugins#manifest-file-pluginjson)**
+*   **[Agent Plugins 1.0.0 and 1.1.0 specification (`agent-plugins.org`)](/docs/build-plugins#agent-plugins-specification-100-and-110)** — portable manifests, `mcp.json`, `com.google.antigravity` overlays, and 1.1.0 portable `hooks.json` (including `UserPromptSubmit`)
 *   **[Authoring skills, MCP servers, custom agents, rules, and hooks](/docs/build-plugins#authoring-plugin-components)**
+*   **[Plugin `auth.json` redirect allowlist (`additionalAllowedUnauthenticatedHTTPHosts`)](/docs/build-plugins#plugin-authjson-redirect-allowlist)**
 *   **[Adding interactive HTML views to MCP tools with MCP Apps](/docs/mcp-apps)**
 *   **[Validating locally (`agy plugin validate`) and submitting to the Marketplace](/docs/build-plugins#validating-and-publishing-plugins)**

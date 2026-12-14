@@ -14,7 +14,7 @@ The parent agent calls the `invoke_subagent` tool to spawn a new concurrent sess
 *   **Context isolation**: The subagent runs using the specified model tier but does not inherit the parent’s existing conversation history (context window), starting with a clean slate.
 *   **Execution**: Once invoked, the subagent immediately begins executing its task. A parent agent can invoke multiple subagents concurrently.
 *   **Monitoring**: You can directly monitor the progress of any subagent by clicking into its conversation in the subagent panel or pressing Alt + J in the CLI.
-*   **Direct messages**: To give a subagent new instructions without going through the parent agent, open its conversation and type in its message box. Refer to [Mentions and quoting](/docs/at-mentions).
+*   **Direct messages**: To steer a running or idle local subagent directly without going through the parent agent, select it in the conversation or in the **Subagents** list in the Overview panel to open its conversation (in the side panel or full view), then type in its message box. Sending a message to an idle subagent wakes it up with its prior context while preserving its invoked configuration. Killed subagents and subagents in remote conversations can’t be messaged. Refer to [Mentions and quoting](/docs/at-mentions).
 
 ### Built-in subagents
 
@@ -22,6 +22,7 @@ Antigravity comes pre-packaged with several specialized subagents out of the box
 
 *   **`research`**: Optimized for codebase research, file navigation, and structural exploration.
 *   **`browser`**: Opens and interacts with web pages for UI playtesting, visual screenshots, and console or network inspection. On personal Google Accounts in the Antigravity App (`v2.30.0+`), the main agent can launch single or parallel `browser` subagents automatically in the built-in browser, or you can invoke [`/browser`](/docs/commands/browser) directly; in the Antigravity CLI and on business or enterprise accounts, invoke `/browser` to connect to Google Chrome. Refer to [Browser use](/docs/browser).
+*   **`image-generator`**: Invoked automatically when the main agent delegates an image generation or editing request from a brief; checks each result against the brief (up to three attempts per image), saves generated images directly into the conversation’s artifact directory, and replies with the final file paths.
 *   **`self`**: A direct clone of the calling agent, sharing identical system instructions and toolsets.
 
 ### Custom subagents
@@ -38,6 +39,8 @@ Antigravity automatically discovers custom subagent `.md` files in the following
 | **Global Customizations** | `~/.gemini/config/agents/<name>.md` or `.../agents/<name>/agent.md` | Machine-wide / All Projects |
 | **Plugins** | `plugins/<plugin_name>/agents/` | Bundled Plugin Package |
 
+Antigravity scans `agents/` one level deep, loading `agents/<name>.md` and `agents/<name>/agent.md` without descending into deeper folders. To register custom agents stored outside `agents/` or nested deeper in subdirectories, add a `.agents/agents.json` (workspace) or `~/.gemini/config/agents.json` (global) discovery manifest. Shared repositories can also configure `personal_customization_dir` in `.gemini/config.json` at the repository root to load per-user customizations from a repository folder. Refer to [Customization discovery](/docs/customization-discovery#discovery-manifests) for manifest syntax and precedence rules.
+
 #### Frontmatter configuration (YAML)
 
 Define agent metadata, capability limits, and execution policies using YAML frontmatter at the top of your `.md` file:
@@ -47,18 +50,19 @@ Define agent metadata, capability limits, and execution policies using YAML fron
 | `name` | `string` | _(Required)_ | The unique identifier for the custom agent. |
 | `description` | `string` | _(Required)_ | Detailed description used by the planner to determine when to delegate tasks to this agent. |
 | `tools` | `string[]` | `[]` | Explicit list of tools permitted for this subagent (for example, `read_file`, `edit_file`, `write_file`, `run_command`). |
+| `excludeDefaultComponents` | `boolean` | `false` | When `true`, omits the default system prompt sections and default tools (including the default tool set when `tools` is omitted and the auto-provisioned `send_message` tool for subagents) so only your Markdown body and explicit `tools` list apply. Include `send_message` in `tools` if the subagent needs to reply to its parent. |
 | `mainAgent` | `boolean` | `true` | If `true`, allows selection as the primary agent in chat interfaces. |
 | `subagent` | `boolean` | `true` | If `true`, allows invocation using the `invoke_subagent` tool. |
 | `model` | `string` | `inherit` | Model tier used when invoked (`inherit`, `flash`, or `pro`). |
 | `commandExecutionPolicy` | `string` | `sandbox` | Auto-execution policy for shell commands (`off`, `auto`, `eager`, `sandbox`). |
 | `mcpServers` | `object[]` | `[]` | Custom Model Context Protocol servers configured for this subagent. |
-| `skills` / `plugins` | `string[]` | `[]` | Skill paths (for example, `skills/my-helper-skill`) or plugin dependencies. |
+| `skills`, `plugins`, `rules`, `agents`, `hooks` | `string[]` | `[]` | Paths to customizations this agent depends on. Relative paths (for example, `skills/my-helper-skill`) resolve from the directory containing the agent `.md` file; paths starting with `//` resolve from the repository root (or the workspace folder if it isn’t in a repository), and paths starting with `/` are absolute paths. |
 
 > **Known issue (tool validation)**: Specifying an unmapped or misspelled tool name in the `tools` list may cause the subagent process to hang during execution. Double-check exact tool names (such as `read_file` or `run_command`) when configuring custom subagents. Enhanced schema validation and a fix for this behavior are planned for an upcoming update.
 
 #### System prompt and Markdown body
 
-The content following the YAML `---` delimiter defines the subagent’s system prompt. You can organize instructions using standard Markdown H1 headings (`# System Prompt`, `# Review Guidelines`).
+The content following the YAML `---` delimiter defines the subagent’s system prompt. You can organize instructions using standard Markdown H1 headings (`# System Prompt`, `# Review Guidelines`). By default, Antigravity appends its standard system prompt sections after your custom sections; set `excludeDefaultComponents: true` in frontmatter to omit them.
 
 #### Example Markdown custom agent (`code-auditor.md`)
 
@@ -205,6 +209,7 @@ In addition to built-in agents, the CLI automatically discovers custom agents de
 
 *   **Workspace agents**: `.agents/agents/<name>.md` or `.agents/agents/<name>/agent.md`
 *   **Global agents**: `~/.gemini/config/agents/`
+*   **Discovery manifests**: `.agents/agents.json` (workspace) or `~/.gemini/config/agents.json` (global) to load agents stored outside `agents/` or in deeper subdirectories beyond the one-level scan (see [Customization discovery](/docs/customization-discovery?tab=cli#discovery-manifests))
 
 When a custom agent has `subagent: true` set in its YAML frontmatter, the primary agent can invoke it using `invoke_subagent`. You can also select custom agents directly as your primary agent in the `/agents` panel menu.
 
@@ -221,7 +226,7 @@ To inspect the inner reasoning, thoughts, and logs of a specific background agen
 
 ### Sending a message to a subagent
 
-To give a subagent new instructions without going through the parent agent, start your prompt with `@` followed by the subagent’s name and your message, such as `@research:API-Key-Header-Researcher Also check the tests.` Refer to [Mentions and quoting](/docs/at-mentions?tab=cli).
+To give a subagent new instructions without going through the parent agent, start your prompt with `@` followed by the subagent’s name and your message, such as `@research:API-Key-Header-Researcher Also check the tests.` Autocomplete lists every running or finished subagent and disambiguates duplicate handles with `#1`, `#2`, and so on in spawn order; killed subagents can’t be messaged. Refer to [Mentions and quoting](/docs/at-mentions?tab=cli).
 
 ### Monitoring background tasks with `/tasks`
 
@@ -266,4 +271,5 @@ Explore related documentation and guides:
 *   **[Settings, rendering, and keybindings](/docs/settings)**: Customize key maps, buffering, and JSON rules.
 *   **[Permissions and sandbox](/docs/sandbox)**: Enforce security containment rings on background processes.
 *   **[Plugins and skills](/docs/plugins)**: Create your own custom skills and slash commands.
+*   **[Customization discovery](/docs/customization-discovery)**: See where Antigravity looks for custom agents, discovery manifests (`agents.json`), and precedence rules.
 *   **[Slash commands catalog](/docs/slash-commands)**: Review all available slash commands across Antigravity surfaces.

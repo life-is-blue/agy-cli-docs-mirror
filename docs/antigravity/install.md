@@ -86,6 +86,23 @@ If no saved session is found:
     *   **BYOID / Workforce Identity Federation (WIF)**: Skip **Continue with Google Cloud** (selecting it can route you to the wrong tenant). Select **Use advanced SSO config**, enter your administrator’s provider resource name at the **SSO Endpoint:** prompt, and press Enter.
 3.  Complete authentication in the web browser window that opens automatically.
 
+#### Signing in and checking status from the shell
+
+You can sign in or verify your authentication status directly from your shell without starting the interactive TUI:
+
+```bash
+# Open a browser to sign in
+agy login
+
+# Print the sign-in URL and paste the authorization code (for headless or SSH environments)
+agy login --no-browser
+
+# Check whether you are signed in (exits 0 if signed in, 1 otherwise)
+agy login --status
+```
+
+`--no-browser` and `--status` cannot be combined.
+
 #### Remote SSH OAuth flow
 
 When running over SSH, the CLI detects the remote connection environment. Because it cannot launch a local web browser, the CLI initiates a manual URL loop:
@@ -180,10 +197,10 @@ For headless enterprise environments and automated terminal workflows, Antigravi
 
 #### Managing your session (logging out)
 
-Terminating your session clears active credentials and local cache directories. To disconnect your account and purge saved authentication profiles from your operating system’s keyring, run the following command in the CLI prompt box:
+Terminating your session clears active credentials and local cache directories. To disconnect your account and purge saved authentication profiles from your operating system’s keyring, run `/logout` in the CLI prompt box or `agy logout` from your shell:
 
-```text
-/logout
+```bash
+agy logout
 ```
 
 #### Installation flags

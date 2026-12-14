@@ -39,6 +39,7 @@ Below the rows, the panel groups what the conversation produced into sections:
 | **Documents** | PDFs, Office files, and Google Workspace links from the conversation. |
 | **Artifacts** | The [artifacts](/docs/artifacts) that the agent created, such as an implementation plan or a walkthrough. Click one to open it in a tab. |
 | **Links** | Web pages that the agent shared as artifacts. Click one to open it in the [built-in browser](/docs/browser). It appears only when the agent has saved a link. |
+| **Pull Requests** | GitHub pull requests linked in the conversation, with live status pills. |
 | **Modified Files** | The files that changed. Click one to open its diff. This section is hidden by default. |
 | **Uploads** | Files that you attached to your prompts, other than PDFs. This section is hidden by default. |
 
@@ -73,7 +74,9 @@ Click **New Tab** (**+**) after the last tab, or press Cmd+T on macOS or Ctrl+T 
 *   **Close a tab**: Point to the tab and click **X**, middle-click the tab, or press Cmd+W on macOS or Ctrl+W on Windows and Linux. When you close the last tab, the side panel closes too.
 *   **Close several tabs**: Right-click a tab to close it, all the other tabs, or the tabs to its left or right. On the **Review** tab and on tabs that plugins add, you can also choose **Pin Tab**.
 *   **Reopen a closed tab**: Press Cmd+Shift+T on macOS or Ctrl+Shift+T on Windows and Linux. The tab reopens at its previous position and scroll point. Press the shortcut again to reopen the tab that you closed before it.
-*   **Maximize the side panel**: Click **Maximize Pane** at the top right of the side panel, or press Cmd+Shift+M on macOS or Ctrl+Shift+M on Windows and Linux. The panel slides over the conversation. To return to the side-by-side view, click **Restore Pane** or press the shortcut again.
+*   **Refresh a tab**: Click **Refresh** in the artifact or file header to reload its contents from disk.
+*   **Toggle right-to-left text**: On prose file tabs (`.md` and `.txt`), toggle right-to-left (RTL) text direction per tab from the tab header menu.
+*   **Maximize the side panel**: Click **Maximize Pane** at the top right of the side panel, or press Cmd+Shift+M on macOS or Ctrl+Shift+M on Windows and Linux. The panel slides over the conversation, and a floating composer pill appears at the bottom so you can check agent status and send follow-up prompts without leaving the maximized view. To return to the side-by-side view, click **Restore Pane** or press the shortcut again.
 
 ## Split view
 

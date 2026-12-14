@@ -477,7 +477,7 @@ To auto-approve every tool for a run, pass `--dangerously-skip-permissions`:
 agy -p "Run the test suite and report failures" --dangerously-skip-permissions
 ```
 
-> **Warning:** `--dangerously-skip-permissions` approves all tool calls, including file writes and command execution. Prefer scoped `permissions.allow` rules unless you fully trust the prompt and environment. Refer to [Permissions](/docs/cli/permissions) for the full rule syntax.
+> **Warning:** `--dangerously-skip-permissions` approves all tool calls, including file writes and command execution. Prefer scoped `permissions.allow` rules unless you fully trust the prompt and environment. Refer to [Permissions](/docs/permissions?tab=cli) for the full rule syntax.
 
 ## Handle exit codes and errors
 
@@ -558,6 +558,6 @@ echo "$result" | jq -r '.response' > result.txt
 Explore the following guides to learn more about CLI capabilities:
 
 *   **[Prompting and interaction](/docs/cli/prompting)**: Write effective prompts for the agent.
-*   **[Permissions](/docs/cli/permissions)**: Configure allow, deny, and ask rules.
-*   **[Background tasks and subagents](/docs/cli/subagents)**: Delegate work to specialized agents.
+*   **[Permissions](/docs/permissions?tab=cli)**: Configure allow, deny, and ask rules.
+*   **[Background tasks and subagents](/docs/subagents?tab=cli)**: Delegate work to specialized agents.
 *   **[Reference](/docs/cli/reference)**: Full command and flag reference.

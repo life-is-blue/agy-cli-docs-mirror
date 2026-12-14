@@ -14,7 +14,8 @@ Antigravity features a hierarchical settings architecture designed to give you g
 
 You can open the Settings panel using any of the following methods:
 
-*   **Keyboard shortcut**: Press Cmd + , on any active surface inside the application.
+*   **Keyboard shortcut**: Press Cmd + , on macOS or Ctrl + , on Windows and Linux on any active surface inside the application.
+*   **Settings search**: Type in the **Search settings** box in the Settings sidebar, or press Option + Cmd + , on macOS or Ctrl + Alt + , on Windows and Linux to jump directly to a setting. Matching settings also appear in the [command palette](/docs/search).
 *   **Sidebar navigation**: Click **Settings** at the bottom of the left sidebar.
 *   **Project settings**: Click the gear icon located next to a specific project.
 
@@ -33,7 +34,7 @@ Global settings apply across all workspaces:
 *   **Interface layout** (`v2.30.0+`, personal Google Accounts): Switch between the **Knowledge Work** and **Software Engineering** [interface layouts](#interface-layout) under **General** > **Interface Layout**.
 *   **Account settings**: Manage authentication sessions and toggle telemetry (enable or disable sharing interaction logs to improve models).
 *   **Global permissions**: Centralized default tool boundaries that apply to all conversations:
-    *   **Permission Preset**: Choose **Request Review** (_default_; consolidated with the former **Default** preset starting in `v2.39.0`), **Auto** (`v2.23.0+` on macOS and Linux, `v2.26.0+` on Windows), or **Turbo**. You can also choose a preset from the permissions picker in the message box composer (`v2.23.0+`), which changes your global preset, or the project’s preset if the project overrides it. To remove a project override, choose **Use Global Settings**.
+    *   **Permission Preset**: Choose **Request Review** (_default_; consolidated with the former **Default** preset starting in `v2.39.0`), **Auto** (`v2.23.0+` on macOS and Linux, `v2.26.0+` on Windows), or **Turbo**. You can also choose a preset from the permissions picker in the message box composer, which overrides the preset for the **active conversation** (or for the next conversation started from the home screen) without changing your global or project default. To return the conversation to your configured default, select the preset marked **From settings**.
     *   Fine-grained allow, ask, and deny rules (refer to **[Agent permissions](/docs/permissions)**).
 *   **Appearance**: Customize visual themes, panel layouts, and opt-in UI controls such as the [context and quota indicator](#context-and-quota-indicator) under **Appearance** > **Advanced Settings** > **Chat Layout**.
 *   **Browser** (`v2.30.0+`): Configure **Open Links In**, **Download Location**, **Browsing History**, and **Browser Actuation Rules** under **Settings** > **Browser** (refer to **[Browser use](/docs/browser#configure-browser-settings)**).
@@ -72,7 +73,22 @@ You can also start conversations outside of a project:
 Access shortcuts and feedback tools:
 
 *   **Shortcuts**: View and customize keyboard shortcut configurations.
-*   **Feedback**: Access the feedback form to send reports directly to the team.
+*   **Feedback**: Access the feedback form to send reports directly to the team, or submit `/feedback` in the message box composer.
+
+### Common app settings
+
+Use these settings to customize composer behavior, notifications, typography, and account privacy:
+
+| Setting | Section | Description |
+| --- | --- | --- |
+| **Send message** | **General** | Choose whether Enter or Cmd + Enter (macOS) / Ctrl + Enter (Windows and Linux) sends a message in the composer. |
+| **Queued messages** | **General** | Choose **Queue** to hold mid-turn messages until the active turn finishes, or **Send Immediately** to deliver them after the current tool call. |
+| **Enable notifications for agent** | **Notifications** | Show system notifications when your action is needed or the agent finishes. |
+| **Enable sounds for agent** and **Volume** | **Notifications** | Play audio chimes when your action is needed or the agent finishes, and adjust the volume slider. |
+| **Font** and **Font size** | **Appearance** | Choose your interface font family and UI font size (`12px`, `14px`, or `16px`). |
+| **Conversation width** and **Markdown artifact width** | **Appearance** | Configure the maximum panel width, including **Fill** for full-width layout. |
+| **Screen reader mode** | **Appearance** | Optimize the interface and terminal output for screen readers. |
+| **Hide name and email** | **Account** | Hide your name, email address, and profile photo from the greeting, settings, and feedback screens. |
 
 ### Interface layout
 
@@ -163,7 +179,7 @@ Keyboard shortcuts, hooks, MCP servers, and plugins are configured in their own 
 
 #### How the CLI reads and saves settings.json
 
-*   **Only non-default values are saved.** When you change a setting with `/config`, `/model`, `/effort`, `/statusline`, `/title`, or `/permissions`, or choose to always allow or deny an action at a permission prompt, the CLI saves only the keys whose values differ from the defaults. Setting an option back to its default removes its key. The CLI replaces the file in one step and makes it readable only by your user (`0600`).
+*   **Only non-default values are saved.** When you change a setting with `/config`, `/model`, `/effort`, `/thinking`, `/statusline`, `/title`, or `/permissions`, or choose to always allow or deny an action at a permission prompt, the CLI saves only the keys whose values differ from the defaults. Setting an option back to its default removes its key. The CLI replaces the file in one step and makes it readable only by your user (`0600`).
 *   **The file is normalized at startup.** When the CLI starts with a valid file, it rewrites the file in its own format, which also removes keys that are set to their default values.
 *   **Unknown keys are kept.** The CLI ignores keys it doesn’t recognize, such as `$schema` or a setting from a newer version, and keeps them when it saves the file.
 *   **Problems are reported before your session starts.** If a key has the wrong type or an unrecognized value, or the file isn’t valid JSON, the CLI opens a **Settings Error** screen that names the file and the problem. The file isn’t changed until you choose what to do.
@@ -209,6 +225,15 @@ Sandbox Mode                 on (overridden by --sandbox)
 
 Flag overrides apply only to the current session and aren’t saved to `settings.json`.
 
+To override arbitrary `settings.json` keys for a single session without editing the file on disk, pass `--settings` with an inline JSON object (starting with `{`) or a path to a JSON file:
+
+```bash
+agy --settings '{"showThinking": true, "usageIndicators": ["context"]}'
+agy --settings ./session-settings.json
+```
+
+Values supplied with `--settings` are validated against the `settings.json` schema, apply for the current session only, and are never saved back to disk.
+
 ### Visual rendering modes
 
 The TUI renders in one of two visual modes, set by the **Rendering Mode** (`altScreenMode`) option in `/config`.
@@ -240,7 +265,7 @@ The interactive settings panel (`/config`) and `settings.json` allow you to cust
 Manage how the agent interacts with your system and codebase:
 
 *   **Agent Mode (`agentMode`)**: Controls the session execution mode for file edits, command evaluation, and planning (can also be set per session with `--mode` or cycled with Shift + Tab; refer to [Choose an execution mode](/docs/cli/modes)):
-    *   `auto` (the default since `v1.5.7` where `auto` mode is available): Automatically approves workspace file edits, allows reading files outside your workspace without prompting in `v1.5.14+` (creating or editing outside-workspace files still asks for approval), runs terminal commands inside the [terminal sandbox](/docs/sandbox) by default, and automatically evaluates commands that need to run outside the sandbox so safe, reversible commands run without prompting while risky or irreversible commands pause for approval (shown as `auto` in the bottom-right status bar and `Auto mode: edits & safe commands auto-approved (shift+tab to cycle)` in the prompt input box).
+    *   `auto` (the default since `v1.5.7` where `auto` mode is available): Automatically approves workspace file edits, allows reading files outside your workspace without prompting in `v1.5.14+`, automatically approves safe edits in other VCS repositories and non-replacing additions on safe non-hidden, non-system paths (other outside-workspace writes still ask for approval), runs terminal commands inside the [terminal sandbox](/docs/sandbox) by default, and automatically evaluates commands that need to run outside the sandbox so safe, reversible commands run without prompting while risky or irreversible commands pause for approval (shown as `auto` in the bottom-right status bar and `Auto mode: edits & safe commands auto-approved (shift+tab to cycle)` in the prompt input box).
     *   `default` (select `default` in `/config`, or set `agentMode` to `""`): Prompts for interactive diff review before modifying or creating files, and follows `toolPermission` for commands.
     *   `accept-edits`: Automatically approves workspace file edits and creations while continuing to follow `toolPermission` for commands.
     *   `plan`: Prepends `/plan` so the agent analyzes the codebase and outlines a plan before making edits.
@@ -254,7 +279,7 @@ Manage how the agent interacts with your system and codebase:
     *   `agent-decides` (**agent decides**): Currently works the same as `asks-for-review`.
     *   `always-proceed` (**always proceeds**): The agent continues without waiting for your review.
 *   **Sandbox Mode (`enableTerminalSandbox`)**: When enabled (`on`), restricts all agent-initiated terminal commands to a secure OS container. When `auto` mode is active, the terminal sandbox is enabled automatically and only commands that need to run outside the sandbox are evaluated for automatic approval.
-*   **Non-Workspace Access (`allowNonWorkspaceAccess`)**: When enabled (`on`), lets the agent read and edit files outside your workspace folders, subject to your Tool Permission, Agent Mode, and permission rules (in `auto` mode in `v1.5.14+`, reading outside-workspace files is already allowed by default, while creating or editing them still asks unless this setting is enabled or a `write_file` allow rule matches). Set to `off` by default for safety.
+*   **Non-Workspace Access (`allowNonWorkspaceAccess`)**: When enabled (`on`), lets the agent read and edit files outside your workspace folders, subject to your Tool Permission, Agent Mode, and permission rules (in `auto` mode in `v1.5.14+`, reading outside-workspace files is already allowed by default, and safe edits in other VCS repositories as well as non-replacing additions on safe non-hidden, non-system paths are automatically approved; other outside-workspace writes still ask unless this setting is enabled or a `write_file` allow rule matches). Set to `off` by default for safety.
 
 Note
 
@@ -282,9 +307,9 @@ Customize the visual experience of the TUI:
     
 *   **Copy on Select (`copyOnSelect`)**: In alt-screen mode, copies text to the clipboard when you release a mouse selection. On by default. When it’s off, the artifact viewer uses your terminal’s own text selection.
     
-*   **Usage Indicators (`usageIndicators`)**: Opt-in live usage readouts around the prompt (off by default, `[]`). In `/config`, select **Usage Indicators**, toggle each checkbox with Space, and press Enter to save (uncheck all items or set `"usageIndicators": []` to turn them off):
+*   **Usage Indicators (`usageIndicators`)**: Opt-in live usage readouts around the prompt (off by default, `[]`). In `/config`, select **Usage Indicators**, toggle checkboxes with Space to preview them live around the prompt, and press Enter to save (press Esc to cancel and clear the preview, or uncheck all items / set `"usageIndicators": []` to turn them off):
     
-    *   `context` (**Context window**): Shows active conversation context window usage (for example, `ctx 420k/1M`) on the right side of the bottom prompt divider, including when a custom `statusLine` command is configured.
+    *   `context` (**Context window**): Shows active conversation context window usage as a rounded percentage aligned with the model’s auto-compaction ceiling (for example, `ctx 42%`) on the right side of the bottom prompt divider, including when a custom `statusLine` command is configured.
     *   `quota` (**Model quota**): Shows the active model’s remaining quota bar and percentage (for example, `▇ 82%`) after the model in the built-in status line.
     *   `reset` (**Quota reset time**): Shows time until the active model’s quota resets (for example, `(3h)` alongside quota, or `resets 3h` standalone) in the built-in status line. `quota` and `reset` are omitted when a custom `statusLine` command replaces the built-in status line unless `stack_with_default` is `true`.
     
@@ -300,6 +325,7 @@ Configure integrations with your host environment:
 *   **Editor Mode › Insert First (`vimInsertFirst`)**: Appears when Editor Mode is `vim`. When enabled, the prompt starts in Insert mode and a bare Enter submits. Off by default.
 *   **Notifications (`notifications`)**: When enabled (`on`), rings the terminal bell and shows a desktop notification when the agent needs your approval or an answer, or finishes its turn. Off by default.
 *   **Terminal progress bar (`AGY_CLI_OSC94`)**: Automatically emits OSC 9;4 progress bar sequences in supported terminals (**Ghostty**, **iTerm2 3.6.6+**, **Windows Terminal**, and **ConEmu** locally; **Ghostty** and **iTerm2 3.6.6+** over SSH) so your terminal tab or taskbar shows when a session needs input, hits an error, or is capturing voice. Skipped inside terminal multiplexers (`tmux`, `screen`, Zellij, `shpool`) and unknown terminals. There is no `/config` setting; override auto-detection with `AGY_CLI_OSC94=on` or `AGY_CLI_OSC94=off`. Refer to [Terminal progress bar (OSC 9;4)](/docs/cli/statusline#terminal-progress-bar-osc-94) for the full state mapping.
+*   **Terminal graphics (`AGY_CLI_GRAPHICS`)**: Overrides auto-detection for inline terminal graphics (replaces the older `CLI_GRAPHICS` variable). Set `AGY_CLI_GRAPHICS=kitty` or `AGY_CLI_GRAPHICS=iterm2` to force a graphics protocol, or set `off`, `none`, `false`, or `0` to disable inline graphics. Inside `tmux` 3.3+, auto-detection leaves inline graphics off; to enable opt-in Kitty graphics passthrough, add `set -g allow-passthrough on` to your `tmux` configuration and launch with `AGY_CLI_GRAPHICS=kitty`.
 
 #### Conversations
 
@@ -326,6 +352,7 @@ The following keys don’t have a `/config` option. Add them to `settings.json` 
 *   **`historySize`** (integer, default `2000`): Number of prompt history entries kept on disk. The CLI trims the history when it exits: `-1` keeps every entry, and `0` clears the history.
 *   **`model`** (string, default `""`): The model you chose with `/model`, saved by its label. If that model is no longer available, the CLI uses the default model and shows a warning.
 *   **`modelProvider`** (string, default `""`): Set to `"gemini"` to send model requests directly to the Gemini API with the key in `GEMINI_API_KEY`. Refer to [Using a Gemini API key](/docs/install#using-a-gemini-api-key).
+*   **`showThinking`** (boolean, default `false`): Streams the model’s full thinking in the transcript while it thinks and keeps it expanded when done. Toggled with `/thinking [on|off]`.
 *   **`trustedWorkspaces`** (string\[\], default `[]`): Folders you chose to trust when the CLI asked. The CLI adds entries for you.
 *   **`useTerminalCursor`** (boolean, default `false`): Uses your terminal’s own cursor shape instead of a block cursor.
 
@@ -384,6 +411,44 @@ Set `address` (the proxy’s `host:port`) together with `certFile` (the proxy’
 
 *   **`customModelsConfig`**: Adds models to `/model` when you use a [Gemini API key](/docs/install#using-a-gemini-api-key). The CLI reads it only when `modelProvider` is `"gemini"` and `GEMINI_API_KEY` is set, and ignores it when you sign in with a Google Account. Each entry under `customModels` needs a `modelName` in the form `gemini-api://<base_url>/models/<model>`, and can set a `label` for `/model`.
 *   **`gcp`**: Saved by the **Use a Google Cloud project** sign-in option: `project` is the project ID, and `location` is `global`, `us`, or `eu`. The CLI uses them to fill in the next sign-in, so you don’t need to edit them.
+
+#### `orchestrator`
+
+Configures the models that Orchestrator mode uses for planning and execution. Leave a field empty (`""`) to use that role’s default model:
+
+```json
+{
+  "orchestrator": {
+    "planner": "",
+    "executor": ""
+  }
+}
+```
+
+*   **`planner`** (string, default `""`): Model label or ID for the Orchestrator planner role.
+*   **`executor`** (string, default `""`): Model label or ID for the Orchestrator executor role.
+
+#### `voice`
+
+Stores preferences for [`/voice`](/docs/cli/commands/voice) across sessions. If an older configuration uses the legacy `live` key instead of `voice`, the CLI reads it when `voice` is absent and replaces it with `voice` the next time it saves `settings.json`:
+
+```json
+{
+  "voice": {
+    "voiceMode": "auto",
+    "voice": "Fola",
+    "fullDuplex": false,
+    "volume": 80,
+    "playbackSpeed": 1
+  }
+}
+```
+
+*   **`voiceMode`** (string, default `"auto"`): What a bare `/voice` command starts: `"auto"` (starts live voice mode when available, otherwise dictation), `"live"` (starts live voice mode), or `"dictation"` (starts dictation).
+*   **`voice`** (string, default `""`): Spoken voice name (`Fola`, `Arlo`, `Cleo`, `Finn`, `Gero`, `Lora`, `Neno`, `Olin`, or `Tari`). When unset, uses `Fola` or the voice shared with Antigravity App.
+*   **`fullDuplex`** (boolean, default `false`): Leaves the microphone open while the agent speaks.
+*   **`volume`** (integer, `0`–`100`): Voice output volume percentage (`0` for silent). Omit to use the volume shared with Antigravity App.
+*   **`playbackSpeed`** (number, default `0`): Voice playback speed multiplier. Omit or set to `0` for `1x`.
 
 ### Custom status lines and terminal titles
 

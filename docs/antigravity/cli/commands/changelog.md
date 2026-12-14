@@ -66,6 +66,6 @@ agy changelog
 
 Explore the following resources to keep your CLI installation up to date and discover more commands:
 
-*   **[Installation and auth](/docs/cli/install)**: update your CLI binary to the latest version using `agy update`.
+*   **[Installation and auth](/docs/install?tab=cli)**: update your CLI binary to the latest version using `agy update`.
 *   **[Release changelog](/docs/changelog)**: view the full web changelog for Google Antigravity.
 *   **[CLI reference](/docs/cli/reference)**: view all available slash commands and keyboard shortcuts.

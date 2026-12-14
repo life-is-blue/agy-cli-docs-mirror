@@ -223,4 +223,4 @@ Explore the following resources to learn more:
 
 *   **[Agent skills overview](/docs/skills)**: Full guide on creating, configuring, and organizing skills.
 *   **[Customizing agent rules](/docs/ide/rules)**: Learn how to define persistent workspace and global rules.
-*   **[Antigravity CLI plugins and skills](/docs/cli/plugins)**: Manage skills in the Antigravity CLI.
+*   **[Antigravity CLI plugins and skills](/docs/plugins?tab=cli)**: Manage skills in the Antigravity CLI.

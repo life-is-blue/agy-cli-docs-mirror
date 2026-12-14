@@ -234,9 +234,18 @@ Press Cmd + K (macOS) or Ctrl + K (Windows and Linux) to search past conversatio
 
 [Learn more about search and the command palette](/docs/search).
 
+### Left sidebar and conversation navigation
+
+Organize active work across projects and move quickly through long conversations:
+
+*   **Left sidebar**: Groups conversations by status, supports pinning workspaces and conversations, and includes an inline **Plugins** section. Open **Customize Sidebar** to configure **Auto Pin**, sorting, activity filters, and optional badges such as **Pull Requests**. To reorder a focused sidebar row, press Option + Shift + ↑ / ↓ on macOS or Alt + Shift + ↑ / ↓ on Windows and Linux.
+*   **Conversation navigator**: In multi-turn conversations, a navigator rail displays turn groups with AI-generated chapter titles so you can jump between sections. When you scroll down, click **Scroll to Top** to return to the start of the thread.
+*   **Conversation-only revert**: When reverting to an earlier turn, choose to revert only the conversation history while keeping your workspace file edits intact.
+*   **Prompt deep links**: Open the app with a pre-filled prompt using `antigravity://open?prompt=<text>`.
+
 ### Side panel and Overview panel
 
-Open artifacts, files, diffs, terminals, subagent conversations, and web pages as tabs in the side panel, next to your conversation. The **Overview** panel at the top right of each conversation lists the changes, artifacts, subagents, and links that the conversation produced, so you can open any of them in one click. To work in two conversations at once, split the window.
+Open artifacts, files, diffs, terminals, subagent conversations, and web pages as tabs in the side panel, next to your conversation. The **Overview** panel at the top right of each conversation lists the changes, artifacts, subagents, pull requests, and links that the conversation produced, so you can open any of them in one click. Maximize the side panel to work full-width with a floating composer pill at the bottom, or use **Split view** (**Split Right** or **Split Down**) to work in two conversations side by side.
 
 [Learn more about the side panel and the Overview panel](/docs/side-panel).
 
@@ -275,7 +284,7 @@ Use the built-in browser to check your running app or read documentation in the 
 
 *   **Open a page**: Click a web link in an agent response to open it in the built-in browser (`v2.30.0+`: hold Cmd on macOS or Ctrl on Windows and Linux—or middle-click—to open in a background tab, Cmd + Shift or Ctrl + Shift for a new foreground tab, or Shift to open in your default external browser). To open a blank browser tab, press Cmd + T (macOS) or Ctrl + T (Windows and Linux), or click **+** in the side panel, and then choose **Browser**.
 *   **Go to a URL or search**: Type in the address bar. For local servers that don’t use HTTPS, include `http://`, for example `http://localhost:3000`.
-*   **Navigate and capture**: Use **Back**, **Forward**, **Reload**, **Downloads**, **Add screenshot to conversation**, or **Open in external browser** in the toolbar. Click the connection security icon in the address bar to check certificate details or delete cookies and site data for that site (`v2.30.0+`).
+*   **Navigate and capture**: Use **Back**, **Forward**, **Reload**, the **Downloads** drawer, **Add screenshot to conversation**, or **Open in external browser** in the toolbar. Press Cmd + F (macOS) or Ctrl + F (Windows and Linux) to search in the page, and right-click an image to choose **Save Image**. Click the connection security icon in the address bar to check certificate details or delete cookies and site data for that site (`v2.30.0+`).
 *   **Keep sign-ins separate**: The built-in browser keeps its own cookies and sign-ins per Antigravity account, separate from your Chrome profile. Configure link behavior, download folder, browsing history, and actuation rules in **Settings** > **Browser** (`v2.30.0+`).
 
 To point the agent to part of a page (`v2.30.0+`), select text and right-click to choose **Comment** (or press C) to leave anchored feedback, or **Quote** (or press Cmd + L on macOS, Ctrl + L on Windows and Linux) to insert the selected passage and page URL into your message box.
@@ -324,7 +333,7 @@ These features are specific to the Antigravity CLI.
 
 ### Terminal UI and commands
 
-Run `agy` to work with the agent in an interactive terminal UI. Besides the shared slash commands, the CLI has commands for managing your session, such as `/resume`, `/rewind`, `/model`, `/context`, `/codesearch`, `/tasks`, and `/usage`.
+Run `agy` to work with the agent in an interactive terminal UI. Besides the shared slash commands, the CLI has commands for managing your session, such as `/resume`, `/rewind`, `/model`, `/context`, `/tasks`, and `/usage`.
 
 *   **Keyboard shortcuts**: Customize shortcuts with `/keybindings`, or edit prompts with modal Vim keybindings in [Vim editor mode](/docs/cli/vim-editor-mode).
 *   **Execution modes**: [Choose an execution mode](/docs/cli/modes) to control whether the CLI pauses to ask before it modifies files or runs commands.
