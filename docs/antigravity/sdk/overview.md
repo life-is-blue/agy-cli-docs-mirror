@@ -19,6 +19,8 @@ pip install google-antigravity
 export GEMINI_API_KEY="your_api_key_here"
 ```
 
+On Windows PowerShell, run `$env:GEMINI_API_KEY = "your_api_key_here"`.
+
 ```python
 import asyncio
 from google.antigravity import Agent, LocalAgentConfig

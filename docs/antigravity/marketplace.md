@@ -660,6 +660,18 @@ Read-only marketing analytics: report spend, conversions, CPA and ROAS across ad
 
 [Docs](https://www.adspirer.com/ "Docs / repository")
 
+### AI Puffer
+
+Partner
+
+Business
+
+Manage your WordPress website with AI: create drafts, update WooCommerce products, improve SEO and work with supported page builders.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/ai-puffer "Open AI Puffer in the Antigravity App")
+
+[Docs](https://aipower.org/docs/ "Docs / repository")
+
 ### Aiven
 
 Partner
@@ -780,6 +792,18 @@ General guidance for licensed professionals facing licensing-board complaints, i
 
 [Docs](https://boardwise.online/mcp "Docs / repository")
 
+### Braintrust
+
+Partner
+
+Developer Tools
+
+Explore Braintrust traces, investigate agent failures, manage prompts and datasets, and run evaluations from your Antigravity workspace.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/braintrust "Open Braintrust in the Antigravity App")
+
+[Docs](https://docs.braintrust.dev/integrations/developer-tools/mcp "Docs / repository")
+
 ### Browserbase
 
 Partner
@@ -863,6 +887,18 @@ CodeRabbit is the governance and control layer for agentic software development 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/coderabbit "Open CodeRabbit in the Antigravity App")
 
 [Docs](https://docs.coderabbit.ai/cli/antigravity "Docs / repository")
+
+### comethru
+
+Partner
+
+Developer Tools
+
+Run your comethru workspace: events, tickets, guests, parties, contacts, messages, conferences, door, venues, promoters and sales reports, within your role.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/comethru "Open comethru in the Antigravity App")
+
+[Docs](https://www.comethru.app/connectors "Docs / repository")
 
 ### Context7
 
@@ -1077,6 +1113,18 @@ The AI notepad for meetings. Connect to your meeting history and use your conver
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/granola "Open Granola in the Antigravity App")
 
 [Docs](https://granola.ai/ "Docs / repository")
+
+### Graphify
+
+Partner
+
+Developer Tools
+
+Shared codebase context for Antigravity: search indexed code, trace callers and dependencies, check change impact, and recall team Memory.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/graphify "Open Graphify in the Antigravity App")
+
+[Docs](https://graphify.com/ "Docs / repository")
 
 ### Harness
 
@@ -1472,6 +1520,18 @@ Deploy, configure, monitor, and troubleshoot apps, databases, and infrastructure
 
 [Docs](https://docs.railway.com/agents "Docs / repository")
 
+### Remote Desktop Commander
+
+Partner
+
+Developer Tools
+
+Use files, terminal and processes on your own computers from Antigravity, through Desktop Commander's hosted remote MCP server.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/remote-desktop-commander "Open Remote Desktop Commander in the Antigravity App")
+
+[Docs](https://mcp.desktopcommander.app/ "Docs / repository")
+
 ### Res Ipsa
 
 Partner
@@ -1580,6 +1640,18 @@ Search patent publications and non-patent literature, check patent status, and l
 
 [Docs](https://www.solveintelligence.com/ "Docs / repository")
 
+### Solve Intelligence (US)
+
+Partner
+
+Developer Tools
+
+Search patent publications and non-patent literature, check patent status, and look up patent law and standards with Solve Intelligence.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/solve-us "Open Solve Intelligence (US) in the Antigravity App")
+
+[Docs](https://www.solveintelligence.com/ "Docs / repository")
+
 ### SonarQube
 
 Partner
@@ -1603,6 +1675,18 @@ Turn an idea into a website, dashboard, report, or small web tool you can share.
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/spacefast "Open Spacefast in the Antigravity App")
 
 [Docs](https://spacefast.com/ "Docs / repository")
+
+### Subframe
+
+Partner
+
+Design, Creative & Media
+
+Design pages, components, and snippets in Subframe, a visual design tool built on HTML and CSS. Find inspiration in real websites and manage your theme and tokens.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/subframe "Open Subframe in the Antigravity App")
+
+[Docs](https://subframe.com/ "Docs / repository")
 
 ### Supabase
 
@@ -1664,6 +1748,18 @@ Run, debug and triage tests on the TestMu AI cloud, plus Kane CLI for browser an
 
 [Docs](https://www.testmuai.com/mcp/ "Docs / repository")
 
+### Tolstoy
+
+Partner
+
+Design, Creative & Media
+
+Create images and videos from your store's products, manage your media library and read store analytics with Tolstoy.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/tolstoy "Open Tolstoy in the Antigravity App")
+
+[Docs](https://www.gotolstoy.com/mcp "Docs / repository")
+
 ### Trellis Law
 
 Partner
@@ -1687,6 +1783,18 @@ Official Trello plugin with the Trello MCP server and a skill for boards, lists,
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/trello "Open Trello in the Antigravity App")
 
 [Docs](https://trello.com/mcp "Docs / repository")
+
+### Tripo 3D
+
+Partner
+
+Developer Tools
+
+Generate and edit 3D models from text or images, including texturing, segmentation, rigging and animation, for games, apps and 3D printing with the Tripo API.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/tripo-3d "Open Tripo 3D in the Antigravity App")
+
+[Docs](https://developers.tripo3d.ai/en "Docs / repository")
 
 ### Unity
 
@@ -1769,6 +1877,18 @@ Build Wix apps and headless sites, and manage Wix stores, bookings, CMS and more
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/wix "Open Wix in the Antigravity App")
 
 [Docs](https://dev.wix.com/docs/api-reference/articles/ai-tools/about-wix-skills "Docs / repository")
+
+### Wixel
+
+Partner
+
+Design, Creative & Media
+
+Create images, logos, slide decks, videos, ads, game art and documents with Wixel, the AI design studio by Wix, without leaving your editor.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/wixel "Open Wixel in the Antigravity App")
+
+[Docs](https://www.wix.com/wixel/explore/mcp "Docs / repository")
 
 ### WordPress
 

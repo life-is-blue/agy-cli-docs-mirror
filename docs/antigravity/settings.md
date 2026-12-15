@@ -111,6 +111,8 @@ Switching layouts updates open and new conversations immediately without restart
 | **Customizations (`Installed` tab)** | Lists installed **Plugins**, **Skills & Rules**, **Custom Agents**, and **MCP Servers**. | Lists installed **Plugins** only (installed skills, rules, custom agents, and MCP tools remain active in the background). |
 | **Settings** | Displays developer subsections (**Terminal**, **Workspaces**, and **Labs**) and detailed permission rules directly. | Tucks advanced permission rules and developer subsections behind **Advanced Settings** in **Settings** > **General** and project settings, and hides the **Appearance** > **Conversation Steps** toggle and code syntax preview. |
 
+For a guided Day-1 walkthrough of the Knowledge Work workspace, see [Getting started with Knowledge Work](/docs/learn/knowledge-work).
+
 ### Context and quota indicator
 
 When signed in with a personal Google Account, you can enable an opt-in live usage indicator in the conversation composer to monitor context window usage and model quota without leaving your conversation:
@@ -123,7 +125,7 @@ Once enabled—and after a conversation has at least one model response—a circ
 Click the ring to open the usage popover:
 
 *   **Context Window**: Displays the percentage used, token count, a segmented progress bar, and a breakdown across **Instructions and tools**, **Conversation**, and **Free** capacity. If the conversation was compacted since the last response, the popover notes that token counts will refresh after the next response.
-*   **Usage**: Shows remaining quota across your model groups (for example, 5-hour and weekly limits). You can also view full model quota cards and manage **AI Credit Overages** at any time under **Settings** > **Models** (refer to **[Plans and quotas](/docs/plans)**).
+*   **Usage**: Shows remaining quota across your model groups (for example, 5-hour and weekly limits). You can also view full model quota cards and turn AI credit overages on or off at any time under **Settings** > **Models** (refer to **[Plans and quotas](/docs/plans)**).
 
 ![Antigravity App composer showing the context and quota ring next to the send button with the usage popover open, displaying Context Window token breakdown and Usage model quota limits](/assets/image/docs/settings-context-quota-indicator.png)
 

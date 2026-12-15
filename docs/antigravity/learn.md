@@ -1,14 +1,15 @@
 # Learn with Antigravity
 
-Effective agentic development starts with how you frame problems, manage context, and verify outputs. Use **Learn** to build practical AI engineering fundamentals, choose the right Antigravity workflow for your task, and apply both in step-by-step build guides you can launch directly in Google Antigravity.
+Effective work with AI agents starts with how you frame problems, share the right context, and verify outputs. Use **Learn** to build practical AI fundamentals, choose the right Antigravity setup for writing, research, or coding, and apply both in step-by-step guides you can launch directly in Google Antigravity.
 
 ## Choose your path
 
 | Your goal | Start here | What you get |
 | --- | --- | --- |
-| **New to coding agents** | [AI foundations](#ai-foundations) in order | Core mental models for prompting, context hygiene, tools, and verification. |
-| **Matching features to a task** | [Choosing your workflow](#choosing-your-workflow) | Side-by-side guides for picking where to work, adding extensions, using multiple agents, working remotely, and setting permissions. |
-| **Learn by building** | [Build guides](#build-guides) | Playable 3D worlds and real-time browser games built from an empty folder with runnable prompts. |
+| **Writing, research, and everyday knowledge work** | [Getting started with Knowledge Work](/docs/learn/knowledge-work) and [Knowledge Work guides](#knowledge-work-guides) | Day-1 workspace setup, Google Workspace connections, inline document review, safe team sharing, and a 10 to 15 minute walkthrough with a sample folder. |
+| **New to AI agents** | [AI foundations](#ai-foundations) in order | Core mental models for prompting, context hygiene, tools, and verification. |
+| **Matching features to a task** | [Choosing your workflow](#choosing-your-workflow) | Side-by-side guides for picking where to work, adding extensions, using multiple agents, working remotely, setting permissions, and setting up Knowledge Work. |
+| **Learn by building software** | [Build guides](#build-guides) | Playable 3D worlds and real-time browser games built from an empty folder with runnable prompts. |
 | **Scaling existing workflows** | [Context windows and tokens](/docs/learn/context-and-tokens) and [Verification and guardrails](/docs/learn/verification-and-guardrails) | Antigravity context commands (`/compact`, `/btw`), sandboxing, hooks, and review gates. |
 
 * * *
@@ -55,7 +56,7 @@ Pair automated tests, live browser checks, permissions, hooks, and sandboxing to
 
 ## Choosing your workflow
 
-Pick the simplest setup for the task in front of you: where to work, how to extend Antigravity, when to use multiple agents, how to work remotely, and what can run without asking.
+Pick the simplest setup for the task in front of you: where to work, how to extend Antigravity, when to use multiple agents, how to work remotely, what can run without asking, and how to set up the Knowledge Work workspace.
 
 [
 
@@ -97,7 +98,15 @@ Permissions and unattended runs
 
 Set how much Antigravity can do without asking, and pick between in-chat timers (/schedule), background jobs (/automation), and one-shot terminal runs (agy -p).
 
-](/docs/learn/permissions-and-unattended-runs/)
+](/docs/learn/permissions-and-unattended-runs/)[
+
+Knowledge Work
+
+Getting started with Knowledge Work
+
+Set up the Knowledge Work layout, connect local folders and Google Workspace, review drafts with inline comments, and share work safely with teammates.
+
+](/docs/learn/knowledge-work/)
 
 * * *
 
@@ -152,6 +161,28 @@ Build a zero-dependency Node.js studio powered by Nano Banana 3 that splits flat
 Open build guide
 
 ](/docs/learn/build-3d-pop-out-poster-studio/)
+
+* * *
+
+## Knowledge Work guides
+
+Practice everyday knowledge work workflows with downloadable sample files. Follow step-by-step guides built for writing, research, and team review in the Antigravity App.
+
+[
+
+![Google Antigravity Knowledge Work hands-on guide title card on an Ambient Dark backdrop reading Draft a launch brief from messy files, four source files, one ready-to-share brief.](/assets/image/docs/learn/draft-a-launch-brief-poster.webp)
+
+Knowledge Work guide
+
+Draft a launch brief from messy files
+
+Turn four sample launch files into a polished one-page brief in 10 to 15 minutes, refine it with inline draft comments, and package it for team review.
+
+10 to 15 minSample folderApp only
+
+Open guide
+
+](/docs/learn/draft-a-launch-brief/)
 
 * * *
 

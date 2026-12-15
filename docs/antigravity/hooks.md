@@ -208,8 +208,12 @@ Each item in the `hooks` array supports the following fields:
 | Field | Type | Description |
 | --- | --- | --- |
 | `type` | string | Optional. Currently only `"command"` is supported. Defaults to `"command"`. |
-| `command` | string | Required. The shell command to execute. |
+| `command` | string | Required. The shell command to execute. Antigravity runs it through `sh` on macOS and Linux and through `cmd.exe` on Windows. |
 | `timeout` | integer | Optional. Timeout in seconds. Defaults to `30`. |
+
+Note
+
+On Windows, `cmd.exe` can’t run shell scripts such as `./scripts/lint.sh`. To share a hook across operating systems, use a command that runs on all of them, such as `node ./scripts/lint.js`.
 
 ## Timeouts and failure behavior
 

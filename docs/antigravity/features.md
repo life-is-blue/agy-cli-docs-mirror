@@ -212,7 +212,7 @@ These features are specific to the Antigravity App.
 
 With a personal Google Account, switch between the **Knowledge Work** layout (focused on conversation, documents, artifacts, and folder outputs) and the **Software Engineering** layout (with Git worktrees, change review, terminals, and subagent cards) in **Settings** > **General** > **Interface Layout** (`v2.30.0+`). Both interface layouts share the same agent, models, permissions, skills, MCP servers, and plugins.
 
-[Learn more about Knowledge Work and interface layouts](/docs/settings#interface-layout).
+Follow [Getting started with Knowledge Work](/docs/learn/knowledge-work) for a Day-1 walkthrough, or see [Interface layout settings](/docs/settings#interface-layout) for the full panel comparison.
 
 ### Conversations outside of projects
 

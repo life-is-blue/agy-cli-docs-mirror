@@ -99,6 +99,7 @@ For headless environments and automated terminal workflows, Antigravity supports
         export AGY_ADC_AUTH=true
         ```
         
+        On Windows PowerShell, run `$env:AGY_ADC_AUTH = "true"`, and run `Remove-Item Env:AGY_ADC_AUTH` to sign out.
     *   **Antigravity App and IDE**: Launch from a terminal with `AGY_ADC_AUTH=true`, or set `"enableAdc": true` in `~/.gemini/config/config.json`:
         
         ```json

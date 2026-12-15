@@ -59,7 +59,7 @@ For automated or headless workflows, you can authenticate Antigravity App using 
     ```
     
 2.  Enable ADC in Antigravity App using either option:
-    *   Launch from a terminal with `export AGY_ADC_AUTH=true`.
+    *   Launch from a terminal with `export AGY_ADC_AUTH=true` (or `$env:AGY_ADC_AUTH = "true"` in Windows PowerShell).
     *   Or enable the `enableAdc` user setting in `~/.gemini/config/config.json`:
         
         ```json
@@ -138,6 +138,8 @@ To use a Gemini API key, you have to set a provider and an environment variable 
     
     This applies to the current shell only. Add the same line to your shell profile, such as `~/.zshrc` or `~/.bashrc`, to persist it across sessions.
     
+    On Windows PowerShell, run `$env:GEMINI_API_KEY = "your-api-key"` instead. To persist the key for new terminals, run `setx GEMINI_API_KEY "your-api-key"`.
+    
 3.  Start the CLI:
     
     ```bash
@@ -158,6 +160,8 @@ To send model requests to a different Gemini-compatible endpoint, set the `GOOGL
 ```bash
 export GOOGLE_GEMINI_BASE_URL="https://your-endpoint.example.com"
 ```
+
+On Windows PowerShell, run `$env:GOOGLE_GEMINI_BASE_URL = "https://your-endpoint.example.com"`.
 
 ##### Revert to default authentication
 
@@ -193,7 +197,8 @@ For headless enterprise environments and automated terminal workflows, Antigravi
     export AGY_ADC_AUTH=true
     ```
     
-3.  To sign out of ADC on the CLI, unset the environment variable (`unset AGY_ADC_AUTH`) and restart your terminal session.
+    On Windows PowerShell, run `$env:AGY_ADC_AUTH = "true"`.
+3.  To sign out of ADC on the CLI, unset the environment variable (`unset AGY_ADC_AUTH`, or `Remove-Item Env:AGY_ADC_AUTH` in PowerShell) and restart your terminal session.
 
 #### Managing your session (logging out)
 
@@ -209,6 +214,18 @@ When executing the CLI installation scripts (see [Quickstart](/docs/getting-star
 
 *   `--skip-aliases`: Bypasses shell profile alias purging (prevents the script from purging or updating legacy `agy` or `antigravity` shell aliases).
 *   `--skip-path`: Bypasses shell profile `PATH` appending (prevents the script from modifying your shell profile’s dynamic environment variables).
+
+On Windows, download the script first so that you can pass a flag to it. In PowerShell:
+
+```powershell
+irm https://antigravity.google/cli/install.ps1 -OutFile install.ps1; powershell -ExecutionPolicy Bypass -File .\install.ps1 --skip-path; del install.ps1
+```
+
+In Command Prompt:
+
+```cmd
+curl -fsSL https://antigravity.google/cli/install.cmd -o install.cmd && install.cmd --skip-path && del install.cmd
+```
 
 ### For IDEs
 
@@ -233,6 +250,7 @@ The **Google Antigravity SDK** (`google-antigravity`) supports the following aut
     export GEMINI_API_KEY="your_api_key_here"
     ```
     
+    On Windows PowerShell, run `$env:GEMINI_API_KEY = "your_api_key_here"`.
 2.  **Gemini Enterprise Agent Platform (Express Mode)**: Pass `vertex=True` with an `api_key` on `LocalAgentConfig` (or configure `VertexEndpoint(api_key="...")` inside `ModelTarget`) to authenticate without setting a Google Cloud project, location, or Application Default Credentials:
     
     ```python
@@ -266,6 +284,7 @@ The **Google Antigravity SDK** (`google-antigravity`) supports the following aut
     gcloud auth application-default login
     ```
     
+    On Windows PowerShell, set each variable with `$env:NAME = "value"` instead of `export NAME="value"`.
 4.  **Local models (offline, no API key required)**: Run agents directly on-device using `LiteRTAgentConfig` or connect to a local OpenAI-compatible server (`Ollama`, `LM Studio`, `vLLM`) using `LocalOpenAIAgentConfig`. See [Local models](/docs/sdk/local-models).
 
 * * *

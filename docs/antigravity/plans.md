@@ -46,10 +46,10 @@ Usage limits for this service are subject to modification. These adjustments may
 
 Users on Google AI Pro or Ultra plans can use [purchased AI credits](https://one.google.com/ai/credits) (or any one-time promotional credits) for additional overage usage above the baseline quota. AI credits are consumed at standard Gemini Enterprise consumption pricing.
 
-Once you exhaust the baseline quota for a particular model, credit usage is controlled by the **AI Credit Overages** user setting, which you can set to one of the following options:
+Once you exhaust the baseline quota for a particular model, credit usage is controlled by the **Enable AI credit overages** switch under **Settings** > **Models** in the Antigravity App (or the **Use AI Credits** setting in `/config` in the Antigravity CLI):
 
-*   **Never**: Never use AI credits automatically; wait until the baseline quota refreshes before using this model further.
-*   **Always**: Always use AI credits when the baseline quota is exhausted (automatically switches back to using the baseline quota once it refreshes).
+*   **On**: Antigravity uses your AI credits once you’re out of model quota. It always uses your model quota first, and switches back to it once it refreshes.
+*   **Off**: Antigravity doesn’t use AI credits. Wait until the baseline quota refreshes before using this model further.
 
 You can view baseline quota usage across models on the **Settings** page.
 

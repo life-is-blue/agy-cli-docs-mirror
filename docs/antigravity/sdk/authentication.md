@@ -23,6 +23,8 @@ By default, `LocalAgentConfig` routes requests to the Gemini Developer API. Crea
 export GEMINI_API_KEY="your_gemini_api_key"
 ```
 
+On Windows PowerShell, run `$env:GEMINI_API_KEY = "your_gemini_api_key"`.
+
 ```python
 import asyncio
 from google.antigravity import Agent, LocalAgentConfig
@@ -181,6 +183,8 @@ export GOOGLE_GENAI_USE_VERTEXAI=True  # Or: export GOOGLE_GENAI_USE_ENTERPRISE=
 export GOOGLE_CLOUD_PROJECT="your-gcp-project"
 export GOOGLE_CLOUD_LOCATION="us-central1"
 ```
+
+On Windows PowerShell, set each variable with `$env:NAME = "value"` instead of `export NAME="value"`.
 
 ```python
 config = LocalAgentConfig()  # Uses VertexEndpoint with project/location from env

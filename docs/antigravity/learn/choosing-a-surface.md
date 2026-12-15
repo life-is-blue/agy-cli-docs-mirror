@@ -38,7 +38,7 @@ On personal Google Accounts, you can switch layouts during setup or in **Setting
 *   **Software Engineering:** Shows code previews, terminals, and developer tools.
 *   **Knowledge Work:** Hides coding controls to focus on chats, documents, and folders.
 
-Both use the same assistant, models, skills, and permissions. Business and Gemini Enterprise accounts always use **Software Engineering**; see [Interface layout settings](/docs/settings#interface-layout) for details.
+Both use the same assistant, models, skills, and permissions. Business and Gemini Enterprise accounts always use **Software Engineering**. For a guided Day-1 ramp in the Knowledge Work workspace, see [Getting started with Knowledge Work](/docs/learn/knowledge-work), or check [Interface layout settings](/docs/settings#interface-layout) for the full panel breakdown.
 
 ![Settings > General > Interface Layout in the Antigravity App with Knowledge Work highlighted alongside Software Engineering](/assets/image/docs/learn/interface-layout-knowledge-work.png)
 

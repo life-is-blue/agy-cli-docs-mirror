@@ -8,7 +8,7 @@ Create a Python 3.10+ virtual environment, install `google-antigravity` from PyP
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 
 # Install the PyPI platform wheel (includes the compiled runtime binary)
 pip install google-antigravity
@@ -19,6 +19,8 @@ git clone https://github.com/google-antigravity/antigravity-sdk-python.git
 cd antigravity-sdk-python
 python3 examples/getting_started/hello_world.py
 ```
+
+On Windows PowerShell, run `$env:GEMINI_API_KEY = "your_api_key_here"`.
 
 Install from PyPI before running cloned examples
 

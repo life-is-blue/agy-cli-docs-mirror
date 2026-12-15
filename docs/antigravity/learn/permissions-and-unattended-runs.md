@@ -145,11 +145,11 @@ Running a sandboxed one-shot agy -p command that prints a machine-readable resul
 
 Next in Learn
 
-Build a playable 3D browser world
+Getting started with Knowledge Work
 
-Put these workflows together to build a playable 3D web app in the App or CLI.
+Set up the Knowledge Work layout, connect local folders and Google Workspace, and review drafts safely.
 
-](/docs/learn/build-3d-browser-world/)[
+](/docs/learn/knowledge-work/)[
 
 Reference
 

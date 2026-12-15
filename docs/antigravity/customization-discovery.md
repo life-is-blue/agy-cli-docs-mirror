@@ -9,7 +9,7 @@ Antigravity loads your rules, skills, custom agents, plugins, hooks, and MCP ser
 Antigravity reads customizations from two scopes:
 
 *   **Workspace**: the `.agents/` folder in your project, plus `AGENTS.md` and `GEMINI.md` files. Commit these files to share them with your team.
-*   **Personal**: the `~/.gemini/config/` folder in your home directory, `~/.gemini/AGENTS.md` and `~/.gemini/GEMINI.md`, and `~/.agents/skills/` for cross-tool Agent Skills. These customizations apply to every project, in both the Antigravity App and the Antigravity CLI.
+*   **Personal**: the `~/.gemini/config/` folder in your home directory, `~/.gemini/AGENTS.md` and `~/.gemini/GEMINI.md`, and `~/.agents/skills/` for cross-tool Agent Skills. These customizations apply to every project, in both the Antigravity App and the Antigravity CLI. On Windows, `~` is your user profile folder, so `~/.gemini/config/` is `%USERPROFILE%\.gemini\config\`.
 
 Both scopes use the same layout. The following table lists where each type of customization lives inside `.agents/` or `~/.gemini/config/`:
 

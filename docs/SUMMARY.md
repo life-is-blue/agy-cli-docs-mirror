@@ -99,9 +99,11 @@
   - [Choosing an agent pattern](antigravity/learn/choosing-an-agent-pattern.md)
   - [Working remotely](antigravity/learn/working-remotely.md)
   - [Permissions and unattended runs](antigravity/learn/permissions-and-unattended-runs.md)
+  - [Getting started with Knowledge Work](antigravity/learn/knowledge-work.md)
   - [Build a playable 3D browser world](antigravity/learn/build-3d-browser-world.md)
   - [Build a live bouncing-ball odds game](antigravity/learn/build-live-bouncing-ball-odds-game.md)
   - [Build a 3D pop-out poster studio](antigravity/learn/build-3d-pop-out-poster-studio.md)
+  - [Draft a launch brief from messy files](antigravity/learn/draft-a-launch-brief.md)
 - Antigravity SDK
   - [Antigravity SDK overview](antigravity/sdk/overview.md)
   - [Quickstart](antigravity/sdk/quickstart.md)
@@ -155,5 +157,7 @@
   - [Plans](antigravity/plans.md)
 - FAQ
   - [FAQ](antigravity/faq.md)
+- Troubleshooting
+  - [App troubleshooting](antigravity/troubleshooting.md)
 - Changelog
   - [Changelog](antigravity/changelog.md)

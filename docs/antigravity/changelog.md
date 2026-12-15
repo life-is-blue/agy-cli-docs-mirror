@@ -6,9 +6,92 @@ New versions roll out gradually and may take a few days to reach all users.
 
 ## Antigravity App
 
-### [v2.40.0](/releases?tab=hub&version=2.40.0 "View release 2.40.0")
+### [v2.41.1](/releases?tab=hub&version=2.41.1 "View release 2.41.1")
 
 Latest
+
+December 15, 2026
+
+### Reduced background disk writes
+
+This release reduces background disk I/O during active sessions and long-running background commands, and includes 2 fixes.
+
+**Fixes:**
+
+*   Fixed an issue where background command logs were rewritten in full on every update by appending new output incrementally.
+*   Fixed an issue where redundant local database writes occurred on unchanged conversation step state.
+
+---
+
+### [v2.41.0](/releases?tab=hub&version=2.41.0 "View release 2.41.0")
+
+December 15, 2026
+
+### Manual plan refresh, Overview browser launcher, and new partner plugins
+
+This release adds manual plan and quota refresh across settings and menus, a built-in browser launcher in the Overview panel, and four new partner plugins in the Marketplace. It also enforces enterprise browser URL allowlists and adds Add to Chat quoting in inline widgets, and includes 13 improvements and 24 fixes.
+
+**Improvements:**
+
+*   Added manual plan and quota refresh controls to the Select plan screen, Account settings, the model selector, and quota notification cards, along with a notification when your plan updates.
+*   Added a built-in browser launcher directly in the Overview panel alongside Review, Files, Terminal, and Plugins.
+*   Enabled opening the side panel directly from the top-right toggle on the new conversation screen.
+*   Enabled selecting text inside inline interactive widgets in chat messages and quoting it into your next prompt with Add to Chat.
+*   Added a Reveal button next to Download when opening a local binary or Office file that cannot be previewed, letting you open it in your system file manager.
+*   Added a dialog when composer file or folder upload limits are exceeded that explains the exact limits and offers a direct option to continue with the Google Drive plugin.
+*   Updated plugin links in chat to open the plugin's detail dialog over the conversation instead of navigating away.
+*   Enforced enterprise organization browser URL allowlists across built-in browser navigation, scripts, downloads, and browser automation MCP servers so user-granted permissions cannot override them.
+*   Updated the MCP Store to display organization allowlist status badges so enterprise users can see which MCP servers are approved or blocked by their administrator.
+*   Enabled the context-window usage indicator option in Appearance settings for enterprise users so they can display it in the composer.
+*   Blocked external Markdown images and inline interactive widgets in enterprise desktop sessions.
+*   Improved Review pane loading speed in projects with many changed files and reduced Swarm pane CPU usage while idle.
+*   Added four new partner plugins to the Marketplace: Firecrawl, Obsidian, Bird, and Solve Intelligence (EU).
+
+**Fixes:**
+
+*   Fixed an issue where long batches of streaming tool calls appeared stalled instead of showing live progress while the model prepared them.
+*   Fixed an issue where a brief connection drop replaced an open file in the side panel with an error message and discarded unsaved comments instead of keeping the file visible while reconnecting.
+*   Fixed an issue where collapsing a Worked for section, a thinking section, or other content could leave the conversation view blank.
+*   Fixed an issue where WebAssembly-based MCP Apps failed to load due to Content Security Policy restrictions.
+*   Fixed an issue where MCP App load failures stayed cached until a full reload, and where plugin MCP servers could start without MCP Apps support until you manually refreshed or toggled the plugin.
+*   Fixed an issue where inline MCP Apps designed to flow within chat were always clamped to an 800-pixel scroll container.
+*   Fixed an issue where streaming math equations flashed transient LaTeX errors and stray escaped brackets or parentheses in prose were parsed as LaTeX.
+*   Fixed an issue where muted built-in browser tabs kept the mute icon visible permanently even when no audio was playing.
+*   Fixed an issue where pressing Escape in the built-in browser address bar left an edited URL draft in place instead of restoring the current page URL.
+*   Fixed an issue where browser scripts that closed their last open tab could drop their results or open an empty blank tab.
+*   Fixed an issue where permission prompts from a reused browser subagent described an earlier task instead of the current one.
+*   Fixed an issue where scheduled automations that failed to start still displayed an upcoming run time, hid their startup error, or let malformed schedules be overwritten when saved.
+*   Fixed an issue where failed, stuck, or quota-exhausted swarm workers could still appear as running or count as completed in the Swarm pane.
+*   Fixed an issue where deleting a forked conversation while viewing it side by side with its parent left the split view open with an empty right pane.
+*   Fixed an issue where opening a skill from the Overview panel's Skills Used section failed to read the file.
+*   Fixed an issue where Submit and Skip tooltips overlapped options on interactive question cards and long option hover previews could overflow short windows.
+*   Fixed an issue where pressing C to comment in the file viewer did nothing after selecting all text with Cmd+A or Ctrl+A.
+*   Fixed an issue where home-relative (~/) paths in customization configs were ignored and built-in skills were counted toward your customization token budget.
+*   Fixed an issue where a pre-tool hook returning an empty decision denied the tool call instead of allowing it.
+*   Fixed an issue where a subagent hitting an unauthenticated MCP plugin could pause waiting for sign-in instead of surfacing the sign-in card in the main conversation.
+*   Fixed an issue where Enterprise SSO accounts could see no business plans when switching plans, where accounts with restricted Google Cloud access could fail sign-in before reaching plan selection, and where Google Workspace accounts could miss Terms and Privacy links during onboarding when telemetry was disabled.
+*   Fixed an issue where Google Workspace plans and usage-based accounts could miss upgrade labels, credit links, or informational quota summaries.
+*   Fixed an issue where archived conversations with background tasks could keep running or automatically resume after a restart.
+*   Fixed an issue where starting a conversation with emoji or special Unicode characters near the 80-character mark could break the conversation title.
+
+---
+
+### [v2.40.1](/releases?tab=hub&version=2.40.1 "View release 2.40.1")
+
+December 14, 2026
+
+### Reduces excessive background disk writes.
+
+This releases reduces background disk I/O during active sessions and long-running background commands.
+
+**Fixes:**
+
+*   Fixed log file rewriting on every update by appending background command logs incrementally.
+*   Fixed redundant local database writes by skipping writes when conversation step state has not changed.
+
+---
+
+### [v2.40.0](/releases?tab=hub&version=2.40.0 "View release 2.40.0")
 
 December 11, 2026
 

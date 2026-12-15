@@ -402,6 +402,10 @@
         "slug": "antigravity/learn/permissions-and-unattended-runs"
       },
       {
+        "label": "Getting started with Knowledge Work",
+        "slug": "antigravity/learn/knowledge-work"
+      },
+      {
         "label": "Build a playable 3D browser world",
         "slug": "antigravity/learn/build-3d-browser-world"
       },
@@ -412,6 +416,10 @@
       {
         "label": "Build a 3D pop-out poster studio",
         "slug": "antigravity/learn/build-3d-pop-out-poster-studio"
+      },
+      {
+        "label": "Draft a launch brief from messy files",
+        "slug": "antigravity/learn/draft-a-launch-brief"
       }
     ]
   },
@@ -640,6 +648,16 @@
       {
         "label": "FAQ",
         "slug": "antigravity/faq"
+      }
+    ]
+  },
+  {
+    "label": "Troubleshooting",
+    "collapsed": true,
+    "items": [
+      {
+        "label": "App troubleshooting",
+        "slug": "antigravity/troubleshooting"
       }
     ]
   },

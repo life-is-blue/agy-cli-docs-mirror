@@ -21,7 +21,7 @@ Use a machine with at least 24 GB of VRAM or unified memory to run the Gemma 4 2
     
     ```bash
     python3 -m venv .venv
-    source .venv/bin/activate
+    source .venv/bin/activate  # On Windows: .venv\Scripts\activate
     ```
     
 2.  Install the SDK and the `litert-lm` package (use `litert-lm >= 0.19.1` for on-device vision support):

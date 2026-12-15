@@ -47,7 +47,8 @@ To build and verify Skycrest Archipelago from scratch, do the following:
     Create the folder in your terminal and launch `agy` inside it:
     
     ```bash
-    mkdir skycrest-archipelago && cd skycrest-archipelago
+    mkdir skycrest-archipelago
+    cd skycrest-archipelago
     agy
     ```
     
