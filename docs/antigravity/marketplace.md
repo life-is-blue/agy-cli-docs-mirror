@@ -996,6 +996,18 @@ Research U.S. case law, statutes, regulations, and court rules. Find authorities
 
 [Docs](https://descrybe.com/user-guide/open-connector "Docs / repository")
 
+### Designkit
+
+Partner
+
+Design, Creative & Media
+
+Create product images, marketing visuals, videos and presentations with Designkit. Revise existing designs and export presentation files.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/designkit "Open Designkit in the Antigravity App")
+
+[Docs](https://www.designkit.com/ "Docs / repository")
+
 ### DirectCase Legal Search
 
 Partner
@@ -1747,6 +1759,18 @@ Run, debug and triage tests on the TestMu AI cloud, plus Kane CLI for browser an
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/testmu-ai "Open TestMu AI in the Antigravity App")
 
 [Docs](https://www.testmuai.com/mcp/ "Docs / repository")
+
+### Tiiny Host
+
+Partner
+
+Cloud Hosting & Deployment
+
+Publish files made with Antigravity as live websites on Tiiny Host with a shareable link, and list, update or delete your Tiiny Host sites.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/tiiny-host "Open Tiiny Host in the Antigravity App")
+
+[Docs](https://tiiny.host/ "Docs / repository")
 
 ### Tolstoy
 

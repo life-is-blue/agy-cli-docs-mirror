@@ -42,6 +42,10 @@ Antigravity doesn’t search beyond these folders:
 *   It stops at the repository root. If the workspace folder isn’t in a repository, it checks only the workspace folder.
 *   It doesn’t search subfolders below the workspace folder. For example, if you open the repository root, Antigravity doesn’t load `src/routes/AGENTS.md`, even when the agent reads files in that folder.
 
+Note
+
+In the Antigravity App, repository-level executable customizations (MCP servers, JSON hooks, workspace custom agents, Python workflows, executable components of repository-bundled plugins, and workspace environment variables) stay blocked in Restricted Mode until you trust every folder in the project. Rules, agent skills, and legacy Markdown workflows load without trusting the folder. See [Workspace trust](/docs/workspace-trust).
+
 ## Scan depth
 
 Antigravity scans each customization folder one level deep. A skill folder must sit directly inside `skills/`, and a rule file directly inside `rules/`. In the following example project, the scan skips `rules/security/api-keys.md` and `skills/database/migrate-schema/` because each is nested one level too deep:

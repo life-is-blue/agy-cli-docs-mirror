@@ -138,6 +138,10 @@
         "slug": "antigravity/sandbox"
       },
       {
+        "label": "Workspace trust",
+        "slug": "antigravity/workspace-trust"
+      },
+      {
         "label": "Review changes",
         "slug": "antigravity/review-changes"
       },
@@ -602,32 +606,52 @@
     ]
   },
   {
-    "label": "Enterprise",
+    "label": "Business",
     "collapsed": true,
     "items": [
       {
-        "label": "Enterprise",
-        "slug": "antigravity/enterprise"
-      }
-    ]
-  },
-  {
-    "label": "Workspace",
-    "collapsed": true,
-    "items": [
+        "label": "Business overview",
+        "slug": "antigravity/business"
+      },
+      {
+        "label": "Gemini API",
+        "slug": "antigravity/gemini-api"
+      },
       {
         "label": "Google Workspace accounts",
         "slug": "antigravity/workspace"
-      }
-    ]
-  },
-  {
-    "label": "Pay as you go",
-    "collapsed": true,
-    "items": [
+      },
       {
-        "label": "Pay as you go",
-        "slug": "antigravity/pay-as-you-go"
+        "label": "Gemini Team plans",
+        "slug": "antigravity/teams"
+      },
+      {
+        "label": "Gemini Enterprise plans",
+        "slug": "antigravity/enterprise"
+      },
+      {
+        "label": "Gemini admin console",
+        "slug": "antigravity/business/gemini-admin-console"
+      },
+      {
+        "label": "Enterprise authentication",
+        "slug": "antigravity/business/authentication"
+      },
+      {
+        "label": "Google Cloud console",
+        "slug": "antigravity/business/security"
+      },
+      {
+        "label": "Models and hybrid execution",
+        "slug": "antigravity/business/models"
+      },
+      {
+        "label": "Networking and endpoints",
+        "slug": "antigravity/business/networking"
+      },
+      {
+        "label": "Business troubleshooting",
+        "slug": "antigravity/business/troubleshooting"
       }
     ]
   },

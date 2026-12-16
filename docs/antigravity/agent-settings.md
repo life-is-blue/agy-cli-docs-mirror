@@ -20,7 +20,7 @@ Your configured allow, deny, and ask permission rules are layered on top of the 
 
 Note
 
-Starting in `v2.39.0`, the separate **Default** and **Request Review** presets are consolidated into **Request Review**, which is selected by default (in `v2.38.0` and earlier, the sandboxed option was labeled **Default** alongside an unsandboxed **Request Review** option). **Auto** (shown as **Auto (Preview)** in version 2.29.0 and earlier) is available in `v2.23.0+` on macOS and Linux and `v2.26.0+` on Windows when the sandbox is available. It isn’t currently available for business or enterprise accounts, including [Antigravity in Gemini Enterprise](/docs/enterprise).
+Starting in `v2.39.0`, the separate **Default** and **Request Review** presets are consolidated into **Request Review**, which is selected by default (in `v2.38.0` and earlier, the sandboxed option was labeled **Default** alongside an unsandboxed **Request Review** option). **Auto** (shown as **Auto (Preview)** in version 2.29.0 and earlier) is available when the [Terminal sandbox](/docs/sandbox) is available (`v2.23.0+` on macOS and Linux and `v2.26.0+` on Windows for individual accounts; `v2.30.0+` for [Google Cloud project pay-as-you-go](/docs/gemini-api); and `v2.37.0+` for organizations whose [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) **Permission preset** allows **Auto** or **Turbo**). [Gemini Enterprise](/docs/business/security) accounts managed through **Settings > AI developer tools** in the Google Cloud console show the individual file, terminal, and sandbox settings below instead of a bundled preset (and don’t include **Auto**).
 
 #### Change your permission preset
 
@@ -36,7 +36,7 @@ For screenshots of the Settings selector and the message box picker, refer to **
 
 Note
 
-Business and enterprise accounts use the following settings instead of the permission presets above.
+[Gemini Enterprise](/docs/business/security) accounts managed through **Settings > AI developer tools** in the Google Cloud console (as well as earlier client versions) show these three individual controls instead of a bundled **Permission Preset**.
 
 #### Terminal command auto execution
 
@@ -82,7 +82,7 @@ Antigravity CLI lets you configure how the agent edits files, runs shell command
 
 Note
 
-`auto` mode is available in `v1.3.5+` on **macOS and Linux** and `v1.4.4+` on **Windows**, except for business and enterprise accounts. Starting in `v1.4.4`, if the terminal sandbox isn’t available on your machine, `auto` and `proceed-in-sandbox` aren’t offered, and Sandbox Mode has no effect. To learn more, refer to **[Terminal sandbox](/docs/sandbox)**.
+`auto` mode is available in `v1.3.5+` on **macOS and Linux** and `v1.4.4+` on **Windows** for individual accounts, and in `v1.5.6+` for [Google Cloud project pay-as-you-go](/docs/gemini-api) (it isn’t available on organization-managed [Google Workspace](/docs/workspace) or [Gemini Enterprise](/docs/business/security) accounts yet). Starting in `v1.4.4`, if the terminal sandbox isn’t available on your machine, `auto` and `proceed-in-sandbox` aren’t offered, and Sandbox Mode has no effect. To learn more, refer to **[Terminal sandbox](/docs/sandbox)**.
 
 ### Example configuration
 

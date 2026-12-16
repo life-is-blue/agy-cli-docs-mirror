@@ -1,0 +1,167 @@
+# Enterprise authentication
+
+Antigravity uses a unified authentication layer across its business-supported clients:
+
+*   **Supported**: **[Antigravity App](/docs/getting-started)**, **[Antigravity CLI (`agy`)](/docs/install?tab=cli)**, and **[Antigravity IDE extensions](/docs/ide/extensions)** (VS Code, Visual Studio, Eclipse, JetBrains IDEs, Android Studio, Zed, and Xcode).
+*   **Not supported**: Antigravity Web (not supported for **Gemini Enterprise** accounts) and the standalone Antigravity IDE (personal Google Accounts only).
+
+Deployment scope
+
+**Workforce Identity Federation (BYOID)** and **Application Default Credentials (ADC)** apply to **Google Cloud–managed** [Gemini Enterprise](/docs/enterprise) and [Google Cloud project](/docs/gemini-api) deployments. **[Gemini Team plans](/docs/teams)**, **[Google Workspace pay-as-you-go](/docs/workspace)**, and **Gemini Admin Console** deployments use **Continue with Google** (Google Workspace / Cloud Identity SSO).
+
+## Choose an authentication method
+
+Choose the tab below that matches your organization’s identity setup:
+
+### Google Cloud SSO
+
+#### Sign in with Google Cloud SSO
+
+Use unified Google sign-in for [Google Workspace pay-as-you-go](/docs/workspace), [Gemini Enterprise licenses](/docs/enterprise), and [Google Cloud project Pay As You Go](/docs/gemini-api):
+
+1.  **Start sign-in in your client**
+    
+    *   **Antigravity App**: Click **Continue with Google**.
+    *   **Antigravity CLI (`agy`)**: Run `agy` and select **Continue with Google** (run `/logout` first if switching accounts). On earlier CLI versions, select **Use a Google Cloud project** → **Continue with Google Cloud**.
+    *   **IDE extensions**: Click **Sign In** (and choose **Sign in with Gemini Enterprise** if prompted).
+    
+    ![The Welcome to Antigravity screen in the Antigravity App, showing the Continue with Google button and the Use enterprise SSO (Workforce Identity Federation) option](/assets/image/docs/enterprise/business-account-sign-in.png)
+    
+2.  **Authenticate in your browser**
+    
+    Complete sign-in with your work or Google Workspace account.
+    
+3.  **Choose your plan or Google Cloud project**
+    
+    If your account has only one business plan (such as [Workspace pay-as-you-go](/docs/workspace)), Antigravity selects it automatically.
+    
+    When multiple options are available, **Select plan** opens so you can choose how your session is billed and click **Next**:
+    
+    *   **Your plans**: Pick an assigned plan from your organization:
+        *   **Google Workspace or Gemini Admin Console**: Listed as **`<Tier name> for <Organization>`** (for example, **Google Workspace Business Standard for acme.com**, **Gemini Enterprise Standard for acme.com**, or **Google AI Expanded Access for acme.com**).
+        *   **Google Cloud console**: Listed as **Gemini Enterprise <Edition> - <project-id>** with **Location: Global**, **United States**, or **Europe**.
+    *   **Use a Google Cloud project ID** (**Other billing options** in the CLI): Connect a Google Cloud project directly:
+        *   **Gemini Enterprise**: Enter your **Google Cloud Project ID** and location (**Global**, **United States**, or **Europe**—`global`, `us`, or `eu` in the CLI) to discover or self-assign a license on that project.
+        *   **Gemini platform API** (**Pay As You Go** in the CLI): Enter your **Google Cloud Project ID** and choose a multi-region (**Global**, **United States**, or **Europe**) to pay per token without a Gemini Enterprise license.
+    
+    ![The Select plan screen in the Antigravity App, showing Google Workspace Business Standard for acme.com (Managed by acme.com) selected under Your plans alongside Gemini Enterprise Plus - acme-cloud-prod (Location: Global) and Other plan options](/assets/image/docs/enterprise/select-billing-model-subscription.png)
+    
+
+Note
+
+*   **Switch plans later**: In the Antigravity App, open **Settings > Account** and click **Manage** next to **Your plan**.
+*   **CLI project defaults**: The CLI saves your selected project and location under [`gcp`](/docs/settings?tab=cli#custommodelsconfig-and-gcp) in `~/.gemini/antigravity-cli/settings.json`. Run `/logout` and sign back in to change projects or regions in the CLI.
+
+### BYOID and WIF
+
+#### Sign in with Bring Your Own Identity (Workforce Identity Federation)
+
+Use Workforce Identity Federation (WIF) when your organization authenticates through an external identity provider such as Okta, Microsoft Entra ID, or Ping Identity:
+
+Skip “Continue with Google” for BYOID / WIF
+
+If your organization authenticates through an external identity provider, **do not** select **Continue with Google**—that button is only for standard Google Workspace, Google Cloud, or Cloud Identity accounts and can route you to the wrong tenant or trigger `PERMISSION_DENIED` errors. Expand **Use enterprise SSO (Workforce Identity Federation)** in the App (or select **Use Advanced SSO** in the CLI) instead.
+
+1.  **Open the enterprise SSO option**
+    
+    *   **Antigravity App**: Click **Use enterprise SSO (Workforce Identity Federation)** on the welcome screen.
+    *   **Antigravity CLI (`agy`)**: Select **Use Advanced SSO**.
+2.  **Enter your Workforce Identity Federation URL**
+    
+    Paste the sign-in URL or provider path from your administrator into **Workforce Identity Federation URL** (**SSO Endpoint** in the CLI):
+    
+    *   Full URL: `https://auth.cloud.google/signin/locations/global/workforcePools/POOL_ID/providers/PROVIDER_ID`
+    *   Provider path: `locations/global/workforcePools/POOL_ID/providers/PROVIDER_ID`
+    
+    Click **Sign in with SSO** (or press Enter in the CLI).
+    
+    ![The Welcome to Antigravity screen in the Antigravity App with Use enterprise SSO (Workforce Identity Federation) expanded, showing a Workforce Identity Federation URL entered above the Sign in with SSO button](/assets/image/docs/enterprise/business-account-wif-sso.png)
+    
+3.  **Authenticate with your identity provider**
+    
+    Complete federated sign-in in your browser.
+    
+4.  **Confirm your plan**
+    
+    On **Select plan**, choose your assigned license under **Your plans**—or select **Use a Google Cloud project ID** to connect a **Gemini Enterprise** or **Gemini platform API** project (**Global**, **United States**, or **Europe**)—and click **Next**.
+    
+
+Note
+
+*   If your email address exists in multiple identity providers, sign in with the identity bound to your Gemini Enterprise license.
+*   Android Studio doesn’t support third-party Workforce Identity Federation providers. Use VS Code, JetBrains IDEs, the Antigravity App, or the Antigravity CLI instead.
+
+### ADC (Headless)
+
+#### Authenticate with Application Default Credentials (ADC)
+
+For remote servers, containers, and headless workflows, authenticate with Google Cloud [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials):
+
+1.  **Generate local credentials for your project**
+    
+    ```bash
+    gcloud auth application-default login --project YOUR_PROJECT_ID
+    ```
+    
+2.  **Verify your credentials file**
+    
+    On Linux and macOS, confirm `~/.config/gcloud/application_default_credentials.json` exists.
+    
+3.  **Enable ADC on your client**
+    
+    *   **Antigravity CLI (`agy`)**: Export `AGY_ADC_AUTH=true` before running `agy` (run `unset AGY_ADC_AUTH` to exit ADC mode):
+        
+        ```bash
+        export AGY_ADC_AUTH=true
+        export GOOGLE_CLOUD_LOCATION="global" # or "us" / "eu"
+        agy
+        ```
+        
+    *   **Antigravity App**: Launch with `AGY_ADC_AUTH=true` or set `"enableAdc": true` in `~/.gemini/config/config.json`:
+        
+        ```json
+        {
+          "userSettings": {
+            "enableAdc": true
+          }
+        }
+        ```
+        
+
+**How ADC resolves project and location:**
+
+*   **Project ID**: Read in order from (1) `quota_project_id` in the ADC JSON file, (2) `GOOGLE_CLOUD_QUOTA_PROJECT` (CLI), or (3) the GCE/Cloud Run metadata server (for service accounts).
+*   **Location**: Read from `GOOGLE_CLOUD_LOCATION` (CLI) or `"location"` in `application_default_credentials.json` (Antigravity App, for example `"location": "us"`), defaulting to `global`.
+
+### API Keys
+
+#### Authenticate with an API key (Python SDK and CLI)
+
+For CI/CD pipelines, scripts, and SDK applications without browser sign-in:
+
+*   **Agent Platform API key ([Python SDK](/docs/sdk/overview))**: Create a key using [Get a Google Cloud API key](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/api-keys?usertype=expressmode) (Workspace accounts: choose **I’m an existing Google Cloud user with a billing account**) and pass `vertex=True` with `api_key`:
+    
+    ```python
+    from google.antigravity import Agent, LocalAgentConfig
+    
+    config = LocalAgentConfig(
+        vertex=True,
+        api_key="YOUR_AGENT_PLATFORM_API_KEY",
+    )
+    ```
+    
+*   **Gemini API key (Antigravity CLI & Python SDK)**: Set `"modelProvider": "gemini"` in `~/.gemini/antigravity-cli/settings.json` and export `GEMINI_API_KEY` (plus optional `GOOGLE_GEMINI_BASE_URL` for a custom endpoint):
+    
+    ```bash
+    export GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+    agy
+    ```
+    
+
+See [Pay As You Go and API keys](/docs/gemini-api#option-2-create-and-use-an-api-key) and [Authenticate](/docs/install?tab=cli#using-a-gemini-api-key) for full details.
+
+## Next steps
+
+[Admin controls and security](/docs/business/security)Configure centralized Gemini Enterprise policies for file access, sandboxing, MCP, browser use, and multi-agent commands.
+
+[Troubleshooting](/docs/business/troubleshooting)Resolve missing licenses, service agent errors, and regional PSC TLS issues.

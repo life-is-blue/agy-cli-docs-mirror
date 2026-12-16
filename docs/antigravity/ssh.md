@@ -42,7 +42,7 @@ Follow these steps to open a remote host:
     
 3.  Click **Connect** and authenticate. Antigravity uses your OpenSSH keys, `ssh-agent`, and `ProxyJump` settings automatically. On macOS and Linux, host-key checks, passphrases, passwords, 2FA codes, and security-key touches appear in the app; on Windows, if interactive prompts aren’t shown, load your key into `ssh-agent` and run `ssh <host>` once in a terminal to record `known_hosts`.
     
-4.  Sign in when the **`(SSH: <host>)`** window opens. Your local browser completes the OAuth flow and saves credentials on `<host>` (supporting personal Google Accounts, [Google Workspace](/docs/workspace), [Pay As You Go](/docs/pay-as-you-go), and [Gemini Enterprise](/docs/enterprise)).
+4.  Sign in when the **`(SSH: <host>)`** window opens. Your local browser completes the OAuth flow and saves credentials on `<host>` (supporting personal Google Accounts, [Google Workspace](/docs/workspace), [Pay As You Go](/docs/gemini-api), and [Gemini Enterprise](/docs/enterprise)).
     
 
 ## Work in an SSH window

@@ -10,7 +10,7 @@ Hooks allow you to run custom scripts or shell commands at specific points durin
 
 In the Antigravity App, hooks are configured in a `hooks.json` file located in your customization directory:
 
-*   **Workspace level**: `.agents/hooks.json` in your workspace root.
+*   **Workspace level**: `.agents/hooks.json` in your workspace root. Blocked in Restricted Mode until you trust every folder in the project (see [Workspace trust](/docs/workspace-trust)).
 *   **Global level**: `~/.gemini/config/hooks.json`.
 *   **Plugin level**: Packaged inside an installed plugin’s `hooks.json` file (managed from **Customizations** > **Installed**).
 

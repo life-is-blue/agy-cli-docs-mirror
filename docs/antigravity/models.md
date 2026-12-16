@@ -10,7 +10,7 @@ You can select which reasoning model you want to use from the model selector men
 
 † Available with paid Google AI Pro plans or on trial with eligible premium devices. To switch to a paid Google AI Pro plan, [submit a request](https://one.google.com/support).
 
-‡ In [Gemini Enterprise](/docs/enterprise/#supported-models-in-gemini-enterprise), Orchestrator only runs Gemini 4 Carbon (High) as the planner paired with Gemini 4 Hydrogen (High) as the executor; custom planner and executor selection is available on Google AI Pro and Google AI Ultra only.
+‡ In [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise), Orchestrator only runs Gemini 4 Carbon (High) as the planner paired with Gemini 4 Hydrogen (High) as the executor; custom planner and executor selection is available on Google AI Pro and Google AI Ultra only.
 
 Greyed-out models are shown for reference and require a paid Google AI Pro or Google AI Ultra plan. See [Plans](/docs/plans/) for details.
 
@@ -40,9 +40,9 @@ For the core reasoning model, Antigravity offers leading frontier models. Availa
 
 † Available with paid Google AI Pro plans or on trial with eligible premium devices. To switch to a paid Google AI Pro plan, [submit a request](https://one.google.com/support).
 
-‡ In [Gemini Enterprise](/docs/enterprise/#supported-models-in-gemini-enterprise), Orchestrator only runs Gemini 4 Carbon (High) as the planner paired with Gemini 4 Hydrogen (High) as the executor; custom planner and executor selection is available on Google AI Pro and Google AI Ultra only.
+‡ In [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise), Orchestrator only runs Gemini 4 Carbon (High) as the planner paired with Gemini 4 Hydrogen (High) as the executor; custom planner and executor selection is available on Google AI Pro and Google AI Ultra only.
 
-To learn more about reasoning model rate limits—including differences between paid Google AI Pro plans and Google AI Pro trials—refer to the [plans page](/docs/plans). If you are using Antigravity with Gemini Enterprise, see [Supported models in Gemini Enterprise](/docs/enterprise#supported-models-in-gemini-enterprise).
+To learn more about reasoning model rate limits—including differences between paid Google AI Pro plans and Google AI Pro trials—refer to the [plans page](/docs/plans). If you are using Antigravity with Gemini Enterprise, see [Supported models in Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise).
 
 **Gemini 4 Hydrogen** is available on all plans and is the default model for Free, Google AI Plus, and standard Google AI Pro trial accounts. **Gemini 4 Carbon** is included on paid Google AI Pro plans (and trials with eligible premium devices), Google AI Ultra, and Gemini Enterprise within the shared Gemini quota.
 
@@ -52,12 +52,12 @@ To learn more about reasoning model rate limits—including differences between 
 
 *   **Thinking levels**: `Low`, `Medium` (default), `High`, and `Extra`. In the [Antigravity CLI](/docs/cli/commands/effort), these are `low`, `medium`, `high`, and `xhigh` (for example, `--model gemini-4-neon-xhigh`).
 *   **Context window**: Up to 512K tokens.
-*   **Availability**: Google AI Ultra, Google AI Pro (paid plans, or trials with eligible premium devices), and [Gemini Enterprise](/docs/enterprise#supported-models-in-gemini-enterprise). Gemini 4 Neon isn’t available on Free and Plus plans.
+*   **Availability**: Google AI Ultra, Google AI Pro (paid plans, or trials with eligible premium devices), and [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise). Gemini 4 Neon isn’t available on Free and Plus plans.
 *   **Orchestrator**: On Google AI Ultra and Google AI Pro, select [Orchestrator](#orchestrator) to plan with Gemini 4 Neon and hand implementation steps to a faster executor, or choose Gemini 4 Neon as the executor itself (in Gemini Enterprise, Orchestrator only pairs Gemini 4 Carbon with Gemini 4 Hydrogen).
 
 ## Orchestrator
 
-**Orchestrator** is a model selector option available on **Google AI Ultra**, **Google AI Pro** (paid plans, or trials with eligible premium devices), and **[Gemini Enterprise](/docs/enterprise#supported-models-in-gemini-enterprise)** that pairs two models in a single conversation: a larger **orchestrator (planner) model** plans and reviews the work, while a faster **executor model** carries out searches, file edits, builds, and tests.
+**Orchestrator** is a model selector option available on **Google AI Ultra**, **Google AI Pro** (paid plans, or trials with eligible premium devices), and **[Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise)** that pairs two models in a single conversation: a larger **orchestrator (planner) model** plans and reviews the work, while a faster **executor model** carries out searches, file edits, builds, and tests.
 
 On **Google AI Ultra** and **Google AI Pro** in the **Antigravity App**, you can choose the orchestrator and executor models and their thinking levels under **Settings** > **Models** > **Orchestrator Settings**, or hover **Orchestrator** in the model selector to override the planner for a single conversation:
 
@@ -70,7 +70,7 @@ Available models and thinking levels match your plan (refer to the [reasoning mo
 
 Gemini Enterprise
 
-In [Gemini Enterprise](/docs/enterprise#supported-models-in-gemini-enterprise) (and with [Application Default Credentials](/docs/enterprise#application-default-credentials-adc)), **Orchestrator** (`gemini-pro-orchestrator`) only runs **Gemini 4 Carbon** (`High`) as the planner paired with **Gemini 4 Hydrogen** (`High`) as the executor, and appears whenever both models are available to your account. The planner slide-out submenu, **Orchestrator Settings**, and `/model` **Planner** bar—including **Gemini 4 Neon** and **Claude** options—are available only on Google AI Ultra and Google AI Pro.
+In [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise) (and with [Application Default Credentials](/docs/business/authentication#application-default-credentials-adc)), **Orchestrator** (`gemini-pro-orchestrator`) only runs **Gemini 4 Carbon** (`High`) as the planner paired with **Gemini 4 Hydrogen** (`High`) as the executor, and appears whenever both models are available to your account. The planner slide-out submenu, **Orchestrator Settings**, and `/model` **Planner** bar—including **Gemini 4 Neon** and **Claude** options—are available only on Google AI Ultra and Google AI Pro.
 
 Each planner and executor model is also available as a standalone option in the model selector, depending on your plan. Orchestrator coordinates them automatically, so you get top-tier planning quality while finishing faster and using fewer tokens than running the planner alone.
 
@@ -108,7 +108,7 @@ You can select Orchestrator in any of the following ways:
 
 *   **Interactive picker**: Run `/model`, highlight **Orchestrator** (on Google AI Ultra and Google AI Pro, use ← / → to choose a **Planner**—and in `v1.5.14+`, press Tab to choose an **Executor** and their effort levels), and press Enter. Your choice persists across sessions.
     
-*   **At startup**: Pass the model’s name or identifier when you launch the CLI or run it in [headless mode](/docs/cli/headless) (use `--model gemini-pro-orchestrator` in [Gemini Enterprise](/docs/enterprise#selecting-models-and-thinking-levels)):
+*   **At startup**: Pass the model’s name or identifier when you launch the CLI or run it in [headless mode](/docs/cli/headless) (use `--model gemini-pro-orchestrator` in [Gemini Enterprise](/docs/business/models#selecting-models-and-thinking-levels)):
     
     ```bash
     agy --model "Orchestrator (Neon)"
@@ -132,7 +132,7 @@ If you sign in with a personal Google Account in the desktop **Antigravity App**
 
 Availability
 
-Personal Gemini API keys in **Settings** > **Models** are available for **personal Google Accounts** in the desktop **Antigravity App** (`v2.38.0+`) only. They aren’t available for Google Workspace, [Gemini Enterprise](/docs/enterprise), [Pay As You Go](/docs/pay-as-you-go), or managed enterprise accounts. To use a Gemini API key in the terminal instead, refer to [Using a Gemini API key in Antigravity CLI](/docs/install?tab=cli#using-a-gemini-api-key).
+Personal Gemini API keys in **Settings** > **Models** are available for **personal Google Accounts** in the desktop **Antigravity App** (`v2.38.0+`) only. They aren’t available for Google Workspace, [Gemini Enterprise](/docs/business), [Pay As You Go](/docs/gemini-api), or managed enterprise accounts. To use a Gemini API key in the terminal instead, refer to [Using a Gemini API key in Antigravity CLI](/docs/install?tab=cli#using-a-gemini-api-key).
 
 ### Configure a Gemini API key in Antigravity App
 
@@ -177,7 +177,7 @@ Your Gemini API key is stored locally on your computer. The full key is write-on
 
 Keep the following limitations in mind when using a personal Gemini API key in **Antigravity App**:
 
-*   **Personal Google Accounts only**: Not supported for Google Workspace, [Gemini Enterprise](/docs/enterprise), [Pay As You Go](/docs/pay-as-you-go), or enterprise-managed accounts. Organizations should use Gemini Enterprise or Pay As You Go on Google Cloud instead.
+*   **Personal Google Accounts only**: Not supported for Google Workspace, [Gemini Enterprise](/docs/business), [Pay As You Go](/docs/gemini-api), or enterprise-managed accounts. Organizations should use Gemini Enterprise or Pay As You Go on Google Cloud instead.
 *   **Desktop Antigravity App (`v2.38.0+`) only**: The **API Keys** setting isn’t available on Antigravity Web, Android, IDE extensions, or CLI-launched web sessions. For CLI usage, set `modelProvider` and `GEMINI_API_KEY` as described in [Using a Gemini API key](/docs/install?tab=cli#using-a-gemini-api-key).
 *   **Sign-in required**: Unlike Antigravity CLI, Antigravity App requires you to remain signed in to your personal Google Account so account settings, cloud conversations, and non-model features continue to work.
 *   **Gemini models only for local conversations**: When your key is active, local conversations can only use Gemini models available on the Gemini Developer API. Third-party partner models (such as Claude and OpenAI models) are unavailable in local conversations until you delete the key and relaunch.

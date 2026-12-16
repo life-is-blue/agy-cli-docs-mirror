@@ -47,6 +47,8 @@ To install an MCP server from the **MCP Servers** section:
 
 To manage an MCP server, click **More actions** (**⋮**) next to it, and then choose **Restart**, **Disable**, or **Delete**. To find your configuration file, click **Copy Config File Path** in the section header.
 
+Repository-level `mcp_config.json` files stay blocked in Restricted Mode until you trust every folder in the project. See [Workspace trust](/docs/workspace-trust).
+
 ### Antigravity CLI
 
 Antigravity CLI supports both local `stdio` processes and remote Streamable HTTP MCP servers. You can manage MCP servers interactively with `/mcp`, from your terminal with `agy mcp`, or by editing your global or workspace `mcp_config.json` directly.

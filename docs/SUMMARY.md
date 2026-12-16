@@ -34,6 +34,7 @@
   - [Sidecars](antigravity/sidecars.md)
   - [Permissions](antigravity/permissions.md)
   - [Terminal sandbox](antigravity/sandbox.md)
+  - [Workspace trust](antigravity/workspace-trust.md)
   - [Review changes](antigravity/review-changes.md)
   - [Jupyter notebooks](antigravity/jupyter-notebooks.md)
   - [Custom subagents](antigravity/subagents.md)
@@ -147,12 +148,18 @@
   - [Migrate from Cursor](antigravity/migration/cursor.md)
   - [Firebase Studio migration](antigravity/firebase-studio-migration.md)
   - [Workflows to skills migration](antigravity/migration/workflows-to-skills.md)
-- Enterprise
-  - [Enterprise](antigravity/enterprise.md)
-- Workspace
+- Business
+  - [Business overview](antigravity/business.md)
+  - [Gemini API](antigravity/gemini-api.md)
   - [Google Workspace accounts](antigravity/workspace.md)
-- Pay as you go
-  - [Pay as you go](antigravity/pay-as-you-go.md)
+  - [Gemini Team plans](antigravity/teams.md)
+  - [Gemini Enterprise plans](antigravity/enterprise.md)
+  - [Gemini admin console](antigravity/business/gemini-admin-console.md)
+  - [Enterprise authentication](antigravity/business/authentication.md)
+  - [Google Cloud console](antigravity/business/security.md)
+  - [Models and hybrid execution](antigravity/business/models.md)
+  - [Networking and endpoints](antigravity/business/networking.md)
+  - [Business troubleshooting](antigravity/business/troubleshooting.md)
 - Plans
   - [Plans](antigravity/plans.md)
 - FAQ

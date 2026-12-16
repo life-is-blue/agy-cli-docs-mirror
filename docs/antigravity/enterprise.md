@@ -1,332 +1,105 @@
-# Antigravity in Gemini Enterprise
+# Gemini Enterprise plans
 
-To deploy Google Antigravity using models hosted directly within your organization’s Google Cloud infrastructure, you can integrate with Gemini Enterprise. Every session runs under Google Cloud’s enterprise security controls, data residency guarantees, and the Google Cloud Terms of Service.
+Deploy Google Antigravity with **Gemini Enterprise** for unlimited seats, pooled model quotas (shared across Gemini and Antigravity) or usage-based pay-as-you-go billing, and centralized administrator controls under the [Google Cloud Terms of Service](https://cloud.google.com/terms).
 
-Using a Google Workspace account without Gemini Enterprise?
+Manage Gemini Enterprise in the **[Gemini Admin Console](https://gemini.admin.google.com)** (no Google Cloud project required) or in the **[Google Cloud console](https://console.cloud.google.com)** when you need BYOID, regional data residency, VPC Service Controls, CMEK, Cloud Audit Logs, or regulated compliance.
 
-You don’t need Gemini Enterprise to use Antigravity with a Workspace account. To compare other options, such as a personal Google Account or paying as you go with your own Google Cloud project, refer to [Google Workspace accounts](/docs/workspace).
+Looking for smaller team plans or $0-seat-fee usage billing?
 
-Supported products: [Antigravity App](/product/antigravity-2) [Antigravity CLI](/product/antigravity-cli) [Visual Studio Code](/docs/ide/extensions/vscode) [Visual Studio](/docs/ide/extensions/visual-studio) [JetBrains](/docs/ide/extensions/jetbrains) [Android Studio](/docs/ide/extensions/android-studio) [Zed](/docs/ide/extensions/zed) [Xcode](/docs/ide/extensions/xcode) [Eclipse](/docs/ide/extensions/eclipse)
+You don’t need Gemini Enterprise to use Antigravity at work. Teams up to 200 seats can subscribe to **[Gemini Team plans](/docs/teams)**, Workspace organizations can enable **[Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go)**, and developers can bill per token via the **[Gemini API](/docs/gemini-api)**.
 
-Note
+## Choose your deployment model
 
-Enterprise integration is supported for the Antigravity App, Antigravity CLI, and Antigravity IDE extensions. **Antigravity IDE** (standalone) is not supported for enterprise deployments, and legacy **Gemini Code Assist** IDE extensions support only first-party Gemini models.
+Compare the **Gemini Admin Console** (Google-hosted, no customer-managed GCP project) and **Google Cloud console** (full GCP governance) before setting up:
 
-[Developer sign-in and models](#sign-in-and-license-selection)Sign in with Google Cloud SSO, Workforce Identity Federation (WIF), or ADC and select enterprise models.
-
-[Administrator and network setup](#administrator-setup-guide)Provision a Google Cloud project, enable third-party models, and configure firewall and mTLS allowlists.
-
-## Overview and key benefits
-
-You can connect Antigravity to Gemini Enterprise in two ways:
-
-*   **Gemini Enterprise Pay-as-you-go**: No seat license. Usage is billed to an eligible Cloud Billing account linked to your Google Cloud project (an invoiced account, or a self-serve account with prepaid credits), and each user needs the `roles/discoveryengine.agentspaceUser` Identity and Access Management (IAM) role. When you sign in, select it as your license under **Subscription**. It’s separate from the **Pay As You Go** billing model, which doesn’t need a Gemini Enterprise license.
-*   **Gemini Enterprise Standard or Plus license**: Connect with your **Gemini Enterprise Standard** or **Gemini Enterprise Plus** seat license to get access to included first-party quotas, managed overages, and centralized administrative controls across the Antigravity App, Antigravity CLI (`agy`), and Antigravity IDE extensions. No separate per-user Antigravity license is required.
-
-By connecting Google Antigravity to your Google Cloud project, your organization gains:
-
-Enterprise governance
-
-Operates under your existing Google Cloud Terms of Service with centralized administrative controls.
-
-Data residency and security
-
-Satisfies private networking (VPC Service Controls). Regional data residency constraints apply to first-party Gemini models; third-party model inference runs in `global`, `us`, and `eu` locations (in-country regions are not supported; see Anthropic’s [Supported countries and regions](https://www.anthropic.com/supported-countries)).
-
-## Sign in and license selection
-
-After installing the [Antigravity App](/docs/getting-started), the [Antigravity CLI (`agy`)](/docs/install?tab=cli), or a supported [IDE extension](/docs/ide/extensions), choose your organization’s authentication method to connect to Gemini Enterprise:
-
-### Google Cloud SSO
-
-#### Sign-in workflow
-
-Google Antigravity uses a single sign-on (SSO) flow that automatically detects your assigned license tier:
-
-1.  Launch the **Antigravity App**, run `agy` (or run `/logout` inside `agy` to switch accounts) in the **Antigravity CLI**, or open your **[IDE extension](/docs/ide/extensions)**.
-2.  Start a business sign-in _(subject to the Google Cloud Terms of Service)_: select **Use Business Account** in the Antigravity App (or in VS Code, Visual Studio, or Eclipse), or **Use a Google Cloud project** in the CLI. _(If you’ve signed in before, select **Other sign-in options** first.)_ For IntelliJ-based IDEs, Android Studio, Zed, or Xcode, refer to [IDE extensions](/docs/ide/extensions#enterprise-teams-and-organizations).
-3.  Select **Continue with Google Cloud** and complete authentication in your browser.
-4.  In **Select Billing Model**, select **Subscription** (**Subscriptions** in the CLI).
-5.  Select the license linked to your Google Cloud project. If your license isn’t listed, select **Other License** in the App, or **Can’t find your subscription? Enter a Google Cloud project** in the CLI, to self-assign a license by entering your project ID and selecting a location (`global`, `us`, or `eu`). In the CLI, your project and location are saved under [`gcp`](/docs/settings?tab=cli#custommodelsconfig-and-gcp) in `~/.gemini/antigravity-cli/settings.json` to pre-fill future sign-ins.
-
-No Gemini Enterprise license?
-
-To pay per token with your own Google Cloud project instead, select **Pay As You Go** in step 4. Refer to [Pay As You Go](/docs/pay-as-you-go).
-
-Note
-
-**Data-sharing and project logging notice**: Your customer telemetry and model interactions are logged directly to the Google Cloud project corresponding to the license you select. You can maintain **one license per project and location**.
-
-### BYOID and WIF
-
-#### Configuring Bring Your Own Identity (BYOID)
-
-Bring Your Own Identity (BYOID) uses Workforce Identity Federation (WIF) to let your organization authenticate through an external identity provider, such as Okta, instead of a standard Google Account:
-
-Skip “Continue with Google Cloud” for BYOID / WIF
-
-If your organization authenticates through an external identity provider (such as Okta or Microsoft Entra ID), **do not** select **Continue with Google Cloud**. That button is only for standard Google Cloud, Google Workspace, or Cloud Identity accounts and can route you to the wrong tenant or trigger `PERMISSION_DENIED` errors. Use **Use Advanced SSO Config** (App and IDE extensions) or **Use advanced SSO config** (CLI) instead.
-
-1.  Start a business sign-in: select **Use Business Account** in the Antigravity App (or in VS Code, Visual Studio, or Eclipse), or **Use a Google Cloud project** in the CLI. _(If you’ve signed in before, select **Other sign-in options** first.)_ For IntelliJ-based IDEs, Android Studio, Zed, or Xcode, refer to [IDE extensions](/docs/ide/extensions#enterprise-teams-and-organizations).
-2.  Skip **Continue with Google Cloud**. Under **Business Account Sign In**, expand **Use Advanced SSO Config** in the App, or select **Use advanced SSO config** in the CLI.
-3.  Paste the Workforce Identity Provider resource name provided by your administrator (for example, `locations/global/workforcePools/POOL_ID/providers/PROVIDER_ID`) into the **WIF Config** field in the App, or at the **SSO Endpoint:** prompt in the CLI.
-4.  Click **Sign In with SSO** in the App (or press Enter in the CLI), then complete sign-in through your federated identity provider in your browser.
-5.  Select a billing model and a license, as described in the Google Cloud SSO steps.
-
-Note
-
-If the same email address exists across multiple identity providers, sign in with the identity that matches your Gemini Enterprise license.
-
-### ADC (Headless)
-
-#### Setting up Application Default Credentials (ADC)
-
-For headless environments and automated terminal workflows, Antigravity supports authentication using Google Cloud [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials) (ADC) across the **Antigravity CLI**, **Antigravity App**, and **Antigravity IDE**.
-
-1.  Generate local Application Default Credentials for your project using the Google Cloud SDK:
-    
-    ```bash
-    gcloud auth application-default login --project {GCP_PROJECT}
-    ```
-    
-2.  Verify that your credentials file exists (on Linux and macOS, `~/.config/gcloud/application_default_credentials.json`).
-    
-3.  Enable ADC for your surface:
-    
-    *   **Antigravity CLI**: Export `AGY_ADC_AUTH=true` before running `agy` (run `unset AGY_ADC_AUTH` to sign out):
-        
-        ```bash
-        export AGY_ADC_AUTH=true
-        ```
-        
-        On Windows PowerShell, run `$env:AGY_ADC_AUTH = "true"`, and run `Remove-Item Env:AGY_ADC_AUTH` to sign out.
-    *   **Antigravity App and IDE**: Launch from a terminal with `AGY_ADC_AUTH=true`, or set `"enableAdc": true` in `~/.gemini/config/config.json`:
-        
-        ```json
-        {
-          "userSettings": {
-            "enableAdc": true
-          }
-        }
-        ```
-        
-
-#### How ADC resolves credentials, project, and location
-
-*   **Credentials**: Resolved using the [standard ADC search order](https://docs.cloud.google.com/docs/authentication/application-default-credentials#order).
-*   **Project ID**: Resolved in order from (1) `quota_project_id` in the ADC file, (2) `GOOGLE_CLOUD_QUOTA_PROJECT` environment variable _(CLI only)_, or (3) the metadata server project ID (for service accounts).
-*   **Location**: Resolved from `GOOGLE_CLOUD_LOCATION` _(CLI)_ or the `location` field in the ADC file _(Antigravity App / IDE)_, defaulting to `global`.
-
-Note
-
-When authenticating with ADC, models older than Gemini 3 Flash are not supported, and image generation is not available in `eu` and `us` locations.
-
-## Supported models in Gemini Enterprise
-
-Antigravity in Gemini Enterprise supports included first-party Gemini models and administrator-enabled third-party partner models:
-
-| Model | CLI / API Identifier | Enterprise |
+| Capability | Gemini Admin Console | Google Cloud console |
 | --- | --- | --- |
-| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Neon](/blog/gemini-4-neon-in-google-antigravity) | `gemini-4-neon` | ✅ |
-| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Carbon](/blog/gemini-4-carbon-in-google-antigravity) | `gemini-4-carbon` | ✅ |
-| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity) | `gemini-4-hydrogen` | ✅ |
-| [Orchestrator](/docs/models#orchestrator) | `gemini-pro-orchestrator` | ✅† |
-| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Argon](/blog/gemini-4-argon-in-google-antigravity) | `gemini-4-argon` | ✅ |
-| ![](/assets/image/icons/models/gemini.png)[Gemini 3.8 Flash](/blog/gemini-3-8-flash-in-google-antigravity) | `gemini-3.8-flash` | ✅ |
-| ![](/assets/image/icons/models/gemini.png)[Gemini 3.7 Flash](/blog/gemini-3-7-flash-in-google-antigravity) | `gemini-3.7-flash` | ✅ |
-| ![](/assets/image/icons/models/gemini.png)[Gemini 3.6 Flash](/blog/gemini-3-6-flash-in-google-antigravity) | `gemini-3.6-flash` | ✅ |
-| ![](/assets/image/icons/models/gemini.png)[Gemini 3.1 Pro](/blog/gemini-3-1-pro-in-google-antigravity) | `gemini-3.1-pro-preview` | ✅ |
-| ![](/assets/image/icons/models/claude.svg)[Claude Sonnet 5.5 (thinking)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-5-5) | `claude-sonnet-5-5-<level>`\* | ✅\*\* |
-| ![](/assets/image/icons/models/claude.svg)[Claude Opus 5.5 (thinking)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/opus-5-5) | `claude-opus-5-5-<level>`\* | ✅\*\* |
+| **Admin console and GCP setup** | Managed in `gemini.admin.google.com`—**no customer-managed GCP project required** | Managed in the Google Cloud console (requires a GCP project, API enablement, and IAM roles) |
+| **Terms of Service** | [Google Cloud Terms of Service](https://cloud.google.com/terms) | [Google Cloud Terms of Service](https://cloud.google.com/terms) |
+| **Pooled quotas and billing** | Pooled 7-day quota across seats (Standard/Plus) or Pay-as-you-go; invoiced or upgraded self-serve Cloud Billing | Pooled 7-day quota across seats (Standard/Plus) or Pay-as-you-go; invoiced or upgraded self-serve Cloud Billing |
+| **Identity** | Google SSO (Google Workspace or Cloud Identity) _(BYOID/WIF not supported today)_ | Google Cloud SSO **and** Workforce Identity Federation (BYOID) |
+| **Regional data residency (DRZ)** | **Not supported today** _(global endpoint only)_ | **Supported** (`global`, `us`, `eu` multi-regions; see [Gemini Enterprise locations](https://docs.cloud.google.com/gemini/enterprise/docs/locations)) |
+| **VPC Service Controls (VPC-SC)** | **Not supported today** | **Supported** |
+| **Audit logging and CMEK** | **Not self-serve today** _(prompt/response compliance logging enabled on request; no CMEK)_ | **Supported** (Cloud Audit Logs; CMEK applies to Cloud Logging buckets in your project, not inference) |
+| **Regulated compliance** | **Not supported today** _(no HIPAA BAA)_ | **HIPAA** covered where eligible (see [Google Cloud compliance](https://cloud.google.com/security/compliance) for current certifications) |
 
-\* Available at four thinking levels (<level>): low, medium (default), high, and max (for example, claude-opus-5-5-high or claude-sonnet-5-5-max).
+## Supported editions
 
-\*\* Third-party partner models require [administrator opt-in](https://cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings#enable-third-party-models) in the Google Cloud Console and are billed by token consumption. First-party Gemini models are enabled by default and draw from pooled edition seat credits ($10/month Standard, $15/month Plus).
+Antigravity is included with these Gemini Enterprise editions—no separate Antigravity add-on license is required:
 
-† In Gemini Enterprise, Orchestrator only runs Gemini 4 Carbon (High) as the planner paired with Gemini 4 Hydrogen (High) as the executor (requires both models to be available); custom planner and executor selection (such as Gemini 4 Neon or Claude models) is available on Google AI Pro and Google AI Ultra only.
-
-### Selecting models and thinking levels
-
-Once enabled for your project, models appear in your client shortly after your administrator enables them:
-
-*   **Antigravity App and IDE extensions**: Open the **Model picker** in the chat composer and select your preferred model (third-party models appear under **Other Models**). **Anthropic Claude Opus 5.5** and **Anthropic Claude Sonnet 5.5** are available at four thinking levels—`Low`, `Medium` (default), `High`, and `Max`—and each level appears as a separate entry in the model picker (for example, **Claude Opus 5.5 (High)**). Higher levels give the model more room to reason on complex tasks, but use more tokens.
-*   **Antigravity CLI (`agy`)**: Start a session with `--model` or switch mid-session with the `/model` slash command:
-    
-    ```bash
-    agy --model claude-opus-5-5-medium
-    agy --model claude-sonnet-5-5-medium
-    ```
-    
-    You can also specify a base model ID and use the `--effort` flag (or `/effort` mid-session, requires `agy` `v1.2.11` or later) to set the reasoning level (`low`, `medium`, `high`, `xhigh`, or `max`, depending on the model):
-    
-    ```bash
-    agy --model claude-opus-5-5 --effort high
-    agy --model claude-sonnet-5-5 --effort high
-    ```
-    
-*   **[Orchestrator](/docs/models#orchestrator) (`gemini-pro-orchestrator`, Carbon + Hydrogen only)**: When both **Gemini 4 Carbon** and **Gemini 4 Hydrogen** are available to your account (including with [Application Default Credentials](#application-default-credentials-adc)), **Orchestrator** appears as a single option in the model picker (or run `agy --model gemini-pro-orchestrator` in the CLI). In Gemini Enterprise, Orchestrator only runs **Gemini 4 Carbon** (`High`) for planning and review paired with **Gemini 4 Hydrogen** (`High`) for implementation—custom planner and executor selection (such as Gemini 4 Neon or Claude models), **Orchestrator Settings**, and `--effort` aren’t available in Gemini Enterprise.
-
-### Architectural transparency: Hybrid execution
-
-When you select **Anthropic Claude Opus 5.5** or **Anthropic Claude Sonnet 5.5** in Antigravity, your selected third-party model executes all primary reasoning, planning, tool orchestration, and code generation turns.
-
-Antigravity uses a hybrid execution architecture: lightweight first-party Gemini models continue to run in the background to handle high-frequency client-side coordination—such as context management and summaries. These background models consume first-party tokens, which can incur charges.
-
-## Autonomous tool permissions and human-in-the-loop controls
-
-Autonomous tool execution in Antigravity supports **human-in-the-loop** confirmation when using either first-party Gemini models or administrator-enabled third-party Anthropic models (`claude-opus-5-5` and `claude-sonnet-5-5`):
-
-*   **Antigravity App**: Keep **Request Review** enabled in **Settings > General > Permission Settings** (uses the isolated terminal sandbox when available; labeled **Default** in `v2.38.0` and earlier) so unsandboxed shell commands, external file modifications, and MCP tool calls require explicit developer approval. Use unrestricted auto-approval (**Turbo** / **Always proceed**) only in isolated development containers or disposable branches.
-*   **Antigravity CLI (`agy`)**: Keep interactive tool permissions and `--sandbox=true` enabled (`seatbelt` on macOS, `bubblewrap` on Linux), or use read-only plan mode (`--mode plan`) before approving edits. Configure policies with `/permissions` or `/config`.
-
-[Agent permissions](/docs/permissions)Configure allow, ask, and deny rules and permission presets in the Antigravity App and the CLI.
-
-[Terminal sandbox](/docs/sandbox)Learn how OS-level sandboxing isolates shell commands and network access.
-
-## Administrator setup guide
-
-### Gemini Enterprise subscription setup
-
-To set up Gemini Enterprise subscriptions, assign user licenses, and configure IAM permissions (`roles/discoveryengine.agentspaceAdmin` for administrators and `roles/discoveryengine.agentspaceUser` for anyone using Antigravity, including administrators), follow the official [Google Cloud administrator setup guide](https://docs.cloud.google.com/gemini/enterprise/docs/before-you-begin). For an overview of supported developer capabilities, see the [AI developer tools overview](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-overview).
-
-Enable AI developer tools for your region
-
-In Gemini Enterprise, **AI developer tools may be disabled by default** (such as on existing subscriptions or additional regions) and must be enabled for the specific region (`global`, `us`, or `eu`) where your subscription is provisioned. An administrator must go to **Gemini Enterprise > Settings > AI developer tools** in the Google Cloud Console, select the target region, and turn on the **AI developer tools** toggle (which also enables the required `discoveryengine.googleapis.com` and `businessaicode.googleapis.com` APIs). For step-by-step instructions, see [Turn on AI developer tools](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings#enable-ai-developer-tools).
-
-[Gemini Enterprise Setup Guide](https://docs.cloud.google.com/gemini/enterprise/docs/before-you-begin)
-
-### Google Cloud project and API setup
-
-New to Gemini Enterprise Agent Platform?
-
-If you are a new customer connecting via API, you will need an API key to authenticate. Visit the [API Key Quickstart Guide](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/api-keys?usertype=expressmode) to create your key first.
-
-Complete the following steps to provision your Google Cloud project and enable API access:
-
-1.  **Select or create a Google Cloud project**: Select an existing project or create a dedicated project for your team’s Antigravity workloads.
-    
-    Note
-    
-    **Project switching note**: To switch to a different Google Cloud project or location, log out of the Antigravity CLI or the Antigravity App, then log back in to select your new project or region.
-    
-    [Go to GCP Project Selector](https://console.cloud.google.com/projectselector2)
-2.  **Verify Cloud Billing**: Ensure that Cloud Billing is active for your selected Google Cloud project. You can inspect your project’s billing status in the Google Cloud Console.
-    
-    [Open Google Cloud Billing Console](https://console.cloud.google.com/billing)
-3.  **Enable the API**: Enable the Gemini Enterprise API (`aiplatform.googleapis.com`) to allow Antigravity clients to connect to your project’s model endpoints.
-    
-    [Enable API in Cloud Console](https://console.cloud.google.com/apis/library/aiplatform.googleapis.com)
-4.  **Enable third-party partner models (optional)**: To allow developers to use **Anthropic Claude Opus 5.5** or **Anthropic Claude Sonnet 5.5**, [enable third-party models](https://cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings#enable-third-party-models) in **Gemini Enterprise > Settings > AI developer tools** in the Google Cloud Console.
-    
-
-## Regional endpoints and network allowlists
-
-### Regional endpoints
-
-Antigravity CLI, the Antigravity App, and IDE extensions support multi-region deployment endpoints to satisfy regional data residency requirements:
-
-| Region | Location ID | Supported capabilities |
+| Edition | Licensing & quota | Billing account requirement |
 | --- | --- | --- |
-| **Global** | `global` | Text generation, code inference, multimodal, image generation |
-| **US** (Multi-region) | `us` | Text generation, code inference, multimodal |
-| **EU** (Multi-region) | `eu` | Text generation, code inference, multimodal |
+| **Gemini Enterprise Standard** or **Plus** _(per-seat subscriptions)_ | Per-seat monthly subscription with a **7-day rolling quota pool** across seats (for first-party Gemini models only) plus optional pay-as-you-go overages | Gemini Admin Console billing, an invoiced Cloud Billing account (or subaccount), or an upgraded self-serve Cloud Billing account with [prepaid credits](https://docs.cloud.google.com/gemini/enterprise/docs/manage-prepaid-credits) |
+| **Gemini Enterprise Pay-as-you-go** | **$0 seat fee** and no included quota; all usage is billed by token consumption with centralized Gemini Enterprise admin controls | Invoiced Cloud Billing account, or an upgraded self-serve Cloud Billing account with [prepaid credits](https://docs.cloud.google.com/gemini/enterprise/docs/manage-prepaid-credits) |
 
 Note
 
-Image generation capabilities are currently available exclusively on **`global`** deployment endpoints.
+Upgrade Google Cloud Free Trial billing accounts to a paid Cloud Billing account before activating AI developer tools (free-trial Gemini Enterprise subscriptions include a limited AI developer tools quota only when linked to an invoiced billing account).
 
-For full endpoint specifications, consult the [Deployment endpoints documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations#global).
+## Administrator setup workflow
 
-### Network allowlists and mTLS endpoints
+Select where your organization administers Gemini Enterprise:
 
-If your organization restricts outbound developer traffic using corporate firewalls, proxies, or context-aware access rules, allowlist the following endpoints over TCP port `443` for the Antigravity App, Antigravity CLI (`agy`), and Antigravity for IDEs:
+### Gemini Admin Console
 
-| Service and protocol | Allowed hostnames (TCP port 443) |
-| --- | --- |
-| **AI Developer Tools Orchestration — Global, US, EU** (Standard HTTPS) | `businessaicode.googleapis.com`  
-`businessaicode.us.rep.googleapis.com`  
-`businessaicode.eu.rep.googleapis.com` |
-| **AI Developer Tools Orchestration** (Mutual TLS) | `businessaicode.mtls.googleapis.com` |
-| **Vertex AI / Gemini Enterprise API — Global, US, EU** (Standard HTTPS) | `aiplatform.googleapis.com`  
-`aiplatform.us.rep.googleapis.com`  
-`aiplatform.eu.rep.googleapis.com` |
-| **Vertex AI / Gemini Enterprise API** (Mutual TLS) | `aiplatform.mtls.googleapis.com` |
-| **Discovery Engine — Global, US, EU** (Standard HTTPS) | `discoveryengine.googleapis.com`  
-`us-discoveryengine.googleapis.com`  
-`eu-discoveryengine.googleapis.com` |
-| **Discovery Engine — Global, US, EU** (Mutual TLS) | `discoveryengine.mtls.googleapis.com`  
-`us-discoveryengine.mtls.googleapis.com`  
-`eu-discoveryengine.mtls.googleapis.com` |
-| **Cloud Code Telemetry & Client Services** (Standard HTTPS) | `cloudcode-pa.googleapis.com` |
-| **App and CLI updates and installers** (Standard HTTPS) | `antigravity-hub-auto-updater-974169037036.us-central1.run.app`  
-`antigravity-cli-auto-updater-974169037036.us-central1.run.app`  
-`storage.googleapis.com` (path `/antigravity-public/`) |
+If your organization manages Gemini Enterprise licenses in **[`gemini.admin.google.com`](https://gemini.admin.google.com)** with no customer-managed Google Cloud project:
 
-Note
+*   **Included by default**: Antigravity access is included automatically with each assigned Gemini Enterprise Standard or Plus license—no separate Antigravity license required, and Antigravity is turned on by default.
+*   **Shared weekly usage pool**: Antigravity shares a weekly usage pool with Gemini, and any single-user limit configured in the Gemini Admin Console applies across both. Pay-as-you-go licenses bill every request by consumption.
+*   **Admin controls**: Configure permission presets (**Request Review**, **Auto** \[default\], or **Turbo**), browser use, MCP servers, and model availability under **Developer tools > Antigravity** (see [Gemini Admin Console](/docs/business/gemini-admin-console)). Compliance logging is enabled per customer on request via Google Cloud Support or your account team.
+*   **Models**: Allow all first-party Gemini models or select specific thinking levels across `Gemini 4 Carbon`, `Gemini 4 Neon`, and `Gemini 4 Hydrogen` on the `global` endpoint. _(**Gemini 4 Argon** is available in the Google Cloud console and Gemini Platform API only.)_
+*   **When to use Google Cloud console**: **Gemini 4 Argon**, third-party partner models (Anthropic Claude), regional endpoints (`us` or `eu`; see [Gemini Enterprise locations](https://docs.cloud.google.com/gemini/enterprise/docs/locations)), Workforce Identity Federation (BYOID), VPC Service Controls, self-serve Cloud Audit Logs (with CMEK on Cloud Logging buckets), and [Google Cloud compliance offerings](https://cloud.google.com/security/compliance) such as HIPAA require the **Google Cloud console** path.
 
-**Global endpoints required across all regions**: Even when using the `us` or `eu` multi-region location, the client connects to the global endpoints (`businessaicode.googleapis.com` and `cloudcode-pa.googleapis.com`) during sign-in to discover assigned licenses and load the model catalog before routing inference traffic to `*.<location>.rep.googleapis.com`. Ensure both global endpoints remain reachable for all regions.
+### Google Cloud console
 
-Note
+Complete these steps in the [Google Cloud console](https://console.cloud.google.com) before developers sign in:
 
-**Update endpoints**: The Antigravity App checks for updates at `antigravity-hub-auto-updater-974169037036.us-central1.run.app`, and the CLI updates and installs from `antigravity-cli-auto-updater-974169037036.us-central1.run.app`. Both download release files from `storage.googleapis.com/antigravity-public/`. If these are blocked, `agy update` fails with a connection error, and the App stops updating without showing an error.
-
-### Private Service Connect (PSC) for regional endpoints
-
-When you select the `us` or `eu` location, Antigravity connects to multi-regional endpoints (`*.<location>.rep.googleapis.com`), such as `businessaicode.us.rep.googleapis.com` and `aiplatform.us.rep.googleapis.com`.
-
-Global Private Google Access VIPs (`private.googleapis.com` and `restricted.googleapis.com`) and global Private Service Connect (PSC) endpoints serve a single-level wildcard TLS certificate for `*.googleapis.com` that does not match multi-level `*.<location>.rep.googleapis.com` subdomains. If your network routes Google APIs privately through PSC, Private Google Access, or VPC Service Controls in the `us` or `eu` locations, complete the following steps:
-
-1.  **Create a PSC regional endpoint**: Configure a [Private Service Connect regional endpoint](https://docs.cloud.google.com/vpc/docs/access-regional-google-apis-endpoints) in your VPC for each multi-regional API you use in your selected region (`businessaicode.<location>.rep.googleapis.com`, and `aiplatform.<location>.rep.googleapis.com` when using pay-as-you-go billing or Application Default Credentials).
-2.  **Configure a private Cloud DNS zone**: Create a private Cloud DNS zone for each regional hostname (for example, `businessaicode.us.rep.googleapis.com.`) with an `A` record pointing to the reserved internal regional PSC IP address.
-3.  **Keep global endpoints routed through your global endpoint**: Route `businessaicode.googleapis.com` and `cloudcode-pa.googleapis.com` through your [global PSC endpoint](https://docs.cloud.google.com/vpc/docs/configure-private-service-connect-apis) or Private Google Access configuration so initial license discovery and model catalog requests succeed.
-
-## Security and governance
-
-Request and response logging
-
-Audit model interactions and maintain enterprise compliance records for your Gemini Enterprise instance. [Learn more](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/request-response-logging)
-
-VPC Service Controls (VPC-SC)
-
-Enforce private networking security perimeters by adding the Business AI Code API (`businessaicode.googleapis.com`) and Gemini Enterprise API (`aiplatform.googleapis.com`) to your VPC-SC perimeter. [Learn more](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls)
-
-## Troubleshooting and diagnostics
-
-### Common sign-in and license issues
-
-Review the following solutions for common sign-in and license issues:
-
-*   **No licenses appear during setup**: Licenses are assigned by your organization’s Google Cloud administrator. If no licenses appear when you sign in, contact your administrator to ensure your account has been granted access to a Gemini Enterprise Standard or Plus license and that [AI developer tools are enabled](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings#enable-ai-developer-tools) for your region (`global`, `us`, or `eu`).
-*   **Missing BYOID sign-in option**: Ensure you are running the latest release of the **[Antigravity App](/download)**, the **[Antigravity CLI](/docs/install?tab=cli)**, or your **[IDE extension](/docs/ide/extensions)**, as enterprise authentication and BYOID support are included natively in all recent releases.
-*   **TLS certificate or connection errors in `us` or `eu` regions**: Global Private Google Access VIPs (`private.googleapis.com` and `restricted.googleapis.com`) serve a single-level `*.googleapis.com` wildcard certificate that does not match `*.<location>.rep.googleapis.com` subdomains. If connecting to `us` or `eu` fails with an `x509` certificate mismatch or connection error, ensure `businessaicode.googleapis.com` and the regional `*.rep.googleapis.com` domains are allowlisted, and that the regional domains are routed through a Private Service Connect regional endpoint (with `businessaicode.googleapis.com` routed through your global endpoint). See [Private Service Connect (PSC) for regional endpoints](#private-service-connect-psc-for-regional-endpoints).
-
-### Important API provisioning advisory
-
-Caution
-
-**Enable required APIs before purchasing licenses**: New Gemini Enterprise license purchases can fail or fail to provision if the **Gemini Enterprise API** (`aiplatform.googleapis.com`) is not enabled first. Enable the API in the Google Cloud Console and wait approximately five minutes for propagation before completing license purchases.
-
-### Sharing diagnostics with support
-
-When contacting Google Cloud Support, include the diagnostic log file from your most recent session:
-
-*   **Antigravity CLI (Linux and macOS)**:
+1.  **Prepare your Google Cloud project and billing**:
     
-    ```bash
-    ~/.gemini/antigravity-cli/cli.log
-    ```
+    *   [Select or create a Google Cloud project](https://console.cloud.google.com/projectselector2) and link an eligible [Cloud Billing account](https://console.cloud.google.com/billing).
+    *   If you’re purchasing a new subscription, enable **[Discovery Engine API (`discoveryengine.googleapis.com`)](https://console.cloud.google.com/apis/library/discoveryengine.googleapis.com)** and **[Business AI Code API (`businessaicode.googleapis.com`)](https://console.cloud.google.com/apis/library/businessaicode.googleapis.com)** and wait ~5 minutes before purchasing. For pay-as-you-go overages or third-party models, also enable **[Agent Platform API (`aiplatform.googleapis.com`)](https://console.cloud.google.com/apis/library/aiplatform.googleapis.com)** (the Gemini Platform API).
+2.  **Grant required IAM roles**:
     
-*   **Antigravity App (macOS)**:
+    *   **Administrators**: Grant **Gemini Enterprise Admin** (`roles/discoveryengine.agentspaceAdmin`) to configure settings and view metrics.
+    *   **All Antigravity users (including admins)**: Explicitly grant **Gemini Enterprise User** (`roles/discoveryengine.agentspaceUser`). The Admin role alone doesn’t grant end-user access.
+3.  **Turn on AI developer tools for your region**:
     
-    ```bash
-    ~/Library/Logs/Antigravity/language_server.log
-    ```
+    *   Open **Gemini Enterprise > Settings > AI developer tools** and select your subscription’s multi-region (`global`, `us`, or `eu`).
+    *   Turn on **AI developer tools** (this provisions the Google-managed service agent and enables `discoveryengine.googleapis.com` and `businessaicode.googleapis.com` if they aren’t already enabled).
+    *   _New subscriptions enable this by default in their purchase region; existing subscriptions or additional regions must be toggled on manually._
+4.  **Configure security, feature, and model policies**:
     
+    *   Review **Outside of file access policy** _(defaults to `Deny`—switch to `Always ask` for approval prompts)_, **Sandbox mode**, **Browser access**, **MCP servers**, and **`/boost` / `/teamwork` / `/swarm`** toggles (see [Admin controls and security](/docs/business/security)).
+    *   _(Optional)_ Set [single-user weekly quota limits](https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage#single-user-quota-limits) or turn on **Pay-as-you-go usage above quota**—required on Standard and Plus before enabling **Anthropic Claude Opus 5.5** and **Claude Sonnet 5.5** under [Model availability](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings#enable-third-party-models).
+5.  **Assign licenses and onboard developers**:
+    
+    *   Assign Standard or Plus seats on **Manage users** in Gemini Enterprise.
+    *   Share [Enterprise authentication](/docs/business/authentication) so developers can sign in via Google Cloud SSO, BYOID/WIF, or ADC.
 
-## What’s next
+## How licenses appear at sign-in
 
-Explore the following resources to learn more:
+When users sign in with **Continue with Google** (see [Enterprise authentication](/docs/business/authentication)), Antigravity selects their plan automatically if only one business plan is available.
 
-*   Explore supported model architectures in the [Models guide](/docs/models).
-*   Learn more about enterprise privacy and compliance in [Security and governance](#security-and-governance).
-*   Check the [Antigravity CLI reference](/docs/cli/reference) for headless automation commands.
+When multiple plans are available, **Select plan** lists them under **Your plans**:
+
+*   **Gemini Admin Console and Google Workspace**: Shows **`<Tier name> for <Organization>`** (for example, **Google Workspace Business Standard for acme.com** or **Gemini Enterprise Standard for acme.com**).
+*   **Google Cloud console**: Shows **Gemini Enterprise <Edition> - <project-id>** (for example, **Gemini Enterprise Plus - acme-cloud-prod**) with **Location: Global**, **United States**, or **Europe**.
+*   **Auto-assigned project licenses**: If your license isn’t listed yet, click **Other plans** → **Gemini Enterprise**, enter your **Google Cloud project ID** and location, and click **Next**.
+
+![The Select plan screen in the Antigravity App, showing Google Workspace Business Standard for acme.com (Managed by acme.com) selected under Your plans alongside Gemini Enterprise Plus - acme-cloud-prod (Location: Global) and Other plan options](/assets/image/docs/enterprise/select-billing-model-subscription.png)
+
+You can’t use a Gemini Admin Console license and a Google Cloud console license in the same session.
+
+Google Cloud admin guide
+
+Full Google Cloud prerequisites, custom IAM roles, and billing configuration. [Set up Gemini Enterprise](https://docs.cloud.google.com/gemini/enterprise/docs/before-you-begin)
+
+AI developer tools overview
+
+Supported editions, compliance scope, and regional data residency details. [Read the Google Cloud overview](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-overview)
+
+## Next steps
+
+[Authentication (SSO, WIF, ADC, API keys)](/docs/business/authentication)Sign in developers across Antigravity App, CLI, and IDE extensions.
+
+[Admin controls and security](/docs/business/security)Configure file access, sandbox, browser, MCP allowlists, audit logging, and VPC-SC.

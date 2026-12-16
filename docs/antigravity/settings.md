@@ -44,7 +44,7 @@ To install or manage plugins, MCP servers, skills, rules, and custom agents acro
 
 Note
 
-Business and enterprise accounts, including [Antigravity in Gemini Enterprise](/docs/enterprise), use the [previous permission settings](/docs/agent-settings#previous-permission-settings) instead of the **Permission Preset**.
+[Gemini Enterprise](/docs/business/security) accounts managed through **Settings > AI developer tools** in the Google Cloud console show individual file, terminal, and sandbox settings instead of a bundled **Permission Preset**, whereas accounts using [Google Cloud project pay-as-you-go](/docs/gemini-api) (`v2.30.0+`) or managed in the [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) (`v2.37.0+`, capped at the organization’s preset ceiling) use **Permission Preset**.
 
 ##### Project settings
 
@@ -99,7 +99,7 @@ When signed in with a personal Google Account, **Settings** > **General** > **In
 
 ![The General page in Antigravity App Settings showing Interface Layout with Knowledge Work selected next to Software Engineering, followed by Global Permissions and Execution](/assets/image/docs/settings-interface-layout.png)
 
-During [first-launch setup](/docs/getting-started) with a personal Google Account, Antigravity picks an initial layout based on the role you select (**Knowledge Work** for _Knowledge Work_, _Science_, _Design_, and _Other_; **Software Engineering** for _Software Engineering_ and _Data & Analytics_), or starts in **Software Engineering** if you click **Skip**. Business and [Gemini Enterprise](/docs/enterprise) accounts always use the **Software Engineering** layout, and **Interface Layout** is not shown in settings.
+During [first-launch setup](/docs/getting-started) with a personal Google Account, Antigravity picks an initial layout based on the role you select (**Knowledge Work** for _Knowledge Work_, _Science_, _Design_, and _Other_; **Software Engineering** for _Software Engineering_ and _Data & Analytics_), or starts in **Software Engineering** if you click **Skip**. Business and [Gemini Enterprise](/docs/business) accounts always use the **Software Engineering** layout, and **Interface Layout** is not shown in settings.
 
 Switching layouts updates open and new conversations immediately without restarting the app. Both layouts run the exact same agent and support the same [models](/docs/models), [permission presets](/docs/permissions), [skills](/docs/skills), [rules](/docs/rules), [MCP servers](/docs/mcp), and [plugins](/docs/plugins)—switching only changes which controls are shown in the interface:
 
@@ -131,7 +131,7 @@ Click the ring to open the usage popover:
 
 Note
 
-**Context and quota indicator** is available on personal Google Accounts and isn’t shown for business or [Gemini Enterprise](/docs/enterprise) accounts.
+**Context and quota indicator** is available on personal Google Accounts and isn’t shown for business or [Gemini Enterprise](/docs/business) accounts.
 
 ### Data collection settings
 
@@ -285,7 +285,7 @@ Manage how the agent interacts with your system and codebase:
 
 Note
 
-`auto` mode is available in `v1.3.5+` on **macOS and Linux** and `v1.4.4+` on **Windows**, except for business and enterprise accounts. If `agentMode` is set to `auto` where `auto` isn’t available, the CLI starts in `default` mode. Starting in `v1.4.4`, if the sandbox isn’t available on your machine (for example, on Windows 10, earlier Windows 11 builds, or Linux hosts and some containers that block unprivileged user namespaces), Sandbox Mode has no effect, `/config` hides it along with `proceed-in-sandbox` and `auto`, and a saved `proceed-in-sandbox` behaves like `request-review`.
+`auto` mode is available in `v1.3.5+` on **macOS and Linux** and `v1.4.4+` on **Windows** for individual accounts, and in `v1.5.6+` for [Google Cloud project pay-as-you-go](/docs/gemini-api) (it isn’t available on organization-managed [Google Workspace](/docs/workspace) or [Gemini Enterprise](/docs/business/security) accounts yet). If `agentMode` is set to `auto` where `auto` isn’t available, the CLI starts in `default` mode. Starting in `v1.4.4`, if the sandbox isn’t available on your machine (for example, on Windows 10, earlier Windows 11 builds, or Linux hosts and some containers that block unprivileged user namespaces), Sandbox Mode has no effect, `/config` hides it along with `proceed-in-sandbox` and `auto`, and a saved `proceed-in-sandbox` behaves like `request-review`.
 
 #### Display and rendering
 

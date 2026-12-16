@@ -35,7 +35,7 @@ A known cause is antivirus or endpoint security software interfering with the Ap
 1.  Update to the latest version from the [download page](/download).
 2.  If you use antivirus or endpoint security software, allow Antigravity in it.
 3.  Quit the App fully and open it again.
-4.  If the window is still blank on the latest version, you can’t reach the in-app feedback form, so get help from the [Support page](/support) instead. Gemini Enterprise users on macOS can find the App log path in [Sharing diagnostics with support](/docs/enterprise#sharing-diagnostics-with-support).
+4.  If the window is still blank on the latest version, you can’t reach the in-app feedback form, so get help from the [Support page](/support) instead. Gemini Enterprise users on macOS can find the App log path in [Collect diagnostic logs for support](/docs/business/troubleshooting#collect-diagnostic-logs-for-support).
 
 * * *
 
@@ -71,7 +71,7 @@ The download was interrupted, or a firewall or proxy on your network blocks the 
 ### Resolution
 
 *   Download the latest installer directly from the [download page](/download) and install it.
-*   On a work network, ask your administrator to allow the update and download hosts listed in [Network allowlists and mTLS endpoints](/docs/enterprise#network-allowlists-and-mtls-endpoints).
+*   On a work network, ask your administrator to allow the update and download hosts listed in [Network allowlists and mTLS endpoints](/docs/business/networking#network-allowlists-and-mtls-endpoints).
 
 * * *
 
@@ -88,7 +88,7 @@ The browser doesn’t open when you click sign in, the App stays on the sign-in 
 *   **If the App says your account can’t sign in,** check the account requirements for your account type:
     *   Personal Google Account: [Why can’t I sign in with my personal Google Account?](/docs/faq#why-cant-i-sign-in-with-my-personal-google-account)
     *   Google Workspace account: [Can I use Antigravity with my Google Workspace account?](/docs/faq#can-i-use-antigravity-with-my-google-workspace-account)
-    *   Gemini Enterprise: sign in with **Use Business Account**, and see [Common sign-in and license issues](/docs/enterprise#common-sign-in-and-license-issues).
+    *   Gemini Enterprise: sign in with **Use Business Account**, and see [Common sign-in and license issues](/docs/business/troubleshooting#common-sign-in-and-license-issues).
 *   **If sign-in still fails,** select the **Having trouble signing in?** link on the sign-in screen and send a report with your logs.
 
 * * *
@@ -103,7 +103,7 @@ Sign-in or requests to Antigravity time out on a work network that uses a proxy.
 
 *   **Windows and macOS:** update to version 2.39.0 or later. The App uses your system proxy settings.
 *   **Linux:** set the `HTTPS_PROXY` environment variable (and `NO_PROXY` for hosts that should skip the proxy), then start the App from that same terminal so it picks them up.
-*   If your network still blocks the connection, ask your administrator to allow the hosts listed in [Network allowlists and mTLS endpoints](/docs/enterprise#network-allowlists-and-mtls-endpoints).
+*   If your network still blocks the connection, ask your administrator to allow the hosts listed in [Network allowlists and mTLS endpoints](/docs/business/networking#network-allowlists-and-mtls-endpoints).
 
 * * *
 

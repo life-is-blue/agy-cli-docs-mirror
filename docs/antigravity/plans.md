@@ -1,8 +1,8 @@
 # Plans
 
-Google Antigravity is available to individual accounts under [terms](/terms) derived from Google’s Terms of Service, and to teams under Google Cloud terms in Gemini Enterprise. To learn more, refer to [Antigravity in Gemini Enterprise](/docs/enterprise).
+Google Antigravity is available to individual accounts under [terms](/terms) derived from Google’s Terms of Service. For organizations, the [Antigravity Terms of Service](/terms) govern **[Gemini Team plans](/docs/workspace#gemini-team-plans)** (up to 200 seats, available to any team or business with or without Google Workspace) and **[Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go)** with prepaid credits. Google doesn’t use your company data to train AI models on these plans. The [Google Cloud Terms of Service](https://cloud.google.com/terms) govern Antigravity when you use a [Google Cloud project](/docs/gemini-api) or [Gemini Enterprise](/docs/enterprise). To learn more, refer to [Antigravity for business and enterprise](/docs/business).
 
-The plans on this page apply to personal Google Accounts. Google Workspace plans don’t include Antigravity plans or higher rate limits. If you use a Google Workspace account, refer to [Google Workspace accounts](/docs/workspace) for your options.
+The plans on this page apply to personal Google Accounts. Google Workspace subscriptions don’t include Antigravity usage or higher individual rate limits; Workspace organizations can subscribe to **Gemini Team plans** (Team Standard or Team Premium), enable pay-as-you-go with prepaid credits in the Gemini Admin Console, or deploy Gemini Enterprise. Refer to [Google Workspace accounts](/docs/workspace) for your options.
 
 Rate limits and model availability differ based on your [Google AI](https://one.google.com/about/google-ai-plans/) plan. Refer to [Models](/docs/models) for a breakdown of model availability.
 
@@ -60,12 +60,12 @@ If you have a personal Google Account, you can use your own Gemini API key from 
 *   **Antigravity App (desktop, `v2.38.0+`)**: Add your key in **Settings** > **Models** > **API Keys** and relaunch the app. Applies to local conversations and commit message generation only (Gemini models); cloud conversations and other features continue using your Antigravity plan. Refer to [Bring your own Gemini API key](/docs/models#bring-your-own-gemini-api-key) for setup steps and limitations.
 *   **Antigravity CLI**: Configure `modelProvider: "gemini"` and `GEMINI_API_KEY`. Refer to [Using a Gemini API key](/docs/install?tab=cli#using-a-gemini-api-key).
 
-Personal Gemini API keys aren’t supported for Google Workspace, [Gemini Enterprise](/docs/enterprise), or managed enterprise accounts.
+Personal Gemini API keys aren’t supported for Google Workspace, [Gemini Enterprise](/docs/business), or managed enterprise accounts.
 
 ## Other
 
-There is currently no support for the following options:
+Individual Google AI plans do not support the following options:
 
-*   Bring-your-own-key (BYOK) for enterprise or Google Workspace accounts, third-party model providers, or cloud conversations
+*   Bring-your-own-key (BYOK) for enterprise or Google Workspace accounts, third-party model providers, or cloud conversations _(to pay per token with an API key or Google Cloud project in the CLI or Python SDK, refer to [Pay as you go and API keys](/docs/gemini-api))_
 *   Bring-your-own-endpoint in the Antigravity App (custom Gemini-compatible endpoints are supported in [Antigravity CLI](/docs/install?tab=cli#point-the-cli-to-a-custom-endpoint) only)
-*   Organizational tiers through a custom contract
+*   Organizational tiers through a custom contract _(for business and enterprise options, refer to [Antigravity for business and enterprise](/docs/business))_

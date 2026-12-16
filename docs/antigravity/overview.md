@@ -238,7 +238,7 @@ Experience the model selector directly below. Antigravity lets you adjust reason
 
 † Available with paid Google AI Pro plans or on trial with eligible premium devices. To switch to a paid Google AI Pro plan, [submit a request](https://one.google.com/support).
 
-‡ In [Gemini Enterprise](/docs/enterprise/#supported-models-in-gemini-enterprise), Orchestrator only runs Gemini 4 Carbon (High) as the planner paired with Gemini 4 Hydrogen (High) as the executor; custom planner and executor selection is available on Google AI Pro and Google AI Ultra only.
+‡ In [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise), Orchestrator only runs Gemini 4 Carbon (High) as the planner paired with Gemini 4 Hydrogen (High) as the executor; custom planner and executor selection is available on Google AI Pro and Google AI Ultra only.
 
 Greyed-out models are shown for reference and require a paid Google AI Pro or Google AI Ultra plan. See [Plans](/docs/plans/) for details.
 
@@ -444,4 +444,4 @@ Jump from setup into end-to-end engineering, research, and team workflows across
     
     *   Google Cloud
     
-    [View use case→](/use-cases/enterprise/)[Enterprise guide](/docs/enterprise/)
+    [View use case→](/business/)[Enterprise guide](/docs/enterprise/)

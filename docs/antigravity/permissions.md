@@ -2,7 +2,7 @@
 
 Available on: Antigravity App, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed), Antigravity IDE
 
-Antigravity uses a unified fine-grained permission engine to evaluate sensitive tool operations across Deny, Ask, and Allow access lists. If you are using Antigravity with Gemini Enterprise, see [Antigravity in Gemini Enterprise](/docs/enterprise#autonomous-tool-permissions-and-human-in-the-loop-controls).
+Antigravity uses a unified fine-grained permission engine to evaluate sensitive tool operations across Deny, Ask, and Allow access lists. If you are using Antigravity with Gemini Enterprise, see [Admin controls and security](/docs/business/security#autonomous-tool-permissions-and-human-in-the-loop-controls).
 
 Remote Agents
 
@@ -39,11 +39,11 @@ The two presets that use the sandbox work as follows:
 *   **Request Review** _(default)_: When the **[Terminal sandbox](/docs/sandbox)** is available (_“Run commands in sandbox; ask before sensitive operations.”_), terminal commands run inside the isolated sandbox with access restricted to your workspace and temp directories and **no network access**. When a command needs network connectivity or host resources, the agent requests to run it outside the sandbox—prompting for your approval unless covered by a `command(...)` allow rule. On systems where the terminal sandbox isn’t available (_“Every command requires approval.”_), the sandbox is off and every terminal command requires approval.
 *   **Auto** (_“Automatically decide if commands run.”_): Commands also run inside the terminal sandbox by default. When a command needs to run outside the sandbox, Antigravity automatically evaluates it so safe, reversible commands run without prompting, while risky or irreversible commands still ask for your approval. For file edits outside your project, **Auto** also automatically approves safe edits inside other version-controlled repositories and non-replacing additions (creating new files, appending, or pure insertions that don’t delete or replace existing content) on safe, non-hidden, non-system paths; overwriting non-VCS files or modifying hidden, system, or configuration paths (such as `.git`, `.vscode`, `hooks.json`, or `mcp_config.json`) still prompts for approval.
 
-Refer to **[Agent settings](/docs/agent-settings)** for more detail on each preset.
+Refer to **[Agent settings](/docs/agent-settings)** for more detail on each preset. For repository-level customizations such as workspace MCP servers, hooks, custom agents, and plugins, see **[Workspace trust](/docs/workspace-trust)**.
 
 Note
 
-Starting in `v2.39.0`, the separate **Default** and **Request Review** presets are consolidated into **Request Review**, which is selected by default (in `v2.38.0` and earlier, the sandboxed preset was labeled **Default** alongside an unsandboxed **Request Review** option). **Auto** (shown as **Auto (Preview)** in version 2.29.0 and earlier) is available in `v2.23.0+` on macOS and Linux and `v2.26.0+` on Windows when the sandbox is available. It isn’t currently available for business or enterprise accounts, including [Antigravity in Gemini Enterprise](/docs/enterprise).
+Starting in `v2.39.0`, the separate **Default** and **Request Review** presets are consolidated into **Request Review**, which is selected by default (in `v2.38.0` and earlier, the sandboxed preset was labeled **Default** alongside an unsandboxed **Request Review** option). **Auto** (shown as **Auto (Preview)** in version 2.29.0 and earlier) is available when the [Terminal sandbox](/docs/sandbox) is available (`v2.23.0+` on macOS and Linux and `v2.26.0+` on Windows for individual accounts; `v2.30.0+` for [Google Cloud project pay-as-you-go](/docs/gemini-api); and `v2.37.0+` for organizations whose [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) **Permission preset** allows **Auto** or **Turbo**). [Gemini Enterprise](/docs/business/security) accounts managed through **Settings > AI developer tools** in the Google Cloud console show individual file, terminal, and sandbox settings instead of a bundled preset (and don’t include **Auto**).
 
 #### Change your permission preset
 
@@ -418,7 +418,7 @@ Refer to **[Choose an execution mode](/docs/cli/modes)** for details on switchin
 
 Note
 
-Since `v1.5.7`, the CLI starts in `auto` mode where `auto` mode is available, and in `default` mode (`request-review`) otherwise, unless you choose another mode. `auto` mode is available in `v1.3.5+` on **macOS and Linux** and `v1.4.4+` on **Windows** when the terminal sandbox is available. It isn’t available for business or enterprise accounts.
+Since `v1.5.7`, the CLI starts in `auto` mode where `auto` mode is available, and in `default` mode (`request-review`) otherwise, unless you choose another mode. `auto` mode is available when the terminal sandbox is available (`v1.3.5+` on **macOS and Linux** and `v1.4.4+` on **Windows** for individual accounts, and `v1.5.6+` for [Google Cloud project pay-as-you-go](/docs/gemini-api); it isn’t available on organization-managed [Google Workspace](/docs/workspace) or [Gemini Enterprise](/docs/business/security) accounts yet).
 
 * * *
 

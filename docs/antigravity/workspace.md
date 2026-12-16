@@ -1,63 +1,187 @@
-# Antigravity for Google Workspace accounts
+# Google Workspace accounts
 
-This page is for Google Workspace accounts: email addresses on your own domain, such as `you@yourcompany.com`, that are managed through Google Workspace or Cloud Identity. This includes companies with only one person. It explains how to get access to Google Antigravity and what each option costs.
+Use Google Antigravity with your Google Workspace `@yourcompany.com` account—no Google Cloud project required. A Workspace administrator can enable Antigravity in the **[Gemini Admin Console](https://gemini.admin.google.com)** using **Gemini Team plans**, **Pay-as-you-go** prepaid credits, or both stacked together _(standard Google Workspace subscriptions don’t bundle Antigravity usage automatically)_:
 
-Workspace subscriptions don’t include Antigravity plans
+*   **[Gemini Team plans](#gemini-team-plans)**: Predictable per-user quotas (**Team Standard** or **Team Premium**, up to 200 seats), with or without Google Workspace.
+*   **[Pay-as-you-go (prepaid credits)](#onboarding-workflow)**: Shared prepaid credits with no seat fee or seat caps for eligible Google Workspace organizations.
 
-You can sign in with a Workspace account and use a limited starter quota, but Google Workspace plans don’t currently include Antigravity plans, higher rate limits, or AI credits. We’re working to improve this. Until then, for more usage, choose one of the options below.
+## Gemini Team plans
 
-## Check whether you have a Google Workspace account
+Prefer predictable per-seat usage instead of (or stacked with) Workspace pay-as-you-go? Subscribe directly and manage seats in the Gemini Admin Console—no Google Cloud setup required:
 
-Your account is a Google Workspace account if any of these apply:
+*   **[Start Team Standard trial](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtstandard)** or **[Buy Team Premium](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtpremium)** (5x more usage; see [Plans and pricing](/pricing?tab=business)).
+*   **Shared per-user quota**: Each seat includes a per-user quota shared between Antigravity and Gemini agent.
+*   **Terms and privacy**: Governed by the [Antigravity Terms of Service](/terms) and [Google Privacy Policy](/privacy); by default, data processed by Antigravity in Gemini Team plans is not used to train AI models.
 
-*   Your organization signed up for Google Workspace or Cloud Identity for your domain, even if you’re the only user.
-*   You, or someone at your company, manage your domain’s users in the Google Admin console ([admin.google.com](https://admin.google.com)).
-*   Your [Google Account](https://myaccount.google.com) page says your account is managed by your domain.
+See **[Gemini Team plans](/docs/teams)** for full setup steps, included models, and compliance scope.
 
-If you created a personal Google Account with an existing non-Gmail address, and your domain doesn’t use Google Workspace, you have a personal account. You can use [Google AI Pro and Google AI Ultra](/pricing) directly, and you don’t need this page.
+## Pay-as-you-go eligibility
 
-## Choose an option
+While **Gemini Team plans** are open to any business, Workspace pay-as-you-go with prepaid credits has specific subscription requirements:
 
-| Option | How you pay | Terms and controls | Setup |
-| --- | --- | --- | --- |
-| **[Use a personal Google Account](#option-1-use-a-personal-google-account)** | Free, or a Google AI Pro or Google AI Ultra subscription | [Antigravity Terms of Service](/terms). No organization admin controls. You can turn off telemetry yourself. | A few minutes |
-| **[Connect a Google Cloud project](#option-2-connect-a-google-cloud-project)** | Pay as you go, per token, at Google Cloud API pricing | Google Cloud Terms of Service. Telemetry is always off. | A Google Cloud project with billing |
-| **[Use Gemini Enterprise](#option-3-use-gemini-enterprise)** | Gemini Enterprise seat licenses or the pay-as-you-go edition | Google Cloud Terms of Service with centralized admin controls | An administrator sets up Gemini Enterprise |
+| Status | Google Workspace subscriptions & capabilities |
+| --- | --- |
+| **Eligible** | Paid, card-paying Google Workspace **Business** (Starter, Standard, Plus) and **Enterprise** (Starter, Standard, Plus) subscriptions purchased directly online in [supported regions](/docs/faq#business-and-workspace-regional-availability), with **no seat cap**. |
+| **Not eligible** | Invoiced (offline terms), reseller-managed, non-card payment methods (such as PayPal or SEPA), free trials, and [Education](#google-workspace-for-education), Nonprofit, Frontline, or Essentials editions. |
+| **Compliance boundary** | Doesn’t support BYOID / Workforce Identity Federation, regional data residency (DRZ), VPC Service Controls, self-serve Cloud Audit Logs (or CMEK on Cloud Logging buckets), or [Google Cloud compliance offerings](https://cloud.google.com/security/compliance) such as HIPAA. |
 
-## Option 1: Use a personal Google Account
+*   **Terms and privacy**: Governed by the [Antigravity Terms of Service](/terms) and [Google Privacy Policy](/privacy); by default, data processed by Antigravity using prepaid credits is not used to train AI models.
 
-Sign in with a personal Google Account, such as an `@gmail.com` address, instead of your Workspace account. This is the quickest way to get started, and it’s the only option that works with [Google AI Pro and Google AI Ultra](/pricing) subscriptions. Because your domain is managed by Google Workspace, use a separate address for your personal account, such as a Gmail address.
+If your organization falls outside these requirements, deploy [Gemini Enterprise plans](/docs/enterprise) on Google Cloud or connect a [Google Cloud project via the Gemini API](/docs/gemini-api) instead.
 
-*   **Plans**: The free plan works without a subscription. For higher rate limits, more models, and AI credits, subscribe to Google AI Pro or Google AI Ultra with your personal account. Refer to [Plans](/docs/plans).
-*   **Tradeoffs**: Personal accounts use the [Antigravity Terms of Service](/terms) instead of the Google Cloud Terms of Service, and your organization can’t manage them with admin controls.
-*   **Data collection**: You can turn off telemetry at any time. In the Antigravity App, go to **Settings** > **Account** and turn off **Enable Telemetry**. In the Antigravity CLI, run `/config` and set **Enable Telemetry** to off. Refer to [Data collection settings](/docs/settings#data-collection-settings).
+## Accounts and supported clients
 
-To switch accounts, sign out of Antigravity (run `/logout` in the Antigravity CLI), then sign in again and select **Continue with Google** (**Google OAuth** in the Antigravity CLI) with your personal account.
+*   **Verified work accounts**: Sign in with a domain-verified or email-verified `@yourcompany.com` account. `@gmail.com` accounts (including personal accounts and Google Workspace Individual) use [individual plans](/docs/plans).
+*   **Supported clients**: **Antigravity App**, **Antigravity CLI (`agy`)**, and **[IDE extensions](/docs/ide/extensions)** (VS Code, Visual Studio, Eclipse, JetBrains IDEs, Android Studio, Zed, and Xcode). **[Remote Control](/docs/remote-control)** and **[Remote Agents](/docs/remote-agents)** (`antigravity.google.com/remote`) are also available when enabled by your administrator.
+*   **Not supported**: The standalone Antigravity IDE is for personal Google Accounts only, and **Antigravity Web** is not supported for **Gemini Enterprise** accounts.
 
-## Option 2: Connect a Google Cloud project
+How credits work alongside other plans
 
-Sign in with your Workspace account, choose the **Pay As You Go** billing model, and connect Antigravity to a Google Cloud project. Requests go to Gemini Enterprise Agent Platform in your project, and you pay only for the tokens you use. You don’t need a Gemini Enterprise subscription.
+Workspace prepaid credits don’t cover **Google AI Studio** (which requires a Google Cloud Billing account). Existing [Gemini Enterprise licenses](/docs/enterprise) and [Google Cloud project billing](/docs/gemini-api) continue to work alongside Workspace plans.
 
-*   **Tradeoffs**: You pay API pricing for every request instead of a flat subscription, and there are no included quotas.
-*   **Terms**: Usage is covered by the Google Cloud Terms of Service, and Antigravity doesn’t collect telemetry.
-*   **Setup**: You need a Google Cloud project with billing and the Gemini Enterprise API (`aiplatform.googleapis.com`) turned on. If you’re the only person in your company, you’re usually also the administrator, and you can set this up in the [Google Cloud console](https://console.cloud.google.com) with your Workspace account.
+## Onboarding workflow
 
-For project setup and sign-in steps, refer to [Pay As You Go](/docs/pay-as-you-go).
+Select your role to sign in or set up Antigravity for your organization:
 
-## Option 3: Use Gemini Enterprise
+### For developers
 
-If your organization wants seat-based licensing, included quotas, and centralized administrative controls, an administrator can set up Antigravity through a Gemini Enterprise subscription. This option takes the most setup: an administrator must purchase Gemini Enterprise, turn on AI developer tools, and assign licenses before developers can sign in.
+#### Sign in with a work account
 
-[Antigravity in Gemini Enterprise](/docs/enterprise)Administrator setup, license assignment, sign-in, and network requirements for Gemini Enterprise.
+1.  **Install a supported client**
+    
+    [Download the Antigravity App, install the Antigravity CLI, or add an IDE extension](/download).
+    
+2.  **Sign in with your `@yourcompany.com` account**
+    
+    *   **Antigravity App**: Click **Continue with Google** and sign in with your `@yourcompany.com` account.
+    *   **Antigravity CLI (`agy`)**: Run `agy`, select **Continue with Google**, and sign in with your `@yourcompany.com` account. Run `/logout` first if you need to switch accounts.
+    *   **IDE extensions**: Click **Sign In** and complete browser sign-in with your `@yourcompany.com` account.
+    
+    ![The Welcome to Antigravity screen in the Antigravity App, showing the Continue with Google button and the Use enterprise SSO (Workforce Identity Federation) option](/assets/image/docs/enterprise/business-account-sign-in.png)
+    
+3.  **Confirm or request your plan**
+    
+    *   **Single plan available**: Antigravity selects your Workspace plan automatically.
+        
+    *   **Multiple plans available**: On **Select plan**, choose your organization’s plan under **Your plans**—listed as **`<Tier name> for <Organization>`** (for example, **Google Workspace Business Standard for acme.com** or **Google AI Expanded Access for acme.com**)—and click **Next**.
+        
+        ![The Select plan screen in the Antigravity App, showing Google Workspace Business Standard for acme.com (Managed by acme.com) selected under Your plans alongside Gemini Enterprise Plus - acme-cloud-prod (Location: Global) and Other plan options](/assets/image/docs/enterprise/select-billing-model-subscription.png)
+        
+    *   **No plan found**: Pay-as-you-go isn’t active for your organization yet:
+        
+        *   Click **Get access through my organization** (or **Request access**) to email your Workspace super administrator.
+        *   Or click **Use a Google Cloud project ID** to connect a [Google Cloud project](/docs/gemini-api) or [Gemini Enterprise license](/docs/enterprise).
+        *   Once your administrator enables pay-as-you-go and adds prepaid credits, reopen Antigravity or go to **Settings > Account > Manage**.
+        
+        ![The Select plan screen in the Antigravity App when no plan is configured yet, showing No plan found for this account, the Get access through my organization button, and Use a Google Cloud project ID](/assets/image/docs/enterprise/workspace-no-plan-found.png)
+        
+4.  **Accept the data-use notice**
+    
+    On your first business sign-in, review **Terms of Service & Data Use** and click **Continue**. Prompts and responses aren’t used to train models.
+    
 
-[Compare plans and pricing](/pricing)See what's included in each individual plan and the business plan through Google Cloud.
+#### Manage your plan later
 
-## Frequently asked questions
+*   **Switch plans or projects**: Open **Settings > Account** in the Antigravity App and click **Manage** next to **Your plan**.
+*   **When credits run out**: Ask your Workspace administrator to add prepaid credits or turn on auto-reload.
+*   **Available models**: See [Supported models](#supported-models) below for included Gemini 4 models and administrator-managed third-party models.
 
-### What happens if I sign in with my Workspace account using Continue with Google?
+#### Start building
 
-By default, Antigravity gives your Workspace account a limited starter quota, shown as **Antigravity Starter Quota**. If your Workspace administrator has turned off access for individuals, Antigravity shows that your account is ineligible instead. The starter quota doesn’t support higher rate limits or AI credits, and you can’t upgrade it with a Workspace subscription. For more usage, choose one of the [options above](#choose-an-option).
+Once you’re signed in, explore core Antigravity workflows—or try a guided walkthrough in [Learn with Antigravity](/docs/learn):
 
-### Which Antigravity products does this page cover?
+[Start your first project](/docs/getting-started#start-a-project)Open a folder or isolated Git worktree in the App, run the CLI in your repository, or chat from your IDE.
 
-The sign-in steps on this page cover the Antigravity App and the Antigravity CLI. The standalone Antigravity IDE doesn’t support business accounts. For Antigravity IDE extensions, refer to [Antigravity in Gemini Enterprise](/docs/enterprise).
+[Add context with @ mentions](/docs/at-mentions)Attach files, directories, symbols, and connected tools directly to your prompt.
+
+[Run slash commands](/docs/slash-commands)Draft a plan before editing with /plan, test web apps with /browser, or coordinate multi-agent /swarm runs.
+
+[Explore features, skills, and MCP](/docs/features)Browse all App and CLI features, connect MCP servers, and customize agent behavior with skills and rules.
+
+### For administrators
+
+#### Set up pay-as-you-go
+
+Pay-as-you-go is off by default. Before starting, confirm in the [Google Admin console](https://admin.google.com) that **Google Cloud Platform** (and Additional Google services, where applicable) is turned on for your users.
+
+Complete these steps as a Workspace super administrator:
+
+1.  **Open Usage & spend**
+    
+    Sign in to the **[Gemini Admin Console](https://gemini.admin.google.com)** and select **Usage & spend** in the left navigation (or click **Manage** next to **Manage pay-as-you-go usage** on **Home** or **Developer tools > Antigravity**, if shown).
+    
+    *   You can also start from **Get started** on [Plans and pricing](/pricing?tab=business) or the link in a user’s access-request email.
+    *   Seeing an availability notice such as `"Antigravity is not currently available in your subscription."`? See [Pay-as-you-go isn’t available](/docs/business/troubleshooting#pay-as-you-go-isnt-available) for alternative paths.
+2.  **Turn on pay-as-you-go**
+    
+    Toggle on **Pay-as-you-go usage** (or **Pay-as-you-go** on the onboarding page). Billing setup can take up to a minute.
+    
+3.  **Buy prepaid credits**
+    
+    Click **Buy credits** and complete your purchase using your Workspace payment profile.
+    
+    ![The Usage & spend page in the Gemini Admin Console for Acme Corp, showing Pay-as-you-go usage toggled on with a $100.00 prepaid credit balance, auto reload enabled, and a Buy credits action](/assets/image/docs/enterprise/workspace-gac-paygo.png)
+    
+    *   **Terms**: Usage is governed by the [Antigravity Terms of Service](/terms) (company data is not used to train AI models by default); prepaid credit purchases are governed by the [Supplemental Paid Credit Terms](https://cloud.google.com/terms/supplemental-paid-credit).
+    *   **Billing entity**: Charges come from the [Google Cloud contracting entity](https://cloud.google.com/terms/google-entity) for your billing country, which in some countries differs from your Google Workspace billing entity.
+    *   **Existing Cloud Billing accounts**: You can’t link an existing Cloud Billing account here—to bill a Google Cloud project instead, see [Gemini API](/docs/gemini-api).
+4.  **Set up auto-reload (optional)**
+    
+    Turn on **auto reload** and set a **monthly maximum** so credits replenish automatically within your budget.
+    
+5.  **Review Antigravity policies (optional)**
+    
+    Open **Developer tools > Antigravity** ([`gemini.admin.google.com/antigravity`](https://gemini.admin.google.com/antigravity)) to configure permission presets, browser access, MCP servers, and model availability.
+    
+6.  **Notify your users**
+    
+    Allow up to **15 minutes** for initial access to activate (and up to **5 minutes** after credit top-ups). Notify any users who requested access so they can sign in with **Continue with Google**—access requests email super administrators directly without creating an approval queue.
+    
+
+Enabling or disabling Antigravity access
+
+Turn Antigravity on or off in the [Google Admin console](https://admin.google.com) under **Apps > Additional Google services > Google Cloud Platform > AI developer tools settings** by allowing or blocking **AI developer tools** (enabled by default unless an administrator has already turned it off). Security, feature, and model policies remain in the Gemini Admin Console. Don’t disable the **Gemini Enterprise** service in the Google Admin console solely to turn off Antigravity.
+
+#### Configure Antigravity settings and monitor spend
+
+Workspace pay-as-you-go shares the **[Gemini Admin Console](/docs/business/gemini-admin-console)** (`gemini.admin.google.com/antigravity`) with **Gemini Team** plans and certain **Gemini Enterprise** plans not managed in the Google Cloud console. See the full guide for:
+
+*   **Service access**: Turning **AI developer tools** access on or off in the [Google Admin console](https://admin.google.com).
+*   **Security & local policies**: **Permission preset** (**Request Review**, **Auto**, or **Turbo**), **Browser** and **MCP servers** allowlists, and locked-off telemetry.
+*   **Remote features**: **Remote Control**, **Hosted remote agents**, and **Remote agent permission preset**.
+*   **Model availability**: **Allowed models** controls for first-party Gemini and third-party partner models.
+*   **Usage & spend**: Prepaid credit balances, **Buy credits**, auto-reload monthly spend limits, and credit terms.
+
+## Supported models
+
+**Gemini Team plans** and **Google Workspace pay-as-you-go** include these models, subject to your administrator’s **Allowed models** setting in **Developer tools > Antigravity**:
+
+*   **[Gemini 4 Carbon](/blog/gemini-4-carbon-in-google-antigravity)**, **[Gemini 4 Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity)**, and **[Gemini 4 Neon](/blog/gemini-4-neon-in-google-antigravity)**
+*   **[Orchestrator](/docs/models#orchestrator)**: Available automatically in the App and CLI when both **Gemini 4 Carbon (`High`)** and **Gemini 4 Hydrogen (`High`)** are allowed.
+*   **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)**: Billed from your organization’s prepaid credit balance.
+
+**Gemini 4 Argon** and **Gemini 3.8 Flash** are available on [Gemini Enterprise](/docs/business/models) only.
+
+Third-party models on work and business accounts
+
+On **Gemini Team plans**, base plan quota covers Google Gemini models—third-party models require **pay-as-you-go** with prepaid credits (pay-as-you-go and third-party models aren’t available during free trial periods). For full requirements across work and business accounts (as distinct from personal Google One plans), see [How do I access third-party models with a work account?](/docs/faq#how-can-i-access-third-party-models-with-a-work-account).
+
+## Google Workspace for Education
+
+Eligible **18+** Google Workspace for Education users can access Antigravity in three ways:
+
+*   **Free tier**: Sign in with your Education account where allowed by your institution.
+*   **Paid individual plans**: Sign in with a personal `@gmail.com` account to subscribe to **Google AI Pro** or **Google AI Ultra** (see [Plans](/docs/plans)).
+*   **University labs and departments**: Connect a [Google Cloud project or API key](/docs/gemini-api) or deploy [Gemini Enterprise](/docs/enterprise) in the Google Cloud console.
+
+Gemini Admin Console pay-as-you-go isn’t available for **Google Workspace for Education**, and K–12 or under-18 accounts aren’t eligible to use Antigravity.
+
+## What’s next
+
+[Networking and endpoints](/docs/business/networking)Review required domains and endpoint guidance for Antigravity.
+
+[Troubleshoot sign-in and access](/docs/business/troubleshooting)Resolve missing plans, unsupported subscription notices, exhausted prepaid balances, and sign-in messages.
+
+[Compare business and enterprise paths](/docs/business)Compare Workspace pay-as-you-go with Google Cloud projects (ADC, API keys, Python SDK, partner models) and Gemini Enterprise.
+
+[Plans and pricing](/pricing?tab=business)Review business pricing for Google Workspace pay-as-you-go, Gemini Enterprise, and Google Cloud.

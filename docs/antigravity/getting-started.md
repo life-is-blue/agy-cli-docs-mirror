@@ -2,6 +2,8 @@
 
 Welcome to Google Antigravity! Follow the instructions in this guide to get started on your preferred surface.
 
+Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspace onboarding](/docs/workspace#sign-in-with-a-workspace-account) or [Enterprise setup](/docs/business).
+
 ## Setup
 
 ### Antigravity App
@@ -62,7 +64,7 @@ Welcome to Google Antigravity! Follow the instructions in this guide to get star
         
         No plugins are installed when you pick a role—clicking a starter prompt installs its paired [Marketplace](/docs/marketplace) plugin in the background if needed, prefills `@<Plugin>` and the prompt without sending it, and selects the first `<...>` placeholder so you can edit it first (connected services such as Google Calendar, Drive, Slides, or Figma prompt you to sign in when you run the prompt). Selecting **Software Engineering** also includes **Bring over my setup from other Agentic Developer Tools** to import MCP servers, skills, rules, and instructions from [Claude Code](/docs/migration/claude-code), [Codex](/docs/migration/codex), [Cursor](/docs/migration/cursor), and [Gemini CLI](/docs/cli/gcli-migration). You can dismiss any suggestion or switch layouts anytime in **Settings** > **General** > **[Interface Layout](/docs/settings#interface-layout)**. If you choose **Knowledge Work**, follow [Getting started with Knowledge Work](/docs/learn/knowledge-work) for a guided Day-1 walkthrough with Google Workspace and inline document review.
         
-    *   **Gemini Enterprise & Google Cloud accounts**: Choose **Use Business Account** during [sign-in](/docs/install) and select your assigned license and Google Cloud project, or pay as you go with your own project. Using a Google Workspace account? Refer to [Google Workspace accounts](/docs/workspace).
+    *   **Business, Google Workspace & Gemini Enterprise accounts**: Sign in with **Continue with Google** using your work account (or **Use enterprise SSO (Workforce Identity Federation)**) during [sign-in](/docs/install) and confirm your organization’s plan on **Select plan**—or choose **Use a Google Cloud project ID** to connect a Google Cloud project. Using a Google Workspace account? Refer to [Google Workspace accounts](/docs/workspace).
 
 ### Antigravity Web
 
@@ -123,7 +125,7 @@ Welcome to Google Antigravity! Follow the instructions in this guide to get star
 
 Note
 
-For authentication options or enterprise configurations, consult the **[Authenticate guide](/docs/install?tab=cli)** and **[Enterprise guide](/docs/enterprise)**.
+For authentication options or work accounts, see the **[Authenticate guide](/docs/install?tab=cli)**, **[Google Workspace onboarding](/docs/workspace#sign-in-with-a-workspace-account)**, and **[Enterprise setup](/docs/business)**.
 
 ### For IDEs
 
@@ -191,7 +193,7 @@ For authentication options or enterprise configurations, consult the **[Authenti
     
     ![The Antigravity IDE editor with the Agent side panel open on the right, showing a new conversation with Gemini 4 Argon Medium selected in the model picker](/assets/image/docs/editor-open-agent-manager.png)
     
-2.  Sign in with your personal Google Account or **Gemini Enterprise** credentials (Enterprise support is available across IDE extensions—VS Code, Visual Studio, JetBrains, Android Studio, Zed, Xcode, and Eclipse) when prompted in the Antigravity panel or settings.
+2.  Sign in with your personal Google Account, [Google Workspace account](/docs/workspace#sign-in-with-a-workspace-account), or **Gemini Enterprise** credentials (business and enterprise sign-in is available in IDE extensions—GA in VS Code, Visual Studio, JetBrains, Zed, Xcode, and Eclipse, and in **Preview** for Android Studio) when prompted in the Antigravity panel or settings.
 
 ### Antigravity SDK
 
@@ -226,7 +228,7 @@ For authentication options or enterprise configurations, consult the **[Authenti
     
     Note
     
-    **Gemini Enterprise Agent Platform and local models**: For Gemini Enterprise Agent Platform (formerly Vertex AI), use Express Mode with `LocalAgentConfig(vertex=True, api_key="your_api_key_here")`, or configure Standard Mode with Application Default Credentials:
+    **Gemini Platform API and local models**: For the Gemini Platform API (formerly Vertex AI), use Express Mode with `LocalAgentConfig(vertex=True, api_key="your_api_key_here")`, or configure Standard Mode with Application Default Credentials:
     
     ```bash
     # Either GOOGLE_GENAI_USE_VERTEXAI or GOOGLE_GENAI_USE_ENTERPRISE enables Standard Mode.
@@ -314,7 +316,7 @@ Navigate to any codebase directory in your terminal and start a session:
 ### For IDEs
 
 1.  Open your workspace folder, repository, or solution in your preferred editor.
-2.  Open the Antigravity panel or agent view in your IDE (for example, click the Antigravity icon in the VS Code Activity Bar, press Ctrl + \\, Ctrl + Alt + L in Visual Studio, select **Antigravity** > **Toggle Chat** in Eclipse, or select Antigravity in JetBrains AI, Android Studio, Zed External Agents, or Xcode Intelligence).
+2.  Open the Antigravity panel or agent view in your IDE (for example, click the Antigravity icon in the VS Code Activity Bar, press Ctrl + \\, Ctrl + Alt + L in Visual Studio, select **Antigravity** > **Toggle Chat** in Eclipse, or select Antigravity in JetBrains AI, Android Studio’s **Agent** tool window, Zed External Agents, or Xcode Intelligence).
 3.  Enter a task prompt in the conversation panel to start an agent session that shares context and [customizations](/docs/skills) with the rest of the Antigravity ecosystem.
 4.  Inspect interactive implementation plans, review granular inline diffs, and execute multi-step engineering tasks directly inside your editor.
 
@@ -440,9 +442,9 @@ For more about searching conversations, files, and commands, see [Search and com
 | **Xcode** | Cmd + , → **Intelligence** | Manage and authenticate **Antigravity** in Xcode Settings |
 | **Eclipse** | Cmd + Option + E / Ctrl + Alt + K | Toggle the **Antigravity** chat view |
 
-#### Authentication
+#### Authentication configuration
 
-Sign in directly from your editor’s Antigravity panel or AI agent settings using a personal Google Account or **Gemini Enterprise** credentials. For editor-specific setup and enterprise sign-in steps, see [Authentication and licensing](/docs/ide/extensions#authentication-and-licensing).
+Sign in directly from your editor’s Antigravity panel or AI agent settings using a personal Google Account, [Google Workspace or Gemini Team plan account](/docs/workspace#sign-in-with-a-workspace-account), or **Gemini Enterprise** credentials. For editor-specific setup and business sign-in steps, see [Authentication and licensing](/docs/ide/extensions#authentication-and-licensing) and [Enterprise authentication](/docs/business/authentication).
 
 ### Antigravity SDK
 
@@ -454,7 +456,7 @@ Sign in directly from your editor’s Antigravity panel or AI agent settings usi
 | `LocalAgentConfig(model=..., workspaces=...)` | Configures the target model (`str` or `ModelTarget`) and workspace directories (defaults to the current directory). |
 | `LocalAgentConfig(policies=...)` | Sets declarative tool policies with `google.antigravity.policy` (defaults to `policy.confirm_run_command()`). |
 | `LocalAgentConfig(system_instructions=...)` | Sets a plain string, `TemplatedSystemInstructions`, or `CustomSystemInstructions` persona. |
-| `LocalAgentConfig(vertex=True, ...)` | Connects to Gemini Enterprise Agent Platform using `api_key` (Express Mode) or `project` and `location` (Standard Mode with ADC). |
+| `LocalAgentConfig(vertex=True, ...)` | Connects to the Gemini Platform API using `api_key` (Express Mode) or `project` and `location` (Standard Mode with ADC). |
 | `LiteRTAgentConfig` / `LocalOpenAIAgentConfig` | Runs agents offline with on-device `.litertlm` checkpoints or local OpenAI-compatible servers. |
 
 Continue with the [SDK quickstart](/docs/sdk/quickstart), [authentication](/docs/sdk/authentication), [models and configuration](/docs/sdk/models), and the [API reference](/docs/sdk/reference).
@@ -733,4 +735,4 @@ Jump from setup into end-to-end engineering, research, and team workflows across
     
     *   Google Cloud
     
-    [View use case→](/use-cases/enterprise/)[Enterprise guide](/docs/enterprise/)
+    [View use case→](/business/)[Enterprise guide](/docs/enterprise/)

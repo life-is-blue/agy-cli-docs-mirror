@@ -6,6 +6,10 @@ Antigravity Remote Control allows you to securely connect to and drive your Anti
 
 As AI agents take on larger-scope tasks—such as full-subsystem refactorings, extensive test suite runs, and complex dependency migrations—operations can run for extended periods. Remote Control untethers you from your physical desk while preserving your entire local development environment.
 
+Availability and organization controls
+
+Remote Control is available on personal Google Accounts, **[Gemini Team plans](/docs/workspace#gemini-team-plans)**, and **[Google Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go)** accounts when enabled by your administrator in the [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) (**Developer tools > Antigravity > Remote Control**). When disabled by organization policy, reverse tunnels are blocked and remote handoff options appear disabled in the app and on `antigravity.google.com`. It isn’t available on **Gemini Enterprise** accounts on Google Cloud.
+
 ## Antigravity App
 
 ### Enabling Remote Control in the Antigravity App
@@ -196,7 +200,7 @@ Use the table below to choose between interactive Remote Control and the persist
 
 Review the following solutions for common interactive mode issues:
 
-*   **`Remote control is not enabled for your account.`**: Account or organization policy has not enabled the Remote Control feature flag. Contact your workspace administrator or verify that your account plan supports Remote Control.
+*   **`Remote control is not enabled for your account.`**: Account or organization policy has not enabled the Remote Control feature. For Workspace organizations on **[Gemini Team plans](/docs/workspace#gemini-team-plans)**, ask your administrator to enable **Remote Control** under **Developer tools > Antigravity** in the [Gemini Admin Console](/docs/workspace#configure-antigravity-settings). Otherwise, verify that your account plan supports Remote Control.
 *   **Instance disappears from the web dashboard**: `/remote-control` and `agy --remote-control` create tunnels that automatically disconnect when the interactive terminal session exits (`/exit` or Ctrl + C), or when `/remote-control off` is run. To keep a machine reachable when no terminal is open, run `agy remote-control start` to install the headless daemon.
 *   **Multiple CLI instances listed for the same machine**: Each interactive CLI session uses a distinct session hostname so you can control multiple terminal windows simultaneously.
 

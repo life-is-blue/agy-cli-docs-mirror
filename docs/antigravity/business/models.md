@@ -1,0 +1,87 @@
+# Models and hybrid execution
+
+Configure which first-party Gemini and third-party partner models are available to developers in your organization, and understand how Antigravity coordinates reasoning and background tasks across models.
+
+## Supported models across business and enterprise plans
+
+All business plans
+
+**[Gemini Team plans](/docs/teams)**, **[Workspace pay-as-you-go](/docs/workspace)**, and **[Gemini Enterprise](/docs/enterprise)**:
+
+*   **First-party Gemini**: **Gemini 4 Neon**, **Gemini 4 Carbon**, **Gemini 4 Hydrogen**, and **[Orchestrator](/docs/models#orchestrator)** _(Carbon + Hydrogen)_.
+*   **Third-party models**: **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)** _(via pay-as-you-go prepaid credits in [Gemini Admin Console](/docs/business/gemini-admin-console), or Google Cloud console opt-in on Enterprise; see [FAQ](/docs/faq#how-can-i-access-third-party-models-with-a-work-account))_.
+
+Gemini Enterprise only
+
+Additional models exclusive to **[Gemini Enterprise plans](/docs/enterprise)** _(not available on Gemini Team plans or Workspace pay-as-you-go)_:
+
+*   **Gemini 4 Argon**
+*   **Gemini 3.8 Flash**
+
+### Gemini Enterprise model list
+
+The table below lists all **Gemini Enterprise** models and their CLI / API identifiers:
+
+| Model | CLI / API Identifier | Enterprise |
+| --- | --- | --- |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Neon](/blog/gemini-4-neon-in-google-antigravity) | `gemini-4-neon` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Carbon](/blog/gemini-4-carbon-in-google-antigravity) | `gemini-4-carbon` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity) | `gemini-4-hydrogen` | ✅ |
+| [Orchestrator](/docs/models#orchestrator) | `gemini-pro-orchestrator` | ✅† |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Argon](/blog/gemini-4-argon-in-google-antigravity) | `gemini-4-argon` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 3.8 Flash](/blog/gemini-3-8-flash-in-google-antigravity) | `gemini-3.8-flash` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 3.7 Flash](/blog/gemini-3-7-flash-in-google-antigravity) | `gemini-3.7-flash` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 3.6 Flash](/blog/gemini-3-6-flash-in-google-antigravity) | `gemini-3.6-flash` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini 3.1 Pro](/blog/gemini-3-1-pro-in-google-antigravity) | `gemini-3.1-pro-preview` | ✅ |
+| ![](/assets/image/icons/models/claude.svg)[Claude Sonnet 5.5 (thinking)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-5-5) | `claude-sonnet-5-5-<level>`\* | ✅\*\* |
+| ![](/assets/image/icons/models/claude.svg)[Claude Opus 5.5 (thinking)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/opus-5-5) | `claude-opus-5-5-<level>`\* | ✅\*\* |
+
+\* Available at four thinking levels (<level>): low, medium (default), high, and max (for example, claude-opus-5-5-high or claude-sonnet-5-5-max).
+
+\*\* Off by default; requires [administrator opt-in](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings#enable-third-party-models) and pay-as-you-go billing. Available on Gemini Enterprise managed in the **Google Cloud console** (with **Pay-as-you-go usage above quota** enabled first on Standard and Plus), Google Cloud project Pay As You Go via Model Garden, and on **Gemini Team plans** and **Google Workspace pay-as-you-go** via prepaid credits in the Gemini Admin Console. First-party Gemini models are enabled by default; Gemini Team plans, Workspace pay-as-you-go, and Gemini Admin Console deployments include the three Gemini 4 models (Gemini 4 Neon, Gemini 4 Carbon, and Gemini 4 Hydrogen, plus Orchestrator), while Gemini 4 Argon and Gemini 3.8 Flash are available in the Google Cloud console and Gemini Platform API only.
+
+† In Gemini Enterprise, Orchestrator only runs Gemini 4 Carbon (High) as the planner paired with Gemini 4 Hydrogen (High) as the executor (requires both models to be available); custom planner and executor selection (such as Gemini 4 Neon or Claude models) is available on Google AI Pro and Google AI Ultra only.
+
+## Selecting models and thinking levels
+
+Once enabled by your administrator, models appear automatically in your client:
+
+### Antigravity App and IDE
+
+Open the **Model picker** in the chat composer and select your preferred model (third-party models appear under **Other Models**).
+
+**Anthropic Claude Opus 5.5** and **Anthropic Claude Sonnet 5.5** offer four thinking levels—`Low`, `Medium` (default), `High`, and `Max`—shown as separate entries in the picker (for example, **Claude Opus 5.5 (High)**). Higher levels allow deeper reasoning on complex tasks and consume more tokens.
+
+### Antigravity CLI
+
+Start a session with `--model` or switch mid-session using `/model`:
+
+```bash
+agy --model claude-opus-5-5-medium
+agy --model claude-sonnet-5-5-medium
+```
+
+Or specify a base model ID with `--effort` (or `/effort` mid-session, `agy v1.2.11+`) to set the reasoning level (`low`, `medium`, `high`, or `max` for Claude 5.5; `xhigh` is supported on Gemini 4 Neon and Gemini 4 Hydrogen):
+
+```bash
+agy --model claude-opus-5-5 --effort high
+agy --model claude-sonnet-5-5 --effort high
+```
+
+### Orchestrator
+
+When both **Gemini 4 Carbon** and **Gemini 4 Hydrogen** are available to your account (including via [ADC](/docs/business/authentication#application-default-credentials-adc)), **[Orchestrator](/docs/models#orchestrator)** (`gemini-pro-orchestrator`) appears automatically in the model picker (or run `agy --model gemini-pro-orchestrator`).
+
+In Gemini Enterprise, Orchestrator always pairs **Gemini 4 Carbon (`High`)** for planning and review with **Gemini 4 Hydrogen (`High`)** for implementation—custom planner/executor selection, **Orchestrator Settings**, and `--effort` aren’t available.
+
+## Architectural transparency: Hybrid execution
+
+When you select **Anthropic Claude Opus 5.5** or **Anthropic Claude Sonnet 5.5**, your chosen third-party model executes all primary reasoning, planning, tool orchestration, and code generation turns.
+
+Lightweight first-party Gemini models continue to run in the background for high-frequency client-side coordination—such as context management and summaries. These background models consume first-party tokens, which can incur charges.
+
+## Related pages
+
+[Choose a model (all plans)](/docs/models)Compare model availability and capabilities across individual and enterprise plans.
+
+[Gemini Enterprise setup](/docs/enterprise)Enable third-party partner models in the Google Cloud console under AI developer tools.

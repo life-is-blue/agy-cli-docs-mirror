@@ -12,24 +12,9 @@ Latest
 
 December 15, 2026
 
-### Reduced background disk writes
-
-This release reduces background disk I/O during active sessions and long-running background commands, and includes 2 fixes.
-
-**Fixes:**
-
-*   Fixed an issue where background command logs were rewritten in full on every update by appending new output incrementally.
-*   Fixed an issue where redundant local database writes occurred on unchanged conversation step state.
-
----
-
-### [v2.41.0](/releases?tab=hub&version=2.41.0 "View release 2.41.0")
-
-December 15, 2026
-
 ### Manual plan refresh, Overview browser launcher, and new partner plugins
 
-This release adds manual plan and quota refresh across settings and menus, a built-in browser launcher in the Overview panel, and four new partner plugins in the Marketplace. It also enforces enterprise browser URL allowlists and adds Add to Chat quoting in inline widgets, and includes 13 improvements and 24 fixes.
+This release adds manual plan and quota refresh across settings and menus, a built-in browser launcher in the Overview panel, and four new partner plugins in the Marketplace. It also enforces enterprise browser URL allowlists, adds Add to Chat quoting in inline widgets, and reduces background disk writes. Includes 13 improvements and 26 fixes.
 
 **Improvements:**
 
@@ -49,6 +34,8 @@ This release adds manual plan and quota refresh across settings and menus, a bui
 
 **Fixes:**
 
+*   Fixed an issue where background command logs were rewritten in full on every update by appending new output incrementally.
+*   Fixed an issue where redundant local database writes occurred on unchanged conversation step state.
 *   Fixed an issue where long batches of streaming tool calls appeared stalled instead of showing live progress while the model prepared them.
 *   Fixed an issue where a brief connection drop replaced an open file in the side panel with an error message and discarded unsaved comments instead of keeping the file visible while reconnecting.
 *   Fixed an issue where collapsing a Worked for section, a thinking section, or other content could leave the conversation view blank.
