@@ -492,7 +492,7 @@ Google
 
 Build with Google
 
-Google Cloud guidance for coding agents: first-project onboarding, authentication and credential selection, and safety-critical validation for gcloud CLI commands.
+Build, deploy, and manage Google Cloud with gcloud CLI safety, IAM/ADC authentication, project onboarding, and grounded docs.
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/google-cloud-developer "Open Google Cloud Developer in the Antigravity App")
 
@@ -683,6 +683,18 @@ Easily deploy managed PostgreSQL (pg), Kafka, OpenSearch, Clickhouse and other d
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/aiven "Open Aiven in the Antigravity App")
 
 [Docs](https://aiven.io/ "Docs / repository")
+
+### Algolia DocSearch
+
+Partner
+
+Developer Tools
+
+Search current public developer documentation for libraries, frameworks, SDKs, and APIs, and get relevant excerpts with source links.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/algolia-docsearch "Open Algolia DocSearch in the Antigravity App")
+
+[Docs](https://docsearch.algolia.com/docs/mcp/overview/ "Docs / repository")
 
 ### Any.do
 
@@ -1102,6 +1114,18 @@ Search and access more data. Search the web, scrape any page into clean Markdown
 
 [Docs](https://docs.firecrawl.dev/quickstarts/antigravity "Docs / repository")
 
+### GC AI
+
+Partner
+
+Business
+
+AI assistant for legal teams. Connect your GC AI workspace to ask legal questions grounded in your documents, draft contracts and memos, review and redline agreements, and run your team's playbooks.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/gc-ai "Open GC AI in the Antigravity App")
+
+[Docs](https://gc.ai/ "Docs / repository")
+
 ### Grafana Cloud
 
 Partner
@@ -1270,6 +1294,18 @@ Create, run and debug Leapwork Play tests and runlists, build agents, and hand w
 
 [Docs](https://leapwork.ai/ "Docs / repository")
 
+### Learnosity Build Aide
+
+Partner
+
+Developer Tools
+
+Build Learnosity integrations with answers from Learnosity's own documentation, API references and integration Skills, with citations.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/learnosity-build-aide "Open Learnosity Build Aide in the Antigravity App")
+
+[Docs](https://help.learnosity.com/hc/en-us/sections/39503070619933 "Docs / repository")
+
 ### Legal Data Hunter
 
 Partner
@@ -1305,6 +1341,18 @@ Salaries, jobs & career advice. Levels.fyi is your career companion to ensure yo
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/levels-fyi "Open Levels.fyi in the Antigravity App")
 
 [Docs](https://www.levels.fyi/?from=antigravity_plugin "Docs / repository")
+
+### Matrixify
+
+Partner
+
+Developer Tools
+
+Manage Shopify store data through Matrixify: bulk import, export, update, and migrate.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/matrixify "Open Matrixify in the Antigravity App")
+
+[Docs](https://matrixify.app/documentation/matrixify-mcp-server/ "Docs / repository")
 
 ### Meshy
 

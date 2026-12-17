@@ -6,9 +6,23 @@ New versions roll out gradually and may take a few days to reach all users.
 
 ## Antigravity App
 
-### [v2.41.1](/releases?tab=hub&version=2.41.1 "View release 2.41.1")
+### [v2.41.2](/releases?tab=hub&version=2.41.2 "View release 2.41.2")
 
 Latest
+
+December 15, 2026
+
+### Fixes an issue that could cause unexpected sign-outs
+
+Antigravity App 2.41.2 fixes an issue that could unexpectedly sign users out of active sessions.
+
+**Fixes:**
+
+*   Fixed an issue that could cause unexpected "Authentication expired" errors and sign-outs during active sessions.
+
+---
+
+### [v2.41.1](/releases?tab=hub&version=2.41.1 "View release 2.41.1")
 
 December 15, 2026
 

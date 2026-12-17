@@ -12,7 +12,7 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     **macOS:**
     
-    [Download for Apple Silicon](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.1-6030960702128128/darwin-arm/Antigravity.dmg) · [Download for Intel](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.1-6030960702128128/darwin-x64/Antigravity.dmg)
+    [Download for Apple Silicon](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.2-6477684595884032/darwin-arm/Antigravity.dmg) · [Download for Intel](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.2-6477684595884032/darwin-x64/Antigravity.dmg)
     
     **Requirements:** macOS 13 (Ventura) or later (Apple Silicon or 64-bit Intel)
     
@@ -20,7 +20,7 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     **Windows:**
     
-    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.1-6030960702128128/windows-x64/Antigravity-x64.exe) · [Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.1-6030960702128128/windows-arm/Antigravity-arm64.exe)
+    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.2-6477684595884032/windows-x64/Antigravity-x64.exe) · [Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.2-6477684595884032/windows-arm/Antigravity-arm64.exe)
     
     **Requirements:** Windows 10 (64-bit) or Windows 11
     
@@ -28,7 +28,7 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     **Linux:**
     
-    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.1-6030960702128128/linux-x64/Antigravity.tar.gz) · [Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.1-6030960702128128/linux-arm/Antigravity.tar.gz)
+    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.2-6477684595884032/linux-x64/Antigravity.tar.gz) · [Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.2-6477684595884032/linux-arm/Antigravity.tar.gz)
     
     **Requirements:** Linux with glibc >= 2.28, glibcxx >= 3.4.25 (Ubuntu 20+, Debian 10+, Fedora 36+, RHEL 8+)
     
