@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T04:56:43Z",
+  "generated_at": "2026-12-18T04:19:06Z",
   "tool": "scripts/fetch_agy_docs.py",
   "strict_fetch": false,
   "is_degraded": false,
@@ -15,8 +15,8 @@
   "sidebar_file": "docs/starlight_sidebar.json",
   "summary_file": "docs/SUMMARY.md",
   "stats": {
-    "total_pages": 156,
-    "successful_pages": 156,
+    "total_pages": 158,
+    "successful_pages": 158,
     "failed_pages": 0,
     "removed_files": 0,
     "invariants_passed": true
@@ -116,9 +116,9 @@
       "slug": "build-plugins",
       "label": "Build plugins",
       "url": "https://antigravity.google/docs/build-plugins.md",
-      "sha256": "33f59482f918e2c1d0ba8d10f091a9ff57c5e34a187552753529f69155278c3c",
-      "bytes": 47419,
-      "fetched_at": "2026-12-14T12:52:32Z",
+      "sha256": "9dd601e727360852c2a8e9f4267953d294d81a4bd9d8e34e26b152184365148e",
+      "bytes": 48148,
+      "fetched_at": "2026-12-18T04:18:43Z",
       "sidebar_label": "Build plugins"
     },
     "antigravity/build-with-google.md": {
@@ -228,9 +228,9 @@
       "slug": "business/troubleshooting",
       "label": "Business troubleshooting",
       "url": "https://antigravity.google/docs/business/troubleshooting.md",
-      "sha256": "7cc344e896a25d03e22ef110e49dd34696a70cea1dd0abbde59ce35e290a3518",
-      "bytes": 11718,
-      "fetched_at": "2026-12-16T11:14:01Z",
+      "sha256": "544b365c81165ac2f519a7ab68b5cb5836a650fc2f3caa2a431c28434dc78779",
+      "bytes": 12833,
+      "fetched_at": "2026-12-18T04:18:43Z",
       "sidebar_label": "Business troubleshooting"
     },
     "antigravity/changelog.md": {
@@ -242,9 +242,9 @@
       "slug": "changelog",
       "label": "Changelog",
       "url": "https://antigravity.google/docs/changelog.md",
-      "sha256": "d00bb0aafee53dfb9edc3347fef1ede2daac4084419e93f13fc653de1829a263",
-      "bytes": 813271,
-      "fetched_at": "2026-12-17T04:56:20Z",
+      "sha256": "17ebe79d808251cede457ee9de00675297a985cd7d39432c8b84d98d8586c4fa",
+      "bytes": 820192,
+      "fetched_at": "2026-12-18T04:18:43Z",
       "sidebar_label": "Changelog"
     },
     "antigravity/cheatsheet.md": {
@@ -522,9 +522,9 @@
       "slug": "cli/gcli-migration",
       "label": "Migration",
       "url": "https://antigravity.google/docs/cli/gcli-migration.md",
-      "sha256": "1a6a9a2501ca43a0f104c0b62eb32d383be67284400cd4eb9f2bb04efd4944b7",
-      "bytes": 5213,
-      "fetched_at": "2026-12-14T12:52:32Z",
+      "sha256": "6a8919f8f9622d09b83ac618870f4b248876e232a6d9e9ad3ce8f70e8c8d898b",
+      "bytes": 8550,
+      "fetched_at": "2026-12-18T04:18:43Z",
       "sidebar_label": "Migration"
     },
     "antigravity/cli/headless.md": {
@@ -746,9 +746,9 @@
       "slug": "commands/generative-ui",
       "label": "Generative UI command (/generative_ui)",
       "url": "https://antigravity.google/docs/commands/generative-ui.md",
-      "sha256": "94f0ad86e5d55e7ecc0dc76f187ec614c6ece5641c35668f58f45e72f292e55d",
-      "bytes": 7478,
-      "fetched_at": "2026-11-22T05:31:50Z",
+      "sha256": "92f5b5581e9d10b198dc837daa012b774df7db9c84100b9272c947f2031e1694",
+      "bytes": 7680,
+      "fetched_at": "2026-12-18T04:18:43Z",
       "sidebar_label": "Generative UI command (/generative_ui)"
     },
     "antigravity/commands/goal.md": {
@@ -900,9 +900,9 @@
       "slug": "firebase-studio-migration",
       "label": "Firebase Studio migration",
       "url": "https://antigravity.google/docs/firebase-studio-migration.md",
-      "sha256": "ef6e15c7923c381d21aec62310413264264dc660e7597ab946e4bd421b71d198",
-      "bytes": 6204,
-      "fetched_at": "2026-12-06T06:15:15Z",
+      "sha256": "77f4a460f2e2289ce29e4d67b62d866e9efa991c365e7a57d8a6e9067340d77d",
+      "bytes": 6040,
+      "fetched_at": "2026-12-18T04:18:43Z",
       "sidebar_label": "Firebase Studio migration"
     },
     "antigravity/fork.md": {
@@ -942,9 +942,9 @@
       "slug": "getting-started",
       "label": "Get started",
       "url": "https://antigravity.google/docs/getting-started.md",
-      "sha256": "058e1d2945d9f64f39ec420d20191ae9dc32c378bec4eab4105f320309998ffe",
+      "sha256": "e65c1cbca7623808832f9e83e868c7eaa6298b55ecb00e555d9320a7219c3564",
       "bytes": 32805,
-      "fetched_at": "2026-12-17T04:56:20Z",
+      "fetched_at": "2026-12-18T04:18:43Z",
       "sidebar_label": "Get started"
     },
     "antigravity/hooks.md": {
@@ -956,9 +956,9 @@
       "slug": "hooks",
       "label": "Hooks",
       "url": "https://antigravity.google/docs/hooks.md",
-      "sha256": "1ae4956f83c4461a468c273f97763bc86e8e89cee8bc1209c23219bd84b1a738",
-      "bytes": 25897,
-      "fetched_at": "2026-12-16T11:14:01Z",
+      "sha256": "0dcfa998b7c2c8cb2ea3dd3ba9b0a663a4601a50c16aa8db1bd430971f9016cf",
+      "bytes": 26416,
+      "fetched_at": "2026-12-18T04:18:43Z",
       "sidebar_label": "Hooks"
     },
     "antigravity/ide/agent-side-panel.md": {
@@ -1250,9 +1250,9 @@
       "slug": "learn",
       "label": "Learn overview",
       "url": "https://antigravity.google/docs/learn.md",
-      "sha256": "04dc98af140813745deeb7b1b86759fe86949e3244fb7186f3b12a33968d5d22",
-      "bytes": 7230,
-      "fetched_at": "2026-12-15T18:43:22Z",
+      "sha256": "ceaa5fe24eea0b1d310e3d289d1df7f71b61c1252ce82b3fb8d508b8a650c055",
+      "bytes": 7983,
+      "fetched_at": "2026-12-18T04:18:43Z",
       "sidebar_label": "Learn overview"
     },
     "antigravity/learn/build-3d-browser-world.md": {
@@ -1282,6 +1282,20 @@
       "bytes": 16430,
       "fetched_at": "2026-12-15T18:43:22Z",
       "sidebar_label": "Build a 3D pop-out poster studio"
+    },
+    "antigravity/learn/build-interactive-quarterly-review.md": {
+      "source": "antigravity",
+      "section": "Learn",
+      "category_path": [
+        "Learn"
+      ],
+      "slug": "learn/build-interactive-quarterly-review",
+      "label": "Build an interactive quarterly review hub",
+      "url": "https://antigravity.google/docs/learn/build-interactive-quarterly-review.md",
+      "sha256": "4159bfc751303cee65aae517e44e145b9b1b4ef77d42872125f68e32fa6f9674",
+      "bytes": 16236,
+      "fetched_at": "2026-12-18T04:18:43Z",
+      "sidebar_label": "Build an interactive quarterly review hub"
     },
     "antigravity/learn/build-live-bouncing-ball-odds-game.md": {
       "source": "antigravity",
@@ -1460,9 +1474,9 @@
       "slug": "marketplace",
       "label": "Marketplace",
       "url": "https://antigravity.google/docs/marketplace.md",
-      "sha256": "ab0a7059caf188153550918758f063491a887e5df517cb50d3ca9e0b030bd936",
-      "bytes": 74138,
-      "fetched_at": "2026-12-17T04:56:20Z",
+      "sha256": "85f81710687b83eae1bf804ae19ac6e8aafac5523820a371fd7e698af4ac9a9b",
+      "bytes": 78072,
+      "fetched_at": "2026-12-18T04:18:43Z",
       "sidebar_label": "Marketplace"
     },
     "antigravity/mcp-apps.md": {
@@ -1502,9 +1516,9 @@
       "slug": "migration/claude-code",
       "label": "Migrate from Claude Code",
       "url": "https://antigravity.google/docs/migration/claude-code.md",
-      "sha256": "2dc627c1ce6bfbd840a6b737b4479aa3ed04509c1d5199149b1367b54d629873",
-      "bytes": 9310,
-      "fetched_at": "2026-12-02T20:30:53Z",
+      "sha256": "3fa96a26de01b42f63e4109d498694f2107e2eb7f96b4524d18c4d41fe471ea8",
+      "bytes": 14448,
+      "fetched_at": "2026-12-18T04:18:43Z",
       "sidebar_label": "Migrate from Claude Code"
     },
     "antigravity/migration/codex.md": {
@@ -1516,9 +1530,9 @@
       "slug": "migration/codex",
       "label": "Migrate from Codex",
       "url": "https://antigravity.google/docs/migration/codex.md",
-      "sha256": "2669246df52cfc217582663fc0ea3ace66a6de5c3f9dc67fb2ac2f82f2a5a885",
-      "bytes": 6399,
-      "fetched_at": "2026-12-02T20:30:53Z",
+      "sha256": "fb0a65efb1b9866e6b3109961dab60b7beefc5fcd746ea083d983feb54ab9038",
+      "bytes": 10543,
+      "fetched_at": "2026-12-18T04:18:43Z",
       "sidebar_label": "Migrate from Codex"
     },
     "antigravity/migration/cursor.md": {
@@ -1530,10 +1544,24 @@
       "slug": "migration/cursor",
       "label": "Migrate from Cursor",
       "url": "https://antigravity.google/docs/migration/cursor.md",
-      "sha256": "c9f72772528b01dcba3b70f65a3e1f1e38277a372a7b134dc61c68ef5fd3a1f2",
-      "bytes": 6519,
-      "fetched_at": "2026-12-02T20:30:53Z",
+      "sha256": "0fe2c8ab1e66bbc8ecbcbe93b58c50e13a2ac5c6b6a42e8354f59a731b238287",
+      "bytes": 10573,
+      "fetched_at": "2026-12-18T04:18:43Z",
       "sidebar_label": "Migrate from Cursor"
+    },
+    "antigravity/migration/jules.md": {
+      "source": "antigravity",
+      "section": "Migration",
+      "category_path": [
+        "Migration"
+      ],
+      "slug": "migration/jules",
+      "label": "Migrate from Jules",
+      "url": "https://antigravity.google/docs/migration/jules.md",
+      "sha256": "653fe4aec3894114d9b5e658161f152467557c3444c55bdd433f1c001b359602",
+      "bytes": 20629,
+      "fetched_at": "2026-12-18T04:18:43Z",
+      "sidebar_label": "Migrate from Jules"
     },
     "antigravity/migration/workflows-to-skills.md": {
       "source": "antigravity",
@@ -1544,9 +1572,9 @@
       "slug": "migration/workflows-to-skills",
       "label": "Workflows to skills migration",
       "url": "https://antigravity.google/docs/migration/workflows-to-skills.md",
-      "sha256": "5741938f2921ab578e41ea5375bd0e8136558ec496e536d4553cd1314c9616ab",
-      "bytes": 8966,
-      "fetched_at": "2026-12-14T12:52:32Z",
+      "sha256": "66a0de2bd0a6bd25a008382ce9f5b55efcb8564816aaa63081e11177f2433ba4",
+      "bytes": 9064,
+      "fetched_at": "2026-12-18T04:18:43Z",
       "sidebar_label": "Workflows to skills migration"
     },
     "antigravity/models.md": {
@@ -2116,9 +2144,9 @@
       "slug": "teams",
       "label": "Gemini Team plans",
       "url": "https://antigravity.google/docs/teams.md",
-      "sha256": "08121d69868b7b639ffae5706f10b620bb5301a92040431a7402e10ba6e83320",
-      "bytes": 5446,
-      "fetched_at": "2026-12-16T11:14:01Z",
+      "sha256": "2cf03f4de7871d3f8474bc38e51ddfe2213c59a1b059899d9f9aec4e68f07193",
+      "bytes": 5961,
+      "fetched_at": "2026-12-18T04:18:43Z",
       "sidebar_label": "Gemini Team plans"
     },
     "antigravity/teamwork.md": {

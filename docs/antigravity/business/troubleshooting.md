@@ -28,6 +28,12 @@ Use this guide to resolve common sign-in, plan selection, billing, IAM, policy, 
 
 ### Billing, quotas, and prepaid credits
 
+****Antigravity shows “Starter Quota” on a Team Standard free trial**:**
+
+*   **Symptom**: Users on a **Team Standard** free trial can sign in to Antigravity, but the app displays **Starter Quota** instead of full Team Standard quota.
+*   **Cause**: This is expected for standalone **Team Standard** free trials (organizations without another active paid Google Workspace subscription). Organizations with an existing active paid Google Workspace subscription receive full quota during a Team Standard trial. Verifying your domain doesn’t change trial quota.
+*   **Resolution**: Full quota unlocks automatically when your trial converts to a paid subscription. To unlock full quota right away, ask your administrator to end the free trial early and start paid service in the [Google Admin console](https://admin.google.com) under **Billing > Subscriptions** (click **Start paid service**, then **Start paid service now**). Ending a free trial early prorates charges for the current month and can’t be undone. Quota typically updates within **15 minutes**. See [Gemini Team plans](/docs/teams) for details.
+
 ****Pay-as-you-go isn’t available** (subscription, free trial, or region error):**
 
 *   **Error messages**: `"Antigravity is not currently available in your subscription."`, `"Pay-as-you-go isn't available for this account yet"`, `"Pay-as-you-go usage isn't available during your free trial."`, or `"Pay-as-you-go isn't available in your region"`.

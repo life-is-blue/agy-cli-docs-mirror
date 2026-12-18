@@ -1,6 +1,6 @@
 # Migrate from Codex
 
-Import your Codex `config.toml` MCP servers, skills, custom prompts, and global `AGENTS.md` instructions directly inside the **Antigravity App**—no CLI commands or manual conversion required.
+Import your Codex `config.toml` MCP servers, skills, custom prompts, and global `AGENTS.md` instructions directly inside the **Antigravity App**, with no CLI commands or manual conversion required.
 
 Reversible and non-destructive
 
@@ -45,12 +45,12 @@ The **Antigravity App**’s built-in `migrate-agent-settings` [skill](/docs/skil
 | --- | --- | --- |
 | `~/.codex/config.toml` (`[mcp_servers.<name>]`) | `mcp_config.json` | Maps `command`, `args`, `env`, `cwd`, `url`, `http_headers`, `env_http_headers`, and `bearer_token_env_var` |
 | `~/.codex/skills/*/SKILL.md` | `skills/<skill>/SKILL.md` | Copies each skill folder whole, including `scripts/` and `references/` |
-| `~/.codex/prompts/*.md` | `skills/<prompt>/SKILL.md` | Converts prompts to `/<name>` skills and rewrites `$ARGUMENTS` / `$1` |
+| `~/.codex/prompts/*.md` | `skills/<prompt>/SKILL.md` | Converts legacy Codex custom prompts to `/<name>` skills and rewrites `$ARGUMENTS` / `$1` |
 | `~/.codex/AGENTS.md` | `rules/codex.md` | Adds `trigger: always_on` frontmatter (up to 24 KB per rule file) |
 
 Note
 
-**Workspace `AGENTS.md` files work automatically**: Antigravity natively discovers and loads `AGENTS.md` files inside your open project repositories, so you do not need to migrate per-project `AGENTS.md` files.
+**Workspace `AGENTS.md` and `.agents/skills/` work automatically**: Antigravity natively discovers and loads `AGENTS.md` and `.agents/skills/` inside your open project repositories, so you do not need to migrate per-project `AGENTS.md` files or workspace skills already stored in `.agents/skills/`.
 
 * * *
 
@@ -107,8 +107,41 @@ cwd = "~/projects/api"
 ## What does not migrate automatically
 
 *   **Legacy SSE MCP servers**: Servers pointing to a legacy `/sse` endpoint without Streamable HTTP are flagged during discovery. Update them to Streamable HTTP or bridge them via `npx -y mcp-remote <url>`.
+*   **Project-level `.codex/config.toml` and `AGENTS.override.md`**: `/migrate-agent-settings` reads your global `~/.codex/config.toml`. For workspace-specific MCP servers, add them to `.agents/mcp_config.json`. Antigravity loads `AGENTS.md` across your directory hierarchy up to the repo root, but does not read Codex-specific `AGENTS.override.md` files.
 *   **Instruction files larger than 24 KB**: Antigravity caps each rule file at 24 KB. If `~/.codex/AGENTS.md` exceeds 24 KB, the agent informs you rather than truncating it so you can split it into smaller rules or skills.
 *   **Name collisions**: If a Codex MCP server has the same name as an existing Antigravity server, the migrated entry is prefixed (for example, `codex-github`).
+
+* * *
+
+## Antigravity workflows for Codex users
+
+After importing your Codex config, map your regular Codex CLI habits to their Antigravity counterparts:
+
+| Codex workflow | Antigravity equivalent | Notes |
+| --- | --- | --- |
+| `AGENTS.md` hierarchy | Native `AGENTS.md` and `.agents/rules/*.md` | Antigravity loads workspace and global `AGENTS.md` natively; add `.agents/rules/*.md` for glob-scoped or model-decision rules ([Rules](/docs/rules)) |
+| Agent skills (`.agents/skills/` and `~/.codex/skills/`) | Native `.agents/skills/` and `~/.gemini/config/skills/` | Workspace `.agents/skills/` works identically across Codex and Antigravity; `/migrate-agent-settings` imports `~/.codex/skills/` globally ([Agent skills](/docs/skills)) |
+| Approval policies (`on-request`, `fully-automatic`) | Permissions presets and rules | Configure `allow`, `ask`, and `deny` tool rules or presets in [Permissions](/docs/permissions); [`/goal`](/docs/commands/goal) changes stopping behavior only and does not bypass approval prompts |
+| Sandbox modes (`workspace-write`, read-only) | Terminal sandbox | OS-level container isolation for shell commands and network restrictions ([Sandbox](/docs/sandbox)) |
+| Reasoning effort (`low`, `medium`, `high`, `xhigh`) | `/effort` (CLI) or model selector | Switch reasoning effort mid-session in Antigravity CLI with `/effort` ([Slash commands](/docs/slash-commands)) |
+| Non-interactive `codex exec` | `agy -p` / `--print` | Run single-prompt headless jobs with `--output-format text|json|stream-json` and `--json-schema` ([Headless mode](/docs/cli/headless)) |
+| Cloud tasks and remote execution | Remote Agents and Remote Control | Run sessions in a Google-managed cloud environment ([Remote Agents](/docs/remote-agents)) or drive a local session remotely ([Remote Control](/docs/remote-control)) |
+
+### How do Codex approval modes and sandboxing map to Antigravity?
+
+Antigravity splits execution safety into two layers. [Permissions](/docs/permissions) controls which tools run automatically, prompt for approval, or stay blocked using presets and `allow`, `ask`, and `deny` rules (`Deny > Ask > Allow` precedence). [Sandbox](/docs/sandbox) runs terminal commands inside an OS-level container with restricted filesystem and network access. If you also want the agent to keep iterating until a multi-step task is verified complete, prefix your prompt with [`/goal`](/docs/commands/goal); `/goal` only changes stopping behavior and does not bypass tool approval prompts.
+
+### Does Antigravity support `AGENTS.md` and `AGENTS.override.md`?
+
+Antigravity natively discovers and loads `AGENTS.md` from your workspace, parent directories up to the repository root, and `~/.gemini/AGENTS.md` or `~/.gemini/config/AGENTS.md`. It does not read Codex-specific `AGENTS.override.md` files. If a subdirectory needs scoped overrides, place a dedicated `AGENTS.md` in that directory or create a glob-triggered rule under `.agents/rules/`.
+
+### What is the equivalent of `codex exec` for CI and scripts?
+
+Use Antigravity CLI [headless mode](/docs/cli/headless) with `agy -p "<prompt>"` (or `--print`). Pass `--output-format json` or `--output-format stream-json` for machine-readable output, and add `--json-schema` when downstream scripts need structured JSON.
+
+### How do I run recurring or multi-agent workflows in Antigravity?
+
+Use [`/schedule`](/docs/commands/schedule) to trigger timed or cron-based wakeups inside an active conversation, or [`/automation`](/docs/commands/automation) in the Antigravity App for recurring background runs. For parallel changes across a codebase, use [`/swarm`](/docs/swarm) or [`/run-workflow`](/docs/dynamic-workflows).
 
 * * *
 

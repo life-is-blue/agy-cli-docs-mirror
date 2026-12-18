@@ -402,7 +402,7 @@ Google
 
 Build with Google
 
-3D mechanical & electrical CAD, PCB layout, FEA, CFD, thermal, and circuit simulation with an interactive 3D STEP/STL/GLB viewer.
+Build 3D CAD models, PCBs & physics sims with a live 3D viewer — parametric parts, 2D DXF/DWG, schematics, FEA/CFD/SPICE, 3D printing & renders.
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/cad "Open CAD and Simulation in the Antigravity App")
 
@@ -429,6 +429,16 @@ This plugin provides a specialized suite of skills for data engineers and databa
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/data-agent-kit-plugin "Open Data Agent Kit in the Antigravity App")
 
 [Guide](/docs/build-with-google/#data-agent-kit-starter-pack "View in Build with Google")
+
+### Earth Science
+
+Google
+
+Build with Google
+
+Collection of tools for earth science analysis, including AlphaEarth Foundations satellite embeddings, Earth Engine geospatial workflows, and the interactive AlphaEarth Viewer.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/earth-science "Open Earth Science in the Antigravity App")
 
 ### Elephant-Goldfish Model
 
@@ -526,7 +536,7 @@ Google
 
 Build with Google
 
-Search and retrieve official Google Health API documentation on developers.google.com/health through the Google Health Developer MCP server.
+Search and retrieve Google Health API documentation and Android Health Connect guides via the Health Developer MCP server.
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/google-health-developer "Open Google Health Developer in the Antigravity App")
 
@@ -576,6 +586,16 @@ Read, edit, and export presentations.
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/gslides "Open Google Slides in the Antigravity App")
 
+### Human-Robot Interaction
+
+Google
+
+Build with Google
+
+Human-robot interaction (HRI) skills for expressive robot gestures, video-guided gesture imitation in MuJoCo, and social robotics workflows.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/human-robot-interaction "Open Human-Robot Interaction in the Antigravity App")
+
 ### Looker
 
 Google
@@ -623,6 +643,46 @@ Robotics skills for any robot: 3D perception, collision-free motion planning, vi
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/robotics "Open Robotics in the Antigravity App")
 
 [Guide](/docs/build-with-google/#robotics "View in Build with Google")
+
+### Robotics Hardware Design
+
+Google
+
+Build with Google
+
+Design, verify, and build 3D-printable robot tools, fixtures, scenes, and articulated desktop robots in MuJoCo with fail-early checks and hobbyist build packs.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/robotics-hardware-design "Open Robotics Hardware Design in the Antigravity App")
+
+### Robotics Overview
+
+Google
+
+Build with Google
+
+Overview and routing guide for the Antigravity Robotics plugin suite and companion CAD and Simulation plugin, plus a skill for packaging and sharing robotics demos.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/robotics-overview "Open Robotics Overview in the Antigravity App")
+
+### Robotics Planning & Control
+
+Google
+
+Build with Google
+
+Bring up, calibrate, perceive, plan, and control real and simulated robots: 3D localization, IK, collision-free motion planning, visual servoing, pick-and-place, live REPL, and safety rules.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/robotics-planning-and-control "Open Robotics Planning & Control in the Antigravity App")
+
+### Robotics Simulation (MuJoCo)
+
+Google
+
+Build with Google
+
+Build and inspect live MuJoCo Studio simulations, author and audit 3D assets in Blender, run system identification, train GPU RL policies, and stress-test sim-to-real controllers.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/robotics-simulation "Open Robotics Simulation (MuJoCo) in the Antigravity App")
 
 ### Scientific Literature
 
@@ -1114,6 +1174,18 @@ Search and access more data. Search the web, scrape any page into clean Markdown
 
 [Docs](https://docs.firecrawl.dev/quickstarts/antigravity "Docs / repository")
 
+### Framer
+
+Partner
+
+Design, Creative & Media
+
+Design, update, and publish websites with Framer
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/framer "Open Framer in the Antigravity App")
+
+[Docs](https://github.com/framer/agent-plugins "Docs / repository")
+
 ### GC AI
 
 Partner
@@ -1270,6 +1342,18 @@ Create and edit images with Kling Image 4.0, generate Kling 4.0 and Flash videos
 
 [Docs](https://kling.ai/ "Docs / repository")
 
+### Lawstronaut Legal Research
+
+Partner
+
+Business
+
+Search legislation, regulations, and court decisions across jurisdictions, and retrieve source documents for legal research directly in Antigravity.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/lawstronaut "Open Lawstronaut Legal Research in the Antigravity App")
+
+[Docs](https://lawstronaut.com/mcp "Docs / repository")
+
 ### Lawve
 
 Partner
@@ -1378,6 +1462,18 @@ Research US case law, statutes, and regulations, plus live dockets from federal 
 
 [Docs](https://www.midpage.ai/ "Docs / repository")
 
+### Mint
+
+Partner
+
+Developer Tools
+
+Create 3D models, worlds, materials, and asset packs from Antigravity. Inspect your Mint projects and retrieve finished assets, including GLB models.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/mint "Open Mint in the Antigravity App")
+
+[Docs](https://mint.gg/guides/connect-mint-to-antigravity "Docs / repository")
+
 ### Mobbin
 
 Partner
@@ -1411,6 +1507,18 @@ Developer Tools
 Official Antigravity plugin for MongoDB Atlas (hosted MCP Server + Skills).
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/mongodb-atlas "Open MongoDB Atlas (Managed MCP) in the Antigravity App")
+
+### Mozark
+
+Partner
+
+Developer Tools
+
+Generate, run, and debug app tests on real Android and iOS devices, manage test cases, and get AI root-cause analysis on failures.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/mozark "Open Mozark in the Antigravity App")
+
+[Docs](https://mozark.ai/ "Docs / repository")
 
 ### mumo
 

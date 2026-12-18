@@ -105,6 +105,7 @@
   - [Build a live bouncing-ball odds game](antigravity/learn/build-live-bouncing-ball-odds-game.md)
   - [Build a 3D pop-out poster studio](antigravity/learn/build-3d-pop-out-poster-studio.md)
   - [Draft a launch brief from messy files](antigravity/learn/draft-a-launch-brief.md)
+  - [Build an interactive quarterly review hub](antigravity/learn/build-interactive-quarterly-review.md)
 - Antigravity SDK
   - [Antigravity SDK overview](antigravity/sdk/overview.md)
   - [Quickstart](antigravity/sdk/quickstart.md)
@@ -146,6 +147,7 @@
   - [Migrate from Claude Code](antigravity/migration/claude-code.md)
   - [Migrate from Codex](antigravity/migration/codex.md)
   - [Migrate from Cursor](antigravity/migration/cursor.md)
+  - [Migrate from Jules](antigravity/migration/jules.md)
   - [Firebase Studio migration](antigravity/firebase-studio-migration.md)
   - [Workflows to skills migration](antigravity/migration/workflows-to-skills.md)
 - Business

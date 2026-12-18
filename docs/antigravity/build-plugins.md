@@ -586,7 +586,7 @@ To configure Antigravity-specific MCP fields that `mcp.json` cannot express, add
 
 ### Portable hooks (`hooks.json`, 1.1.0)
 
-In Agent Plugins 1.1.0, `<plugin-root>/hooks.json` uses the portable schema (`https://agent-plugins.org/schemas/1.1.0/hooks.schema.json`) with a top-level `hooks` object mapping event names to handler arrays. Each handler specifies a `command` (a bare executable name on `PATH` or a `./` path that resolves inside `<plugin-root>`) and an optional `args` array. Antigravity expands `${PLUGIN_ROOT}` and `${PLUGIN_DATA}` in `args`, exports `PLUGIN_ROOT` and `PLUGIN_DATA` in the environment, sets the working directory to `<plugin-root>`, and applies a `30`\-second timeout.
+In Agent Plugins 1.1.0, `<plugin-root>/hooks.json` uses the portable [Agent Plugins hooks format](https://agent-plugins.org/plugin-authors/hooks) (`https://agent-plugins.org/schemas/1.1.0/hooks.schema.json`) with a top-level `hooks` object mapping event names to handler arrays. Each handler specifies a `command` (a bare executable name on `PATH` or a `./` path that resolves inside `<plugin-root>`), an optional `args` array, and an optional `extensions` object (ignored by Antigravity). `command` is executed directly rather than as a shell command string, with each `args` entry passed as a separate argument. Antigravity expands `${PLUGIN_ROOT}` and `${PLUGIN_DATA}` only in `args` (not in `command`), exports `PLUGIN_ROOT` and `PLUGIN_DATA` in the environment, sets the working directory to `<plugin-root>`, and applies a `30`\-second timeout.
 
 ```json
 {
@@ -607,7 +607,7 @@ In Agent Plugins 1.1.0, `<plugin-root>/hooks.json` uses the portable schema (`ht
 }
 ```
 
-Portable hooks use a `snake_case` JSON protocol on `stdin` and `stdout` and apply to all tools for tool events (there is no `matcher` field). Return empty output for no opinion, or a single JSON object. Execution errors, non-zero exit codes, timeouts, or invalid JSON fail open (logged and ignored).
+Portable hooks use a `snake_case` JSON protocol on `stdin` and `stdout` and apply to all tools for tool events (there is no `matcher` field). `session_id` is always the root conversation ID, including for subagent tool calls. Return empty (or whitespace-only) output for no opinion, or a single JSON object matching one of the event’s result shapes below; unlike native hooks, `{}` is not a valid no-opinion output. Execution errors, non-zero exit codes, timeouts, or invalid JSON fail open (logged and ignored).
 
 | Event | Key `stdin` fields | Supported `stdout` JSON (exit `0`) | Behavior |
 | --- | --- | --- | --- |
@@ -616,6 +616,10 @@ Portable hooks use a `snake_case` JSON protocol on `stdin` and `stdout` and appl
 | `PreToolUse` | `hook_event_name`, `session_id`, `cwd`, `tool_use_id`, `tool_name`, `tool_input` | `{"decision": "allow"}` or `{"decision": "deny", "reason": "..."}` | `"allow"` defers to remaining hooks and permission checks; any `"deny"` blocks the tool call and returns every deny reason to the agent. |
 | `PostToolUse` | `hook_event_name`, `session_id`, `cwd`, `tool_use_id`, `tool_name`, `tool_input`, `tool_result` | `{"additional_context": "..."}` | Appends context to the tool result shown to the agent (skipped if the tool failed or returned no text). |
 | `Stop` | `hook_event_name`, `session_id`, `cwd`, `continuation_active` | `{"decision": "continue", "reason": "..."}` | Keeps the agent running with every returned reason. Runs only on normal completion for top-level conversations. |
+
+Note
+
+Antigravity does not currently send the specification’s optional `tool_profile` field on `PreToolUse` or `PostToolUse` events. Handlers receive the native `tool_name`, `tool_input`, and (for `PostToolUse`) `tool_result` fields.
 
 ### Validating portable plugin packages
 

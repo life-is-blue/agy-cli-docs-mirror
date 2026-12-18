@@ -4,7 +4,7 @@ Learn how to migrate your legacy Antigravity workflows to modern, standard [Agen
 
 Changes to workflows
 
-Workflows are deprecated, and a new workflows system is on the way. Your current workflows keep working for now. To move them to **[Agent skills](/docs/skills)**, run [`/migrate-workflows`](#using-migrate-workflows) in the Antigravity App 2.12.0 or later, or follow the [manual migration guide](#manual-migration-guide).
+Legacy Markdown workflows are deprecated. For step-by-step prompt instructions, move them to **[Agent skills](/docs/skills)** by running [`/migrate-workflows`](#using-migrate-workflows) in the Antigravity App 2.12.0 or later, or by following the [manual migration guide](#manual-migration-guide). For multi-agent orchestration, use [Dynamic Workflows](/docs/dynamic-workflows).
 
 Tip
 
@@ -203,7 +203,7 @@ Execute the project verification pipeline:
 
 ### Will my workflows stop working immediately?
 
-No. Your current workflows keep working for now. A new workflows system is on the way, along with instructions for moving to it. In the meantime, you can keep using your workflows or migrate them to skills.
+No. Your existing Markdown workflows keep working while you transition. For reusable step-by-step instructions, migrate them to [Agent skills](/docs/skills). For programmatic multi-agent orchestration, use [Dynamic Workflows](/docs/dynamic-workflows).
 
 ### Can I still invoke my migrated skills using slash commands?
 
@@ -222,5 +222,5 @@ Place global skills in `~/.gemini/config/skills/<skill-name>/SKILL.md` to make t
 Explore the following resources to learn more:
 
 *   **[Agent skills overview](/docs/skills)**: Full guide on creating, configuring, and organizing skills.
-*   **[Customizing agent rules](/docs/ide/rules)**: Learn how to define persistent workspace and global rules.
+*   **[Customizing agent rules](/docs/rules)**: Learn how to define persistent workspace and global rules.
 *   **[Antigravity CLI plugins and skills](/docs/plugins?tab=cli)**: Manage skills in the Antigravity CLI.

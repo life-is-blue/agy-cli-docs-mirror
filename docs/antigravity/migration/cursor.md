@@ -1,6 +1,6 @@
 # Migrate from Cursor
 
-Import your Cursor MCP servers and `.cursor/rules/*.mdc` project rules directly inside the **Antigravity App**—no CLI commands required—or install the Antigravity extension inside Cursor to keep your current editor.
+Import your Cursor MCP servers and `.cursor/rules/*.mdc` project rules directly inside the **Antigravity App**, with no CLI commands required, or install the Antigravity extension inside Cursor to keep your current editor.
 
 Reversible and non-destructive
 
@@ -47,6 +47,10 @@ The **Antigravity App**’s built-in `migrate-agent-settings` [skill](/docs/skil
 | `<workspace>/.cursor/mcp.json` | `mcp_config.json` | Discovered when a workspace is open (agent warns that importing makes it global) |
 | `<workspace>/.cursor/rules/*.mdc` | `rules/<rule>.md` | Maps `alwaysApply`, `globs`, and `description` frontmatter to Antigravity rule triggers |
 
+Note
+
+**`AGENTS.md` and `.agents/skills/` work in both Cursor and Antigravity**: Antigravity natively discovers `AGENTS.md` and `.agents/skills/` in your repository with no conversion required.
+
 * * *
 
 ## How Cursor `.mdc` rules map to Antigravity rules
@@ -90,8 +94,42 @@ Always validate request payloads with Zod before calling service handlers.
 ## What does not migrate automatically
 
 *   **Cursor user rules and settings in its app database**: Global user rules configured only inside Cursor’s UI settings database are not stored in `.cursor/` files and must be copied manually into [Rules](/docs/rules).
+*   **Cursor skills (`.cursor/skills/` and `~/.cursor/skills/`)**: `/migrate-agent-settings` does not import `.cursor/skills/`. Copy workspace skill folders to `.agents/skills/<name>/SKILL.md` and global skills to `~/.gemini/config/skills/<name>/SKILL.md` (skills already under `.agents/skills/` work across both Cursor and Antigravity with no changes).
+*   **Cursor subagents (`.cursor/agents/*.md`) and hooks (`.cursor/hooks.json`)**: Move custom subagents to `.agents/agents/*.md` or `~/.gemini/config/agents/*.md` with Antigravity’s `subagent` and `tools` frontmatter ([Custom subagents](/docs/subagents)), and recreate lifecycle hooks in `.agents/hooks.json` or `~/.gemini/config/hooks.json` ([Hooks](/docs/hooks)).
 *   **Legacy SSE MCP servers**: Servers with `"type": "sse"` or a `/sse` URL without Streamable HTTP are flagged during discovery. Switch to Streamable HTTP or use the stdio bridge `npx -y mcp-remote <url>`.
 *   **Rule files larger than 24 KB**: Each Antigravity rule file has a 24 KB cap; larger `.mdc` files are flagged so you can split them.
+
+* * *
+
+## Antigravity workflows for Cursor users
+
+Map your day-to-day Cursor workflows to Antigravity’s built-in commands and agent surfaces:
+
+| Cursor workflow | Antigravity equivalent | Notes |
+| --- | --- | --- |
+| `.cursor/rules/*.mdc` and `*.md` | `.agents/rules/*.md` | Supports the same activation modes (`always_on`, `glob`, `model_decision`, `manual`) in standard Markdown ([Rules](/docs/rules)) |
+| `.cursor/skills/` and `.agents/skills/` | `.agents/skills/` and `~/.gemini/config/skills/` | Workspace `.agents/skills/` works identically in both Cursor and Antigravity ([Agent skills](/docs/skills)) |
+| `AGENTS.md` | Native `AGENTS.md` | Loaded automatically in both Cursor and Antigravity without migration ([Rules](/docs/rules)) |
+| Plan Mode (Shift + Tab) | `/plan` and `/grill-me` | Drafts a reviewable implementation plan before editing files ([`/plan`](/docs/plan), [`/grill-me`](/docs/commands/grill-me)) |
+| Composer / Agent mode | Antigravity App, `/goal`, and `/swarm` | Run an autonomous single-agent loop with [`/goal`](/docs/commands/goal) or coordinate parallel workers with [`/swarm`](/docs/swarm) |
+| Background Agents | Remote Agents and `/automation` | Delegate cloud-hosted sessions with [Remote Agents](/docs/remote-agents) or schedule recurring local tasks with [`/automation`](/docs/commands/automation) |
+| Checkpoints and revert | `/rewind` (CLI) and Undo (App) | Roll back conversation and file edits in CLI with `/rewind` ([CLI conversations](/docs/cli/conversations)), or branch with [`/fork`](/docs/fork) |
+
+### Should I keep using `.cursor/rules/*.mdc` or switch to `AGENTS.md`?
+
+If your team uses both Cursor and Antigravity, put shared project instructions in `AGENTS.md` at the repository root and shared skills in `.agents/skills/` so both tools read the same files natively. Use `.agents/rules/*.md` when you need glob-scoped, model-decision, or manual rules inside Antigravity.
+
+### What is the Antigravity equivalent of Cursor plan mode?
+
+Start your prompt with [`/plan`](/docs/plan) to have the agent inspect your codebase, ask clarifying questions, and write a reviewable implementation plan before editing files. For open-ended design work where you want to settle trade-offs one question at a time, run [`/grill-me`](/docs/commands/grill-me).
+
+### How do Cursor background agents compare to Antigravity Remote Agents?
+
+[Remote Agents](/docs/remote-agents) runs isolated agent sessions in a Google-managed cloud environment that you can launch from the Antigravity App, CLI, or Web. If you want recurring scheduled tasks (such as daily doc or dependency checks) running against your local workspace, use [`/automation`](/docs/commands/automation) in the Antigravity App or [`/schedule`](/docs/commands/schedule) inside a conversation.
+
+### Can I keep using Cursor while adopting Antigravity?
+
+Yes. Install the [Antigravity VS Code extension](/docs/ide/extensions/vscode) inside Cursor so you can run Antigravity agents without leaving your editor. The extension shares your `~/.gemini/config/` plugins, rules, skills, and MCP servers with the Antigravity App and Antigravity CLI.
 
 * * *
 

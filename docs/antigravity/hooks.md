@@ -49,6 +49,10 @@ You can manage active hooks from the **…** > **Customizations** > **Hooks** me
 
 ## Schema and file format
 
+Note
+
+This page documents Antigravity’s native `hooks.json` format. If you are building a cross-client plugin that targets the Agent Plugins 1.1.0 specification (`https://agent-plugins.org/schemas/1.1.0/hooks.schema.json`), Antigravity App `v2.39.0` and later also supports its portable `hooks.json` format (`SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, and `Stop`). See [Portable hooks](/docs/build-plugins#portable-hooks-hooksjson-110) for the schema, payload contract, and current limitations.
+
 The `hooks.json` file maps hook names to their event configurations:
 
 ```json

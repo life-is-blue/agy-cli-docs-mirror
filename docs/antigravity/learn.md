@@ -6,7 +6,7 @@ Effective work with AI agents starts with how you frame problems, share the righ
 
 | Your goal | Start here | What you get |
 | --- | --- | --- |
-| **Writing, research, and everyday knowledge work** | [Getting started with Knowledge Work](/docs/learn/knowledge-work) and [Knowledge Work guides](#knowledge-work-guides) | Day-1 workspace setup, Google Workspace connections, inline document review, safe team sharing, and a 10 to 15 minute walkthrough with a sample folder. |
+| **Writing, research, and everyday knowledge work** | [Getting started with Knowledge Work](/docs/learn/knowledge-work) and [Knowledge Work guides](#knowledge-work-guides) | Day-1 workspace setup, Google Workspace connections, inline document review, safe team sharing, and step-by-step walkthroughs with sample files. |
 | **New to AI agents** | [AI foundations](#ai-foundations) in order | Core mental models for prompting, context hygiene, tools, and verification. |
 | **Matching features to a task** | [Choosing your workflow](#choosing-your-workflow) | Side-by-side guides for picking where to work, adding extensions, using multiple agents, working remotely, setting permissions, and setting up Knowledge Work. |
 | **Learn by building software** | [Build guides](#build-guides) | Playable 3D worlds and real-time browser games built from an empty folder with runnable prompts. |
@@ -166,7 +166,7 @@ Open build guide
 
 ## Knowledge Work guides
 
-Practice everyday knowledge work workflows with downloadable sample files. Follow step-by-step guides built for writing, research, and team review in the Antigravity App.
+Practice everyday knowledge work workflows with downloadable or auto-generated sample files. Follow step-by-step guides built for writing, research, and team review in the Antigravity App.
 
 [
 
@@ -183,6 +183,22 @@ Turn four sample launch files into a polished one-page brief in 10 to 15 minutes
 Open guide
 
 ](/docs/learn/draft-a-launch-brief/)
+
+[
+
+![Diagram on a dark backdrop showing Spreadsheet, Update Docs, and Email Thread flowing into a Q4 Review Hub card listing Key numbers, Customer feedback, and Email draft, labeled Built with Antigravity #04 and No code required.](/assets/image/docs/learn/build-interactive-quarterly-review-poster.webp)
+
+Knowledge Work guide
+
+Build an interactive quarterly review hub
+
+Connect the official Google Drive (@drive), Google Sheets, and Gmail plugins in Knowledge Work layout to turn scattered quarterly files into a clickable 4-tab review hub with /generative\_ui, save team style rules with /learn, and stage an unsent Gmail pre-read draft.
+
+1 prompt/generative\_ui + /learnApp
+
+Open guide
+
+](/docs/learn/build-interactive-quarterly-review/)
 
 * * *
 

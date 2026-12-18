@@ -2,7 +2,7 @@
 
 Available on: Antigravity App, Antigravity CLI
 
-Import your Claude Code MCP servers, skills, slash commands, custom subagents, and `CLAUDE.md` instructions directly inside the **Antigravity App**—no CLI commands required. If you also have Claude Code plugins installed under `~/.claude/plugins/`, you can optionally import those with a single CLI command.
+Import your Claude Code MCP servers, skills, slash commands, custom subagents, and `CLAUDE.md` instructions directly inside the **Antigravity App**, with no CLI commands required. If you also have Claude Code plugins installed under `~/.claude/plugins/`, you can optionally import those with a single CLI command.
 
 Reversible and non-destructive
 
@@ -10,7 +10,7 @@ Antigravity writes your imported settings into a single plugin at `~/.gemini/con
 
 ## Import in the Antigravity App
 
-The fastest way to migrate is directly inside the **Antigravity App**—no terminal commands or manual file copying needed.
+The fastest way to migrate is directly inside the **Antigravity App**, with no terminal commands or manual file copying needed.
 
 1.  **Start the import**
     
@@ -75,7 +75,7 @@ The **Antigravity App**’s built-in `migrate-agent-settings` [skill](/docs/skil
     
 *   **Global instructions (`~/.claude/CLAUDE.md`)**: Converted into `rules/claude.md` with `trigger: always_on`. Tool-specific lines that only apply to Claude Code are stripped and reported in the final summary.
     
-*   **Name collisions**: If an imported MCP server or subagent clashes with an existing Antigravity server or built-in agent (`self`, `browser`, `research`, `deepagent`, `review-agent`), Antigravity prefixes it with `claude-` (for example, `claude-github` or `claude-reviewer`).
+*   **Name collisions**: If an imported MCP server or subagent clashes with an existing Antigravity server or built-in agent (`self`, `browser`, `research`), Antigravity prefixes it with `claude-` (for example, `claude-github` or `claude-reviewer`).
     
 
 * * *
@@ -127,9 +127,52 @@ Note
 
 Some Claude Code settings differ enough from Antigravity’s model that they are intentionally skipped and reported in your migration summary:
 
+*   **Project-level `.claude/` directories (`rules/`, `skills/`, `commands/`, `agents/`) and workspace `CLAUDE.md`**: `/migrate-agent-settings` imports user-global `~/.claude/` settings plus `<workspace>/.mcp.json`. Rename workspace `CLAUDE.md` files to `AGENTS.md` (Antigravity loads `AGENTS.md` and `GEMINI.md` natively), move workspace skills to `.agents/skills/` and subagents to `.agents/agents/`, and convert `.claude/rules/*.md` (`paths:` frontmatter) into `.agents/rules/*.md` (`trigger: glob` with `globs:`).
+*   **Auto memory (`~/.claude/projects/*/memory/MEMORY.md`)**: Dynamic per-project notes in Claude Code auto memory are not imported. Move durable team conventions into `AGENTS.md` or `.agents/rules/`.
 *   **Hooks and permissions in `~/.claude/settings.json`**: Claude Code’s tool names and allow-list syntax differ from Antigravity’s. Configure these directly using [Lifecycle hooks](/docs/hooks) and [Permissions](/docs/permissions).
 *   **Legacy SSE MCP servers**: Servers using `"type": "sse"` or a legacy `/sse` endpoint without Streamable HTTP are flagged rather than copied verbatim. Switch to the server’s Streamable HTTP URL, or wrap it with the stdio bridge `npx -y mcp-remote <url>`.
 *   **Instruction files larger than 24 KB**: Each Antigravity rule file has a 24 KB limit. If your `CLAUDE.md` exceeds 24 KB, the agent reports it instead of truncating it silently so you can split it into focused rules or skills.
+
+* * *
+
+## Antigravity workflows for Claude Code users
+
+Once your settings are imported, map your daily Claude Code habits to Antigravity’s built-in commands and orchestration features:
+
+| Claude Code workflow | Antigravity equivalent | Notes |
+| --- | --- | --- |
+| `/loop [interval] [prompt]` | `/schedule` or `/automation` | Use [`/schedule`](/docs/commands/schedule) to wake the current conversation on a timer or cron, or [`/automation`](/docs/commands/automation) for standalone recurring background runs |
+| `/batch` and `--worktree` | `/swarm` or `/run-workflow` | Split parallel work across named workers with [`/swarm`](/docs/swarm) or a Python orchestration script with [`/run-workflow`](/docs/dynamic-workflows) |
+| `/plan` | `/plan` and `/grill-me` | Draft a reviewable plan before edits with [`/plan`](/docs/plan), or clarify requirements one question at a time with [`/grill-me`](/docs/commands/grill-me) |
+| `/compact` and `/context` | `/compact` and `/context` | Summarize conversation history into a checkpoint with [`/compact`](/docs/commands/compact) (App and CLI), or inspect context usage with `/context` (CLI) |
+| `/btw` | `/btw` | Ask a side question without adding it to the main conversation history ([`/btw`](/docs/commands/btw)) |
+| `/rewind` | `/rewind` (CLI) or `/fork` | Roll back conversation history and file edits with `/rewind` in [CLI conversations](/docs/cli/conversations), or branch a thread with [`/fork`](/docs/fork) |
+| Continuous autonomous loop | `/goal` | Keeps the agent iterating until the goal is verified complete; does not bypass tool approval prompts, which are controlled by [Permissions](/docs/permissions) ([`/goal`](/docs/commands/goal)) |
+| Subagents (`~/.claude/agents/`) | Custom subagents (`agents/*.md`) | Spawn isolated child agents with their own context and optional branch workspace ([Subagents](/docs/subagents)) |
+
+### I use `/loop` in Claude Code. What is the equivalent in Antigravity?
+
+Pick the command that matches how long the loop needs to run:
+
+*   **In-session polling or recurring checks**: Use [`/schedule`](/docs/commands/schedule) to set a one-shot timer or recurring cron expression that wakes your active conversation (for example, checking a deploy status or running a test suite every 10 minutes).
+*   **Standalone daily or hourly tasks**: Use [`/automation`](/docs/commands/automation) in the Antigravity App to register a background scheduled automation managed in the **Automations** tab.
+*   **Run until done without pausing**: If you use `/loop` to keep an agent iterating until tests pass, use [`/goal`](/docs/commands/goal) instead.
+
+### How do I run parallel tasks like `/batch` or `--worktree`?
+
+Use [`/swarm`](/docs/swarm) to assign slices of a refactor or migration to named parallel workers plus a verifier on a shared message board. For deterministic fan-out or multi-stage pipelines, use [`/run-workflow`](/docs/dynamic-workflows) so the agent writes and runs a Python orchestration script. Custom [subagents](/docs/subagents) also support isolated branch workspaces so concurrent edits do not collide on disk.
+
+### Does Antigravity read workspace `CLAUDE.md` files automatically?
+
+No. Antigravity natively discovers `AGENTS.md` and `GEMINI.md` files in your workspace root, parent directories, and `.agents/` folder, but it ignores workspace `CLAUDE.md` files. While `/migrate-agent-settings` converts your global `~/.claude/CLAUDE.md` into `rules/claude.md`, rename project-level `CLAUDE.md` files to `AGENTS.md` or move them into `.agents/rules/`.
+
+### How do Claude Code hooks and permissions map to Antigravity?
+
+Antigravity separates hooks and permissions from `~/.claude/settings.json`. Put lifecycle hooks (`SessionStart`, `PreInvocation`, `PostInvocation`, `Stop`) and tool hooks (`PreToolUse`, `PostToolUse`) in `hooks.json` ([Lifecycle hooks](/docs/hooks)). Define tool allowlists and denylists with unified `allow`, `ask`, and `deny` rules (`Deny > Ask > Allow` precedence) in [Permissions](/docs/permissions), paired with OS-level command isolation in [Sandbox](/docs/sandbox).
+
+### What is the equivalent of `/btw` for quick side questions?
+
+Antigravity supports [`/btw`](/docs/commands/btw) directly for side questions that do not pollute your main thread. When a side question turns into a separate line of work, use [`/fork`](/docs/fork) (or **Fork Conversation** in the Antigravity App) to branch the conversation history.
 
 * * *
 

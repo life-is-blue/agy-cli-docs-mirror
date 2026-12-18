@@ -108,3 +108,4 @@ Explore related documentation:
 *   [MCP Apps](/docs/mcp-apps): Attach reusable interactive HTML views to MCP tools inside a plugin or MCP server.
 *   [Agent skills](/docs/skills): See how skills extend the agent and how to invoke them.
 *   [Slash commands overview](/docs/slash-commands): Browse every available slash command.
+*   [Build an interactive quarterly review hub](/docs/learn/build-interactive-quarterly-review): Pair `/generative_ui` with Google Workspace plugins and `/learn` in a step-by-step Knowledge Work guide.

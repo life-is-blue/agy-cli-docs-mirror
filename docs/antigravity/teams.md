@@ -19,6 +19,7 @@ Per-seat subscription with **5x more usage** per user for high-volume engineerin
 [Buy Team Premium →](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtpremium)
 
 *   **Shared per-user quota**: Each licensed seat includes a per-user quota shared between Antigravity and Gemini agent. [Learn more](/docs/faq#how-do-i-access-third-party-models-with-a-work-account) about model availability in Gemini Team plans.
+*   **Free trial quota**: Standalone **Team Standard** free trials (organizations without another active paid Google Workspace subscription) include **Starter Quota** in Antigravity rather than full Team Standard quota. Organizations with an existing active paid Google Workspace subscription receive full quota during a Team Standard trial. Full quota starts after you upgrade to a paid subscription (typically updating within **15 minutes**); domain verification isn’t required and doesn’t unlock full quota.
 *   **Optional pay-as-you-go overages**: Add shared prepaid credits in the Gemini Admin Console for usage beyond included per-user limits—or stack Gemini Team plans with [Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go). Pay-as-you-go and third-party partner models (such as Claude) aren’t available during free trial periods.
 
 ## Set up Gemini Team plans

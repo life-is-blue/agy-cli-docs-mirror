@@ -424,6 +424,10 @@
       {
         "label": "Draft a launch brief from messy files",
         "slug": "antigravity/learn/draft-a-launch-brief"
+      },
+      {
+        "label": "Build an interactive quarterly review hub",
+        "slug": "antigravity/learn/build-interactive-quarterly-review"
       }
     ]
   },
@@ -594,6 +598,10 @@
       {
         "label": "Migrate from Cursor",
         "slug": "antigravity/migration/cursor"
+      },
+      {
+        "label": "Migrate from Jules",
+        "slug": "antigravity/migration/jules"
       },
       {
         "label": "Firebase Studio migration",

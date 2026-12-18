@@ -6,9 +6,63 @@ New versions roll out gradually and may take a few days to reach all users.
 
 ## Antigravity App
 
-### [v2.41.2](/releases?tab=hub&version=2.41.2 "View release 2.41.2")
+### [v2.42.0](/releases?tab=hub&version=2.42.0 "View release 2.42.0")
 
 Latest
+
+December 17, 2026
+
+### Sectioned settings, browser picker Add to Chat, and image pinch zoom
+
+This release adds sectioned settings organized into Preferences, Agent, and System, Add to Chat context from the built-in browser picker, trackpad pinch zoom on images, interactive in-chat automation cards, and sixteen new partner plugins in the Marketplace. It also improves Review Changes and conversation switching speed, hardens browser safety and enterprise permission policies, and includes 17 improvements and 21 fixes.
+
+**Improvements:**
+
+*   Settings are now organized into Preferences, Agent, and System sections with dedicated Voice and Permissions screens, consolidating desktop controls into General.
+*   Choosing a page element with the built-in browser picker now lets you send its context straight to the chat composer with Add to Chat alongside leaving a page comment.
+*   Images in the full-screen lightbox and side-panel file or artifact previews now support cursor-anchored trackpad pinch zoom, two-finger wheel panning while zoomed, and keyboard zoom controls.
+*   Scheduled automations referenced in chat now appear as interactive cards showing their schedule, timezone, and model, with a direct link to the automation details page and an inline Enable button for disabled local automations.
+*   Your plan and quota status now refreshes automatically when returning to the app and every 5 seconds while the model selector or Account and Models & Usage settings are open, and onboarding pre-selects your plan when only one option is available.
+*   Plugins paused for review now display a Needs review badge instead of looking manually disabled, and enabling a paused plugin with local shell hooks opens a confirmation dialog showing its hook commands first.
+*   Browser file upload approval prompts now display each file with its file icon, size, and full local path in a scrollable list, and let you approve multi-file uploads in a single step.
+*   Built-in browser safety policies now block agent access to 16 password manager vault domains across regional hosts and prevent agent key actions from triggering system paste shortcuts.
+*   When an MCP tool pauses to ask for confirmation or input, you can now expand Show tool arguments to inspect its parameters before responding.
+*   Agent questions and option choices written in right to left scripts such as Hebrew or Arabic now automatically align to the right, and the File Viewer text direction toggle now lives in the header overflow menu.
+*   Voice dictation errors now explain whether a failure came from a corporate proxy or TLS inspection block, a quota limit, or high demand.
+*   Images attached in the chat composer are now preserved up to 2000 pixels on the longest edge before compression.
+*   Enterprise LLM Gateways now support Orchestrator planner and executor model selection from your gateway model catalog.
+*   Opening large Review Changes diffs, switching between conversations, filtering the command palette, streaming Markdown, and launching the desktop app are faster.
+*   The macOS DMG installer now opens with a styled background and Finder Applications layout.
+*   The Gemini API plugin in the Marketplace was updated with support for Lyria 4, Gemini Transcribe 1, and Gemini Decision 2.
+*   Sixteen new partner plugins are now available in the Marketplace: Algolia DocSearch, AI Puffer, Braintrust, comethru, Designkit, GC AI, Graphify, Learnosity Build Aide, Matrixify, Remote Desktop Commander, Solve Intelligence (US), Subframe, Tiiny Host, Tolstoy, Tripo 3D, and Wixel.
+
+**Fixes:**
+
+*   Fixed an issue where single tildes in chat prose and file paths were rendered as strikethrough text instead of requiring double tildes.
+*   Fixed an issue where running Antigravity from the command line alongside the desktop app could overwrite conversation summaries and cause read, archived, or deleted conversations to reappear.
+*   Fixed an issue where adding an MCP server could overwrite an unreadable MCP configuration file and erase existing server entries.
+*   Fixed an issue where active file watches on Windows could lock plugin folders and cause plugin installations, updates, or removals to fail.
+*   Fixed an issue where closing a built-in browser tab while media was playing could trigger an unexpected error, and where visible muted tabs playing audio lost their audible status.
+*   Fixed an issue where built-in browser automation could misparse relative links as external domains, and where browser replies could include internal error codes or omit instructions for resuming after a manual takeover.
+*   Fixed an issue where undoing a turn in a forked conversation could revert files from before the fork point.
+*   Fixed an issue where selecting a queued PDF attachment in the composer opened the image lightbox instead of the built-in PDF viewer.
+*   Fixed an issue where holding Option or Alt while selecting the composer send button did not use the alternate send action while a turn was running.
+*   Fixed an issue where opening saved projects on Windows with legacy workspace path formats could break file browsing and local file links.
+*   Fixed an issue where finished agent replies and artifact cards could temporarily hide while a scheduled timer or background wakeup was running.
+*   Fixed an issue where stale or mismatched MCP OAuth flows could interfere with active per-server authentications.
+*   Fixed an issue where opening a line-number link for a file already open in the side panel restored the previous scroll position instead of scrolling to and highlighting the target line.
+*   Fixed an issue where the workspace file tree collapsed after opening the first file in the File Viewer, and where the overlay scrollbar and comment button could cover code and copy buttons.
+*   Fixed an issue where touch pinch zoom on full-screen lightbox images could trigger full-window zoom or accidental context menus.
+*   Fixed an issue where switching between conversations could keep previous conversations in memory.
+*   Fixed an issue where changing a swarm member's model from the model dropdown did not update the swarm roster and status display.
+*   Fixed an issue where enterprise permission settings could unlock while organization policies were still loading, and where cached slash commands and policy state could persist after switching accounts or licenses.
+*   Fixed an issue where enterprise accounts could display inaccurate consumer quota summaries, and where custom CA certificate paths starting with a tilde were ignored.
+*   Fixed an issue where a blocked copy of a plugin could shadow an allowed copy of the same plugin in plugin listings and prevent its background services from starting.
+*   Fixed an issue where broad wildcard command or root-path approvals could bypass enterprise permission review policies.
+
+---
+
+### [v2.41.2](/releases?tab=hub&version=2.41.2 "View release 2.41.2")
 
 December 15, 2026
 
