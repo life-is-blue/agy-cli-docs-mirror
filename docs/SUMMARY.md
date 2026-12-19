@@ -55,10 +55,12 @@
   - [Schedule command (/schedule)](antigravity/commands/schedule.md)
   - [Swarm (/swarm)](antigravity/swarm.md)
   - [Teamwork agent teams (/teamwork)](antigravity/teamwork.md)
+  - [Custom themes](antigravity/themes.md)
   - [Artifacts](antigravity/artifacts.md)
   - [Plan](antigravity/implementation-plan.md)
   - [Walkthrough](antigravity/walkthrough.md)
   - [Screenshots](antigravity/screenshots.md)
+  - [Build MCP servers](antigravity/build-mcp-servers.md)
   - [Build plugins](antigravity/build-plugins.md)
 - Antigravity CLI
   - [CLI settings and tips](antigravity/cli/using.md)

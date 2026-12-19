@@ -36,7 +36,7 @@ The fastest way to migrate is directly inside the **Antigravity App**, with no t
     *   The name for the new plugin (defaults to `migrated-settings`).
 3.  **Finish and configure MCP variables**
     
-    Antigravity creates `~/.gemini/config/plugins/<plugin-name>/` with `plugin.json`, `mcp_config.json`, `skills/`, `agents/`, and `rules/`, validates the JSON files, and gives you a direct link to the plugin in **Customizations**.
+    Antigravity creates `~/.gemini/config/plugins/<plugin-name>/` with `plugin.json`, `mcp_config.json`, `skills/`, `agents/`, and `rules/`, validates the JSON files, and gives you a direct link to the plugin in **Plugins**.
     
     *   If no MCP server declares `variables`, the plugin loads automatically and its skills, rules, agents, and MCP servers are ready on your next turn.
     *   If any server declares `${VAR}` placeholders in its `variables` list, the plugin starts **disabled**. Open the plugin page, fill in the requested values, and toggle the plugin on.
@@ -180,7 +180,7 @@ Antigravity supports [`/btw`](/docs/commands/btw) directly for side questions th
 
 Because all migrated items live inside `~/.gemini/config/plugins/<plugin-name>/`, reverting is a single action:
 
-*   **Antigravity App**: Open **Customizations** > **Installed**, select your migrated plugin (for example, `migrated-settings`), and toggle it off or uninstall it.
+*   **Antigravity App**: Open **Plugins** > **Installed**, select your migrated plugin (for example, `migrated-settings`), and toggle it off or uninstall it.
 *   **Antigravity CLI**: Run `agy plugin disable <plugin-name>` to pause it, or `agy plugin uninstall <plugin-name>` to remove it completely.
 
 ## Related documentation

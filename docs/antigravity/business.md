@@ -29,25 +29,28 @@ or Google AI Studio (`Gemini API`) |
 [Antigravity Terms](/terms) _(company data not used for training by default)_ | Shared **prepaid credits** (optional auto-reload)  
 [Antigravity Terms](/terms) _(company data not used for training by default)_ | Seat licenses + optional pay-as-you-go overages  
 [Google Cloud Terms](https://cloud.google.com/terms) | Per-token Cloud Billing ([Google Cloud Terms](https://cloud.google.com/terms)) or Google AI Studio |
-| **Models** | • **Gemini 4 Neon**  
-• **Gemini 4 Carbon**  
-• **Gemini 4 Hydrogen**  
+| **Models** | • **Gemini Neon**  
+• **Gemini Carbon**  
+• **Gemini Helium**  
+• **Gemini Hydrogen**  
 • **[Orchestrator](/docs/models#orchestrator)**  
 • **Claude Sonnet 5.5 (thinking)**  
 • **Claude Opus 5.5 (thinking)**  
-_(Claude via pay-as-you-go prepaid credits; see [FAQ](/docs/faq#how-can-i-access-third-party-models-with-a-work-account))_ | • **Gemini 4 Neon**  
-• **Gemini 4 Carbon**  
-• **Gemini 4 Hydrogen**  
+_(Claude via pay-as-you-go prepaid credits; see [FAQ](/docs/faq#how-can-i-access-third-party-models-with-a-work-account))_ | • **Gemini Neon**  
+• **Gemini Carbon**  
+• **Gemini Helium**  
+• **Gemini Hydrogen**  
 • **[Orchestrator](/docs/models#orchestrator)**  
 • **Claude Sonnet 5.5 (thinking)**  
 • **Claude Opus 5.5 (thinking)**  
-_(Claude managed via **Allowed models**)_ | • **Gemini 4 Neon**  
-• **Gemini 4 Carbon**  
-• **Gemini 4 Hydrogen**  
+_(Claude managed via **Allowed models**)_ | • **Gemini Neon**  
+• **Gemini Carbon**  
+• **Gemini Helium**  
+• **Gemini Hydrogen**  
 • **[Orchestrator](/docs/models#orchestrator)**  
 • **Claude Sonnet 5.5 (thinking)**  
 • **Claude Opus 5.5 (thinking)**  
-_(Claude via Google Cloud console [opt-in](/docs/business/models))_ | • **Gemini 4** & partner models enabled on your Google Cloud project or API key  
+_(Claude via Google Cloud console [opt-in](/docs/business/models))_ | • **Gemini** & partner models enabled on your Google Cloud project or API key  
 • **[Orchestrator](/docs/models#orchestrator)** |
 
 No Google Cloud project required for most teams

@@ -32,7 +32,7 @@ Once a plugin is installed and enabled, its bundled components are available acr
 
 ### Starter prompts and skills
 
-*   **Starter prompt chips**: In the Antigravity App (**Customizations > Marketplace** or **Customizations > Installed**), open a plugin’s detail page and click any **suggested prompt chip** at the top of the page to start a guided task immediately:
+*   **Starter prompt chips**: In the Antigravity App (**Plugins > Marketplace** or **Plugins > Installed**), open a plugin’s detail page and click any **suggested prompt chip** at the top of the page to start a guided task immediately:
     
     ![The Dart and Flutter plugin detail view in the Antigravity App, with an Add button, starter prompts, Overview, Skills, MCP, Agents, and Rules tabs, and the plugin's README](/assets/image/docs/plugins/plugin-card.png)
     
@@ -44,14 +44,14 @@ Once a plugin is installed and enabled, its bundled components are available acr
 ### MCP tools and credential setup
 
 *   **Calling MCP tools**: Ask the agent to query or act on the connected service (such as Firebase, Dart and Flutter, Stripe, Datadog, Figma, or Jira). Bundled MCP tools are namespaced as `<plugin-name>_<server-name>`.
-*   **API keys and configuration variables**: If a plugin declares required configuration variables (such as an API token or project URL), installing the plugin via the CLI leaves it disabled until configured. Toggling the plugin on in **Customizations > Installed** (or pressing Space on the plugin in the CLI’s `/plugin` **Installed** tab) opens a setup dialog prompting for each variable.
-*   **OAuth sign-in**: If a plugin uses OAuth 2.0 without required configuration variables, it installs in an enabled state and prompts you in the browser to complete sign-in when its MCP server connects.
+*   **API keys and configuration variables**: If a plugin declares required configuration variables (such as an API token or project URL), installing the plugin via the CLI leaves it disabled until configured. Toggling the plugin on in **Plugins > Installed** (or pressing Space on the plugin in the CLI’s `/plugin` **Installed** tab) opens a setup dialog prompting for each variable.
+*   **OAuth sign-in**: If a plugin uses OAuth 2.0 without required configuration variables, it installs in an enabled state and prompts you in the browser to complete sign-in when its tools connect. Plugins waiting for authentication show a **Sign in required** badge under **Plugins > Installed**—open the plugin’s detail page to sign in or manage connected accounts. Marketplace plugins manage their own sign-in and do not appear in `~/.gemini/config/mcp_config.json` or the standalone **MCP Servers** section.
 
 ### Custom agents and subagents
 
 *   **Automatic background delegation**: When `subagent: true` (the default), the primary agent automatically delegates specialized tasks—such as security reviews, accessibility audits, or framework migrations—to the plugin’s bundled subagents in the background.
 *   **Running a plugin agent directly**: When `mainAgent: true` (the default), you can select the plugin’s custom agent as your primary session agent:
-    *   **Antigravity App**: Choose the agent from the agent selector in the conversation view or under **Customizations > Installed > Custom Agents**.
+    *   **Antigravity App**: Choose the agent from the agent selector in the conversation view or under **Plugins > Installed > Custom Agents**.
     *   **Antigravity CLI (interactive)**: Run `/agents` to inspect and switch agents.
     *   **Antigravity CLI (shell)**: List all available agents (including plugin agents) and launch a session with a specific agent:
         
@@ -81,11 +81,11 @@ Follow the instructions below to install, configure, enable, disable, or uninsta
 
 [Open Marketplace in Antigravity](antigravity://customizations/marketplaces "Open Customizations > Marketplace in the Antigravity App")[Browse all plugins](/docs/marketplace/#browse-marketplace-plugins)
 
-1.  Open the **Customizations** tab, located below **Automations** in the left sidebar.
+1.  Open the **Plugins** tab, located below **Automations** in the left sidebar (labeled **Customizations** in earlier 2.x releases).
     
-2.  Use the top segmented toggle to switch between **Marketplace** (all available plugins) and **Installed** (your installed plugins, skills, rules, and custom agents):
+2.  Use the top segmented toggle to switch between **Marketplace** (all available plugins) and **Installed** (your installed plugins, plus skills, rules, custom agents, and MCP servers in the **Software Engineering** layout):
     
-    ![The Installed tab of the Customizations page in the Antigravity App, with five installed plugins, two of them marked Sign in required, above the Skills & Rules list](/assets/image/docs/plugins/installed-plugins.png)
+    ![The Installed tab of the Plugins page in the Antigravity App, with five installed plugins, two of them marked Sign in required, above the Skills & Rules list](/assets/image/docs/plugins/installed-plugins.png)
     
 3.  In the **Marketplace** tab, click **+** on a plugin card to install it, or click the card to inspect its starter prompts, **Overview**, **Skills**, **MCP**, **Agents**, and **Rules** tabs before clicking **Add**.
     

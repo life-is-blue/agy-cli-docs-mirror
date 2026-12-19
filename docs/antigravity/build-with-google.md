@@ -9,8 +9,8 @@ Instead of searching for individual tools, you can open any plugin below directl
 You can install and manage Build with Google plugins from the [Marketplace](/docs/marketplace) across the Antigravity App and Antigravity CLI:
 
 *   **Direct deep link**: Click **Open in Antigravity** on any bundle card below to jump straight to its detail page in the Antigravity App, or click the companion CLI button to copy its `agy plugin install` command.
-*   **Browse and install**: Click **Customizations** in the left sidebar, open the **Marketplace** tab, and browse the **Build with Google** shelf (or run `/plugin` in the Antigravity CLI).
-*   **Manage installed plugins**: Open **Customizations** > **Installed** to enable, disable, configure, or uninstall plugins at any time.
+*   **Browse and install**: Click **Plugins** in the left sidebar, open the **Marketplace** tab, and browse the **Build with Google** shelf (or run `/plugin` in the Antigravity CLI).
+*   **Manage installed plugins**: Open **Plugins** > **Installed** to enable, disable, configure, or uninstall plugins at any time.
 
 [Open Marketplace in Antigravity](antigravity://customizations/marketplaces "Open Customizations > Marketplace in the Antigravity App")[Browse all Google plugins](/docs/marketplace/?source=google#browse-marketplace-plugins)
 
@@ -335,13 +335,13 @@ Domain plugins:
 
 [Science Skills Repository](https://github.com/google-deepmind/science-skills)
 
-![](https://www.gstatic.com/antigravity/plugins/robotics/assets/logo.svg?v=247c28138ebf)
+![](https://www.gstatic.com/antigravity/plugins/robotics-overview/assets/logo.svg?v=247c28138ebf)
 
 AI & Science
 
 ### Robotics
 
-[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/robotics "Open Robotics in the Antigravity App")
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/robotics-overview "Open Robotics in the Antigravity App")
 
 Robotics skills for 3D perception, collision-free motion planning, visual servoing, MuJoCo simulation, and sim-to-real transfer.
 
@@ -397,7 +397,7 @@ Connect your agent to your docs, spreadsheets, presentations, files, calendar, a
 
 Searching Google developer docs?
 
-Bundles equip your agent for a specific stack. To ground its answers about any Google developer product in current documentation, pair them with the [Google Developer Knowledge plugin](https://developers.google.com/knowledge/mcp), which connects with your Google credentials and lets the agent search and read official documentation for Android, Firebase, Google Cloud, Google Maps Platform, Antigravity, and other Google developer products. For details and an example prompt, refer to [Search Google developer docs](/docs/mcp#example-search-google-developer-docs) in the MCP guide.
+Bundles equip your agent for a specific stack. To ground its answers about any Google developer product in current documentation, pair them with the [Google Developer Knowledge plugin](https://developers.google.com/knowledge/mcp), which connects with your Google credentials and lets the agent search and read official documentation for Android, Firebase, Google Cloud, Google Maps Platform, Antigravity, and other Google developer products.
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/google-developer-knowledge "Open Google Developer Knowledge in the Antigravity App")
 

@@ -301,6 +301,7 @@ Type `/` in the message box or prompt box to filter available [slash commands](/
 | [`/learn`](/docs/commands/learn) | Turns corrections from the session into rules or skills, through a proposal you approve. | App, CLI, IDE extensions |
 | [`/agy-customizations`](/docs/commands/agy-customizations) | Loads the customization reference so the agent can create, fix, or explain rules, skills, plugins, hooks, and MCP servers. | App, CLI, IDE extensions |
 | [`/plugin`](/docs/plugins) | Manages your plugins and browses the Marketplace. | App, CLI, IDE extensions |
+| [`/theme`](/docs/themes) | Creates or customizes theme plugins in Antigravity App, or switches and manages color schemes in Antigravity CLI. | App, CLI |
 
 For task-grouped descriptions with example prompts across every surface, refer to the [slash commands overview](/docs/slash-commands) and [CLI commands](/docs/cli/reference). For **IDE extensions**, the **Available on** column above shows which slash commands your editor supports; keyboard shortcuts follow each host editor’s keymap (see [IDE extensions](/docs/ide/extensions)).
 

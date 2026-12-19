@@ -80,7 +80,7 @@ Run compact-and-continue right after finishing codebase exploration:
 
 Trim noisy logs and unused MCP servers
 
-Run targeted tests (one test file or `--bail`) so passing logs do not flood your context. Disable unused MCP servers in **Customizations** > **Installed** (App) or `/mcp` (CLI). Reserve `"eager": true` for tools you call on nearly every turn.
+Run targeted tests (one test file or `--bail`) so passing logs do not flood your context. Disable unused MCP servers in **Plugins** > **Installed** (App) or `/mcp` (CLI). Reserve `"eager": true` for tools you call on nearly every turn.
 
 * * *
 

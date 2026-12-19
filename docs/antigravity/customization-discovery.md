@@ -206,7 +206,7 @@ The section shows how many tokens your customizations use, followed by lists of 
 
 To see where a personal customization came from, do the following:
 
-1.  Click **Customizations** in the left sidebar.
+1.  Click **Plugins** in the left sidebar.
 2.  Click **Installed**.
 3.  In the **Skills & Rules** list, hover over the item’s **Global** badge. To narrow the list first, click **All** and filter by **Type** (**Skills** or **Rules**) or **Source** (**Built In** or **Global**).
 
@@ -234,7 +234,7 @@ Antigravity rereads your rules and skills before each turn, so a new or edited f
 
 ### Antigravity App
 
-The Antigravity App refreshes the customization lists in **Settings** and on the **Customizations** page when you open them.
+The Antigravity App refreshes the customization lists in **Settings** and on the **Plugins** page when you open them.
 
 ### Antigravity CLI
 

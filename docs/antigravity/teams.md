@@ -43,9 +43,9 @@ Per-seat subscription with **5x more usage** per user for high-volume engineerin
 
 ## Models and supported surfaces
 
-*   **Included Gemini models**: Base plan quota covers **Gemini 4 Neon**, **Gemini 4 Carbon**, **Gemini 4 Hydrogen**, and **[Orchestrator](/docs/models#orchestrator)** _(when both Carbon and Hydrogen are allowed)_.
+*   **Included Gemini models**: Base plan quota covers **Gemini Neon**, **Gemini Carbon**, **Gemini Helium**, **Gemini Hydrogen**, and **[Orchestrator](/docs/models#orchestrator)** _(when both Carbon and Hydrogen are allowed)_.
 *   **Third-party models**: **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)** are available via **pay-as-you-go** with prepaid credits when enabled in the Gemini Admin Console (see [third-party models FAQ](/docs/faq#how-can-i-access-third-party-models-with-a-work-account)).
-*   **Enterprise-only models**: **Gemini 4 Argon** and **Gemini 3.8 Flash** are available on [Gemini Enterprise](/docs/business/models) only.
+*   **Enterprise-only models**: **Gemini Argon** and **Gemini 3.8 Flash** are available on [Gemini Enterprise](/docs/business/models) only.
 *   **Supported clients**: **Antigravity App**, **Antigravity CLI (`agy`)**, **[IDE extensions](/docs/ide/extensions)** (VS Code, Visual Studio, Eclipse, JetBrains IDEs, Android Studio, Zed, and Xcode), plus **[Remote Control](/docs/remote-control)** and **[Remote Agents](/docs/remote-agents)** (`antigravity.google.com/remote`) when enabled by your administrator. The standalone Antigravity IDE is for personal Google Accounts only.
 
 ## Terms and compliance scope

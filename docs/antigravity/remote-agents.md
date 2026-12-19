@@ -177,7 +177,7 @@ Remote Agents automatically load customization files inside the remote environme
 
 *   **Rules**: `AGENTS.md` and `GEMINI.md` files in attached repositories and in your persistent `~/.gemini` directory load automatically into every remote conversation.
 *   **Repository skills**: Skills committed under `.agents/skills` in attached repositories are available in remote conversations.
-*   **Personal skills**: Upload your own skill folders (each containing a `SKILL.md` file, up to 2 MiB and 100 files) from **Customizations** > **Skills** using the **+** (**Add Skill**) button. Uploaded personal skills are stored with your account and available across your remote conversations.
+*   **Personal skills**: Upload your own skill folders (each containing a `SKILL.md` file, up to 2 MiB and 100 files) from **Plugins** > **Skills** using the **+** (**Add Skill**) button. Uploaded personal skills are stored with your account and available across your remote conversations.
 
 * * *
 
@@ -216,7 +216,7 @@ While project **Resources** attach specific repositories and files to your works
 
 In the Antigravity App or on [antigravity.google.com](https://antigravity.google.com):
 
-1.  Open **Customizations** in the left sidebar and select the **Marketplace** tab. Added plugins appear under **Installed**.
+1.  Open **Plugins** in the left sidebar and select the **Marketplace** tab. Added plugins appear under **Installed**.
 2.  Browse supported Marketplace plugins—including **GitHub**, **Google Workspace** apps (such as Drive, Docs, and Gmail), and partner integrations. For an overview of available plugins, see the [Marketplace](/docs/marketplace) guide.
 3.  Click **`+`** (**Add**) next to a plugin. OAuth plugins open sign-in automatically; skills, keyless, and API-key plugins install directly.
 

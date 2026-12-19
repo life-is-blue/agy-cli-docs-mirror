@@ -12,19 +12,19 @@ Note
 
 ### Browse and install plugins
 
-Open **Customizations > Marketplace** directly in the Antigravity App, or follow the steps below:
+Open **Plugins > Marketplace** (labeled **Customizations** in earlier 2.x releases) directly in the Antigravity App, or follow the steps below:
 
 [Open Marketplace in Antigravity](antigravity://customizations/marketplaces "Open Customizations > Marketplace in the Antigravity App")[Browse plugin catalog](#browse-marketplace-plugins)
 
 To browse and install Marketplace plugins manually in the Antigravity App:
 
-1.  In the left sidebar, click the **Customizations** tab (below **Automations**):
+1.  In the left sidebar, click the **Plugins** tab (below **Automations**):
     
-    ![The left sidebar of the Antigravity App with Customizations selected below New Conversation and Automations](/assets/image/docs/plugins/customization-tab.png)
+    ![The left sidebar of the Antigravity App with Plugins selected below New Conversation and Automations](/assets/image/docs/plugins/customization-tab.png)
     
 2.  Click the **Marketplace** tab to view available plugins:
     
-    ![The Marketplace tab of the Customizations page in the Antigravity App, with a search box, the featured Notion plugin with Add and Details buttons, and the Google Workspace plugins](/assets/image/docs/plugins/marketplace-plugins.png)
+    ![The Marketplace tab of the Plugins page in the Antigravity App, with a search box, the featured Notion plugin with Add and Details buttons, and the Google Workspace plugins](/assets/image/docs/plugins/marketplace-plugins.png)
     
 3.  Click any plugin card to inspect its details and bundled capabilities:
     
@@ -37,16 +37,16 @@ To browse and install Marketplace plugins manually in the Antigravity App:
 
 Some plugins connect to external services that require authentication before their MCP tools can run:
 
-*   **API tokens and configuration variables**: If a plugin requires an API key, token, or workspace URL, toggling the plugin on in **Customizations > Installed** opens a setup dialog prompting for each variable (with a direct link to generate or look up your token).
-*   **OAuth sign-in**: If a plugin uses OAuth 2.0, Antigravity opens your browser to complete sign-in when the plugin’s MCP server connects.
+*   **API tokens and configuration variables**: If a plugin requires an API key, token, or workspace URL, toggling the plugin on in **Plugins > Installed** opens a setup dialog prompting for each variable (with a direct link to generate or look up your token).
+*   **OAuth sign-in**: If a plugin uses OAuth 2.0, Antigravity opens your browser to complete sign-in when the plugin’s tools connect. Plugins waiting for authentication show a **Sign in required** badge under **Plugins > Installed**—open the plugin’s detail page to sign in or manage connected accounts.
 
 ### Manage installed plugins
 
 To inspect, toggle, or uninstall existing plugins:
 
-1.  In the **Customizations** panel, click the **Installed** tab:
+1.  On the **Plugins** page, click the **Installed** tab:
     
-    ![The Installed tab of the Customizations page in the Antigravity App, with five installed plugins, two of them marked Sign in required, above the Skills & Rules list](/assets/image/docs/plugins/installed-plugins.png)
+    ![The Installed tab of the Plugins page in the Antigravity App, with five installed plugins, two of them marked Sign in required, above the Skills & Rules list](/assets/image/docs/plugins/installed-plugins.png)
     
 2.  Click the **⋮** menu beside any installed plugin (or open the plugin card) to enable, disable, or configure it.
     
@@ -632,18 +632,6 @@ Keep your coding agent up to date with the latest web best practices.
 
 [Guide](/docs/build-with-google/#modern-web-guidance "View in Build with Google")
 
-### Robotics
-
-Google
-
-Build with Google
-
-Robotics skills for any robot: 3D perception, collision-free motion planning, visual servoing, robot bring-up, sim2real, agent iteration, MuJoCo simulation, SimReady 3D asset authoring and physics…
-
-[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/robotics "Open Robotics in the Antigravity App")
-
-[Guide](/docs/build-with-google/#robotics "View in Build with Google")
-
 ### Robotics Hardware Design
 
 Google
@@ -663,6 +651,8 @@ Build with Google
 Overview and routing guide for the Antigravity Robotics plugin suite and companion CAD and Simulation plugin, plus a skill for packaging and sharing robotics demos.
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/robotics-overview "Open Robotics Overview in the Antigravity App")
+
+[Guide](/docs/build-with-google/#robotics "View in Build with Google")
 
 ### Robotics Planning & Control
 
@@ -695,6 +685,18 @@ Search, synthesize, and review scientific literature, clinical trials, and prepr
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/scientific-literature "Open Scientific Literature in the Antigravity App")
 
 [Guide](/docs/build-with-google/#science "View in Build with Google")
+
+### Stitch Design
+
+Google
+
+Build with Google
+
+AI design agent & live 2D canvas in Antigravity: turn prompts or running apps into UI screens, design systems (DESIGN.md), 16:9 decks, visual boards, and frontend code.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/stitch "Open Stitch Design in the Antigravity App")
+
+[Docs](https://stitch.google.com/docs "Docs / repository")
 
 ### Structural Biology
 
@@ -755,6 +757,18 @@ Search current public developer documentation for libraries, frameworks, SDKs, a
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/algolia-docsearch "Open Algolia DocSearch in the Antigravity App")
 
 [Docs](https://docsearch.algolia.com/docs/mcp/overview/ "Docs / repository")
+
+### Alizé
+
+Partner
+
+Business
+
+Search, read and cite official legislation, case law and regulatory texts from the European Union, Luxembourg, Belgium, Spain and France.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/alize "Open Alizé in the Antigravity App")
+
+[Docs](https://alize.eu/ "Docs / repository")
 
 ### Any.do
 
@@ -2150,7 +2164,7 @@ Once a plugin is installed and enabled, its bundled capabilities are available i
 
 | Component | How to use it in your workflow |
 | --- | --- |
-| **Starter prompts** | In the Antigravity App (**Customizations > Installed**), open a plugin’s detail view and click any **suggested prompt chip** to start a guided task immediately. |
+| **Starter prompts** | In the Antigravity App (**Plugins > Installed**), open a plugin’s detail view and click any **suggested prompt chip** to start a guided task immediately. |
 | **[Skills](/docs/skills)** | Ask for a task in natural language—Antigravity loads relevant plugin skills on demand using progressive disclosure—or invoke a skill explicitly in chat with `/<skill-name>`. |
 | **[MCP servers](/docs/mcp)** | Ask the agent to query or act on the connected service (such as Jira, Figma, Datadog, Stripe, or Firebase). Bundled MCP tools (namespaced as `<plugin-name>_<server-name>`) are available automatically while the plugin is enabled. |
 | **[Custom agents & subagents](/docs/subagents)** | The main agent delegates specialized tasks (such as security reviews or accessibility audits) to bundled subagents automatically. You can also run a plugin’s custom agent directly as your primary session agent via the agent selector in the App, `/agents` in the CLI, or `agy --agent <agent-name>` from your terminal (run `agy agents` to list all available agents). |

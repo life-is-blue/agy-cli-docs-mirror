@@ -19,7 +19,7 @@ Combine fast deterministic checks with real runtime checks so the agent catches 
 
 | Failure mode | Why unit tests miss it | Antigravity guardrail |
 | --- | --- | --- |
-| **Unrecognized API or outdated flag** | Mocks hide real upstream signatures. | Ground prompts in package manifests or the [Google Developer Knowledge MCP server](/docs/mcp#example-search-google-developer-docs). |
+| **Unrecognized API or outdated flag** | Mocks hide real upstream signatures. | Ground prompts in package manifests or the [Google Developer Knowledge MCP server](https://developers.google.com/knowledge/mcp). |
 | **Blank canvas, bad layout, or 404 assets** | Unit tests run without a live DOM or WebGL renderer. | Run [Browser use](/docs/browser) or [`/browser`](/docs/commands/browser) to verify console output and screenshots. |
 | **Weakened or deleted assertions** | The suite still passes after loosening checks. | Review test diffs first in **Review** or `/diff`, or run a cross-model `@verifier` in [`/swarm`](/docs/swarm). |
 | **Unsafe shell command or secret read** | Unit tests do not enforce host boundaries. | Combine the [Terminal sandbox](/docs/sandbox), `Deny` rules, and `PreToolUse` [Hooks](/docs/hooks). |
@@ -68,7 +68,7 @@ write_file(/home/user/.ssh)        # Safeguard SSH keys
 
 Three habits eliminate most hallucination issues:
 
-*   **Ground the agent in primary sources.** Point to real workspace files, package manifests (`package.json`, `pyproject.toml`), or the [Google Developer Knowledge MCP server](/docs/mcp#example-search-google-developer-docs) instead of relying on model memory.
+*   **Ground the agent in primary sources.** Point to real workspace files, package manifests (`package.json`, `pyproject.toml`), or the [Google Developer Knowledge MCP server](https://developers.google.com/knowledge/mcp) instead of relying on model memory.
 *   **Keep tests honest.** Review test diffs alongside implementation diffs so a failing assertion is fixed at the root cause, never deleted or loosened.
 *   **Inspect visual output directly.** For frontend, canvas, or 3D apps, passing unit tests do not prove the page renders cleanly. Run a live browser check and inspect the screenshot.
 

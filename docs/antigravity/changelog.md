@@ -6,6 +6,16 @@ New versions roll out gradually and may take a few days to reach all users.
 
 ## Antigravity App
 
+Model launch·December 18, 2026
+
+### Gemini Helium
+
+Gemini Helium is now available across all plans, including Gemini for business accounts, with four thinking levels (Low, Medium, High default, and Extra), faster focused execution, upgraded parallel subagent performance, and Orchestrator executor support.
+
+[ Read on the Antigravity blog](/blog/gemini-helium-in-google-antigravity)
+
+---
+
 ### [v2.42.0](/releases?tab=hub&version=2.42.0 "View release 2.42.0")
 
 Latest
@@ -59,6 +69,20 @@ This release adds sectioned settings organized into Preferences, Agent, and Syst
 *   Fixed an issue where enterprise accounts could display inaccurate consumer quota summaries, and where custom CA certificate paths starting with a tilde were ignored.
 *   Fixed an issue where a blocked copy of a plugin could shadow an allowed copy of the same plugin in plugin listings and prevent its background services from starting.
 *   Fixed an issue where broad wildcard command or root-path approvals could bypass enterprise permission review policies.
+
+---
+
+### [v2.41.3](/releases?tab=hub&version=2.41.3 "View release 2.41.3")
+
+December 17, 2026
+
+### Restores inline HTML and artifact previews in the desktop app
+
+Restores inline HTML and artifact previews in the Antigravity desktop app.
+
+**Fixes:**
+
+*   Fixed an issue where inline HTML and artifact previews could be disabled for enterprise users in the desktop app.
 
 ---
 
@@ -2161,6 +2185,16 @@ Antigravity 2.0 Launch bug fixes.
 ---
 
 ## Antigravity CLI
+
+Model launch·December 18, 2026
+
+### Gemini Helium
+
+Gemini Helium is now available across all plans, including Gemini for business accounts, with four thinking levels (Low, Medium, High default, and Extra), faster focused execution, upgraded parallel subagent performance, and Orchestrator executor support.
+
+[ Read on the Antigravity blog](/blog/gemini-helium-in-google-antigravity)
+
+---
 
 ### [v1.5.30](/releases?tab=cli&version=1.5.30 "View release 1.5.30")
 
@@ -5618,6 +5652,16 @@ VS CodeVisual StudioJetBrainsZedXcodeEclipse
 
 [Extension docs→](/docs/ide/extensions/vscode)
 
+Model launch·December 18, 2026
+
+### Gemini Helium
+
+Gemini Helium is now available across all plans, including Gemini for business accounts, with four thinking levels (Low, Medium, High default, and Extra), faster focused execution, upgraded parallel subagent performance, and Orchestrator executor support.
+
+[ Read on the Antigravity blog](/blog/gemini-helium-in-google-antigravity)
+
+---
+
 ### [v1.14.0](/docs/ide/extensions/vscode "View Visual Studio Code extension docs")
 
 Latest
@@ -6134,6 +6178,16 @@ Introduces the 1.0.0 release of Antigravity for VS Code, bringing an agentic AI 
 
 ---
 
+Model launch·December 18, 2026
+
+### Gemini Helium
+
+Gemini Helium is now available across all plans, including Gemini for business accounts, with four thinking levels (Low, Medium, High default, and Extra), faster focused execution, upgraded parallel subagent performance, and Orchestrator executor support.
+
+[ Read on the Antigravity blog](/blog/gemini-helium-in-google-antigravity)
+
+---
+
 ### [v1.0.261130.0](/docs/ide/extensions/visual-studio "View Visual Studio extension docs")
 
 Latest
@@ -6482,6 +6536,16 @@ Introduces the initial release of the Google Antigravity extension for Visual St
 
 ---
 
+Model launch·December 18, 2026
+
+### Gemini Helium
+
+Gemini Helium is now available across all plans, including Gemini for business accounts, with four thinking levels (Low, Medium, High default, and Extra), faster focused execution, upgraded parallel subagent performance, and Orchestrator executor support.
+
+[ Read on the Antigravity blog](/blog/gemini-helium-in-google-antigravity)
+
+---
+
 Model launch·November 18, 2026
 
 ### Gemini 4 Neon
@@ -6745,6 +6809,16 @@ Introduces the Google Antigravity Agent Client Protocol (ACP) server (`antigravi
 
 *   Fixed session reliability and workspace hygiene by storing conversation artifacts under `<GEMINI_HOME>/antigravity-acp` instead of the user's project directory, expanding `~` in session `cwd` paths, automatically recovering sessions from closed local backend WebSocket connections, stripping stale thought signatures on session resume, removing the 60-second request timeout on long-running permission prompts, and sending `.json` attachments as `text/plain` on Gemini Enterprise.
 *   Fixed duplicate or spurious permission prompts on file edits and `ask_question`, suppressed internal policy-denial text and MCP schema cache reads from streaming into assistant responses, and surfaced actionable error messages for MCP server initialization failures, missing `GEMINI_API_KEY` or Gemini Enterprise license setup, and quota exhaustion.
+
+---
+
+Model launch·December 18, 2026
+
+### Gemini Helium
+
+Gemini Helium is now available across all plans, including Gemini for business accounts, with four thinking levels (Low, Medium, High default, and Extra), faster focused execution, upgraded parallel subagent performance, and Orchestrator executor support.
+
+[ Read on the Antigravity blog](/blog/gemini-helium-in-google-antigravity)
 
 ---
 
@@ -7014,6 +7088,16 @@ Introduces the Google Antigravity Agent Client Protocol (ACP) server (`antigravi
 
 ---
 
+Model launch·December 18, 2026
+
+### Gemini Helium
+
+Gemini Helium is now available across all plans, including Gemini for business accounts, with four thinking levels (Low, Medium, High default, and Extra), faster focused execution, upgraded parallel subagent performance, and Orchestrator executor support.
+
+[ Read on the Antigravity blog](/blog/gemini-helium-in-google-antigravity)
+
+---
+
 Model launch·November 18, 2026
 
 ### Gemini 4 Neon
@@ -7277,6 +7361,16 @@ Introduces the Google Antigravity Agent Client Protocol (ACP) server (`antigravi
 
 *   Fixed session reliability and workspace hygiene by storing conversation artifacts under `<GEMINI_HOME>/antigravity-acp` instead of the user's project directory, expanding `~` in session `cwd` paths, automatically recovering sessions from closed local backend WebSocket connections, stripping stale thought signatures on session resume, removing the 60-second request timeout on long-running permission prompts, and sending `.json` attachments as `text/plain` on Gemini Enterprise.
 *   Fixed duplicate or spurious permission prompts on file edits and `ask_question`, suppressed internal policy-denial text and MCP schema cache reads from streaming into assistant responses, and surfaced actionable error messages for MCP server initialization failures, missing `GEMINI_API_KEY` or Gemini Enterprise license setup, and quota exhaustion.
+
+---
+
+Model launch·December 18, 2026
+
+### Gemini Helium
+
+Gemini Helium is now available across all plans, including Gemini for business accounts, with four thinking levels (Low, Medium, High default, and Extra), faster focused execution, upgraded parallel subagent performance, and Orchestrator executor support.
+
+[ Read on the Antigravity blog](/blog/gemini-helium-in-google-antigravity)
 
 ---
 
@@ -8016,6 +8110,16 @@ This release focuses on significant enhancements to the Model Context Protocol (
 ---
 
 ## Antigravity IDE
+
+Model launch·December 18, 2026
+
+### Gemini Helium
+
+Gemini Helium is now available across all plans, including Gemini for business accounts, with four thinking levels (Low, Medium, High default, and Extra), faster focused execution, upgraded parallel subagent performance, and Orchestrator executor support.
+
+[ Read on the Antigravity blog](/blog/gemini-helium-in-google-antigravity)
+
+---
 
 ### [v2.10.0](/releases?tab=ide&version=2.10.0 "View release 2.10.0")
 

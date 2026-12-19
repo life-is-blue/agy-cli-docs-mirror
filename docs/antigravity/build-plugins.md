@@ -68,7 +68,7 @@ Create a working Antigravity plugin with a custom skill and validate it locally 
     ```
     
 
-Once installed, open Antigravity and invoke `/hello` in chat, or click the starter prompt chip on the plugin’s detail page under **Customizations > Installed**.
+Once installed, open Antigravity and invoke `/hello` in chat, or click the starter prompt chip on the plugin’s detail page under **Plugins > Installed**.
 
 ## Directory structure
 
@@ -90,12 +90,14 @@ plugins/<plugin-name>/
 │       └── references/       # Optional reference docs loaded on demand
 ├── agents/                   # Optional custom agent and subagent templates
 │   └── <agent-name>.md
-└── rules/                    # Optional rules directory
-    ├── AGENTS.md             # Optional always-on plugin rule
-    └── <rule-name>.md        # Optional frontmatter-configured rule
+├── rules/                    # Optional rules directory
+│   ├── AGENTS.md             # Optional always-on plugin rule
+│   └── <rule-name>.md        # Optional frontmatter-configured rule
+└── themes/                   # Optional Antigravity App UI theme definitions
+    └── <theme-id>.json       # JSONC palette, syntax, and wallpaper config
 ```
 
-*   **Manifest location (`plugin.json` or `.antigravity-plugin/plugin.json`)**: Place `plugin.json` at `<plugin-root>/plugin.json` for standalone Antigravity plugins, or inside `<plugin-root>/.antigravity-plugin/plugin.json` for multi-provider repositories that also ship `.claude-plugin/plugin.json` or `.cursor-plugin/plugin.json` (`.antigravity-plugin/plugin.json` takes precedence over root `plugin.json`). Keep component directories (`skills/`, `agents/`, `rules/`, `scripts/`, `mcp_config.json`, and `hooks.json`) at `<plugin-root>`. For cross-client plugins that follow the open [Agent Plugins specification](#agent-plugins-specification-100-and-110), declare an `agent-plugins.org` `$schema` in `plugin.json`, define MCP servers in `mcp.json`, and place Antigravity-only overrides in `com.google.antigravity/`.
+*   **Manifest location (`plugin.json` or `.antigravity-plugin/plugin.json`)**: Place `plugin.json` at `<plugin-root>/plugin.json` for standalone Antigravity plugins, or inside `<plugin-root>/.antigravity-plugin/plugin.json` for multi-provider repositories that also ship `.claude-plugin/plugin.json` or `.cursor-plugin/plugin.json` (`.antigravity-plugin/plugin.json` takes precedence over root `plugin.json`). Keep component directories (`skills/`, `agents/`, `rules/`, `themes/`, `scripts/`, `mcp_config.json`, and `hooks.json`) at `<plugin-root>`. To create, preview, and apply theme plugins interactively with `/theme`, refer to [Custom themes](/docs/themes?tab=2-0). For cross-client plugins that follow the open [Agent Plugins specification](#agent-plugins-specification-100-and-110), declare an `agent-plugins.org` `$schema` in `plugin.json`, define MCP servers in `mcp.json`, and place Antigravity-only overrides in `com.google.antigravity/`.
     
 *   **Pre-install documentation (`README.md`)**: Include a `README.md` at `<plugin-root>/README.md` (or `.antigravity-plugin/README.md`) to document setup prerequisites, included tools, and example workflows in the Marketplace detail view before installation:
     
@@ -362,7 +364,7 @@ Plugins can bundle [MCP server](/docs/mcp) definitions using the standard `mcpSe
 
 Note
 
-When a plugin declares MCP `variables`, installing it via `agy plugin install` leaves the plugin in a disabled state (`It is disabled until its MCP servers are configured: open /plugin and turn it on to fill them in.`) and `agy plugin enable <name>` prompts you to configure the variables interactively via `/plugin` in the CLI or the **Customizations** panel in the Antigravity App. Plugins that declare only `oauth` (without `variables`) install in an enabled state and prompt for browser sign-in when the MCP server connects.
+When a plugin declares MCP `variables`, installing it via `agy plugin install` leaves the plugin in a disabled state (`It is disabled until its MCP servers are configured: open /plugin and turn it on to fill them in.`) and `agy plugin enable <name>` prompts you to configure the variables interactively via `/plugin` in the CLI or the **Plugins** page in the Antigravity App. Plugins that declare only `oauth` (without `variables`) install in an enabled state and prompt for browser sign-in when the MCP server connects.
 
 #### OAuth for local surfaces and Remote Agents
 
@@ -387,7 +389,7 @@ Hosted HTTPS MCP plugins can authenticate users across both local surfaces (Anti
 
 Note
 
-[Client ID Metadata Documents (CIMD)](/docs/mcp#client-id-metadata-document-cimd) are supported on local surfaces (Antigravity App, Antigravity CLI, and Antigravity IDE 2.6.0 or later), but are not used by Remote Agents. For full OAuth discovery, PKCE, CIMD, and DCR details, see [OAuth in the MCP guide](/docs/mcp#oauth).
+[Client ID Metadata Documents (CIMD)](/docs/build-mcp-servers#client-id-metadata-document-cimd) are supported on local surfaces (Antigravity App, Antigravity CLI, and Antigravity IDE 2.6.0 or later), but are not used by Remote Agents. For full OAuth discovery, PKCE, CIMD, and DCR details, see [OAuth for remote MCP servers](/docs/build-mcp-servers#oauth-for-remote-mcp-servers).
 
 Bundled MCP servers appear in the **MCP** tab on the plugin detail page:
 
@@ -761,7 +763,7 @@ Once your plugin is published in the Antigravity Marketplace, you can embed `ant
 | **Marketplace skill detail page** | `antigravity://customizations/marketplaces/<marketplace>/skills/<skill-name>` |
 | **Marketplace browse tab** | `antigravity://customizations/marketplaces` |
 
-Replace `<plugin-name>` with the `name` field from your published `plugin.json` manifest. If a link names an unknown catalog entry, the Antigravity App safely falls back to the **Customizations > Marketplace** browse tab. Pair your deep link with a link to [Download Antigravity](/download) for new users and the matching CLI install command for terminal users:
+Replace `<plugin-name>` with the `name` field from your published `plugin.json` manifest. If a link names an unknown catalog entry, the Antigravity App safely falls back to the **Plugins > Marketplace** browse tab. Pair your deep link with a link to [Download Antigravity](/download) for new users and the matching CLI install command for terminal users:
 
 ```html
 <!-- HTML link for partner documentation -->

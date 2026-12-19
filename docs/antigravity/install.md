@@ -304,7 +304,7 @@ Models
 
 Choose a model
 
-Configure Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, Claude, and reasoning effort.
+Configure Gemini Neon, Gemini Carbon, Gemini Helium, Gemini Hydrogen, Claude, and reasoning effort.
 
 ](/docs/models)[
 

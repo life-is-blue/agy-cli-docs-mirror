@@ -12,7 +12,7 @@ In the Antigravity App, hooks are configured in a `hooks.json` file located in y
 
 *   **Workspace level**: `.agents/hooks.json` in your workspace root. Blocked in Restricted Mode until you trust every folder in the project (see [Workspace trust](/docs/workspace-trust)).
 *   **Global level**: `~/.gemini/config/hooks.json`.
-*   **Plugin level**: Packaged inside an installed plugin’s `hooks.json` file (managed from **Customizations** > **Installed**).
+*   **Plugin level**: Packaged inside an installed plugin’s `hooks.json` file (managed from **Plugins** > **Installed**).
 
 For the Antigravity App, `<app_data_dir>` in hook payloads resolves to `~/.gemini/antigravity`.
 

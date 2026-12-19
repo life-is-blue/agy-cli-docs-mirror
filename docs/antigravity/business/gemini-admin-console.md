@@ -48,11 +48,11 @@ Under **Allowed models**, choose which models developers can access:
 
 | Setting | Included models |
 | --- | --- |
-| **All Gemini models** _(default)_ | First-party Gemini models (**Gemini 4 Carbon**, **Gemini 4 Neon**, and **Gemini 4 Hydrogen**). _(**Gemini 4 Argon** is available in the Google Cloud console and Gemini Platform API only.)_ |
-| **All models, including third-party models** | First-party Gemini 4 models plus **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)** on **Gemini Team plans** and **Google Workspace pay-as-you-go** (off by default; pay-as-you-go with prepaid credits under the [Antigravity Terms of Service](/terms), no separate Anthropic clickthrough required). Third-party models aren’t available during free trials or on Gemini Enterprise plans managed in the Gemini Admin Console—use the [Google Cloud console](/docs/enterprise) path for Enterprise third-party models. |
+| **All Gemini models** _(default)_ | First-party Gemini models (**Gemini Carbon**, **Gemini Neon**, **Gemini Helium**, and **Gemini Hydrogen**). _(**Gemini Argon** is available in the Google Cloud console and Gemini Platform API only.)_ |
+| **All models, including third-party models** | First-party Gemini models plus **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)** on **Gemini Team plans** and **Google Workspace pay-as-you-go** (off by default; pay-as-you-go with prepaid credits under the [Antigravity Terms of Service](/terms), no separate Anthropic clickthrough required). Third-party models aren’t available during free trials or on Gemini Enterprise plans managed in the Gemini Admin Console—use the [Google Cloud console](/docs/enterprise) path for Enterprise third-party models. |
 | **Only selected models** | Allow specific models and thinking levels; disallowed models are removed from the model picker. |
 
-**[Orchestrator](/docs/models#orchestrator)** appears automatically in the App and CLI whenever both **Gemini 4 Carbon (`High`)** and **Gemini 4 Hydrogen (`High`)** are allowed.
+**[Orchestrator](/docs/models#orchestrator)** appears automatically in the App and CLI whenever both **Gemini Carbon (`High`)** and **Gemini Hydrogen (`High`)** are allowed.
 
 Third-party model billing
 

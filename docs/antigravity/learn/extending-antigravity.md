@@ -59,7 +59,7 @@ Pick an **MCP connection** (often called an MCP server) when you need:
 *   Cloud-hosted [Remote Agents](/docs/remote-agents) to reach an outside service ([Working remotely](/docs/learn/working-remotely)).
 *   An interactive panel (MCP App).
 
-They pair well too: MCP opens the door to an app (see an [example MCP walkthrough](/docs/mcp#example-search-google-developer-docs)), and a skill teaches Antigravity how you use it. In the [Python SDK](/docs/sdk/overview), you can combine custom [Python tools](/docs/sdk/tools) and [MCP connections](/docs/sdk/mcp) the same way.
+They pair well too: MCP opens the door to an app (see an [example MCP walkthrough](/docs/mcp#example-connect-firebase)), and a skill teaches Antigravity how you use it. In the [Python SDK](/docs/sdk/overview), you can combine custom [Python tools](/docs/sdk/tools) and [MCP connections](/docs/sdk/mcp) the same way.
 
 ### Build skills that improve over time with `/learn`
 
@@ -96,7 +96,7 @@ Want to publish a plugin for other Antigravity users? Follow the [validation and
 ## Fastest way to start
 
 *   **Capture or refine a skill with `/learn`** right after walking Antigravity through a repeatable task. Approve the draft before anything is saved, and run `/learn` again whenever you catch a new edge case.
-*   **Browse and discover skills** in **Customizations** (App or editor side panel) or with `/skills` in the CLI. Explore installable skills in the [Marketplace](/docs/marketplace#browse-marketplace-plugins) (App, CLI `/plugin`, or web), or see [Agent skills](/docs/skills) to save your own.
+*   **Browse and discover skills** in **Plugins** > **Installed** (App), **Customizations** (editor side panel), or with `/skills` in the CLI. Explore installable skills in the [Marketplace](/docs/marketplace#browse-marketplace-plugins) (App, CLI `/plugin`, or web), or see [Agent skills](/docs/skills) to save your own.
 *   **Install a plugin** from the Marketplace in the App, with `/plugin` in the CLI, or by running `agy plugin install <name>`. See [Build with Google](/docs/build-with-google) for Google-maintained picks.
 *   **Coming from another AI tool?** Import an existing setup from [Claude Code](/docs/migration/claude-code), [Codex](/docs/migration/codex), [Cursor](/docs/migration/cursor), or [Gemini CLI](/docs/cli/gcli-migration) without modifying your original files.
 

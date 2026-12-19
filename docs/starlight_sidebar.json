@@ -222,6 +222,10 @@
         "slug": "antigravity/teamwork"
       },
       {
+        "label": "Custom themes",
+        "slug": "antigravity/themes"
+      },
+      {
         "label": "Artifacts",
         "slug": "antigravity/artifacts"
       },
@@ -236,6 +240,10 @@
       {
         "label": "Screenshots",
         "slug": "antigravity/screenshots"
+      },
+      {
+        "label": "Build MCP servers",
+        "slug": "antigravity/build-mcp-servers"
       },
       {
         "label": "Build plugins",

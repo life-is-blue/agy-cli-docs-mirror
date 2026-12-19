@@ -8,14 +8,14 @@ All business plans
 
 **[Gemini Team plans](/docs/teams)**, **[Workspace pay-as-you-go](/docs/workspace)**, and **[Gemini Enterprise](/docs/enterprise)**:
 
-*   **First-party Gemini**: **Gemini 4 Neon**, **Gemini 4 Carbon**, **Gemini 4 Hydrogen**, and **[Orchestrator](/docs/models#orchestrator)** _(Carbon + Hydrogen)_.
+*   **First-party Gemini**: **Gemini Neon**, **Gemini Carbon**, **Gemini Helium**, **Gemini Hydrogen**, and **[Orchestrator](/docs/models#orchestrator)** _(Carbon + Hydrogen)_.
 *   **Third-party models**: **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)** _(via pay-as-you-go prepaid credits in [Gemini Admin Console](/docs/business/gemini-admin-console), or Google Cloud console opt-in on Enterprise; see [FAQ](/docs/faq#how-can-i-access-third-party-models-with-a-work-account))_.
 
 Gemini Enterprise only
 
 Additional models exclusive to **[Gemini Enterprise plans](/docs/enterprise)** _(not available on Gemini Team plans or Workspace pay-as-you-go)_:
 
-*   **Gemini 4 Argon**
+*   **Gemini Argon**
 *   **Gemini 3.8 Flash**
 
 ### Gemini Enterprise model list
@@ -24,11 +24,12 @@ The table below lists all **Gemini Enterprise** models and their CLI / API ident
 
 | Model | CLI / API Identifier | Enterprise |
 | --- | --- | --- |
-| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Neon](/blog/gemini-4-neon-in-google-antigravity) | `gemini-4-neon` | ✅ |
-| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Carbon](/blog/gemini-4-carbon-in-google-antigravity) | `gemini-4-carbon` | ✅ |
-| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity) | `gemini-4-hydrogen` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini Neon](/blog/gemini-4-neon-in-google-antigravity) | `gemini-4-neon` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini Carbon](/blog/gemini-4-carbon-in-google-antigravity) | `gemini-4-carbon` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini Helium](/blog/gemini-helium-in-google-antigravity) | `gemini-helium` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity) | `gemini-4-hydrogen` | ✅ |
 | [Orchestrator](/docs/models#orchestrator) | `gemini-pro-orchestrator` | ✅† |
-| ![](/assets/image/icons/models/gemini.png)[Gemini 4 Argon](/blog/gemini-4-argon-in-google-antigravity) | `gemini-4-argon` | ✅ |
+| ![](/assets/image/icons/models/gemini.png)[Gemini Argon](/blog/gemini-4-argon-in-google-antigravity) | `gemini-4-argon` | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini 3.8 Flash](/blog/gemini-3-8-flash-in-google-antigravity) | `gemini-3.8-flash` | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini 3.7 Flash](/blog/gemini-3-7-flash-in-google-antigravity) | `gemini-3.7-flash` | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini 3.6 Flash](/blog/gemini-3-6-flash-in-google-antigravity) | `gemini-3.6-flash` | ✅ |
@@ -38,9 +39,9 @@ The table below lists all **Gemini Enterprise** models and their CLI / API ident
 
 \* Available at four thinking levels (<level>): low, medium (default), high, and max (for example, claude-opus-5-5-high or claude-sonnet-5-5-max).
 
-\*\* Off by default; requires [administrator opt-in](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings#enable-third-party-models) and pay-as-you-go billing. Available on Gemini Enterprise managed in the **Google Cloud console** (with **Pay-as-you-go usage above quota** enabled first on Standard and Plus), Google Cloud project Pay As You Go via Model Garden, and on **Gemini Team plans** and **Google Workspace pay-as-you-go** via prepaid credits in the Gemini Admin Console. First-party Gemini models are enabled by default; Gemini Team plans, Workspace pay-as-you-go, and Gemini Admin Console deployments include the three Gemini 4 models (Gemini 4 Neon, Gemini 4 Carbon, and Gemini 4 Hydrogen, plus Orchestrator), while Gemini 4 Argon and Gemini 3.8 Flash are available in the Google Cloud console and Gemini Platform API only.
+\*\* Off by default; requires [administrator opt-in](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings#enable-third-party-models) and pay-as-you-go billing. Available on Gemini Enterprise managed in the **Google Cloud console** (with **Pay-as-you-go usage above quota** enabled first on Standard and Plus), Google Cloud project Pay As You Go via Model Garden, and on **Gemini Team plans** and **Google Workspace pay-as-you-go** via prepaid credits in the Gemini Admin Console. First-party Gemini models are enabled by default; Gemini Team plans, Workspace pay-as-you-go, and Gemini Admin Console deployments include Gemini Neon, Gemini Carbon, Gemini Helium, and Gemini Hydrogen (plus Orchestrator), while Gemini Argon and Gemini 3.8 Flash are available in the Google Cloud console and Gemini Platform API only.
 
-† In Gemini Enterprise, Orchestrator only runs Gemini 4 Carbon (High) as the planner paired with Gemini 4 Hydrogen (High) as the executor (requires both models to be available); custom planner and executor selection (such as Gemini 4 Neon or Claude models) is available on Google AI Pro and Google AI Ultra only.
+† In Gemini Enterprise, Orchestrator only runs Gemini Carbon (High) as the planner paired with Gemini Hydrogen (High) as the executor (requires both models to be available); custom planner and executor selection (such as Gemini Neon or Claude models) is available on Google AI Pro and Google AI Ultra only.
 
 ## Selecting models and thinking levels
 
@@ -61,7 +62,7 @@ agy --model claude-opus-5-5-medium
 agy --model claude-sonnet-5-5-medium
 ```
 
-Or specify a base model ID with `--effort` (or `/effort` mid-session, `agy v1.2.11+`) to set the reasoning level (`low`, `medium`, `high`, or `max` for Claude 5.5; `xhigh` is supported on Gemini 4 Neon and Gemini 4 Hydrogen):
+Or specify a base model ID with `--effort` (or `/effort` mid-session, `agy v1.2.11+`) to set the reasoning level (`low`, `medium`, `high`, or `max` for Claude 5.5; `xhigh` is supported on Gemini Neon, Gemini Helium, and Gemini Hydrogen):
 
 ```bash
 agy --model claude-opus-5-5 --effort high
@@ -70,9 +71,9 @@ agy --model claude-sonnet-5-5 --effort high
 
 ### Orchestrator
 
-When both **Gemini 4 Carbon** and **Gemini 4 Hydrogen** are available to your account (including via [ADC](/docs/business/authentication#application-default-credentials-adc)), **[Orchestrator](/docs/models#orchestrator)** (`gemini-pro-orchestrator`) appears automatically in the model picker (or run `agy --model gemini-pro-orchestrator`).
+When both **Gemini Carbon** and **Gemini Hydrogen** are available to your account (including via [ADC](/docs/business/authentication#application-default-credentials-adc)), **[Orchestrator](/docs/models#orchestrator)** (`gemini-pro-orchestrator`) appears automatically in the model picker (or run `agy --model gemini-pro-orchestrator`).
 
-In Gemini Enterprise, Orchestrator always pairs **Gemini 4 Carbon (`High`)** for planning and review with **Gemini 4 Hydrogen (`High`)** for implementation—custom planner/executor selection, **Orchestrator Settings**, and `--effort` aren’t available.
+In Gemini Enterprise, Orchestrator always pairs **Gemini Carbon (`High`)** for planning and review with **Gemini Hydrogen (`High`)** for implementation—custom planner/executor selection, **Orchestrator Settings**, and `--effort` aren’t available.
 
 ## Architectural transparency: Hybrid execution
 

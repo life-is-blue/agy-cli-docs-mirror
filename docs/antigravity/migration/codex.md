@@ -30,7 +30,7 @@ Antigravity writes your imported Codex settings into one plugin at `~/.gemini/co
     *   What to name the generated plugin (defaults to `migrated-settings`).
 3.  **Finish and configure MCP variables**
     
-    Antigravity writes `~/.gemini/config/plugins/<plugin-name>/`, validates `plugin.json` and `mcp_config.json`, and returns a direct link to the plugin in **Customizations**.
+    Antigravity writes `~/.gemini/config/plugins/<plugin-name>/`, validates `plugin.json` and `mcp_config.json`, and returns a direct link to the plugin in **Plugins**.
     
     *   If no variables are needed, the plugin loads automatically and is ready on your next turn.
     *   If any migrated MCP server uses `bearer_token_env_var`, `env_http_headers`, or `${VAR}` placeholders, Antigravity declares those entries in `variables` and starts the plugin **disabled**. Open the plugin page, enter the values, and toggle the plugin on.
@@ -149,7 +149,7 @@ Use [`/schedule`](/docs/commands/schedule) to trigger timed or cron-based wakeup
 
 Once created, your migrated plugin works in both the **Antigravity App** and the **Antigravity CLI**:
 
-*   **Antigravity App**: Open **Customizations** > **Installed** to inspect, toggle, configure MCP variables, or uninstall `migrated-settings`.
+*   **Antigravity App**: Open **Plugins** > **Installed** to inspect, toggle, configure MCP variables, or uninstall `migrated-settings`.
 *   **Antigravity CLI**: Run `agy plugin list` to view staged components, `agy plugin disable migrated-settings` to pause it, or `agy plugin uninstall migrated-settings` to remove it.
 
 ## Related documentation

@@ -8,46 +8,40 @@ In this guide, you’ll learn how to connect and configure MCP servers across An
 
 ## What is MCP?
 
-MCP acts as a universal bridge between Antigravity and your broader development environment. Instead of manually copying and pasting database schemas, logs, or API specifications into prompts or chat panels, MCP lets Antigravity fetch structured context directly or execute safe actions on your behalf when needed.
+MCP connects Antigravity directly to your databases, APIs, and tools so you don’t have to copy-paste context into chat:
 
-### Add context
-
-With MCP, Antigravity can use live data from connected MCP servers to inform its reasoning and suggestions:
-
-*   When writing a SQL query, Antigravity can inspect your live Neon, Supabase, or AlloyDB schema to suggest correct table and column names.
-*   When debugging deployment failures, Antigravity can pull recent build logs directly from Netlify or Heroku.
-
-### Add custom tools
-
-With MCP, Antigravity can execute specific, safe actions defined by your connected servers:
-
-*   Create a Linear issue for a `TODO` item.
-*   Search Notion or GitHub for authentication patterns.
-
-### Add interactive UIs (MCP Apps)
-
-With [MCP Apps](/docs/mcp-apps), an MCP tool can point to a `ui://` HTML resource on the same server so the Antigravity App renders an interactive view inline in chat, in the side panel, full-page from the left sidebar, or as a custom file viewer. Non-UI surfaces such as the Antigravity CLI run the same tools using their plain-text `content` results.
+*   **Live context:** Inspect Supabase, Cloud SQL, or AlloyDB schemas while writing SQL, or pull build logs from Netlify or Heroku.
+*   **Custom actions:** Create Linear issues, or search Notion and GitHub for patterns.
+*   **Interactive UIs ([MCP Apps](/docs/mcp-apps)):** Render rich HTML views inline in chat, in the side panel, full-page from the sidebar, or as custom file viewers in the Antigravity App (non-UI surfaces like CLI use plain-text tool output).
 
 ## Getting started by surface
 
 ### Antigravity App
 
-In the Antigravity App, you can manage your MCP servers in the **MCP Servers** section of the **Customizations** page.
+Manage MCP servers under **Plugins** > **Installed** > **MCP Servers** (labeled **Customizations** in earlier 2.x releases).
 
-To view and update your MCP servers:
+Note
 
-1.  Click **Customizations** in the sidebar.
-2.  Click **Installed** and scroll to the **MCP Servers** section.
+*   **Knowledge Work layout:** The **Installed** tab shows **Plugins** only and hides **MCP Servers** (configured tools still run in the background). Switch **Settings > General > Interface Layout** to **Software Engineering** to view, add, or authenticate custom MCP servers, or use `/mcp` in the Antigravity CLI.
+*   **Marketplace plugins:** Official Marketplace plugins (like Google Drive or Gmail) manage sign-in under **Plugins > Installed**, not under **MCP Servers** or `mcp_config.json`.
 
-To install an MCP server from the **MCP Servers** section:
+#### Install from the catalog
 
-1.  Click **Add MCP Server** (**+**). This opens a searchable list of available MCP servers.
-2.  Search or scroll to an MCP server you’d like to install.
-3.  Click **Add**.
+1.  Open **Plugins** > **Installed**, scroll to **MCP Servers**, and click **Add MCP Server** (**+**).
+2.  Search or scroll to a server and click **Add**.
 
-To manage an MCP server, click **More actions** (**⋮**) next to it, and then choose **Restart**, **Disable**, or **Delete**. To find your configuration file, click **Copy Config File Path** in the section header.
+#### Add a custom remote server
 
-Repository-level `mcp_config.json` files stay blocked in Restricted Mode until you trust every folder in the project. See [Workspace trust](/docs/workspace-trust).
+1.  Under **MCP Servers**, click **Add MCP Server** (**+**), then click **\+ Custom** next to the search field.
+2.  Enter the server’s `https://` URL in **Server URL** and click **Continue**.
+3.  Confirm or edit the **Name** (saved as the server ID in `~/.gemini/config/mcp_config.json`), then optionally adjust:
+    *   **OAuth client**: Leave on **Automatic** for most servers (supports Dynamic Client Registration, CIMD, and servers without OAuth). Choose **Your own OAuth client** only if you need to enter a **Client ID** and optional **Client secret** (register `https://antigravity.google/oauth-callback` as the redirect URI).
+    *   **Other options**: Click **\+ Add extra header** to send custom HTTP headers such as an API key or bearer token.
+4.  Click **Add**. If the server requires OAuth, it appears as unauthenticated in **MCP Servers**—click **Authenticate** next to it and follow [Authenticate a server](#authenticate-a-server).
+
+![The Add custom MCP server dialog in the Antigravity App showing Server URL, Name, OAuth client set to Automatic, and Add extra header](/assets/image/docs/tools/mcp-add-custom-server.png)
+
+For local `stdio` servers (or direct JSON editing), click **Copy Config File Path** in the **MCP Servers** header to open `~/.gemini/config/mcp_config.json`. Click **More actions** (**⋮**) next to any server to **Restart**, **Disable**, or **Delete** it. Repository-level `mcp_config.json` files stay blocked in Restricted Mode until you trust the workspace ([Workspace trust](/docs/workspace-trust)).
 
 ### Antigravity CLI
 
@@ -149,9 +143,154 @@ To connect to a custom MCP server not listed in the store:
 
 The configuration file is located globally at `~/.gemini/config/mcp_config.json` (or locally in your workspace under `.agents/mcp_config.json`).
 
-Antigravity SDK
+## Supported MCP servers
 
-In Python applications built with the [Antigravity SDK](/docs/sdk/overview), configure MCP servers programmatically using `mcp_servers=[...]` on `LocalAgentConfig` (or other `AgentConfig` subclasses). The SDK supports local `stdio` servers (`McpStdioServer`) and remote Streamable HTTP servers (`McpStreamableHttpServer`) in the same tool execution pipeline as built-in tools and custom Python functions, and does not automatically load user (`~/.gemini/config/mcp_config.json`) or workspace (`.agents/mcp_config.json`) files. For configuration options, tool filtering, and policy rules, see the [Antigravity SDK MCP guide](/docs/sdk/mcp).
+The easiest way to add popular MCP servers across databases, developer tools, CI/CD, design, security, cloud, and productivity services is through [Antigravity Marketplace plugins](/docs/marketplace/#browse-marketplace-plugins)—each [plugin](/docs/plugins) bundles the pre-configured MCP server alongside companion skills and setup prompts, and syncs automatically between the Antigravity App and CLI:
+
+[Open Marketplace in Antigravity](antigravity://customizations/marketplaces "Open Customizations > Marketplace in the Antigravity App")[Browse all Marketplace plugins](/docs/marketplace/#browse-marketplace-plugins)
+
+### Example: connect Firebase
+
+The official [Firebase](https://firebase.google.com/docs/cli/mcp-server) plugin bundles the Firebase MCP server and companion skills so Antigravity can inspect your Firebase projects, Firestore data, security rules, Authentication users, and Crashlytics issues without leaving your workspace.
+
+Install the **Firebase** plugin from the Marketplace in the Antigravity App or run its CLI install command below—the plugin configures the MCP server automatically:
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/firebase "Open Firebase in the Antigravity App")
+
+Once connected, you can ask the agent to inspect live project configuration alongside your local code. For example:
+
+```prompt
+Inspect the active Firebase project's Firestore security rules and flag any collection that allows unauthenticated writes.
+```
+
+## MCP authentication
+
+Connected MCP servers can authenticate against external services using OAuth, Google credentials, or custom HTTP headers.
+
+### OAuth
+
+Antigravity automatically handles OAuth 2.0 with PKCE for supported remote MCP servers—no extra OAuth client configuration is needed in `mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "oauth-server": {
+      "serverUrl": "https://api.example.com/mcp/"
+    }
+  }
+}
+```
+
+_(Building an OAuth-protected MCP server for Antigravity? See [Build MCP servers](/docs/build-mcp-servers#oauth-for-remote-mcp-servers) for redirect URIs, Dynamic Client Registration, and Client ID Metadata Documents.)_
+
+#### Authenticate a server
+
+To connect to an OAuth-enabled server:
+
+1.  In the Antigravity App, click **Plugins** in the sidebar, and then click **Installed**. (If you use the **Knowledge Work** [interface layout](/docs/settings#interface-layout), switch **Settings > General > Interface Layout** to **Software Engineering** so the **MCP Servers** section is visible.)
+    
+2.  Under **MCP Servers**, click **Authenticate** next to the server.
+    
+    ![The MCP Servers section of the Plugins page with the bookmarks-docs server, a red status dot, an Authenticate button, and an Unauthorized error](/assets/image/docs/tools/mcp-oauth-authenticate.png)
+    
+3.  Complete authentication in your browser and copy the authorization code.
+    
+    ![Copy authorization code](/assets/image/docs/tools/mcp-oauth-copy-code.png)
+    
+4.  Paste the code into the **Enter authorization code** field and click **Submit**.
+    
+    ![The bookmarks-docs server in the MCP Servers section with an Enter authorization code field and Submit and Cancel buttons](/assets/image/docs/tools/mcp-oauth-paste-code.png)
+    
+
+Once authenticated, the server reconnects automatically.
+
+![The bookmarks-docs server in the MCP Servers section with a green status dot, a Sign out button, and 2 tools enabled](/assets/image/docs/tools/mcp-oauth-authenticated.png)
+
+In **Antigravity CLI**, run `/mcp`, select the server marked `[Auth Needed]`, press Enter, and choose **Authenticate** to launch the browser flow and paste the authorization code directly in your terminal.
+
+Access tokens are stored in `~/.gemini/antigravity/mcp_oauth_tokens.json`. Expired tokens are refreshed automatically, and invalid tokens are removed.
+
+#### Manual client credentials
+
+If a remote server requires you to supply your own OAuth client ID (for example, in **Add custom MCP server** > **Your own OAuth client**, or directly in `mcp_config.json`), add an `oauth` block:
+
+```json
+{
+  "mcpServers": {
+    "oauth-server": {
+      "serverUrl": "https://api.example.com/mcp/",
+      "oauth": {
+        "clientId": "your-client-id",
+        "clientSecret": "your-client-secret"
+      }
+    }
+  }
+}
+```
+
+Ensure the matching redirect URI is registered on your OAuth client (register both if the server is also used with [Remote Agents](/docs/remote-agents)):
+
+```text
+# Antigravity App, Antigravity CLI, and Antigravity IDE
+https://antigravity.google/oauth-callback
+
+# Antigravity Remote Agents (antigravity.google.com)
+https://antigravity.google.com/oauth/callback
+```
+
+### Google credentials
+
+Set `authProviderType` to `"google_credentials"` to use Google Application Default Credentials (ADC):
+
+```json
+{
+  "mcpServers": {
+    "my-gcp-service": {
+      "serverUrl": "https://example.googleapis.com/mcp/",
+      "authProviderType": "google_credentials"
+    }
+  }
+}
+```
+
+This requires Application Default Credentials to be configured locally. To set them up, run:
+
+```bash
+gcloud auth application-default login
+```
+
+If you previously logged in, ensure your quota project is set by running:
+
+```bash
+gcloud auth application-default set-quota-project {QUOTA_PROJECT}
+```
+
+To protect your credentials, Antigravity only attaches Google Application Default Credentials when `serverUrl` points to a trusted Google domain (such as `*.googleapis.com` or `*.google.com`), `localhost`, or a local `unix://` socket.
+
+### Custom headers
+
+For remote servers that require custom HTTP headers (such as API keys or bearer tokens), add them to the `headers` object. For example:
+
+```json
+{
+  "mcpServers": {
+    "my-remote-server": {
+      "serverUrl": "https://api.example.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_TOKEN"
+      }
+    }
+  }
+}
+```
+
+## MCP permissions and access control
+
+Access to Model Context Protocol tools and resources is governed by Antigravity’s [permissions system](/docs/permissions). By default, unconfigured MCP tools run in **Ask** mode, requiring your approval before execution. You can allow specific tools or entire servers in your policy configuration:
+
+*   **`mcp(server/tool)`**: Matches a specific tool on a specific server.
+*   **`mcp(server/*)`**: Matches all tools on a specified server.
+*   **`mcp(*)`**: Global wildcard matching any MCP tool across all connected servers.
 
 ## MCP configuration structure
 
@@ -227,6 +366,10 @@ The following example lets each tool call on the `sqlite-explorer` server run fo
 }
 ```
 
+Antigravity SDK
+
+In Python applications built with the [Antigravity SDK](/docs/sdk/overview), configure MCP servers programmatically using `mcp_servers=[...]` on `LocalAgentConfig` (or other `AgentConfig` subclasses). The SDK supports local `stdio` servers (`McpStdioServer`) and remote Streamable HTTP servers (`McpStreamableHttpServer`) in the same tool execution pipeline as built-in tools and custom Python functions, and does not automatically load user (`~/.gemini/config/mcp_config.json`) or workspace (`.agents/mcp_config.json`) files. For configuration options, tool filtering, and policy rules, see the [Antigravity SDK MCP guide](/docs/sdk/mcp).
+
 ## Tool loading: lazy vs. eager
 
 Connected MCP servers can expose dozens of tools with large JSON schemas. Loading every tool definition into the model’s context window on every turn consumes tokens and increases latency, even when those tools aren’t used. To keep context usage low, Antigravity supports both **lazy** and **eager** tool loading.
@@ -278,218 +421,9 @@ To eagerly load specific tools from an MCP server, add a `tools` map to the serv
 
 Any enabled tools on the server not listed with `"eager": true` remain lazy-loaded by default. Eager vs. lazy loading is evaluated after `enabledTools` and `disabledTools` are applied, so `"eager": true` only affects enabled tools; a tool marked `"eager": true` that is also in `disabledTools`, or missing from a non-empty `enabledTools` list, stays hidden.
 
-### Dynamic tool updates
-
-Antigravity listens for MCP `notifications/tools/list_changed` events from connected servers. When a server adds, removes, or updates its tools at runtime and emits `notifications/tools/list_changed`, Antigravity automatically re-fetches `tools/list`, validates the updated schemas, and refreshes the tools available to the agent without requiring you to restart the server.
-
-## MCP authentication
-
-Connected MCP servers can securely authenticate against external services using built-in Google credentials, automatic OAuth flows, or custom HTTP headers.
-
-### Google credentials
-
-Set `authProviderType` to `"google_credentials"` to use Google Application Default Credentials (ADC):
-
-```json
-{
-  "mcpServers": {
-    "my-gcp-service": {
-      "serverUrl": "https://example.googleapis.com/mcp/",
-      "authProviderType": "google_credentials"
-    }
-  }
-}
-```
-
-This requires Application Default Credentials to be configured locally. To set them up, run:
-
-```bash
-gcloud auth application-default login
-```
-
-If you previously logged in, ensure your quota project is set by running:
-
-```bash
-gcloud auth application-default set-quota-project {QUOTA_PROJECT}
-```
-
-To protect your credentials, Antigravity only attaches Google Application Default Credentials when `serverUrl` points to a trusted Google domain (such as `*.googleapis.com` or `*.google.com`), `localhost`, or a local `unix://` socket.
-
-### OAuth
-
-Antigravity automatically handles OAuth 2.0 with Proof Key for Code Exchange (PKCE) for remote MCP servers that support [Client ID Metadata Documents (CIMD)](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document) or [Dynamic Client Registration (DCR)](https://datatracker.ietf.org/doc/html/rfc7591). For these servers, no additional client configuration is needed:
-
-```json
-{
-  "mcpServers": {
-    "oauth-server": {
-      "serverUrl": "https://api.example.com/mcp/"
-    }
-  }
-}
-```
-
-When connecting to an OAuth-protected MCP server, Antigravity discovers the server’s Protected Resource Metadata (`/.well-known/oauth-protected-resource`, whose `resource` value must match the MCP server URL) and the first entry in `authorization_servers` (`/.well-known/oauth-authorization-server` or `/.well-known/openid-configuration`), then resolves client credentials in the following order:
-
-1.  **Manual or pre-registered client credentials**: Uses `oauth.clientId` (and optional `oauth.clientSecret`) if specified in `mcp_config.json`, or a pre-registered OAuth client configured for a built-in or Marketplace integration.
-2.  **Client ID Metadata Document (CIMD)** _(local surfaces only)_: Uses Antigravity’s hosted metadata URL as the `client_id` if the authorization server metadata includes `"client_id_metadata_document_supported": true` (supported in Antigravity App, Antigravity CLI, and Antigravity IDE 2.6.0 or later; not used by [Remote Agents](/docs/remote-agents)).
-3.  **Dynamic Client Registration (DCR)**: Registers a client dynamically via [RFC 7591](https://datatracker.ietf.org/doc/html/rfc7591) if the authorization server metadata includes a `registration_endpoint`.
-
-#### Redirect URIs and Dynamic Client Registration
-
-Antigravity uses different OAuth redirect URIs and DCR client names on local surfaces versus [Remote Agents](/docs/remote-agents):
-
-| Antigravity surface | OAuth redirect URI | DCR `client_name` | Supported client registration |
-| --- | --- | --- | --- |
-| **Antigravity App, CLI, and IDE** (local) | `https://antigravity.google/oauth-callback` | `Google Antigravity` | Manual `oauth` credentials, CIMD, or DCR |
-| **[Remote Agents](/docs/remote-agents)** (`antigravity.google.com`) | `https://antigravity.google.com/oauth/callback` | `Google Antigravity Remote` | Pre-registered OAuth client or DCR |
-
-Configure your OAuth authorization server based on how it handles client registration and redirect URIs:
-
-*   **Open Dynamic Client Registration (RFC 7591)**: If your authorization server exposes a `registration_endpoint` and accepts any `https://` redirect URI, no manual allowlist entry or pre-registered client is needed. Antigravity dynamically registers its own client (`Google Antigravity` locally and `Google Antigravity Remote` on Remote Agents) and sends the matching callback URI automatically.
-*   **Dynamic Client Registration with a redirect URI allowlist**: If your authorization server restricts `redirect_uris` during registration, allowlist **both** `https://antigravity.google/oauth-callback` (local surfaces) and `https://antigravity.google.com/oauth/callback` (Remote Agents) so sign-in succeeds across every surface.
-*   **No Dynamic Client Registration**: Register **both** redirect URIs (`https://antigravity.google/oauth-callback` and `https://antigravity.google.com/oauth/callback`) on your OAuth client. On local surfaces, you can alternatively support [CIMD](#client-id-metadata-document-cimd) or provide manual `oauth` credentials in `mcp_config.json`. Because Remote Agents does not use CIMD, servers without DCR require a pre-registered OAuth client for Remote Agents (for published Marketplace plugins, see [OAuth for local surfaces and Remote Agents](/docs/build-plugins#oauth-for-local-surfaces-and-remote-agents)).
-
-#### Client ID Metadata Document (CIMD)
-
-Antigravity publishes its OAuth Client ID Metadata Document for local surfaces (Antigravity App, Antigravity CLI, and Antigravity IDE 2.6.0 or later) at the following URL (Remote Agents uses Dynamic Client Registration or a pre-registered OAuth client instead of CIMD):
-
-```text
-https://antigravity.google/oauth/client-metadata.json
-```
-
-MCP servers and OAuth authorization servers can use CIMD to authenticate local Antigravity clients without requiring dynamic client registration or manual per-user `clientId` setup:
-
-1.  Advertise `"client_id_metadata_document_supported": true`, `"code_challenge_methods_supported": ["S256"]` (PKCE is required), and a non-empty `issuer` in your authorization server metadata (`/.well-known/oauth-authorization-server` or `/.well-known/openid-configuration`).
-2.  When initiating the OAuth flow, Antigravity sends `client_id=https://antigravity.google/oauth/client-metadata.json`, `redirect_uri=https://antigravity.google/oauth-callback`, an `S256` PKCE challenge, and the RFC 8707 `resource` parameter in the authorization and token requests.
-3.  Your authorization server can either fetch and validate the JSON document from `https://antigravity.google/oauth/client-metadata.json` dynamically, or pre-allowlist that URL as a public client ID with `https://antigravity.google/oauth-callback` as the redirect URI.
-
-For reference, `https://antigravity.google/oauth/client-metadata.json` serves the following metadata:
-
-```json
-{
-  "client_id": "https://antigravity.google/oauth/client-metadata.json",
-  "client_name": "Google Antigravity",
-  "client_uri": "https://antigravity.google",
-  "logo_uri": "https://antigravity.google/assets/image/brand/antigravity-icon__full-color.png",
-  "redirect_uris": [
-    "https://antigravity.google/oauth-callback"
-  ],
-  "grant_types": [
-    "authorization_code",
-    "refresh_token"
-  ],
-  "response_types": [
-    "code"
-  ],
-  "token_endpoint_auth_method": "none"
-}
-```
-
-#### Manual client credentials
-
-If the server supports neither CIMD nor dynamic client registration, you can provide your client credentials manually:
-
-```json
-{
-  "mcpServers": {
-    "oauth-server": {
-      "serverUrl": "https://api.example.com/mcp/",
-      "oauth": {
-        "clientId": "your-client-id",
-        "clientSecret": "your-client-secret"
-      }
-    }
-  }
-}
-```
-
-If you provide client credentials manually or register a pre-registered OAuth client, ensure the matching redirect URI is registered in your OAuth provider (register both if your MCP server is also used with [Remote Agents](/docs/remote-agents)):
-
-```text
-# Antigravity App, Antigravity CLI, and Antigravity IDE
-https://antigravity.google/oauth-callback
-
-# Antigravity Remote Agents (antigravity.google.com)
-https://antigravity.google.com/oauth/callback
-```
-
-#### Authenticate a server
-
-To connect to an OAuth-enabled server:
-
-1.  In the Antigravity App, click **Customizations** in the sidebar, and then click **Installed**.
-    
-2.  Under **MCP Servers**, click **Authenticate** next to the server.
-    
-    ![The MCP Servers section of the Customizations page with the bookmarks-docs server, a red status dot, an Authenticate button, and an Unauthorized error](/assets/image/docs/tools/mcp-oauth-authenticate.png)
-    
-3.  Complete authentication in your browser and copy the authorization code.
-    
-    ![Copy authorization code](/assets/image/docs/tools/mcp-oauth-copy-code.png)
-    
-4.  Paste the code into the **Enter authorization code** field and click **Submit**.
-    
-    ![The bookmarks-docs server in the MCP Servers section with an Enter authorization code field and Submit and Cancel buttons](/assets/image/docs/tools/mcp-oauth-paste-code.png)
-    
-
-Once authenticated, the server reconnects automatically. In **Antigravity CLI**, run `/mcp`, select the server marked `[Auth Needed]`, press Enter, and choose **Authenticate** to launch the browser flow and paste the authorization code directly in your terminal.
-
-![The bookmarks-docs server in the MCP Servers section with a green status dot, a Sign out button, and 2 tools enabled](/assets/image/docs/tools/mcp-oauth-authenticated.png)
-
-Access tokens are stored in `~/.gemini/antigravity/mcp_oauth_tokens.json`. Expired tokens are refreshed automatically, and invalid tokens are removed.
-
-### Custom headers
-
-For remote servers that require custom HTTP headers (such as API keys or bearer tokens), add them to the `headers` object. For example:
-
-```json
-{
-  "mcpServers": {
-    "my-remote-server": {
-      "serverUrl": "https://api.example.com/mcp/",
-      "headers": {
-        "Authorization": "Bearer YOUR_API_TOKEN"
-      }
-    }
-  }
-}
-```
-
-## MCP permissions and access control
-
-Access to Model Context Protocol tools and resources is governed by Antigravity’s [permissions system](/docs/permissions). By default, unconfigured MCP tools run in **Ask** mode, requiring your approval before execution. You can allow specific tools or entire servers in your policy configuration:
-
-*   **`mcp(server/tool)`**: Matches a specific tool on a specific server.
-*   **`mcp(server/*)`**: Matches all tools on a specified server.
-*   **`mcp(*)`**: Global wildcard matching any MCP tool across all connected servers.
-
-## Supported MCP servers
-
-Browse and install pre-configured MCP integrations across databases, developer tools, CI/CD, design, security, cloud, and productivity services in the [Antigravity Marketplace](/docs/marketplace/#browse-marketplace-plugins) or from the built-in MCP Store in Antigravity IDE:
-
-[Open Marketplace in Antigravity](antigravity://customizations/marketplaces "Open Customizations > Marketplace in the Antigravity App")[Browse all Marketplace plugins](/docs/marketplace/#browse-marketplace-plugins)
-
-### Example: search Google developer docs
-
-The [Google Developer Knowledge MCP server](https://developers.google.com/knowledge/mcp) lets Antigravity search and read official, up-to-date Google developer documentation, including Android, Firebase, Google Cloud, Google Maps Platform, and the Antigravity docs on this site, so the agent can check the current API before it writes code rather than relying only on its training data. It exposes three tools: `search_documents`, `get_documents`, and `answer_query`.
-
-Open the **Google Developer Knowledge** plugin directly in the Antigravity App, install it from the MCP Store as described in [Getting started by surface](#getting-started-by-surface), or run its CLI install command below. It connects with your Google credentials, so no API key is needed. For a shared workspace config, follow the [Antigravity steps](https://developers.google.com/knowledge/mcp?tab=google-antigravity#configure-ide) in the Developer Knowledge documentation.
-
-[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/google-developer-knowledge "Open Google Developer Knowledge in the Antigravity App")
-
-Once connected, you can ask the agent to ground its work in the docs. For example:
-
-```prompt
-Look up the current Antigravity hooks documentation and add a PreToolUse hook that blocks shell commands which modify files outside this workspace.
-```
-
-Tip
-
-Pair the server with the [`retrieving-developer-knowledge`](https://developers.google.com/knowledge/mcp#agent-skill) agent skill, which tells the agent which tool to pick and how to fall back to the [Developer Knowledge API](https://developers.google.com/knowledge/api) if the MCP server isn’t available.
-
 ## Next steps
 
-*   [How AI agents work](/docs/learn/how-agents-work): See how MCP tool calls fit into the agent loop alongside built-in tools and swarms.
+*   [Build MCP servers](/docs/build-mcp-servers): Build local `stdio` or remote Streamable HTTP MCP servers with OAuth (DCR and CIMD).
 *   [MCP Apps](/docs/mcp-apps): Attach interactive HTML views to MCP tools in the Antigravity App.
 *   [Build with Google](/docs/build-with-google): Enable curated Google ecosystem bundles that combine skills and MCP servers.
+*   [How AI agents work](/docs/learn/how-agents-work): See how MCP tool calls fit into the agent loop alongside built-in tools and swarms.

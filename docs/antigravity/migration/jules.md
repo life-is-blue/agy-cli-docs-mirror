@@ -173,7 +173,7 @@ Antigravity natively reads `AGENTS.md` and `GEMINI.md` from your repository root
 
 Jules Model Context Protocol (MCP) connections aren’t included in `jules-export`, so reconnect them in Antigravity:
 
-*   **Remote Agents**: Open **Customizations** > **Marketplace** (or run `/plugin` in `agy --remote-agent`) to add supported cloud plugins such as Linear, Context7, and Supabase. See [Marketplace](/docs/marketplace) for the full catalog.
+*   **Remote Agents**: Open **Plugins** > **Marketplace** (or run `/plugin` in `agy --remote-agent`) to add supported cloud plugins such as Linear, Context7, and Supabase. See [Marketplace](/docs/marketplace) for the full catalog.
 *   **Local App, CLI, and IDE extensions**: Configure any `stdio` or Streamable HTTP MCP server in `~/.gemini/config/mcp_config.json` or `<workspace>/.agents/mcp_config.json`. See [MCP](/docs/mcp) for schema details.
 
 ## Clean up Jules after you migrate

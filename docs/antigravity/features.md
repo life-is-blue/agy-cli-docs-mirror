@@ -198,7 +198,7 @@ Plugins are namespaced bundles that can contain skills, agents, rules, MCP serve
 
 ### Antigravity App
 
-In the left sidebar, click **Customizations**, and then open the **Marketplace** tab to browse and install plugins. Plugins that you install in the App also appear in the CLI.
+In the left sidebar, click **Plugins**, and then open the **Marketplace** tab to browse and install plugins. Plugins that you install in the App also appear in the CLI.
 
 ### Antigravity CLI
 

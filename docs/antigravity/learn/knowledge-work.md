@@ -68,14 +68,14 @@ See [Mentions and quoting](/docs/at-mentions) for all attachment shortcuts.
 
 ### Connect Google Workspace and partner tools
 
-Open **Plugins** in the left sidebar (labeled **Customizations** in the Software Engineering layout) and browse **Marketplace** (or preview the [Google Workspace plugins](/docs/marketplace/?shelf=google-workspace#browse-marketplace-plugins) on the web) to connect the tools you already use:
+Open **Plugins** in the left sidebar (labeled **Customizations** in earlier 2.x releases) and browse **Marketplace** (or preview the [Google Workspace plugins](/docs/marketplace/?shelf=google-workspace#browse-marketplace-plugins) on the web) to connect the tools you already use:
 
 *   Official Google Workspace plugins connect **Google Docs**, **Google Drive**, **Google Sheets**, **Google Slides**, **Google Calendar**, and **Gmail**.
 *   Partner plugins connect everyday tools such as **Notion**, **Dropbox**, **Figma**, **Canva**, and **Docusign** ([explore partner plugins in the Marketplace](/docs/marketplace/?source=partner#browse-marketplace-plugins)).
 *   Each Google Workspace app connects separately in your browser the first time you use its plugin (check status anytime under **Plugins** > **Installed**). If browser sign-in stalls or a workplace policy blocks a connection, skip plugins and export a PDF or local file instead.
 *   Once **Google Drive** is connected, click **Add Context** (**+**) > **Drive** (or type `@drive:`) to search Drive files from the message box, or paste a Docs, Sheets, Slides, or Drive link into chat.
 
-![Antigravity App Customizations view on the Marketplace tab showing Notion and Google Workspace plugins](/assets/image/docs/plugins/marketplace-plugins.png)
+![Antigravity App Plugins view on the Marketplace tab showing Notion and Google Workspace plugins](/assets/image/docs/plugins/marketplace-plugins.png)
 
 Browse the full catalog in [Marketplace](/docs/marketplace).
 

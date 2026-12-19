@@ -156,11 +156,11 @@ Workspace pay-as-you-go shares the **[Gemini Admin Console](/docs/business/gemin
 
 **Gemini Team plans** and **Google Workspace pay-as-you-go** include these models, subject to your administrator’s **Allowed models** setting in **Developer tools > Antigravity**:
 
-*   **[Gemini 4 Carbon](/blog/gemini-4-carbon-in-google-antigravity)**, **[Gemini 4 Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity)**, and **[Gemini 4 Neon](/blog/gemini-4-neon-in-google-antigravity)**
-*   **[Orchestrator](/docs/models#orchestrator)**: Available automatically in the App and CLI when both **Gemini 4 Carbon (`High`)** and **Gemini 4 Hydrogen (`High`)** are allowed.
+*   **[Gemini Carbon](/blog/gemini-4-carbon-in-google-antigravity)**, **[Gemini Helium](/blog/gemini-helium-in-google-antigravity)**, **[Gemini Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity)**, and **[Gemini Neon](/blog/gemini-4-neon-in-google-antigravity)**
+*   **[Orchestrator](/docs/models#orchestrator)**: Available automatically in the App and CLI when both **Gemini Carbon (`High`)** and **Gemini Hydrogen (`High`)** are allowed.
 *   **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)**: Billed from your organization’s prepaid credit balance.
 
-**Gemini 4 Argon** and **Gemini 3.8 Flash** are available on [Gemini Enterprise](/docs/business/models) only.
+**Gemini Argon** and **Gemini 3.8 Flash** are available on [Gemini Enterprise](/docs/business/models) only.
 
 Third-party models on work and business accounts
 

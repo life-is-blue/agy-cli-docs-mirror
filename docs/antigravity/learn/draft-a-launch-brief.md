@@ -23,7 +23,7 @@ Step 4 covers both a connected **Google Workspace** path (**Google Docs** and **
 | **Antigravity surface** | [Antigravity App](/download) (latest version recommended) |
 | **Practice files** | [brightleaf-q3-packet.zip](/assets/docs/learn/brightleaf-q3-packet.zip) (45 KB, 4 fictional files for a sample launch review, nothing confidential) |
 | **Plugins** | Optional:  
-**Option A (Google Workspace)**: Add the [Google Docs](/docs/marketplace/?plugin=gdocs#browse-marketplace-plugins) and [Gmail](/docs/marketplace/?plugin=gmail#browse-marketplace-plugins) plugins from **Plugins** > **Marketplace** in the left sidebar (labeled **Customizations** in the Software Engineering layout).  
+**Option A (Google Workspace)**: Add the [Google Docs](/docs/marketplace/?plugin=gdocs#browse-marketplace-plugins) and [Gmail](/docs/marketplace/?plugin=gmail#browse-marketplace-plugins) plugins from **Plugins** > **Marketplace** in the left sidebar (labeled **Customizations** in earlier 2.x releases).  
 **Option B (No plugins)**: Use built-in PDF export in Step 4. |
 
 ## What you’ll make

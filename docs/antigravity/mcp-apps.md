@@ -129,7 +129,7 @@ When a user opens a file matching a `file` entrypoint extension, Antigravity inv
 
 ### Iterating on local plugins
 
-Antigravity namespaces plugin servers as `<plugin-name>_<server-key>` and falls back to its bundled Node.js runtime only when `"command": "node"`. Side panel, full-page, and file viewer views fetch `ui://` resources fresh on every open, so HTML edits apply when you close and reopen a view. Inline views reuse a cached copy for about 30 seconds across remounts. After editing local `stdio` server code, restart the server from **Customizations** > **Installed** > select plugin > **MCP** > **More actions** (`⋮`) > **Restart**.
+Antigravity namespaces plugin servers as `<plugin-name>_<server-key>` and falls back to its bundled Node.js runtime only when `"command": "node"`. Side panel, full-page, and file viewer views fetch `ui://` resources fresh on every open, so HTML edits apply when you close and reopen a view. Inline views reuse a cached copy for about 30 seconds across remounts. After editing local `stdio` server code, restart the server from **Plugins** > **Installed** > select plugin > **MCP** > **More actions** (`⋮`) > **Restart**.
 
 ## Next steps
 

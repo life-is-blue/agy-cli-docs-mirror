@@ -162,7 +162,7 @@ Select your surface below to configure global or workspace-specific rules:
 
 Create and edit rule files directly in the locations listed below, or inspect loaded rules in the Antigravity App:
 
-1.  Click **Customizations** in the left sidebar and open the **Installed** tab.
+1.  Click **Plugins** in the left sidebar and open the **Installed** tab.
 2.  Expand **Skills & Rules**, then use the filter menu to narrow the list to **Rules**.
 3.  To view rules scoped to a specific project, open **Settings**, select the project under **Projects**, and scroll to **Customizations**.
 

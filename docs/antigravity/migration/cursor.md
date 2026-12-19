@@ -30,7 +30,7 @@ Antigravity writes imported Cursor settings into a single plugin at `~/.gemini/c
     
 3.  **Finish and configure MCP variables**
     
-    Antigravity creates `~/.gemini/config/plugins/<plugin-name>/`, validates `plugin.json` and `mcp_config.json`, and gives you a direct link to the plugin in **Customizations**.
+    Antigravity creates `~/.gemini/config/plugins/<plugin-name>/`, validates `plugin.json` and `mcp_config.json`, and gives you a direct link to the plugin in **Plugins**.
     
     *   Cursor `${env:VAR}` placeholders in `headers`, `url`, `args`, or `env` are converted to `${VAR}` with a matching `variables` entry (redundant pass-through entries like `"TOKEN": "${env:TOKEN}"` are dropped so stdio servers inherit from your environment).
     *   If no server declares `variables`, the plugin loads automatically and is ready on your next turn. Otherwise, it starts **disabled** until you fill in those values on the plugin page and toggle it on.
@@ -137,7 +137,7 @@ Yes. Install the [Antigravity VS Code extension](/docs/ide/extensions/vscode) in
 
 Because all migrated items live inside `~/.gemini/config/plugins/<plugin-name>/`, reverting is a single action:
 
-*   **Antigravity App**: Open **Customizations** > **Installed**, select your migrated plugin (for example, `migrated-settings`), and toggle it off or uninstall it.
+*   **Antigravity App**: Open **Plugins** > **Installed**, select your migrated plugin (for example, `migrated-settings`), and toggle it off or uninstall it.
 *   **Antigravity CLI**: Run `agy plugin disable <plugin-name>` to pause it, or `agy plugin uninstall <plugin-name>` to remove it completely.
 
 * * *

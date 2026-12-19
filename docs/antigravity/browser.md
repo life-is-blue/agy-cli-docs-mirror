@@ -147,7 +147,10 @@ In the Antigravity App (`v2.30.0+`), open **Settings** > **Browser** to manage b
 
 *   **Open Links In**: Choose whether clicking web links in chat opens them in the **Built-in Browser** (default) or your **External Browser**.
 *   **Download Location**: View, **Change…**, or **Reset** the folder where built-in browser downloads are saved (`~/Downloads` by default).
-*   **Browsing History**: Click **Clear** to remove visited URLs and address-bar autocomplete suggestions. (To clear cookies and storage for a specific site, click the security icon in that site’s address bar and select **Cookies and site data** > **Clear cookies and site data**.)
+*   **Browsing data**: Manage cookies and clear built-in browser data for your signed-in account:
+    *   Click **Manage** to open **Cookies by Site**, search by domain, and delete cookies for individual sites. Deleting a site’s cookies usually signs you out of that site. (Other site data such as local storage, IndexedDB, and cache is cleared through **Clear**.)
+    *   Click **Clear** to open the **Clear Browsing Data?** dialog, select **Browsing history** (visited URLs and address-bar autocomplete suggestions), **Cookies and other site data** (cookies, site storage, and cache—this signs you out of all sites in the built-in browser and reloads open tabs), or both, and click **Clear**.
+    *   To clear cookies and storage for a single open page directly, click the security icon in that site’s address bar and select **Cookies and site data** > **Clear cookies and site data**.
 
 ### Browser subagent
 
