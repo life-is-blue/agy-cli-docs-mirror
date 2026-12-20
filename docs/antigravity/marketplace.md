@@ -48,7 +48,7 @@ To inspect, toggle, or uninstall existing plugins:
     
     ![The Installed tab of the Plugins page in the Antigravity App, with five installed plugins, two of them marked Sign in required, above the Skills & Rules list](/assets/image/docs/plugins/installed-plugins.png)
     
-2.  Click the **⋮** menu beside any installed plugin (or open the plugin card) to enable, disable, or configure it.
+2.  Click the **⋮** menu beside any installed plugin (or open the plugin card) to enable, disable, or configure it. If a disabled plugin requires setup—such as MCP configuration variables or a [sidecar permission review](/docs/sidecars#review-and-enable-a-plugin)—Antigravity prompts you before enabling it.
     
 3.  Select **Uninstall** from the **⋮** menu (or on the plugin detail page) to remove a plugin.
     

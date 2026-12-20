@@ -16,7 +16,7 @@ Remote Agents offer supported Marketplace plugins—including **GitHub**, **Goog
 
 ## What a plugin bundles
 
-A single plugin can bundle any combination of five customization components:
+A single plugin can bundle any combination of customization components:
 
 | Component | How it extends Antigravity |
 | --- | --- |
@@ -25,6 +25,7 @@ A single plugin can bundle any combination of five customization components:
 | **[Custom agents & subagents](/docs/subagents)** | Specialized agents with dedicated system prompts, model tiers, and tool allowlists that can run as background subagents or as your primary session agent. |
 | **[Rules](/docs/rules)** | Persistent coding conventions, architectural constraints, or file-glob-scoped instructions. |
 | **[Lifecycle hooks](/docs/hooks)** | Synchronous shell commands or prompt evaluations that inspect, block, or augment agent lifecycle events and tool calls. |
+| **[Sidecars](/docs/sidecars#sidecars-in-plugins)** | Background processes and scheduled automations (Antigravity App only; global plugins only) that run alongside Antigravity and can start agent conversations using `agentapi`. |
 
 ## Using installed plugins
 
@@ -68,6 +69,10 @@ Once a plugin is installed and enabled, its bundled components are available acr
 
 *   **Rules**: Always-on plugin rules and glob- or model-triggered rules apply automatically whenever the plugin is enabled.
 *   **Lifecycle hooks**: Bundled `PreToolUse`, `PostToolUse`, `SessionStart`, and `Stop` hooks run automatically in the background while the plugin is enabled.
+
+### Sidecars and permission review
+
+Global plugins in the Antigravity App can bundle background sidecars (`sidecars/<sidecar-name>/sidecar.json`), which appear on the plugin’s **Automations** tab under **Plugins > Installed** and run while the plugin is enabled. If a bundled sidecar declares `agent_permissions` or `arguments`, the newly added plugin starts **Disabled** in the Antigravity App until you click **More actions** (**⋮**) > **Enable** on **Plugins > Installed** and complete the **Review permissions** dialog. For the full review flow and `sidecar.json` configuration, see **[Sidecars in plugins](/docs/sidecars#sidecars-in-plugins)**.
 
 * * *
 

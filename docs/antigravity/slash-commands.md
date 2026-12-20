@@ -27,20 +27,20 @@ To turn the interview into a plan, use both: `/plan /grill-me <task>`.
 
 ## Delegate work
 
-Give the agent more autonomy, deeper reasoning, more agents, a browser, or a schedule.
+Give the agent more autonomy, more agents, recurring automations, a browser, a schedule, or deeper reasoning.
 
 | Command | What it does | Available on |
 | :-- | :-- | :-- |
 | [`/goal`](/docs/commands/goal) | Keeps working, without pausing for confirmation, until the goal is verified complete. | App, CLI, IDE extensions |
-| [`/boost`](/docs/boost) | Runs multi-agent deep reasoning on hard bugs, race conditions, and algorithms. Paid plans only. | App, CLI, IDE extensions |
 | [`/swarm`](/docs/swarm) | Splits a task between named agents and a verifier that coordinate on a shared message board. All plans. | App, CLI, Web |
-| [`/teamwork`](/docs/teamwork) | Starts a team of agents for multi-day projects, migrations, and research. Paid plans only. | App, CLI, IDE extensions |
+| [`/automation`](/docs/commands/automation) | Sets up a recurring background task that you manage in the Automations tab. | App, Web |
 | [`/run-workflow`](/docs/dynamic-workflows) | Writes and runs a script that orchestrates many agents in parallel and sequential phases. All plans. | App, CLI |
 | [`/browser`](/docs/commands/browser) | Hands UI testing, screenshots, and web checks to a browser subagent, in the App’s built-in browser or in Chrome. | App, CLI, IDE extensions |
-| [`/automation`](/docs/commands/automation) | Sets up a recurring background task that you manage in the Automations tab. | App, Web |
 | [`/schedule`](/docs/commands/schedule) | Wakes the agent later in the same conversation, once or on a recurring schedule. | App, CLI, IDE extensions |
+| [`/teamwork`](/docs/teamwork) | Starts a team of agents for multi-day projects, migrations, and research. Paid plans only. | App, CLI, IDE extensions |
+| [`/boost`](/docs/boost) | Runs multi-agent deep reasoning on hard bugs, race conditions, and algorithms. Paid plans only. | App, CLI, IDE extensions |
 
-To choose between `/boost`, `/swarm`, and `/teamwork`, see [Choose between Swarm, Teamwork, Boost, and subagents](/docs/swarm#choose-between-swarm-teamwork-boost-and-subagents).
+To choose between `/swarm`, `/teamwork`, and `/boost`, see [Choose between Swarm, Teamwork, Boost, and subagents](/docs/swarm#choose-between-swarm-teamwork-boost-and-subagents).
 
 For example:
 
