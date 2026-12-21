@@ -163,7 +163,7 @@ Remote Agents run your agent sessions and tools in an isolated, Google-managed r
 *   **Repeatable environments, credentials, and skills**: Configure setup scripts via `/env-setup` (`.agents/environment.json` or **Project Settings** > **Environment**), store global or per-project **Network secrets** and **Environment variables**, and use repository rules (`AGENTS.md` / `GEMINI.md`), `.agents/skills`, and uploaded personal skills.
 *   **Source control, terminal, previews, browser, and automations**: Stage, commit, and push Git changes, open an interactive terminal, inspect live app and interactive HTML previews, run browser automation, schedule recurring automations, and coordinate parallel `/swarm` teams.
 *   **Access from anywhere**: Start and monitor remote conversations from the Antigravity App, the Antigravity CLI, or any desktop or mobile browser at [antigravity.google.com](https://antigravity.google.com).
-*   **Availability**: Available to **Google AI Pro** and **Google AI Ultra** subscribers signed in with a personal Google Account (rolling out gradually).
+*   **Availability**: Available on all personal Google Account plans (Free, Google AI Plus, Google AI Pro, and Google AI Ultra), and on eligible [Gemini Team plans](/docs/teams) and [Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility) when enabled by an administrator (off by default; not available on **Gemini Enterprise**). Cloud scheduled Automations require Google AI Pro, Google AI Ultra, or an eligible work plan. See [Remote Agents availability](/docs/remote-agents#availability) for exclusions and minimum client versions.
 
 To start a remote conversation:
 

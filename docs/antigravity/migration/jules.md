@@ -17,14 +17,14 @@ Jules ran every task in a Google-hosted cloud VM. Antigravity gives you cloud ex
 | Surface | Where it runs | Closest Jules match |
 | --- | --- | --- |
 | **[Remote Agents](/docs/remote-agents)** (`antigravity.google.com`, App **Remote**, `agy --remote-agent`) | Isolated Google-managed cloud environment (keeps running with your laptop closed) | Closest replacement for the Jules web app, mobile handoffs, and cloud scheduled tasks |
-| **[Antigravity App](/docs/getting-started)** and **[Remote Control](/docs/remote-control)** | Your local computer (or an SSH Linux host through [Connect over SSH](/docs/ssh)) | Best for local toolchains, Git worktrees, or free-tier usage. Remote Control lets you check in from a phone while your computer stays on |
+| **[Antigravity App](/docs/getting-started)** and **[Remote Control](/docs/remote-control)** | Your local computer (or an SSH Linux host through [Connect over SSH](/docs/ssh)) | Best for local toolchains, Git worktrees, and uncommitted local checkouts. Remote Control lets you check in from a phone while your computer stays on |
 | **[Antigravity CLI](/docs/overview?tab=cli)** (`agy`) | Local terminal, headless CI (`agy -p`), or cloud (`agy --remote-agent`) | Replaces `@google/jules` for interactive and scripted terminal work |
 | **[IDE extensions](/docs/ide/extensions)** | Inside VS Code, Visual Studio, Eclipse, JetBrains IDEs, Android Studio, Zed, or Xcode | Brings the agent directly into your editor |
 | **[Gemini API Antigravity agent](https://ai.google.dev/gemini-api/docs/antigravity-agent)** _(Preview)_ and **[Python SDK](/docs/sdk/overview)** | Hosted Linux sandbox through the Interactions API, or local harness in Python | Closest programmatic options if you used `jules.googleapis.com/v1alpha` or `@google/jules-sdk` |
 
 Plan availability for Remote Agents
 
-**Remote Agents** is available on **Google AI Pro** and **Google AI Ultra** (personal Google Accounts), and on **[Gemini Team plans](/docs/teams)** and **[Google Workspace pay-as-you-go](/docs/workspace)** organizations when an administrator enables **Hosted remote agents** _(rolling out gradually)_. Paid Google AI Pro and Ultra subscriptions already include Antigravity, and Google One family groups share Antigravity usage limits and AI credits. On Gemini Team and Google Workspace pay-as-you-go accounts, Remote Agents runs plain project setup scripts (not `.agents/environment.json` or `/home/antigravity/env-setup.sh`), and CLI `/credentials` and third-party Marketplace plugins aren’t available. Free, Google AI Plus, and **Gemini Enterprise** accounts on Google Cloud use local Antigravity App, CLI, IDE extensions, or [Connect over SSH](/docs/ssh). See [Plans](/docs/plans) for full details.
+**Remote Agents** is available on all personal Google Account plans (Free, Google AI Plus, Google AI Pro, and Google AI Ultra), and on eligible **[Gemini Team plans](/docs/teams)** and **[Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility)** accounts when an administrator enables **Hosted remote agents** (off by default). Standalone Gemini Team free trials and **Gemini Enterprise** accounts aren’t eligible; use local Antigravity App, CLI, IDE extensions, or [Connect over SSH](/docs/ssh) instead. See [Remote Agents availability](/docs/remote-agents#availability) for full eligibility and minimum client versions. Paid Google AI Pro and Ultra subscriptions already include Antigravity, and Google One family groups share Antigravity usage limits and AI credits. Cloud [scheduled Automations](/docs/remote-agents#automations-and-swarm) aren’t included on Free or Google AI Plus (use local automations in the Antigravity App instead). On Gemini Team and Google Workspace pay-as-you-go accounts, Remote Agents runs plain project setup scripts (not `.agents/environment.json` or `/home/antigravity/env-setup.sh`), and CLI `/credentials` and third-party Marketplace plugins aren’t available. See [Plans](/docs/plans) for full details.
 
 ## Export your Jules data before December 31, 2026
 
@@ -51,7 +51,7 @@ Each file in `jules-export/` maps to a specific place in Antigravity:
 | `repos/<repo>/test-command.txt` | Root `AGENTS.md`, `.agents/rules/`, or `.agents/skills/` | Remote Agents has no separate test-command field. Document the test command in `AGENTS.md` so the agent runs it consistently. |
 | `repos/<repo>/memories.md` and `memories.json` | Root `AGENTS.md`, `GEMINI.md`, `.agents/rules/*.md`, or `.agents/skills/` | Review and prune outdated notes first. Each rule file has a 24 KB limit, and committing `AGENTS.md` makes those notes visible to everyone with repository access. |
 | `env-variables.json` | **Project Settings** > **Environment** (**Network secrets** or **Environment variables**), or `/credentials` in `agy --remote-agent` | Put API keys and tokens in **Network secrets** (proxy-injected on allowed hosts only) and non-secret configuration in **Environment variables**. |
-| `scheduled-tasks.json` | Cloud `/automation` on [antigravity.google.com](https://antigravity.google.com), or local `/automation` in Antigravity App | Cloud automations run while your computer is offline and start **Paused** so you can test manually first. |
+| `scheduled-tasks.json` | Cloud `/automation` on [antigravity.google.com](https://antigravity.google.com) (see [plan requirements](/docs/remote-agents#automations-and-swarm)), or local `/automation` in Antigravity App | Cloud automations run while your computer is offline and start **Paused** so you can test manually first. |
 | `user-settings.json` | **Settings** (permission preset, model) | Remote Agents defaults to **Turbo** (`always-proceed (turbo)` in CLI `/config`). Switch to **Request Review** in the App or Web (or `proceed-in-sandbox` in CLI `/config`) if you want confirmation before sensitive commands. |
 | `sessions/<id>/patch-1.diff` and `summary.md` | Local Git checkout (`git apply`) or reference upload | Past Jules sessions are read-only archives and don’t import as resumable chats. Apply any unpushed `patch-*.diff` files locally if you still need those edits. |
 
@@ -114,7 +114,7 @@ Replace the following:
     
 5.  **Recreate scheduled tasks as Automations**
     
-    Open [antigravity.google.com](https://antigravity.google.com) and run [`/automation`](/docs/commands/automation) (or select **Create with Prompt** in the **Automations** tab) to recreate each entry from `scheduled-tasks.json`. New automations start **Paused** so you can trigger a manual test run before turning the schedule on.
+    Open [antigravity.google.com](https://antigravity.google.com) and run [`/automation`](/docs/commands/automation) (or select **Create with Prompt** in the **Automations** tab) to recreate each entry from `scheduled-tasks.json` on an [eligible plan](/docs/remote-agents#automations-and-swarm). On Free or Google AI Plus, run `/automation` in the desktop **Antigravity App** for local schedules instead. New automations start **Paused** so you can trigger a manual test run before turning the schedule on.
     
 6.  **Verify with a small trial task**
     
@@ -144,7 +144,7 @@ To work on a local checkout on your own machine while away from your desk, use [
 
 ### How do Jules scheduled tasks map to Antigravity?
 
-Use [`/automation`](/docs/commands/automation) on [antigravity.google.com](https://antigravity.google.com) for cloud schedules that run in Remote Agents while your computer is offline. Each cloud automation starts a fresh conversation on its cron schedule and begins **Paused** until you enable it.
+Use [`/automation`](/docs/commands/automation) on [antigravity.google.com](https://antigravity.google.com) for cloud schedules that run in Remote Agents while your computer is offline (not included on Free or Google AI Plus; see [plan requirements](/docs/remote-agents#automations-and-swarm)). Each cloud automation starts a fresh conversation on its cron schedule and begins **Paused** until you enable it.
 
 When you run `/automation` in the desktop **Antigravity App**, it creates a local automation saved under `~/.gemini/config/sidecars/` that runs while your computer is awake. For one-off timers or recurring checks inside a single active conversation, use [`/schedule`](/docs/commands/schedule).
 

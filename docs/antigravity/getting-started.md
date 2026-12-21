@@ -46,7 +46,7 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     [Open web app](https://antigravity.google.com) · [Remote Agents guide](/docs/remote-agents/)
     
-    **Requirements:** Any modern desktop or mobile browser (Google AI Pro or Google AI Ultra personal account for cloud Remote Agents)
+    **Requirements:** Any modern desktop or mobile browser (personal Google Account on any plan, or an eligible Gemini Team plan or Google Workspace pay-as-you-go account when enabled by an administrator, for cloud Remote Agents)
     
     Open [antigravity.google.com](https://antigravity.google.com) to start cloud [Remote Agents](/docs/remote-agents/) with no local install, or connect to your desktop and CLI sessions via [Remote Control](/docs/remote-control/).
     
@@ -72,7 +72,7 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     [Open web app](https://antigravity.google.com)
     
-    **Requirements:** Any modern desktop or mobile browser. [Remote Agents](/docs/remote-agents) cloud sessions require a personal Google Account on **Google AI Pro** or **Google AI Ultra**; [Remote Control](/docs/remote-control) connects to any local Antigravity App or CLI session.
+    **Requirements:** Any modern desktop or mobile browser. [Remote Agents](/docs/remote-agents#availability) cloud sessions are available on all personal Google Account plans (including Free) and on eligible [Gemini Team plans](/docs/teams) or [Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility) accounts when enabled by an administrator (off by default); [Remote Control](/docs/remote-control) connects to any local Antigravity App or CLI session.
     
 2.  Sign in with your Google Account to open the Antigravity Web workspace:
     

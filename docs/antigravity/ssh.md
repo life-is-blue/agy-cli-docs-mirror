@@ -16,7 +16,7 @@ Use this table to compare Antigravity’s remote options:
 | --- | --- | --- | --- |
 | **Connect over SSH** | Your remote Linux machine | Antigravity App | None (automatic over OpenSSH) |
 | **[Remote Control](/docs/remote-control)** | Your own desktop or server | Web browser ([antigravity.google.com](https://antigravity.google.com)) | Install and sign in to the App or CLI |
-| **[Remote Agents](/docs/remote-agents)** _(Pro / Ultra)_ | Google-managed environment | App, CLI, or web browser | None (attach repos or files) |
+| **[Remote Agents](/docs/remote-agents)** | Google-managed environment | App, CLI, or web browser | None (attach repos or files) |
 
 ## Requirements
 

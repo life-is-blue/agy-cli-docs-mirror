@@ -36,10 +36,10 @@ Developers in the Antigravity App (`v2.37.0+`) can choose the selected preset or
 
 ## Remote features
 
-Available on **Gemini Team** plans and **Google Workspace pay-as-you-go** when enabled by an administrator (Antigravity Web isn’t supported for **Gemini Enterprise** accounts):
+Available on eligible **[Gemini Team plans](/docs/teams)** (excluding standalone free trials without another active paid Google Workspace subscription) and **[Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility)** (with pay-as-you-go turned on) when enabled by an administrator. Local clients require Antigravity App `2.40.0` or later or Antigravity CLI `1.5.28` or later (no minimum version on the web). These features and Antigravity Web aren’t supported for **Gemini Enterprise** accounts.
 
-*   **[Remote Control](/docs/remote-control)**: Allow or block browser-based control of local Antigravity sessions (`antigravity.google.com`). When off, reverse tunnels and remote handoff options are disabled.
-*   **[Hosted remote agents](/docs/remote-agents)**: Allow or block cloud-hosted remote agent conversations (`antigravity.google.com/remote`). Requires **Google Cloud Platform** and **Additional Google services** (without individual control) to be turned on in the Google Admin console.
+*   **[Remote Control](/docs/remote-control)** _(off by default)_: Allow or block browser-based control of local Antigravity sessions (`antigravity.google.com`). When off, reverse tunnels and remote handoff options are disabled.
+*   **[Hosted remote agents](/docs/remote-agents)** _(off by default)_: Allow or block cloud-hosted remote agent conversations (`antigravity.google.com/remote`). Requires **Google Cloud Platform** and **Additional Google services** (without individual control) to be turned on in the Google Admin console.
 *   **Remote agent permission preset**: Independently cap the most permissive preset allowed for cloud-hosted remote agents (**Request Review**, **Auto**, or **Turbo**).
 
 ## Model availability

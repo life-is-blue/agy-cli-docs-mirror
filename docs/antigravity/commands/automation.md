@@ -6,7 +6,7 @@ Set up a scheduled background [automation](/docs/sidecars#automations) by descri
 
 Note
 
-**Surface availability**: `/automation` is available in Antigravity App (local automations) and Antigravity Web (cloud automations on [Remote Agents](/docs/remote-agents#automations-and-swarm)).
+**Surface availability**: `/automation` is available in Antigravity App (local automations) and Antigravity Web (cloud automations on [Remote Agents](/docs/remote-agents#automations-and-swarm)). Cloud automations require **Google AI Pro**, **Google AI Ultra**, or an eligible work plan with **Hosted remote agents** enabled (not included on Free or Google AI Plus; see [Remote Agents availability](/docs/remote-agents#availability)).
 
 ## Overview
 

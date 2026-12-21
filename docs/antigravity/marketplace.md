@@ -430,6 +430,18 @@ This plugin provides a specialized suite of skills for data engineers and databa
 
 [Guide](/docs/build-with-google/#data-agent-kit-starter-pack "View in Build with Google")
 
+### Deep Review
+
+Google
+
+Build with Google
+
+Interactive Deep Review manuscript and margin-comments viewer inside Antigravity with PDF bounding-box highlights, citation repair, live chat follow-up, and safe manuscript revisions.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/deep-review "Open Deep Review in the Antigravity App")
+
+[Docs](https://research.google/deepreview "Docs / repository")
+
 ### Earth Science
 
 Google

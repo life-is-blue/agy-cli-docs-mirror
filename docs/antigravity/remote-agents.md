@@ -8,7 +8,10 @@ Because execution happens in the cloud, Remote Agents keep working on long-runni
 
 Availability
 
-Remote Agents is available to **Google AI Pro** and **Google AI Ultra** subscribers (personal Google Accounts), and to **[Gemini Team plans](/docs/workspace#gemini-team-plans)** and **[Google Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go)** organizations when **Hosted remote agents** is enabled by an administrator in the [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) _(rolling out gradually)_. It isn’t available on the free plan, on Google AI Plus, or on **Gemini Enterprise** accounts on Google Cloud.
+*   **Personal Google Accounts**: Available on all individual plans (Free, Google AI Plus, Google AI Pro, and Google AI Ultra).
+*   **Work accounts**: Available on eligible **[Gemini Team plans](/docs/teams)** and **[Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility)** organizations (with pay-as-you-go turned on in a [supported region](/docs/faq#business-and-workspace-regional-availability)) when an administrator enables **Hosted remote agents** (off by default) in the [Gemini Admin Console](/docs/business/gemini-admin-console#remote-features). Local clients require Antigravity App `2.40.0` or later or Antigravity CLI `1.5.28` or later (no minimum version on the web).
+*   **Not available**: Standalone **Gemini Team** free trials (organizations without another active paid Google Workspace subscription) and **Gemini Enterprise** accounts.
+*   **Cloud [scheduled Automations](#automations-and-swarm)**: Require **Google AI Pro**, **Google AI Ultra**, an eligible **Gemini Team plan**, or **Google Workspace pay-as-you-go**.
 
 | Goal | Section |
 | --- | --- |
@@ -42,7 +45,7 @@ Start and continue Remote Agents conversations from any desktop or mobile browse
 
 Use Remote Agents without installing a local app:
 
-1.  Open [antigravity.google.com](https://antigravity.google.com) and sign in with a personal Google Account on an eligible plan (Google AI Pro or Google AI Ultra) or an eligible `@yourcompany.com` work account on a [Gemini Team plan](/docs/teams) or [Google Workspace pay-as-you-go](/docs/workspace).
+1.  Open [antigravity.google.com](https://antigravity.google.com) and sign in with a personal Google Account (any plan) or an [eligible work account](#availability) with **Hosted remote agents** enabled.
 2.  Enter a prompt in the message box to start a quick remote conversation without a project, or click the new-project button next to **Projects** in the left sidebar to create a project with GitHub repositories, Google Drive files, or uploaded files.
 
 If you also use [Remote Control](/docs/remote-control) to connect to local machines, use the instance switcher on [antigravity.google.com](https://antigravity.google.com) (below **Settings** in the desktop sidebar, or in the top bar on mobile) to switch between **Remote Conversations** and your connected host machines.
@@ -51,7 +54,7 @@ If you also use [Remote Control](/docs/remote-control) to connect to local machi
 
 ### Antigravity App
 
-Switch the runtime selector in the message box from **This Computer** to **Remote** to run a conversation in a cloud environment:
+Switch the runtime selector in the message box from **This Computer** to **Remote** to run a conversation in a cloud environment (requires Antigravity App `2.28.3` or later for personal accounts, or `2.40.0` or later for work accounts):
 
 ![The Antigravity App composer showing the runtime switcher open with This Computer and Remote options](/assets/image/docs/remote-agents/app-runtime-switcher.png)
 
@@ -68,9 +71,9 @@ To create a remote project with attached repositories or files:
 
 ### Antigravity CLI
 
-1.  Make sure you’re running Antigravity CLI `1.4.12` or later (`agy update` installs the latest version).
+1.  Make sure you’re running Antigravity CLI `1.4.12` or later (`1.5.28` or later for work accounts; `agy update` installs the latest version).
     
-2.  Sign in with an eligible personal Google Account (Google AI Pro or Google AI Ultra) or `@yourcompany.com` work account on a [Gemini Team plan](/docs/teams) or [Google Workspace pay-as-you-go](/docs/workspace) (check your signed-in account and plan at startup or with `/help`).
+2.  Sign in with a personal Google Account (any plan) or an [eligible work account](#availability) with **Hosted remote agents** enabled (check your signed-in account and plan at startup or with `/help`).
     
 3.  Launch the CLI with `--remote-agent`:
     
@@ -234,7 +237,7 @@ Newly added plugins take effect in new conversations. Your OAuth credentials are
 
 ## Automations and Swarm
 
-*   **Scheduled Automations**: Run recurring prompts on a schedule in a remote environment—even when your local machine is asleep or offline. Manage schedules from **Automations**, or run [`/automation`](/docs/commands/automation) in chat to have the agent configure a schedule and prompt for you. In the Antigravity App, you can authorize cloud automations directly from the app using a Google sign-in prompt that opens in your system browser.
+*   **Scheduled Automations**: Run recurring prompts on a schedule in a remote environment—even when your local machine is asleep or offline. Creating, editing, and running cloud automations requires **Google AI Pro**, **Google AI Ultra**, an eligible **[Gemini Team plan](/docs/teams)**, or **[Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility)** (not included on Free, Google AI Plus, or standalone Gemini Team free trials; if you downgrade, you can still view, pause, and delete existing automations). Manage schedules from **Automations**, or run [`/automation`](/docs/commands/automation) in chat to have the agent configure a schedule and prompt for you. In the Antigravity App, you can authorize cloud automations directly from the app using a Google sign-in prompt that opens in your system browser.
 *   **Swarm (`/swarm`)**: Run [`/swarm`](/docs/swarm) in a remote conversation to split a task across a coordinated team of parallel agents on a shared message board inside your cloud environment. In the Antigravity App and on the web, monitor the swarm in the **Swarm** panel (or click **Open the Swarm UI** below a swarm reply). In Antigravity CLI `--remote-agent` sessions, open the live board with `/swarm board` or track progress in the active-items swarm tray (background polling reads updates incrementally without waking stopped cloud environments).
 
 * * *
@@ -300,7 +303,7 @@ If you run an unsupported slash command, the CLI reports that it isn’t availab
 
 ## Troubleshooting
 
-*   **Remote Agents option missing or conversations won’t start**: Verify you’re signed in with an eligible personal Google Account (Google AI Pro or Google AI Ultra) or an eligible `@yourcompany.com` work account on a [Gemini Team plan](/docs/teams) or [Google Workspace pay-as-you-go](/docs/workspace) with **Hosted remote agents** enabled by your administrator. In the CLI, run `/help` to check your signed-in account. If you signed in with an older version, sign out (`/logout` in the CLI) and sign back in to refresh your account permissions (CLI `1.5.4+` warns automatically when a refresh is needed).
+*   **Remote Agents option missing or conversations won’t start**: Verify your account, plan, and client version meet the [availability requirements](#availability). For work accounts, confirm your administrator turned on **Hosted remote agents** (off by default) in the [Gemini Admin Console](/docs/business/gemini-admin-console#remote-features) and, for Google Workspace pay-as-you-go, that pay-as-you-go is active. In the CLI, run `/help` to check your signed-in account. If you signed in with an older version, sign out (`/logout` in the CLI) and sign back in to refresh your account permissions (CLI `1.5.4+` warns automatically when a refresh is needed).
 *   **`Project Not Found` warning (CLI)**: No project matches the name or ID passed to `--project`, so the CLI falls back to this machine’s default CLI project. Run `/projects` to list your projects.
 *   **`is a local conversation` warning (CLI)**: The ID passed to `--conversation` belongs to a local conversation. Launch `agy` without `--remote-agent` to resume it.
 *   **`@` suggests sending a message first (CLI)**: A remote environment starts with the first message. After you send one message, `@` suggests files from the cloud environment.

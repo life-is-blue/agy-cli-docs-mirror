@@ -292,7 +292,7 @@ SDK
 | [VPC Service Controls (VPC-SC)](/docs/enterprise/) |  |  |  |  |  |
 | [Request, response & telemetry logging](/docs/enterprise/) |  |  |  |  |  |
 
-Capabilities are tailored to each surface's execution target. Remote Agents on Antigravity Web requires a personal Google Account on Google AI Pro or Google AI Ultra and supports cloud Automations (/automation), /swarm, and curated Marketplace plugins (local MCP client configs, local cron sidecars, and /teamwork apply to local surfaces). Enterprise features under IDE Ext. apply to Antigravity IDE extensions (GA in VS Code, Visual Studio, JetBrains, Zed, Xcode, and Eclipse; Preview in Android Studio).
+Capabilities are tailored to each surface's execution target. Remote Agents on Antigravity Web is available on all personal Google Account plans, plus eligible Gemini Team plans and Google Workspace pay-as-you-go when enabled by an administrator (off by default; not Gemini Enterprise). It supports /swarm, curated Marketplace plugins, and cloud Automations (/automation; requires Google AI Pro, Google AI Ultra, or an eligible work plan). Local MCP client configs, local cron sidecars, and /teamwork apply to local surfaces. Enterprise features under IDE Ext. apply to Antigravity IDE extensions (GA in VS Code, Visual Studio, JetBrains, Zed, Xcode, and Eclipse; Preview in Android Studio).
 
 [Features guide](/docs/features/)
 

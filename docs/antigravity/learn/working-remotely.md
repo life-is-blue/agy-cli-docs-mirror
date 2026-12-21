@@ -24,7 +24,7 @@ Both **Remote Control** and **Remote Agents** open at [antigravity.google.com](h
 
 | What to check | [Connect over SSH](/docs/ssh) | [Remote Control](/docs/remote-control) | [Remote Agents](/docs/remote-agents) |
 | --- | --- | --- | --- |
-| **Who can use it** | Personal and business plans; requires a 64-bit Linux server. | Same Google Account on both devices (subject to plan and org policy). | Personal **Google AI Pro** or **Ultra** (rolling out gradually); not Free, Plus, or business. |
+| **Who can use it** | Personal and business plans; requires a 64-bit Linux server. | Same Google Account on both devices (subject to plan and org policy). | All personal Google Account plans (including Free and Google AI Plus), plus eligible [Gemini Team plans](/docs/teams) and [Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility) when enabled by an administrator (off by default; not Gemini Enterprise). See [availability](/docs/remote-agents#availability). |
 | **If your computer sleeps** | Keeps running on the server and reconnects automatically. | Phone or viewer can sleep; your main computer must stay awake. | Keeps running in the cloud while you’re offline. |
 | **Files and local tools** | Remote server’s folders, tools, and [customizations](/docs/learn/extending-antigravity). | Your computer’s files, unsaved edits, and local tools. | GitHub repositories, Google Drive, or uploads, plus repository or uploaded rules and skills. No local-only folders or tools. |
 | **Built-in browser** | Not built in (links open locally; `/browser` can attach to Chrome on the server). | Uses your computer’s browser setup. | Runs inside the cloud environment (live view on desktop web). |

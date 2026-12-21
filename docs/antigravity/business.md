@@ -67,7 +67,7 @@ Use [Projects](/docs/projects), Git worktrees, [Mentions](/docs/at-mentions), [A
 
 Supported surfaces
 
-Works in the **[Antigravity App](/docs/overview)**, **[CLI](/docs/cli/using)** (interactive and [headless `agy -p`](/docs/cli/headless)), **[IDE extensions](/docs/ide/extensions)**, and **[Python SDK](/docs/sdk/overview)**. Gemini Team plans and Workspace pay-as-you-go also support **[Remote Control](/docs/remote-control)** and **[Remote Agents](/docs/remote-agents)**.
+Works in the **[Antigravity App](/docs/overview)**, **[CLI](/docs/cli/using)** (interactive and [headless `agy -p`](/docs/cli/headless)), **[IDE extensions](/docs/ide/extensions)**, and **[Python SDK](/docs/sdk/overview)**. Eligible Gemini Team plans and Workspace pay-as-you-go also support **[Remote Control](/docs/remote-control)** and **[Remote Agents](/docs/remote-agents#availability)** when enabled by an administrator (off by default).
 
 Administrator policies
 

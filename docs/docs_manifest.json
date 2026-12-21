@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T03:57:08Z",
+  "generated_at": "2026-12-21T04:25:51Z",
   "tool": "scripts/fetch_agy_docs.py",
   "strict_fetch": false,
   "is_degraded": false,
@@ -158,9 +158,9 @@
       "slug": "business",
       "label": "Business overview",
       "url": "https://antigravity.google/docs/business.md",
-      "sha256": "df8963897a193e4ad050dce9ac56a0b3566091139c060b8aa3ecec4050962df0",
-      "bytes": 7187,
-      "fetched_at": "2026-12-19T04:13:43Z",
+      "sha256": "c05961997984b9d5596a310bd9c34aaecac3f9530fb83b46657d4748f16198a8",
+      "bytes": 7259,
+      "fetched_at": "2026-12-21T04:25:36Z",
       "sidebar_label": "Business overview"
     },
     "antigravity/business/authentication.md": {
@@ -186,9 +186,9 @@
       "slug": "business/gemini-admin-console",
       "label": "Gemini admin console",
       "url": "https://antigravity.google/docs/business/gemini-admin-console.md",
-      "sha256": "4031d4579abdc11b38808de94451ffff7e0dd0d78d814e2d23d9eb955c172194",
-      "bytes": 8402,
-      "fetched_at": "2026-12-19T04:13:43Z",
+      "sha256": "bc6b29b00333b0b22487d51f1ff0b6df1857e99c1a662547e05885db0e3b2df1",
+      "bytes": 8778,
+      "fetched_at": "2026-12-21T04:25:36Z",
       "sidebar_label": "Gemini admin console"
     },
     "antigravity/business/models.md": {
@@ -242,9 +242,9 @@
       "slug": "business/troubleshooting",
       "label": "Business troubleshooting",
       "url": "https://antigravity.google/docs/business/troubleshooting.md",
-      "sha256": "544b365c81165ac2f519a7ab68b5cb5836a650fc2f3caa2a431c28434dc78779",
-      "bytes": 12833,
-      "fetched_at": "2026-12-18T04:18:43Z",
+      "sha256": "f2be146519c993ae34258bd65775fb1bd7c3dea587ad5b52ef248a962012e1d6",
+      "bytes": 13120,
+      "fetched_at": "2026-12-21T04:25:36Z",
       "sidebar_label": "Business troubleshooting"
     },
     "antigravity/changelog.md": {
@@ -704,9 +704,9 @@
       "slug": "commands/automation",
       "label": "Automation command (/automation)",
       "url": "https://antigravity.google/docs/commands/automation.md",
-      "sha256": "bd8808c98dadb023f35c5fa38b7d151a61323e3293eeb659f53f5b5414d12b34",
-      "bytes": 8276,
-      "fetched_at": "2026-12-13T12:01:53Z",
+      "sha256": "28b2c686cdc24829b92880b07cc117494096248b4a3331dfb0bc4d2c86324a70",
+      "bytes": 8515,
+      "fetched_at": "2026-12-21T04:25:36Z",
       "sidebar_label": "Automation command (/automation)"
     },
     "antigravity/commands/browser.md": {
@@ -886,9 +886,9 @@
       "slug": "faq",
       "label": "FAQ",
       "url": "https://antigravity.google/docs/faq.md",
-      "sha256": "5102e83b7ac1ca267f7bd7a16d8c063e9cb947d76e3f0a3fe0a820f6e2292805",
-      "bytes": 17532,
-      "fetched_at": "2026-12-16T11:14:01Z",
+      "sha256": "a2d4f1f4c561666952fe1511135b9f6c570119d4692d403cef4dbb57e8c2c03d",
+      "bytes": 17741,
+      "fetched_at": "2026-12-21T04:25:36Z",
       "sidebar_label": "FAQ"
     },
     "antigravity/features.md": {
@@ -900,9 +900,9 @@
       "slug": "features",
       "label": "Feature overview",
       "url": "https://antigravity.google/docs/features.md",
-      "sha256": "8edcccb16e3671b9f59038da8ffbbea8c7dd24683a7487f60e771f14e6a3f7e6",
-      "bytes": 28755,
-      "fetched_at": "2026-12-19T04:13:43Z",
+      "sha256": "b5b014c83bf62ccc65b9a9ba4d66cf61d3355513a4d17dea2b7d8ce4681b288b",
+      "bytes": 29154,
+      "fetched_at": "2026-12-21T04:25:36Z",
       "sidebar_label": "Feature overview"
     },
     "antigravity/firebase-studio-migration.md": {
@@ -956,9 +956,9 @@
       "slug": "getting-started",
       "label": "Get started",
       "url": "https://antigravity.google/docs/getting-started.md",
-      "sha256": "e65c1cbca7623808832f9e83e868c7eaa6298b55ecb00e555d9320a7219c3564",
-      "bytes": 32805,
-      "fetched_at": "2026-12-18T04:18:43Z",
+      "sha256": "7992d26b715b60b9a8658997e3f2cbd2a39c94d80987064275f59ff107d6c4a9",
+      "bytes": 33090,
+      "fetched_at": "2026-12-21T04:25:36Z",
       "sidebar_label": "Get started"
     },
     "antigravity/hooks.md": {
@@ -1474,9 +1474,9 @@
       "slug": "learn/working-remotely",
       "label": "Working remotely",
       "url": "https://antigravity.google/docs/learn/working-remotely.md",
-      "sha256": "d2f9152623eb9f06d07f0a778fce031d9a0ce743c39e1bc5174eb020d2d08189",
-      "bytes": 5544,
-      "fetched_at": "2026-12-10T13:25:50Z",
+      "sha256": "93954d2895c6a753c65d5b25f0225fc40d19f132b7501ed89ee60d06284e7642",
+      "bytes": 5776,
+      "fetched_at": "2026-12-21T04:25:36Z",
       "sidebar_label": "Working remotely"
     },
     "antigravity/marketplace.md": {
@@ -1488,9 +1488,9 @@
       "slug": "marketplace",
       "label": "Marketplace",
       "url": "https://antigravity.google/docs/marketplace.md",
-      "sha256": "49e870d78889ecfd4a60184eae13572d760ac037603b4ce3972d81190a793d6b",
-      "bytes": 78832,
-      "fetched_at": "2026-12-20T03:56:56Z",
+      "sha256": "a8b7655c8a7573bc8a7d2fd77c638d5245d7f8bb0ea60ac9ca829cadc338aa95",
+      "bytes": 79282,
+      "fetched_at": "2026-12-21T04:25:36Z",
       "sidebar_label": "Marketplace"
     },
     "antigravity/mcp-apps.md": {
@@ -1572,9 +1572,9 @@
       "slug": "migration/jules",
       "label": "Migrate from Jules",
       "url": "https://antigravity.google/docs/migration/jules.md",
-      "sha256": "cf92bdf920a274b1805bfbca20986901cf3be8d3c048d5d79b57f1c45c4a381b",
-      "bytes": 20622,
-      "fetched_at": "2026-12-19T04:13:43Z",
+      "sha256": "32672cf0d9db7e2978e93756eef9e2548939b8dcb5318d9837e53fd15d25c0b0",
+      "bytes": 21346,
+      "fetched_at": "2026-12-21T04:25:36Z",
       "sidebar_label": "Migrate from Jules"
     },
     "antigravity/migration/workflows-to-skills.md": {
@@ -1612,9 +1612,9 @@
       "slug": "overview",
       "label": "Overview",
       "url": "https://antigravity.google/docs/overview.md",
-      "sha256": "d53953e9b0d3ec41d16e35efa50a7c41413257e127b2e9948871e2940585cd69",
-      "bytes": 21059,
-      "fetched_at": "2026-12-19T04:13:43Z",
+      "sha256": "133bd0369ccd36980debdfb166c6958b61f36f85354c5cd0c1d614b78c10504c",
+      "bytes": 21245,
+      "fetched_at": "2026-12-21T04:25:36Z",
       "sidebar_label": "Overview"
     },
     "antigravity/permissions.md": {
@@ -1696,9 +1696,9 @@
       "slug": "remote-agents",
       "label": "Remote Agents",
       "url": "https://antigravity.google/docs/remote-agents.md",
-      "sha256": "4f2247aa7b73f124b59377c54c3b958cc73bc15bc10fdfe6070bc8e59c848eac",
-      "bytes": 26302,
-      "fetched_at": "2026-12-19T04:13:43Z",
+      "sha256": "ede6b748d5b796ee8c4bbb0abc157dbce2cfb567d71f312943b023375d408294",
+      "bytes": 27218,
+      "fetched_at": "2026-12-21T04:25:36Z",
       "sidebar_label": "Remote Agents"
     },
     "antigravity/remote-control.md": {
@@ -2116,9 +2116,9 @@
       "slug": "ssh",
       "label": "Connect over SSH",
       "url": "https://antigravity.google/docs/ssh.md",
-      "sha256": "09c8fd43affcf6d27f6944ec901d218a3e4275b0163b5f619311db12657fba73",
-      "bytes": 9988,
-      "fetched_at": "2026-12-16T11:14:01Z",
+      "sha256": "ee5f555f6ef4e035d269fd9c254c8f9579805934bfca6adc085f83e50aa8872c",
+      "bytes": 9972,
+      "fetched_at": "2026-12-21T04:25:36Z",
       "sidebar_label": "Connect over SSH"
     },
     "antigravity/subagents.md": {
@@ -2158,9 +2158,9 @@
       "slug": "teams",
       "label": "Gemini Team plans",
       "url": "https://antigravity.google/docs/teams.md",
-      "sha256": "9ff58ad6c1bde77b7394579f7f8c506b412751e08dc580cddbc845156bc51893",
-      "bytes": 5972,
-      "fetched_at": "2026-12-19T04:13:43Z",
+      "sha256": "a10142db9bd165a4dc5ee977abed7a31b1a2c91335d6654514e41b1a93ac2264",
+      "bytes": 6378,
+      "fetched_at": "2026-12-21T04:25:36Z",
       "sidebar_label": "Gemini Team plans"
     },
     "antigravity/teamwork.md": {
@@ -2256,9 +2256,9 @@
       "slug": "workspace",
       "label": "Google Workspace accounts",
       "url": "https://antigravity.google/docs/workspace.md",
-      "sha256": "6d8d87b8a0cd22651c2dedf1cabe88ebb4af266fdd38b9d7958ffb2fdafb7046",
-      "bytes": 15551,
-      "fetched_at": "2026-12-19T04:13:43Z",
+      "sha256": "e9e69b3cdbc23c84af88d54ab8b706b303c8f673d50ea9ad14c064d35dee7c2a",
+      "bytes": 15811,
+      "fetched_at": "2026-12-21T04:25:36Z",
       "sidebar_label": "Google Workspace accounts"
     }
   }
