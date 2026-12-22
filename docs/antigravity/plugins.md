@@ -1,6 +1,6 @@
 # Plugins
 
-Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
 
 Plugins package reusable [skills](/docs/skills), [Model Context Protocol (MCP) servers](/docs/mcp), [custom agents and subagents](/docs/subagents), [rules](/docs/rules), and [lifecycle hooks](/docs/hooks) into a single versioned unit. You can install curated plugins from the [Antigravity Marketplace](/docs/marketplace), install plugins from a GitHub repository or local directory, or [build and publish your own plugins](/docs/build-plugins).
 
@@ -109,6 +109,22 @@ You can also install custom or local plugins by placing their directories in eit
 
 *   **Workspace level**: Place your plugin folder in `.agents/plugins/` at the root of your workspace. The plugin activates only when working in that project.
 *   **Global level**: Place your plugin folder in `~/.gemini/config/plugins/`. The plugin activates across all workspaces on your workstation.
+
+### Antigravity Mobile
+
+#### Browse and authorize plugins on Android and iOS
+
+Open **Settings > Manage plugins** (Android) or **Settings > Plugins** (iOS and iPadOS) in **Antigravity Mobile** to browse the Marketplace and manage plugins scoped to **Remote** (**Remote plugins** / **Remote Plugins**) or any paired Remote Control computer (**`<Computer> plugins`** / **`<Computer> Plugins`**):
+
+![Antigravity Mobile Plugins screen on iOS and Android in dark mode showing Browse and Installed tabs with Google Workspace and Build with Google integrations](/assets/image/docs/mobile-plugins-dec6.jpg)
+
+1.  Choose **Remote** or a paired Remote Control computer (when connected), then switch between **Browse** (discover curated integrations such as **Google Workspace**, **GitHub**, **Build with Google** (including **Google Cloud: Antigravity Apps** on Google AI Pro and Google AI Ultra personal accounts), and partner plugins such as **Linear**, **Notion**, and **Sentry**) and **Installed** (inspect **Connected**, **Installed**, and **Needs reconnect** status, or toggle installed plugins on and off). On **Remote**, OAuth Marketplace plugins require a personal Google Account (see [Remote Agents availability](/docs/remote-agents#availability)).
+2.  Tap a plugin and tap **Connect** (or **Add**) to authorize via the secure system browser sheet (Chrome Custom Tabs on Android; `ASWebAuthenticationSession` on iOS), including paste-code OAuth, API-key or HTTP Basic credentials, and multi-account connections where supported. Inline plugin cards inside a Remote Control conversation install directly on that paired computer (with a confirmation prompt on Android before installing a plugin or skill on the host) and resume the turn once connected.
+3.  Installed plugin skills are available via `/` in the mobile composer.
+
+Local plugin directories
+
+Manual installation of local plugin folders (`.agents/plugins/` or `~/.gemini/config/plugins/`) and local `stdio` MCP server configuration are managed on the desktop **Antigravity App** or **Antigravity CLI**.
 
 ### Antigravity CLI
 

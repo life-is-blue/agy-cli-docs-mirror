@@ -66,6 +66,39 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
         
     *   **Business, Google Workspace & Gemini Enterprise accounts**: Sign in with **Continue with Google** using your work account (or **Use enterprise SSO (Workforce Identity Federation)**) during [sign-in](/docs/install) and confirm your organization’s plan on **Select plan**—or choose **Use a Google Cloud project ID** to connect a Google Cloud project. Using a Google Workspace account? Refer to [Google Workspace accounts](/docs/workspace).
 
+### Antigravity Mobile
+
+1.  Install **Google Antigravity** on Android or iOS and iPadOS (or explore all mobile capabilities at [Antigravity Mobile](/docs/mobile/overview/)):
+    
+    **Android:**
+    
+    [Get it on Google Play](https://play.google.com/store/apps/details?id=com.google.android.apps.antigravity) · [Mobile setup guide](/docs/mobile/getting-started/)
+    
+    **Requirements:** Android 14 or later (phones, foldables, and tablets; personal Google Account or eligible Google Workspace account)
+    
+    Supports Android phones, foldables, and tablets (including adaptive two-pane split view on 600dp+ unfolded foldable and tablet displays). Google Play also serves Googlebook desktop from the same listing.
+    
+    **iOS and iPadOS:**
+    
+    [Download on the App Store](https://apps.apple.com/app/google-antigravity/id6825611661) · [Mobile setup guide](/docs/mobile/getting-started/?os=ios)
+    
+    **Requirements:** iOS 26 or later / iPadOS 26 or later (iPhone, iPhone Duo, and iPad; personal Google Account or eligible Google Workspace account)
+    
+    Native SwiftUI experience for iPhone, iPhone Duo, and iPad—with Face ID / Touch ID-secured Remote Control, private Needs you and Finished runs push alerts, and adaptive two-pane split view on iPad and unfolded iPhone Duo.
+    
+2.  Open **Google Antigravity**, sign in with your personal Google Account or an eligible [Google Workspace](/docs/workspace) account, and turn on notifications so the separate **Needs you** and **Finished runs** channels can alert you (with sensitive details redacted on locked screens by default) while runs continue in the background:
+    
+    ![Google Antigravity welcome screen side by side on iPhone and Android Pixel ready to sign in with a Google Account](/assets/image/docs/mobile-welcome-ios-android-dec6.jpg)
+    
+3.  Choose how you want to run sessions from mobile (or switch between both anytime):
+    
+    *   **Remote Agents (cloud environment)**: Available on all personal Google Account plans (with higher usage limits and expanded model access on **Google AI Pro** and **Google AI Ultra**, plus in-app **Manage subscription** and upgrade options where available) and on eligible Google Workspace accounts with **Hosted remote agents** enabled (see [Remote Agents availability](/docs/remote-agents#availability)). Cloud runs execute in an isolated, Google-managed environment and keep progressing if you lock your phone or switch devices.
+    *   **Remote Control (connected machines)**: Works on any personal Google Account—and on eligible admin-enabled Google Workspace accounts—paired with **Antigravity App** `2.11.0+` (`2.40.0+` for work accounts), **Antigravity CLI** `1.1.18+` (`1.5.28+` for work accounts), or **Antigravity on Googlebook** `2026.11.30+` with [Remote Control](/docs/remote-control/?tab=mobile) enabled. Machines signed in to the same Google Account appear automatically (or pair from the Home **All devices** picker, in-app QR scanner, or **Settings** > **Connected machines** / **Connected Machines**), gated behind your device biometric or screen lock by default.
+
+Note
+
+For supported accounts (including Google Workspace eligibility), host versions, and regional availability, see [Antigravity Mobile eligibility](/docs/mobile/overview/#eligibility) and the **[Mobile setup guide](/docs/mobile/getting-started/)**.
+
 ### Antigravity Web
 
 1.  Open **[antigravity.google.com](https://antigravity.google.com)** in any modern desktop or mobile browser—no local installation required:
@@ -193,7 +226,7 @@ For authentication options or work accounts, see the **[Authenticate guide](/doc
     
     ![The Antigravity IDE editor with the Agent side panel open on the right, showing a new conversation with Gemini 4 Argon Medium selected in the model picker](/assets/image/docs/editor-open-agent-manager.png)
     
-2.  Sign in with your personal Google Account, [Google Workspace account](/docs/workspace#sign-in-with-a-workspace-account), or **Gemini Enterprise** credentials (business and enterprise sign-in is available in IDE extensions—GA in VS Code, Visual Studio, JetBrains, Zed, Xcode, and Eclipse, and in **Preview** for Android Studio) when prompted in the Antigravity panel or settings.
+2.  Sign in with your personal Google Account, [Google Workspace account](/docs/workspace#sign-in-with-a-workspace-account), or **Gemini Enterprise** credentials (business and enterprise sign-in is available in IDE extensions for VS Code, Visual Studio, JetBrains, Android Studio, Zed, Xcode, and Eclipse) when prompted in the Antigravity panel or settings.
 
 ### Antigravity SDK
 
@@ -262,6 +295,22 @@ Agents operate within **Projects**, which define the repository boundaries, file
     *   **New worktree mode**: The agent operates in an isolated Git worktree.
     
     In the **Knowledge Work** [interface layout](/docs/settings#interface-layout), conversations run directly in your project’s folders without prompting for a Git worktree—or you can start chatting directly from **Home** without creating a project first.
+
+### Antigravity Mobile
+
+Start a new cloud run or steer a repository on a connected computer directly from the **Home** dashboard:
+
+1.  Tap the message bar (**Ask anything, or start a run**) at the bottom of **Home**.
+    
+2.  Choose **Remote** for a [Remote Agents](/docs/remote-agents/?tab=mobile) session or pick a paired [Remote Control](/docs/remote-control/?tab=mobile) computer. On **Remote**, select an existing project (including projects with Google Drive or uploaded files configured on desktop or web), create one from **GitHub** (on personal Google Accounts), or start a standalone run without a project; on a paired computer, open or clone a repository and choose a Git branch or worktree.
+    
+3.  _(Optional)_ Attach photos or files, mention workspace files, folders, runs, or rules with `@`, trigger commands, skills, and workflows with `/`, or dictate with the microphone button (auto-finalizes on **Send**). Open **Plugins** anytime to connect Google Workspace, Build with Google, GitHub, and partner developer plugins.
+    
+4.  Select your model and [permission preset](/docs/permissions/?tab=mobile) (**Turbo** by default or **Request review** on new cloud runs; Remote Control sessions inherit the host computer’s default and also support **Auto** where available) and tap **Send**.
+    
+5.  Follow live tool calls, active subagents, and **Watch live** browser cards as the agent works, then open interactive HTML previews (**Preview** and **Code**), preview `localhost` servers, and inspect unified **Review Changes** diffs—automatically arranged side by side on unfolded foldables, Android tablets, iPhone Duo, and iPad:
+    
+    ![Antigravity Mobile on iPhone and Android Pixel showing a live interactive API status and latency monitor artifact preview alongside a Review Changes unified diff](/assets/image/docs/mobile-live-run-dec6.jpg)
 
 ### Antigravity Web
 
@@ -391,6 +440,22 @@ For more about searching conversations, files, and commands, see [Search and com
 | [`/browser`](/docs/commands/browser) | Delegates live UI testing, screenshots, and web inspection to the [browser subagent](/docs/browser) (built-in browser on personal accounts `v2.30.0+`, or Google Chrome). |
 | [`/plugin`](/docs/plugins) | Manages installed [Marketplace](/docs/marketplace) plugins or creates and configures custom plugin bundles. |
 
+### Antigravity Mobile
+
+#### Mobile controls and quick actions
+
+| Control / Feature | Description |
+| --- | --- |
+| **Needs you** filter and alerts | Filter **Home** to runs awaiting approval or input, receive private alerts across independent **Needs you** and **Finished runs** push channels, and reply inline or pop runs into floating **Bubbles** on Android. |
+| **All devices** switcher | Switch between **All devices**, cloud [Remote Agents](/docs/remote-agents/?tab=mobile), and biometric-protected [Remote Control](/docs/remote-control/?tab=mobile) desktop App, CLI, or Googlebook hosts (or tap **Connect a Computer…**). |
+| `@` mentions, `/` menu, and attachments | Reference files, folders, past runs, and rules with `@`, browse commands, skills, and workflows with `/`, attach camera photos or files, or capture prompts with built-in voice dictation. |
+| **Plugins** | Browse and connect Google Workspace, Build with Google, GitHub, and partner plugins with in-app OAuth for **Remote** (on personal Google Accounts) and paired Remote Control computers. |
+| **Review Changes** and artifact previews | Inspect syntax-highlighted unified diffs, toggle interactive artifacts between **Preview** and **Code**, and quote or comment feedback directly into the run. |
+| **Watch live** and **Take Control** | Stream active browser subagent steps live on Cloud and Remote Control, and take interactive control (for sign-ins or manual steps) on paired Remote Control hosts before handing control back. |
+| Quick launch and handoff links | Open `antigravity.google.com` `/r/` and `/remote/` handoff links or scan pairing QR codes on Android and iOS (plus `antigravity://open` and `antigravity://plugin/<id>` on iOS and iPadOS); on Android, capture from the Share sheet, launcher shortcuts, **New run** and **Voice run** Quick Settings tiles, and the **Ask Antigravity** text action. |
+
+Explore all gestures, two-pane foldable, tablet, and iPad layouts, and notification controls in [Mobile workflows](/docs/mobile/workflows/).
+
 ### Antigravity Web
 
 #### Core web commands and controls
@@ -498,6 +563,42 @@ Choose a model
 Reasoning effort levels, thinking budgets, and supported frontier models.
 
 ](/docs/models/)
+
+### Antigravity Mobile
+
+[
+
+Mobile
+
+Mobile overview
+
+Explore supported Android, iOS, and iPadOS devices, form factors, and mobile capabilities.
+
+](/docs/mobile/overview/)[
+
+Workflow
+
+Mobile workflows
+
+Triage approvals, review diffs and live previews, connect plugins, and steer browser runs.
+
+](/docs/mobile/workflows/)[
+
+Cloud
+
+Remote Agents
+
+Launch isolated cloud runs with connected GitHub repositories, live previews, and existing cloud projects.
+
+](/docs/remote-agents/?tab=mobile)[
+
+Remote
+
+Remote Control
+
+Pair desktop App, CLI, and Googlebook machines with biometric protection and instant handoff.
+
+](/docs/remote-control/?tab=mobile)
 
 ### Antigravity Web
 

@@ -1,6 +1,6 @@
 # Projects
 
-Available on: Antigravity App, Antigravity CLI, Web
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web
 
 Projects organize multi-folder workspace configurations, isolated agent settings, and conversation histories across Antigravity surfaces.
 
@@ -61,6 +61,19 @@ You can configure projects to support several common development workflows:
 *   **Running parallel agents on the same folder**: Choose **Local Mode** when starting an agent so that all of your agents work in the same active folders.
 *   **Isolating concurrent agents**: Choose **New Worktree Mode** when starting an agent so that separate, isolated Git worktrees are provisioned for each agent session, avoiding conflicts between agents.
 *   **Mixed checkouts and local folders**: Working locally operates directly in the existing folders. Using **New Worktree Mode** spawns a new Git worktree for all active Git checkouts, allowing the agent to operate inside the new worktrees and the existing non-Git local folders simultaneously.
+
+## Antigravity Mobile
+
+### Remote repositories and Remote Control worktrees
+
+On **Antigravity Mobile** (Android, iOS, and iPadOS), you scope runs directly from the **Devices** and **Repository / Branch** sheets in the composer:
+
+*   **Remote Agents**: Select **Remote** to connect GitHub via in-app OAuth (on personal Google Accounts; see [Remote Agents availability](/docs/remote-agents#availability)) and pick a repository and branch (**From GitHub repo…**), launch a standalone cloud run without a project (**No project**, or **Empty project** in Android’s project picker), or continue an existing remote project. (Google Drive pickers and persistent project file uploads are configured on desktop or web.)
+*   **Remote Control hosts**: Select any paired desktop, Googlebook, or CLI workstation (**Connected · Direct** or **Connected · Relayed**) to browse its local repositories, select **Clone from GitHub…** or **Open Folder…** (including **New Folder**), switch branches, or create an isolated Git worktree right from mobile.
+
+![Devices switcher on iPhone in dark and light mode alongside Android Pixel toggling across All devices, Remote, and paired Remote Control computers](/assets/image/docs/mobile-remote-control-devices.jpg)
+
+Multi-folder local project definitions and per-project permission overrides are configured on the desktop **Antigravity App** and apply automatically when you connect over [Remote Control](/docs/remote-control).
 
 ## Antigravity CLI
 

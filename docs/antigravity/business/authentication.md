@@ -3,7 +3,7 @@
 Antigravity uses a unified authentication layer across its business-supported clients:
 
 *   **Supported**: **[Antigravity App](/docs/getting-started)**, **[Antigravity CLI (`agy`)](/docs/install?tab=cli)**, and **[Antigravity IDE extensions](/docs/ide/extensions)** (VS Code, Visual Studio, Eclipse, JetBrains IDEs, Android Studio, Zed, and Xcode).
-*   **Not supported**: Antigravity Web (not supported for **Gemini Enterprise** accounts) and the standalone Antigravity IDE (personal Google Accounts only).
+*   **Not supported**: Antigravity Web and [Antigravity Mobile](/docs/mobile/overview/#eligibility) are not supported for **Gemini Enterprise** accounts (eligible [Gemini Team](/docs/teams) and [Google Workspace pay-as-you-go](/docs/workspace) accounts can use Web and Mobile on Android, iOS, and iPadOS when remote features are enabled), and the standalone Antigravity IDE is for personal Google Accounts only.
 
 Deployment scope
 

@@ -62,6 +62,10 @@
   - [Screenshots](antigravity/screenshots.md)
   - [Build MCP servers](antigravity/build-mcp-servers.md)
   - [Build plugins](antigravity/build-plugins.md)
+- Antigravity Mobile
+  - [Antigravity Mobile overview](antigravity/mobile/overview.md)
+  - [Get started with Antigravity Mobile](antigravity/mobile/getting-started.md)
+  - [Mobile workflows and UI](antigravity/mobile/workflows.md)
 - Antigravity CLI
   - [CLI settings and tips](antigravity/cli/using.md)
   - [Migration](antigravity/cli/gcli-migration.md)
@@ -70,6 +74,7 @@
   - [ACP server (agy acp)](antigravity/cli/acp.md)
   - [Reviewing artifacts](antigravity/cli/artifacts.md)
   - [Managing conversations](antigravity/cli/conversations.md)
+  - [Agent View](antigravity/cli/agent-view.md)
   - [Choose an execution mode](antigravity/cli/modes.md)
   - [Vim editor mode](antigravity/cli/vim-editor-mode.md)
   - [CLI AI credits](antigravity/cli/credits.md)

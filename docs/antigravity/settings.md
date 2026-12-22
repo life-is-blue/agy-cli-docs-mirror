@@ -1,93 +1,138 @@
 # Settings
 
-Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
 
-Configure preferences, execution boundaries, command permissions, and tool telemetry across Antigravity surfaces.
+Configure preferences, execution boundaries, command permissions, and tool telemetry across Antigravity surfaces. Choose your surface below: **Antigravity App** covers the desktop app (macOS, Windows, and Linux), while **Antigravity Mobile** covers the native Android and iOS / iPadOS apps.
 
 ## Antigravity App
 
-### Settings architecture
+### Accessing settings
 
-Antigravity features a hierarchical settings architecture designed to give you granular control over your development environment. Settings are split between global application preferences and isolated project-level boundaries to ensure robust security and flexible workspace configurations.
+Open the **Settings** panel in the desktop Antigravity App (macOS, Windows, and Linux) using any of the following methods:
 
-#### Accessing settings
-
-You can open the Settings panel using any of the following methods:
-
-*   **Keyboard shortcut**: Press Cmd + , on macOS or Ctrl + , on Windows and Linux on any active surface inside the application.
-*   **Settings search**: Type in the **Search settings** box in the Settings sidebar, or press Option + Cmd + , on macOS or Ctrl + Alt + , on Windows and Linux to jump directly to a setting. Matching settings also appear in the [command palette](/docs/search).
+*   **Keyboard shortcut**: Press Cmd + , on macOS or Ctrl + , on Windows and Linux from any active view.
+*   **Settings search**: Type in **Search settings** in the Settings sidebar, or press Option + Cmd + , on macOS or Ctrl + Alt + , on Windows and Linux to jump directly to a setting. Matching settings also appear in the [command palette](/docs/search).
 *   **Sidebar navigation**: Click **Settings** at the bottom of the left sidebar.
-*   **Project settings**: Click the gear icon located next to a specific project.
+*   **Project settings**: Click the gear icon next to a specific project.
 
 Note
 
-By default, if you have an active project open, clicking **Settings** automatically opens configurations for that specific project. Otherwise, it opens the global settings.
+If you have an active project open, clicking **Settings** opens that project’s settings by default. Otherwise, it opens global settings. To install or manage plugins, MCP servers, skills, rules, and custom agents, open **Plugins** (labeled **Customizations** in earlier 2.x releases) in the left sidebar instead of **Settings**.
 
-#### The four settings categories
+### Settings areas
 
-Settings are organized into four distinct scopes to keep configurations clean and isolated:
+Global settings in the Antigravity App are grouped into three sidebar sections—**Preferences**, **Agent**, and **System**—along with **Account** and **Give Feedback** at the bottom of the sidebar and per-project overrides for individual workspaces. Switch tabs below and select any region to highlight what it controls:
 
-##### Global settings
+### General
 
-Global settings apply across all workspaces:
+![Settings > General in the Antigravity App showing the Preferences, Agent, and System sidebar alongside Input Box and Application controls](/assets/image/docs/settings/settings-general.png?v=fa0c2a85)
 
-*   **Interface layout** (`v2.30.0+`, personal Google Accounts): Switch between the **Knowledge Work** and **Software Engineering** [interface layouts](#interface-layout) under **General** > **Interface Layout**.
-*   **Account settings**: Manage authentication sessions and toggle telemetry (enable or disable sharing interaction logs to improve models).
-*   **Global permissions**: Centralized default tool boundaries that apply to all conversations:
-    *   **Permission Preset**: Choose **Request Review** (_default_; consolidated with the former **Default** preset starting in `v2.39.0`), **Auto** (`v2.23.0+` on macOS and Linux, `v2.26.0+` on Windows), or **Turbo**. You can also choose a preset from the permissions picker in the message box composer, which overrides the preset for the **active conversation** (or for the next conversation started from the home screen) without changing your global or project default. To return the conversation to your configured default, select the preset marked **From settings**.
-    *   Fine-grained allow, ask, and deny rules (refer to **[Agent permissions](/docs/permissions)**).
-*   **Appearance**: Customize visual themes, [custom theme plugins](/docs/themes?tab=2-0), panel layouts, and opt-in UI controls such as the [context and quota indicator](#context-and-quota-indicator) under **Appearance** > **Advanced Settings** > **Chat Layout**.
-*   **Browser** (`v2.30.0+`): Configure **Open Links In**, **Download Location**, **Browsing data**, and **Browser Actuation Rules** under **Settings** > **Browser** (refer to **[Browser use](/docs/browser#configure-browser-settings)**).
-*   **Models**: View model quota, toggle AI credit overages, configure a personal Gemini API key under **Settings** > **Models** > **API Keys** (`v2.38.0+`, personal Google Accounts only; refer to **[Bring your own Gemini API key](/docs/models#bring-your-own-gemini-api-key)**), and (on Google AI Pro and Ultra) configure default **Orchestrator Model** and **Executor Model** choices, including their thinking levels, under **Settings** > **Models** > **Orchestrator Settings** (refer to **[Choose a model](/docs/models#orchestrator)**).
+General settings cover composer send shortcuts, queued message behavior, and desktop application controls.
 
-To install or manage plugins, MCP servers, skills, rules, and custom agents across workspaces, open **Plugins** (labeled **Customizations** in earlier 2.x releases) in the left sidebar instead of **Settings**.
+* **Settings sidebar:** Groups global preferences under Preferences, Agent, and System. ([Settings areas](#preferences))
+* **Input box:** Configure queued messages and choose Enter or Cmd/Ctrl + Enter to send. ([Common settings](#common-app-settings))
+* **Application behavior:** Keep your computer awake, run in the menu bar, and check for updates. ([Common settings](#common-app-settings))
+* **Account and feedback:** Switch plans, hide name and email, toggle telemetry, or send feedback. ([Data collection](#data-collection-settings))
+
+### Appearance
+
+![Settings > Appearance in the Antigravity App showing Chat conversation steps, Theme, Contrast, Font, Font size, and Dark Theme preset controls](/assets/image/docs/settings/settings-appearance.png?v=35720305)
+
+Appearance controls conversation step verbosity, theme, contrast, typography, and built-in or custom theme presets.
+
+* **Conversation steps:** Switch between Default summaries and Verbose tool step detail. ([Preferences](#preferences))
+* **Theme, contrast, and font:** Set system, light, or dark mode, contrast level, font family, and UI font size. ([Custom themes](/docs/themes?tab=2-0))
+* **Theme presets:** Pick a built-in dark or light preset or select a custom theme plugin. ([Theme docs](/docs/themes?tab=2-0))
+
+### Permissions
+
+![Settings > Permissions in the Antigravity App showing Global Permissions with Permission preset, Tool permissions, and Network access rules](/assets/image/docs/settings/settings-permissions.png?v=775363c2)
+
+Global permissions set the default autonomy preset and open granular tool and network allow/deny lists.
+
+* **Permission preset:** Choose Request Review, Auto, or Turbo as your global default. ([Permission presets](/docs/permissions))
+* **Tool permissions:** Manage allow and deny rules for file, terminal, and MCP tools. ([Agent permissions](/docs/permissions))
+* **Network access rules:** Allow or block specific URLs when the agent reads web content. ([Network rules](/docs/permissions))
+
+### Browser
+
+![Settings > Browser in the Antigravity App showing Built-in Browser preferences and Browser Subagent execution policy and actuation rules](/assets/image/docs/settings/settings-browser.png?v=dda6d0de)
+
+Browser settings separate built-in link and download behavior from Browser Subagent JavaScript and URL actuation rules.
+
+* **Built-in browser:** Choose where clicked links open, set your download folder, and clear history. ([Browser docs](/docs/browser#configure-browser-settings))
+* **Browser subagent:** Control JavaScript execution policy and allowed or denied actuation URLs. ([Browser subagent](/docs/browser#configure-browser-settings))
+
+### Environments
+
+![Settings > Environments in the Antigravity App showing the Remote Control section with Enable Remote Control toggled on, Device name, and the pairing QR code](/assets/image/docs/remote-control-settings-environments.png?v=4f20d628)
+
+System > Environments hosts Remote Control pairing, cloud network secrets, environment variables, and WSL setup on Windows.
+
+* **Enable Remote Control:** Allow Antigravity Mobile or a browser to steer sessions running on this computer. ([Remote Control](/docs/remote-control))
+* **Device name and link:** Name this workstation and copy a direct Remote Control URL. ([Remote Control](/docs/remote-control))
+* **Pairing QR code:** Scan with Antigravity Mobile to connect directly to this device. ([Mobile setup](/docs/mobile/getting-started))
+
+### Preferences
+
+Configure your interface layout, composer shortcuts, visual theme, voice, and alerts:
+
+*   **General**: Switch between **Knowledge Work** and **Software Engineering** [interface layouts](#interface-layout) (personal Google Accounts), set **Input Box** options (**Queued messages** and **Send message** shortcut), and configure **Application** behavior (**Prevent sleep**, **Keep in menu bar**, and **Automatic check for updates**).
+*   **Appearance**: Control **Chat** detail (**Conversation steps**), **Theme** (system, light, or dark), **Contrast**, **Font**, **Font size**, built-in or [custom theme presets](/docs/themes?tab=2-0), and **Advanced Settings** (such as [context and quota indicator](#context-and-quota-indicator) under **Chat Layout** and **Screen reader mode** under **Accessibility**).
+*   **Voice**: Pick your **Voice mode** voice, microphone, and volume, and manage speech dictation preferences (refer to **[Voice mode](/docs/voice-mode)**).
+*   **Keyboard Shortcuts**: View and customize app keyboard shortcuts.
+*   **Notifications**: Toggle **Enable notifications for agent**, **Enable sounds for agent**, and alert **Volume**.
+
+### Agent
+
+Configure models, quota, tool permissions, and browser behavior across all projects:
+
+*   **Usage** _(labeled **Models & Usage** or **Models** depending on account and release)_: View plan details and model quota, toggle AI credit overages ([Plans and quotas](/docs/plans)), configure a personal Gemini API key under **API Keys** (`v2.38.0+`, personal Google Accounts only; refer to **[Bring your own Gemini API key](/docs/models#bring-your-own-gemini-api-key)**), and configure default **Orchestrator Model** and **Executor Model** choices, including their thinking levels, under **Orchestrator Settings** (refer to **[Choose a model](/docs/models#orchestrator)**).
+*   **Permissions**: Set your global **Permission preset**—**Request Review** (_default_; consolidated with the former **Default** preset starting in `v2.39.0`), **Auto** (`v2.23.0+` on macOS and Linux, `v2.26.0+` on Windows), or **Turbo**—and manage **Tool permissions** and **Network access rules** (refer to **[Agent permissions](/docs/permissions)**). You can also override the preset for an active conversation from the composer’s permissions picker, and select **From settings** to return to your default.
+*   **Browser** (`v2.30.0+`): Configure **Built-in Browser** (**Open links in**, **Download location**, and **Browsing history** / **Browsing data**) and **Browser Subagent** (**Browser JavaScript execution policy** and **Browser actuation rules**; refer to **[Browser use](/docs/browser#configure-browser-settings)**).
 
 Note
 
-[Gemini Enterprise](/docs/business/security) accounts managed through **Settings > AI developer tools** in the Google Cloud console show individual file, terminal, and sandbox settings instead of a bundled **Permission Preset**, whereas accounts using [Google Cloud project pay-as-you-go](/docs/gemini-api) (`v2.30.0+`) or managed in the [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) (`v2.37.0+`, capped at the organization’s preset ceiling) use **Permission Preset**.
+[Gemini Enterprise](/docs/business/security) accounts managed through **Settings > AI developer tools** in the Google Cloud console show individual file, terminal, and sandbox settings instead of a bundled **Permission preset**, whereas accounts using [Google Cloud project pay-as-you-go](/docs/gemini-api) (`v2.30.0+`) or managed in the [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) (`v2.37.0+`, capped at the organization’s preset ceiling) use **Permission preset**.
 
-##### Project settings
+### System
 
-Project settings apply exclusively within the scope of a specific project:
+Configure remote access, shared environment credentials, and local runtime integrations:
 
-*   **Folders**: Define the list of local folders associated with the project. Antigravity automatically detects Git configurations for these folders to handle conversation targets:
-    *   **Local**: Select this in the new conversation view to work directly in the existing folders.
-    *   **Worktree**: Select this to start a new worktree in the folders. If a folder does not have Git, the existing local folder is used instead.
-*   **Agent settings**: Configure project-specific agent behaviors:
-    *   **Permission settings** (updated permission system): Choose the project’s **Permission Preset**—**Inherit Global**, **Request Review** (consolidated with the former **Default** preset in `v2.39.0+`), **Auto** (`v2.23.0+` on macOS and Linux, `v2.26.0+` on Windows), or **Turbo**—controlling how the agent runs shell commands, accesses files, and uses the [terminal sandbox](/docs/sandbox) (refer to **[Agent permissions](/docs/permissions)** and **[Agent settings](/docs/agent-settings)**).
-    *   **Terminal execution policy** ([previous permission settings](/docs/agent-settings#previous-permission-settings)): Control how the agent runs shell commands.
-    *   **Outside of folder file access policy** (previous permission settings): Define how the agent accesses files outside the project boundary (Always Allow, Always Ask, or Always Deny).
-    *   **Sandbox mode** (previous permission settings): Toggle the terminal sandbox container on or off within the custom security preset (refer to **[Terminal sandbox](/docs/sandbox)**).
-*   **Project-level permissions**: Configure permissions at the project level. As you interact with an agent, you accumulate permission requests that can be automatically added to project permissions.
-*   **Customizations**: Derived from both global and project-specific customizations. You can view all skills originating from each folder added to the project.
+*   **Environments**:
+    *   **Remote Control**: Toggle **Enable Remote Control**, set a **Device name**, and scan the pairing QR code or click **copy link** (or **Pair a new device** on supported work accounts) to steer local sessions from [Antigravity Mobile](/docs/mobile/overview) or [antigravity.google.com](https://antigravity.google.com) (refer to **[Remote Control](/docs/remote-control)**).
+    *   **Network secrets** and **Environment variables**: Store global credentials for [Remote Agents](/docs/remote-agents) cloud environments.
+    *   **Windows Subsystem for Linux (WSL)** _(Windows)_: Connect the app to an installed WSL distribution or switch back to your local Windows environment.
 
-##### Standalone conversations
+#### Account and feedback
 
-You can also start conversations outside of a project:
+At the bottom of the Settings sidebar:
 
-*   **Behavior**: Standalone conversations do not have a configurable folder and instead run in a local scratch directory.
-*   **Settings**: Standalone conversations can have their own settings (such as terminal execution, file access policies, and permissions) similar to projects, but operate independently of any project structure.
+*   **Account** _(your profile card)_: Switch plans or Google Cloud projects, sign out, toggle **Hide name and email**, and manage telemetry settings.
+*   **Give Feedback**: Send product feedback and optional server logs directly to the team (or submit `/feedback` in the message box composer).
 
-##### Miscellaneous
+### Project settings and standalone conversations
 
-Access shortcuts and feedback tools:
+Project settings apply exclusively within a single project and can override global defaults:
 
-*   **Shortcuts**: View and customize keyboard shortcut configurations.
-*   **Feedback**: Access the feedback form to send reports directly to the team, or submit `/feedback` in the message box composer.
+*   **Folders**: Manage the local folders associated with the project. Antigravity detects Git repositories so you can start conversations in **Local** mode (working directly in the folder) or **Worktree** mode (creating an isolated Git worktree).
+*   **Permissions and agent settings**: Override your global **Permission preset** (**Inherit Global**, **Request Review**, **Auto**, or **Turbo**) and manage project-scoped tool permissions and environment settings (refer to **[Agent permissions](/docs/permissions)** and **[Agent settings](/docs/agent-settings)**).
+*   **Standalone conversations**: Conversations started outside a project run in a local scratch directory and can carry their own per-conversation permission overrides independently of any project.
 
 ### Common app settings
 
-Use these settings to customize composer behavior, notifications, typography, and account privacy:
+Use this quick reference to locate frequently adjusted preferences:
 
 | Setting | Section | Description |
 | --- | --- | --- |
-| **Send message** | **General** | Choose whether Enter or Cmd + Enter (macOS) / Ctrl + Enter (Windows and Linux) sends a message in the composer. |
-| **Queued messages** | **General** | Choose **Queue** to hold mid-turn messages until the active turn finishes, or **Send Immediately** to deliver them after the current tool call. |
-| **Enable notifications for agent** | **Notifications** | Show system notifications when your action is needed or the agent finishes. |
-| **Enable sounds for agent** and **Volume** | **Notifications** | Play audio chimes when your action is needed or the agent finishes, and adjust the volume slider. |
-| **Font** and **Font size** | **Appearance** | Choose your interface font family and UI font size (`12px`, `14px`, or `16px`). |
-| **Conversation width** and **Markdown artifact width** | **Appearance** | Configure the maximum panel width, including **Fill** for full-width layout. |
-| **Screen reader mode** | **Appearance** | Optimize the interface and terminal output for screen readers. |
+| **Send message** | **Preferences** > **General** | Choose whether Enter or Cmd + Enter (macOS) / Ctrl + Enter (Windows and Linux) sends a message in the composer. |
+| **Queued messages** | **Preferences** > **General** | Choose **Queue** to hold mid-turn messages until the active turn finishes, or **Send Immediately** to deliver them after the current tool call. |
+| **Prevent sleep** and **Keep in menu bar** | **Preferences** > **General** | Keep your computer awake while the app runs and keep Antigravity accessible from the menu bar when all windows are closed. |
+| **Font**, **Font size**, and **Theme** | **Preferences** > **Appearance** | Choose your interface theme, contrast, font family, and UI font size (`12px`, `14px`, or `16px`). |
+| **Conversation width**, **Markdown artifact width**, and **Screen reader mode** | **Preferences** > **Appearance** > **Advanced Settings** | Configure maximum panel width (including **Fill**) and optimize the interface and terminal output for screen readers. |
+| **Enable notifications for agent**, **Enable sounds for agent**, and **Volume** | **Preferences** > **Notifications** | Show system notifications and play audio chimes when your action is needed or the agent finishes. |
+| **Permission preset** | **Agent** > **Permissions** | Choose your global default (**Request Review**, **Auto**, or **Turbo**) and configure **Tool permissions** and **Network access rules**. |
+| **Enable Remote Control** and **Device name** | **System** > **Environments** | Enable remote access from Antigravity Mobile or a browser, name this computer, and open the pairing QR code. |
 | **Hide name and email** | **Account** | Hide your name, email address, and profile photo from the greeting, settings, and feedback screens. |
 
 ### Interface layout
@@ -96,8 +141,6 @@ When signed in with a personal Google Account, **Settings** > **General** > **In
 
 *   **Knowledge Work**: _Simplified interface for research, writing, and everyday tasks._ Keeps focus on conversation, documents, artifacts, and folder outputs while hiding Git, terminal, and code-diff controls.
 *   **Software Engineering**: _Full interface for coding, developer tools, and managing agents._ Exposes Git worktrees and branch controls, inline diffs and change review, integrated terminals, subagent cards, and full customization lists.
-
-![The General page in Antigravity App Settings showing Interface Layout with Knowledge Work selected next to Software Engineering, followed by Global Permissions and Execution](/assets/image/docs/settings-interface-layout.png)
 
 During [first-launch setup](/docs/getting-started) with a personal Google Account, Antigravity picks an initial layout based on the role you select (**Knowledge Work** for _Knowledge Work_, _Science_, _Design_, and _Other_; **Software Engineering** for _Software Engineering_ and _Data & Analytics_), or starts in **Software Engineering** if you click **Skip**. Business and [Gemini Enterprise](/docs/business) accounts always use the **Software Engineering** layout, and **Interface Layout** is not shown in settings.
 
@@ -115,7 +158,7 @@ For a guided Day-1 walkthrough of the Knowledge Work workspace, see [Getting sta
 
 ### Context and quota indicator
 
-When signed in with a personal Google Account, you can enable an opt-in live usage indicator in the conversation composer to monitor context window usage and model quota without leaving your conversation:
+You can enable an opt-in live usage indicator in the conversation composer to monitor context window usage and model quota without leaving your conversation:
 
 1.  Open **Settings** > **Appearance** and expand **Advanced Settings**.
 2.  Under **Chat Layout**, turn on **Context and quota indicator** (off by default).
@@ -125,17 +168,112 @@ Once enabled—and after a conversation has at least one model response—a circ
 Click the ring to open the usage popover:
 
 *   **Context Window**: Displays the percentage used, token count, a segmented progress bar, and a breakdown across **Instructions and tools**, **Conversation**, and **Free** capacity. If the conversation was compacted since the last response, the popover notes that token counts will refresh after the next response.
-*   **Usage**: Shows remaining quota across your model groups (for example, 5-hour and weekly limits). You can also view full model quota cards and turn AI credit overages on or off at any time under **Settings** > **Models** (refer to **[Plans and quotas](/docs/plans)**).
+*   **Usage**: Shows remaining quota across your model groups (for example, 5-hour and weekly limits). You can also view full model quota cards and turn AI credit overages on or off at any time under **Settings** > **Usage** (or **Models**; refer to **[Plans and quotas](/docs/plans)**).
 
 ![Antigravity App composer showing the context and quota ring next to the send button with the usage popover open, displaying Context Window token breakdown and Usage model quota limits](/assets/image/docs/settings-context-quota-indicator.png)
 
 Note
 
-**Context and quota indicator** is available on personal Google Accounts and isn’t shown for business or [Gemini Enterprise](/docs/business) accounts.
+On [Gemini Enterprise](/docs/business) and other accounts under Google Cloud Terms of Service (such as Google Cloud project pay-as-you-go and ADC), this option appears as **Context window indicator** and shows context window usage only; model quota isn’t displayed. **Gemini Team** users can view their live 5-hour and weekly quota usage under **Settings** > **Models** (or **View Usage** in the model selector).
 
 ### Data collection settings
 
 The **Enable Telemetry** setting is located in the Settings panel under the **Account** section. When toggled on, Antigravity collects interactions for use in evaluating, developing, and improving Antigravity and models that support Antigravity.
+
+## Antigravity Mobile
+
+### Mobile settings
+
+The native **Antigravity Mobile** apps use mobile-tailored Settings screens focused on cloud runs, paired desktop computers, plugins, notifications, and biometric security—separate from the desktop Antigravity App’s **Preferences / Agent / System** sidebar. Open **Settings** from the profile or gear button in the top bar, and jump to [Android](#android) or [iOS and iPadOS](#ios-and-ipados) below.
+
+### Android
+
+Switch between **Settings** and **Connected machines** below and select any region to inspect what it controls on Android:
+
+### Settings
+
+![Antigravity Mobile Settings on Android showing the Google Account card, Manage plugins, Appearance, Data & privacy telemetry and Terms of Service, and About diagnostics](/assets/image/docs/settings/mobile-settings-android-overview.jpg?v=5cce4342)
+
+Settings on Android opens as a full-screen sheet with dedicated cards for Account, Manage plugins, Appearance, Data & privacy, Connected machines, and About.
+
+* **Google Account and sign out:** Switch Google Accounts or sign out from the Google Account menu at the top of Settings. ([Mobile setup](/docs/mobile/getting-started))
+* **Manage plugins and Appearance:** Connect Remote or per-computer plugins and pick your color scheme and logo finish. ([Mobile workflows](/docs/mobile/workflows))
+* **Data & privacy:** Toggle Enable telemetry and review Terms of Service. ([Mobile overview](/docs/mobile/overview))
+* **About and diagnostics:** Check Version, open How Remote Agents work, send feedback, copy debug info, or view open source licenses. ([Mobile workflows](/docs/mobile/workflows))
+
+### Connected machines
+
+![Connected machines section inside Android Settings showing the QR scanner button, Require authentication toggle, and paired computers with Retry actions](/assets/image/docs/settings/mobile-settings-android-connected.jpg?v=225b8670)
+
+Connected machines appears inline inside Settings on Android so you can scan pairing QR codes, toggle biometric lock, and manage paired computers.
+
+* **Connected machines and QR scanner:** Tap the QR icon in the Connected machines header to pair a new desktop computer. ([Remote Control](/docs/remote-control))
+* **Require authentication:** Requires Android biometrics or your device screen lock before connecting to paired computers. ([Mobile workflows](/docs/mobile/workflows))
+* **Paired computers:** Shows connection status (Direct, Relayed, or Offline), inline Retry actions, and the per-machine menu. ([Remote Control](/docs/remote-control))
+
+*   **Account and plan**: Switch Google Accounts or sign out from the Google Account card at the top, and view plan details or **Usage** limits (with in-app upgrade or **Manage subscription** where available).
+*   **Manage plugins**: Open **Settings** > **Manage plugins** to connect or reconnect **Remote plugins** or per-computer plugins.
+*   **Permissions, Appearance, and Environment**: Set your cloud **Permissions** preset (**Request review** or **Turbo**), pick your **Appearance** color scheme and logo finish, and manage cloud **Environment** credentials where enabled.
+*   **Notifications**: Tap **Turn on notifications** in Settings when system alerts are disabled; Android also supports **New run** and **Voice run** Quick Settings tiles and floating Bubbles.
+*   **Connected machines**: Shown inline inside Settings with a QR scanner button in the section header, **Require authentication** (Android biometrics or device screen lock), and per-computer status and **Retry** actions.
+*   **Data & privacy and About**: Toggle **Enable telemetry**, open **Terms of Service**, check **Version**, view **How Remote Agents work**, send feedback, copy debug info, or open **Open source licenses**.
+
+### iOS and iPadOS
+
+Switch between **Settings** and **Connected Machines** below and select any region to inspect what it controls on iOS and iPadOS:
+
+### Settings
+
+![Antigravity Mobile Settings on iOS showing the Account card, grouped Usage, Plugins, Appearance, and Notifications rows, Data & privacy, About, and Sign out](/assets/image/docs/settings/mobile-settings-ios-overview.jpg?v=523b1cc2)
+
+Settings on iOS and iPadOS groups Usage, Plugins, Appearance, and Notifications in one card with Done in the top right and Sign out at the bottom.
+
+* **Account:** View your signed-in Google Account, plan summary, and subscription options. ([Mobile setup](/docs/mobile/getting-started))
+* **Usage, Plugins, Appearance, and Notifications:** Open per-model quota, connect plugins, pick light/dark mode and logo finish, and toggle Needs you or Finished runs alerts. ([Mobile workflows](/docs/mobile/workflows))
+* **Data & privacy:** Toggle Enable telemetry for interaction, usage, and diagnostic data. ([Mobile overview](/docs/mobile/overview))
+* **About and Sign out:** Check the Antigravity version, view How Remote Agents work, send feedback, copy debug info, or sign out. ([Mobile workflows](/docs/mobile/workflows))
+
+### Connected Machines
+
+![Connected Machines sub-screen in iOS Settings showing the top-right + pairing button, Require authentication toggle for Face ID, Touch ID, or passcode, and paired computers with Reconnect and Retry buttons](/assets/image/docs/settings/mobile-settings-ios-connected.jpg?v=5b29cb99)
+
+Connected Machines opens as a dedicated sub-screen on iOS and iPadOS with a + QR scanner button, Face ID / Touch ID lock, and inline Reconnect or Retry actions.
+
+* **Pair a computer (+):** Tap + in the top-right corner to scan a Remote Control QR code from your desktop app. ([Remote Control](/docs/remote-control))
+* **Require authentication:** Asks for Face ID, Touch ID, or passcode before connecting to your computers. ([Mobile workflows](/docs/mobile/workflows))
+* **Paired computers:** Inspect Direct, Relayed, or Offline status, tap any computer to manage authorized devices, or tap Reconnect / Retry. ([Remote Control](/docs/remote-control))
+
+*   **Account and Usage**: View your signed-in Google Account, plan summary, per-model **Usage** limits, and in-app upgrade or **Manage subscription** controls where available.
+*   **Connected Machines**: Opens a dedicated **Connected Machines** screen with a **+** QR pairing button in the top bar, **Require authentication** (Face ID, Touch ID, or device passcode), and inline **Reconnect** / **Retry** actions for each paired computer.
+*   **Plugins, Permissions, Environment, and Appearance**: Open **Settings** > **Plugins** for **Remote Plugins** or per-computer plugins, set your cloud **Permissions** preset (**Request Review** or **Turbo**), manage cloud **Environment** credentials where enabled, and choose your **Appearance** mode and logo finish.
+*   **Notifications**: Open **Settings** > **Notifications** to manage separate **Needs you** and **Finished runs** push toggles.
+*   **Data & privacy, About, and Sign out**: Toggle **Enable telemetry**, check the app version, open **How Remote Agents work**, send feedback, copy debug info, or tap **Sign out** at the bottom of Settings.
+
+For pairing steps and mobile-specific workflows, refer to **[Antigravity Mobile getting started](/docs/mobile/getting-started)** and **[Mobile workflows](/docs/mobile/workflows)**.
+
+## Antigravity Web
+
+### Web settings
+
+On [antigravity.google.com](https://antigravity.google.com), click **Settings** at the bottom of the left sidebar (or press Cmd + , on macOS / Ctrl + , on Windows and Linux) to manage cloud environments, permissions, appearance, and account preferences in your browser. Select a region below to inspect how cloud environments are configured:
+
+![Cloud environment settings showing global Network secrets and Environment variables sections with Add secret and Add variable actions](/assets/image/docs/remote-agents/environment-settings.png?v=5ee8b52f)
+
+Antigravity Web manages global cloud credentials and variables under Settings > Environments for Remote Agents runs.
+
+* **Network secrets:** Injected by the proxy on requests to allowed hosts without exposing secret values inside the container. ([Remote Agents](/docs/remote-agents))
+* **Environment variables:** Global key-value pairs made directly readable to code running inside your cloud environment. ([Remote Agents](/docs/remote-agents))
+
+### Differences from the desktop app
+
+Antigravity Web shares the same core **General**, **Appearance**, **Permissions**, **Usage**, and **Account** layout as the desktop Antigravity App, with cloud-first differences:
+
+| Area | Antigravity Web (`antigravity.google.com`) | Desktop Antigravity App |
+| --- | --- | --- |
+| **Cloud environments and projects** | Adds host-managed **Projects** and **Environments** screens for configuring [Remote Agents](/docs/remote-agents) cloud workspaces, global **Network secrets**, and **Environment variables**, plus **Devices** to inspect connected computers when Remote Control is enabled. | Configures local project folders, Git worktrees, WSL (Windows), and global **Network secrets** / **Environment variables** under **System** > **Environments**. |
+| **Permissions** | Uses a single global **Permission preset** for remote and cloud conversations (plus granular tool and network rules). | Configures global and per-project **Permission preset** values for both local (**This computer**) and **Remote** runs. |
+| **Desktop-only controls** | Omits local OS controls (**Prevent sleep**, **Keep in menu bar**, **Automatic check for updates**, **Built-in Browser**, **WSL**, personal **API Keys**, and custom theme plugins). | Includes full desktop **Application**, **Built-in Browser**, **Browser Subagent**, **API Keys**, and custom theme plugin controls. |
+| **Remote Control sessions** | When steering a desktop computer over [Remote Control](/docs/remote-control), the **Remote Control** section shows a read-only notice because pairing and host toggles must be changed on the host computer itself. | Manages **Enable Remote Control**, **Device name**, and pairing QR codes directly under **System** > **Environments**. |
 
 ## Antigravity CLI
 
@@ -200,16 +338,21 @@ The screen offers three choices:
 
 To edit settings directly inside your active terminal session without opening raw JSON files:
 
-1.  Type `/config` (or its alias `/settings`) inside the prompt panel and press Enter. The **Settings** panel opens below the prompt and lists each setting with its current value:
-    
-    ![The interactive settings panel](/assets/image/docs/cli/settings-interactive-panel.png)
-    
+1.  Type `/config` (or its alias `/settings`) inside the prompt panel and press Enter. The **Settings** panel opens below the prompt and lists each setting with its current value.
 2.  Navigate between available options using ↑/↓, or start typing to filter the list in **Search**.
-    
 3.  Press ←/→ to change the highlighted setting, or press Enter to open its options, highlight a value, and press Enter to save. Changes are saved right away.
-    
 4.  Press Esc to close the panel. If you’ve typed in **Search**, the first Esc clears it. In an open option list, Esc cancels.
-    
+
+Select any region below to inspect how the interactive `/config` panel is laid out:
+
+![Antigravity CLI interactive /config settings panel showing the Search filter, settings list with Agent Mode highlighted, live value description, and keyboard shortcut bar](/assets/image/docs/cli/settings-interactive-panel.png?v=360a8bfb)
+
+Run /config (or /settings) in any CLI session to filter, inspect, and save non-default settings without editing JSON manually.
+
+* **Search filter:** Start typing immediately to filter all 20+ settings by name. ([CLI reference](/docs/cli/reference#configuration-keys-settingsjson))
+* **Settings list and values:** Shows each option alongside its active value, including Agent Mode, Artifact Review, and Color Scheme. ([Configuration options](#configuration-options-reference))
+* **Live value description:** Explains every valid value for the highlighted option and tracks your position in the list. ([Execution modes](/docs/cli/modes))
+* **Keyboard controls:** Move with arrows, cycle values with Left/Right, press Enter to choose, or Esc to clear and exit. ([Keybindings](#keybindings-configuration))
 
 ### Command-line overrides
 
@@ -294,8 +437,8 @@ Customize the visual experience of the TUI:
 *   **Rendering Mode (`altScreenMode`)**: Controls how the TUI uses your terminal:
     
     *   `default` (**native terminal (inline)**): Renders the conversation inline in your terminal’s scrollback and opens full-screen views, such as the diff viewer, in the alternate screen.
-    *   `always` (**no flickering (altscreen)**): Runs the whole TUI in the alternate screen, with its own scrollback, mouse-wheel scrolling, and scrollbar.
-    *   `never` (`settings.json` only): Never uses the alternate screen, even for full-screen views.
+    *   `always` (**full screen (altscreen)**): Runs the whole TUI in the alternate screen, with its own scrollback, mouse-wheel scrolling, and scrollbar.
+    *   `never` (`settings.json` only): Never uses the alternate screen for standard full-screen views. [Agent View](/docs/cli/agent-view#full-screen-mode) still uses the alternate screen whenever your terminal supports it.
 *   **Color Scheme (`colorScheme`)**: Selects the visual theme: `terminal` (default; uses your terminal’s colors), `light`, `solarized light`, `colorblind-friendly light`, `dark`, `solarized dark`, `colorblind-friendly dark`, `tokyo night`, `adaptive` (`v1.5.23+`), or any custom theme stored in `~/.gemini/antigravity-cli/themes/`. With `adaptive`, the CLI switches between a light scheme (`lightColorScheme`, default `light`) and a dark scheme (`darkColorScheme`, default `dark`) when your terminal’s background changes. Until your terminal reports its background, `adaptive` uses `terminal`. Choosing `adaptive` in `/config` opens a **Color Scheme** page where you pick both. To import or create custom themes, run `/theme` or refer to [Custom themes](/docs/themes?tab=cli).
     
 *   **Animation Speed (`runningLightSpeed`)**: Adjusts the speed of the progress indicator animation (`fast`, `medium` (default), `slow`, or `off`).
@@ -335,6 +478,11 @@ Control how follow-up messages are sent and how past conversations are listed:
 
 *   **Queued Messages (`queuedMessages`)**: Controls what happens to a message you send while the agent is working. `queue` (default, **Queue**) holds it until the current turn ends, and `send-immediately` (**Send Immediately**) sends it into the current turn so the agent reads it after its current step finishes. Press Alt + M to send one message the other way.
 *   **Conversation Picker Grouping (`pickerGrouping`)**: Controls how the [`/resume`](/docs/cli/commands/resume) picker lists conversations. `none` (default) shows one list, most recent first, and `grouped` groups conversations by workspace. Press Ctrl + F in the picker to switch views for that session only.
+*   **Agent View on Start (`agentViewOnStart`)**: When enabled (`on`), opens bare interactive sessions directly in [Agent View](/docs/cli/agent-view) without passing the `agentview` subcommand (`v1.6.0+`). Off by default; takes effect on the next launch. Local sessions attach to or start the shared local CLI server unless you pass `--no-server`. Launches that resume or continue a conversation (`-c`, `-r`, `--conversation`, `--resume`), pass an initial prompt (`-i`), or pass `--remote-control` stay in single-conversation view.
+*   **Shared Server (`sharedServer`)**: Controls whether local interactive sessions attach to or start the [shared local CLI server](/docs/cli/agent-view#shared-local-cli-server) by default (`v1.6.0+`). Takes effect on the next launch and is hidden in `--remote-agent` sessions. Launching in Agent View (`agy agentview` or `agentViewOnStart`) attaches to or starts a shared server unless you pass `--no-server`:
+    *   `off` (default): Keeps regular interactive sessions standalone unless you pass `--server` or launch in Agent View.
+    *   `attach`: Attaches to a running shared CLI server when one is active; otherwise stays standalone.
+    *   `auto-start`: Attaches to a running shared CLI server, or starts one in the background when inactive (falling back to standalone if startup fails).
 
 #### AI credits and feedback
 

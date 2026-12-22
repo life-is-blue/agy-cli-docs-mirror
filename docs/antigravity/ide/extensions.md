@@ -84,7 +84,7 @@ If you are an individual developer, you can sign in with any personal Google Acc
 
 ### Enterprise teams and organizations
 
-For enterprise developers, Antigravity integrates directly with **[Gemini Enterprise](/docs/enterprise)**, **[Google Workspace pay-as-you-go](/docs/workspace)**, and Google Cloud governance (currently in **Preview** for Android Studio):
+For enterprise developers, Antigravity integrates directly with **[Gemini Enterprise](/docs/enterprise)**, **[Google Workspace pay-as-you-go](/docs/workspace)**, and Google Cloud governance:
 
 1.  Open the Antigravity panel or agent view in your editor—VS Code, Visual Studio, Eclipse, IntelliJ-based IDEs, Android Studio, Zed (via `agy acp`), or **Xcode > Settings > Intelligence**—and choose your organization’s sign-in method:
     *   **Google Cloud, Google Workspace, or Cloud Identity accounts**: Click **Continue with Google** (or **Sign In**).

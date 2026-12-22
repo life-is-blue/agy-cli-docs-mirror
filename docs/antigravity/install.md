@@ -1,12 +1,12 @@
 # Authenticate
 
-Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode)
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode)
 
-Antigravity uses a unified authentication layer across **Antigravity App**, **Antigravity CLI**, and **Antigravity for IDEs**, so signing in on one local surface shares your credentials across your local environment. The **Antigravity SDK** authenticates per application using API keys, Google Cloud Application Default Credentials (ADC), or local models.
+Antigravity uses a unified authentication layer across **Antigravity App**, **Antigravity Mobile**, **Antigravity CLI**, and **Antigravity for IDEs**, so signing in on one local surface shares your credentials across your local environment, and signing in with the same Google Account on mobile links your remote sessions and paired Remote Control hosts. The **Antigravity SDK** authenticates per application using API keys, Google Cloud Application Default Credentials (ADC), or local models.
 
 Need to install Antigravity first?
 
-Follow the [Quickstart](/docs/getting-started) to download and install **Antigravity App**, **Antigravity CLI**, an **IDE Extension**, or the **Antigravity SDK**.
+Follow the [Quickstart](/docs/getting-started) to download and install **Antigravity App**, **Antigravity Mobile**, **Antigravity CLI**, an **IDE Extension**, or the **Antigravity SDK**.
 
 * * *
 
@@ -68,6 +68,18 @@ For automated or headless workflows, you can authenticate Antigravity App using 
           }
         }
         ```
+
+### Antigravity Mobile
+
+#### Google Account sign-in (Android and iOS)
+
+1.  Install **Antigravity Mobile** from Google Play (**Android 14+ / API 34+** phones, foldables, and tablets) or the Apple App Store (**iOS 26+ / iPadOS 26+**). See [Get started with Antigravity Mobile](/docs/mobile/getting-started/).
+2.  Tap **Continue with Google** (iOS and iPadOS) or choose your account (Android; for example, **Continue as <name>**) to sign in with your personal Google Account or eligible [Google Workspace](/docs/workspace) account.
+3.  Tap **Turn on notifications** during onboarding (or enable notifications later in **Settings**) so **Needs you** and **Finished runs** alerts reach your device right away.
+
+Account, plan, and regional eligibility
+
+Personal Google Accounts and eligible admin-enabled Google Workspace accounts work on Android, iOS, and iPadOS (Gemini Enterprise is not supported on mobile). See [Antigravity Mobile eligibility](/docs/mobile/overview/#eligibility) for full account, plan, and regional availability details.
 
 ### Antigravity CLI
 

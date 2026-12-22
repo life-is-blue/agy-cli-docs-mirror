@@ -28,7 +28,7 @@ If you use Antigravity through a Gemini Enterprise subscription, your organizati
 *   **Business or enterprise plan**: Sign in with **Continue with Google** using your work account (or **Use enterprise SSO (Workforce Identity Federation)**). Your administrator must assign you a **Gemini Enterprise** or **[Gemini Team plan](/docs/teams)** license (or enable [Google Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go) with prepaid credits). If **No plan found** appears on **Select plan**, select **Get access through my organization** or contact your administrator.
 *   **AI developer tools**: AI developer tools may be turned off by default in Gemini Enterprise. Your administrator must turn them on for the region where your subscription is provisioned.
 *   **Identity**: If your email address exists with more than one identity provider, sign in with the identity that matches your Gemini Enterprise license.
-*   **Product**: Business and enterprise sign-in works in the Antigravity App, Antigravity CLI, and Antigravity IDE extensions. Eligible **[Gemini Team plans](/docs/teams)** and **[Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility)** accounts also support **[Remote Control](/docs/remote-control)** and **[Remote Agents](/docs/remote-agents#availability)** when enabled by your administrator (off by default; see [remote feature requirements](/docs/business/gemini-admin-console#remote-features)). Antigravity Web isn’t supported for **Gemini Enterprise** accounts, and the standalone consumer Antigravity IDE is for personal Google Accounts only.
+*   **Product**: Business and enterprise sign-in works in the Antigravity App, Antigravity CLI, and Antigravity IDE extensions. Eligible **[Gemini Team plans](/docs/teams)** and **[Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility)** accounts also support **[Remote Control](/docs/remote-control)** and **[Remote Agents](/docs/remote-agents#availability)** (including on [Antigravity Mobile](/docs/mobile/overview) for Android, iOS, and iPadOS) when enabled by your administrator (off by default; see [remote feature requirements](/docs/business/gemini-admin-console#remote-features)). Antigravity Web and Antigravity Mobile aren’t supported for **Gemini Enterprise** accounts, and the standalone consumer Antigravity IDE is for personal Google Accounts only.
 
 If your organization uses Google Workspace without Gemini Enterprise, refer to [Google Workspace accounts](/docs/workspace) instead. For Gemini Enterprise setup steps and more troubleshooting, refer to [Enterprise troubleshooting](/docs/business/troubleshooting#common-sign-in-and-license-issues).
 
@@ -60,6 +60,10 @@ Note
 Gemini Team plans and Google Workspace pay-as-you-go availability
 
 To maintain platform reliability, capacity, and security, **Gemini Team plans** (**Team Standard** and **Team Premium**) and **Pay-as-you-go** in the Gemini Admin Console are available to eligible organizations in select regions. Organizations in unsupported regions can deploy [Gemini Enterprise plans](/docs/enterprise) via the Google Cloud console or connect a [Google Cloud project via the Gemini API](/docs/gemini-api) instead.
+
+Antigravity Mobile availability
+
+Both the Android and iOS/iPadOS apps are available in all Google Antigravity countries and territories listed below, except the European Economic Area (EEA), the United Kingdom (UK), and Switzerland (including associated territories). See [Antigravity Mobile eligibility](/docs/mobile/overview/#eligibility) for device and account details.
 
 **Americas (51 countries and territories):**
 
@@ -405,9 +409,13 @@ Google Antigravity supports any public text-based programming language or framew
 *   TypeScript
 *   Visual Basic / VB.NET
 
+## Which devices and accounts work with Antigravity Mobile?
+
+[Antigravity Mobile](/docs/mobile/overview/) runs on **Android 14+** (phones, foldables, and tablets via Google Play) and **iOS 26 / iPadOS 26+** (iPhone, iPhone Duo, and iPad via the Apple App Store), and supports **personal Google Accounts** on all plans as well as eligible admin-enabled **[Google Workspace](/docs/workspace)** accounts on Android, iOS, and iPadOS (**Gemini Enterprise** is not supported). For full device, plan, host version, and [regional availability](#mobile-regional-availability) details, see [Supported devices, OS versions, and plans](/docs/mobile/overview/#eligibility).
+
 ## Does Google Antigravity currently support worktrees?
 
-Yes, you can use worktrees in the Antigravity App.
+Yes, you can use Git worktrees in the Antigravity App and create or pick worktrees on paired Remote Control hosts from Antigravity Mobile.
 
 ## What happens when my computer goes to sleep?
 

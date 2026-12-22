@@ -32,7 +32,7 @@ Your **permission preset** controls whether the sandbox is used:
 
 You can change your preset in three places:
 
-*   **For all projects**: Open **Settings** > **General** > **Global Permissions** > **Permission Preset** (**Permissions** > **This Computer** if remote agents are available to you).
+*   **For all projects**: Open **Settings** > **Permissions** > **Permission Preset** (**This Computer** if remote agents are available to you).
 *   **For a single project**: Override the global preset under **Settings** > **Projects**. Projects default to **Inherit Global** upon creation, which follows your global preset.
 *   **From the message box** (`v2.23.0+`): Choose a preset from the permissions picker. Picking a preset applies to the **active conversation** (or the next conversation started from the home screen) without changing your global or project default. To return the conversation to your configured default, select the preset marked **From settings**.
 
@@ -79,7 +79,7 @@ You can configure the sandbox globally or per project.
 
 ##### Global settings
 
-In **Settings** > **General**, under **Agent Settings**, configure the following options:
+In **Settings** > **Permissions**, under **Global Permissions**, configure the following options:
 
 *   **Enable Sandbox Mode (Preview)**: Runs agent terminal commands inside the sandbox.
 *   **Terminal Command Auto Execution**: Set to **Proceed in Sandbox** to let sandboxed commands run without approval; commands that need to run outside the sandbox still ask first. The other options are **Require Review** and **Always Proceed**.

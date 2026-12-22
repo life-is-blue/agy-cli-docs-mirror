@@ -12,7 +12,7 @@ All plans receive the following baseline features:
 
 *   Use of Gemini models, including Gemini Helium and Gemini Hydrogen, as the core agent model
 *   Unlimited Tab completions
-*   Access to all product features, such as scheduled tasks and the CLI
+*   Access to core product surfaces, including the desktop App, CLI, IDE extensions, Antigravity Web, and [Antigravity Mobile](/docs/mobile/overview/) (**Remote Control** and **Remote Agents (Cloud)** work on every personal plan, and where available, eligible personal accounts can check **Plan** and **Usage** or tap **Upgrade** and **Manage subscription** directly in the Android and iOS apps)
 
 **Google AI Ultra** subscribers receive the following benefits:
 

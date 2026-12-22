@@ -1,6 +1,6 @@
 # Browser use
 
-Available on: Antigravity App, Antigravity CLI, Web, IDE extensions, Antigravity IDE
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web, IDE extensions, Antigravity IDE
 
 In Google Antigravity, the agent can open web pages, interact with your running application, inspect console errors and failed network requests, take screenshots, and verify visual fixes before finishing a task.
 
@@ -10,6 +10,7 @@ Note
 
 *   **Built-in browser agent (Antigravity App `v2.30.0+`)**: Rolling out on macOS, Windows, and Linux for **personal Google Accounts** across Free, Plus, Google AI Pro, and Google AI Ultra plans. No separate browser install or setup is required. Not yet available for business or enterprise accounts or SSH workspace windows. For browser automation inside remote environments, see [Remote Agents](/docs/remote-agents#browser-use).
 *   **Chrome DevTools browser subagent ([`/browser`](/docs/commands/browser))**: Available in the **Antigravity CLI**, on business and enterprise accounts in the Antigravity App (unless disabled by your administrator), and in local workspaces in the [Antigravity IDE](/docs/ide/browser) (`v2.6.0+`, and the Google Antigravity VS Code extension `v1.9.0+`). The manual **built-in browser** side panel is available on all desktop Antigravity App accounts (`v2.26.0+`).
+*   **[Antigravity Mobile](/docs/mobile/workflows/)** _(Android, iOS, and iPadOS)_: Tap **Watch live** on a running `browser` subagent card to stream live frames on both Cloud and Remote Control runs, and tap **Take control** / **Hand back** (Android) or **Take Control** / **Hand Back** (iOS and iPadOS) on paired [Remote Control](/docs/remote-control/?tab=mobile) computers to interact or sign in directly.
 
 Browser use in the Antigravity App: ask the agent to playtest a local checkout page, watch the browser subagent open localhost:5174/checkout in the built-in browser and reproduce a calculation error, inspect the Review diff after the code fix, and verify the updated total with zero console errors.
 

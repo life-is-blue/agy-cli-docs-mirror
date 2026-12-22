@@ -222,7 +222,7 @@ Antigravity offers several ways to split work across agents:
 
 | Use | When you want |
 | --- | --- |
-| **[Orchestrator](/docs/models#orchestrator)** | A single conversation where a top-tier planner model (such as `Gemini 4 Neon`, `Gemini 4 Carbon`, or `Claude Opus 5.5`) plans and reviews while routing routine tool execution to a faster executor model (such as `Gemini 4 Hydrogen`). |
+| **[Orchestrator](/docs/models#orchestrator)** | A single conversation where a top-tier planner model (such as `Gemini Neon`, `Gemini Carbon`, `Gemini Argon`, or `Claude Opus 5.5`) plans and reviews while routing routine tool execution to a faster executor model (such as `Gemini Helium` or `Gemini Hydrogen`). |
 | **[Subagents](/docs/subagents)** | To delegate one task, such as a research question or a build, while you keep working. |
 | **Dynamic Workflows (`/run-workflow`)** | Predictable, scripted control flow: the same check across a list of files or packages, staged steps in sequence, or a reviewer-and-fixer loop where agents return structured results to a script instead of talking to each other. |
 | **[`/swarm`](/docs/swarm)** | Peers collaborating on a shared message board to split a feature, bug bash, or investigation and coordinate directly (`@name`). |
@@ -235,7 +235,7 @@ If your agents need to coordinate with each other while they work, for example t
 
 *   [Custom subagents](/docs/subagents): Learn how agents run in the background, and define your own agent types to use as `type_name`.
 *   [Agent swarms (`/swarm`)](/docs/swarm): Coordinate a team of agents collaborating on a shared message board.
-*   [Models and Orchestrator](/docs/models#orchestrator): Compare available models and learn how Orchestrator pairs a frontier planner with Gemini 4 Hydrogen.
+*   [Models and Orchestrator](/docs/models#orchestrator): Compare available models and learn how Orchestrator pairs a frontier planner with Gemini Helium or Gemini Hydrogen.
 *   [Slash commands](/docs/slash-commands): Browse every slash command in Antigravity.
 *   [Skills](/docs/skills): Package reusable instructions. To convert legacy Markdown workflows, see the [workflows to skills migration guide](/docs/migration/workflows-to-skills).
 *   [Customization discovery](/docs/customization-discovery): Learn where Antigravity looks for workspace and personal customizations.

@@ -46,7 +46,7 @@ Within the boundaries set by your administrator, developers can layer local `Den
 
 ### Local client configuration
 
-*   **Antigravity App and IDE extensions**: Configure fine-grained `read_file`, `write_file`, `command`, `unsandboxed`, `read_url`, `execute_url`, and `mcp` rules under **Settings > General > Global Permissions** (or your extension’s permission settings).
+*   **Antigravity App and IDE extensions**: Configure fine-grained `read_file`, `write_file`, `command`, `unsandboxed`, `read_url`, `execute_url`, and `mcp` rules under **Settings > Permissions** (or your extension’s permission settings).
 *   **Antigravity CLI (`agy`)**: Run with `--sandbox` (`seatbelt` on macOS, `bubblewrap` on Linux, `AppContainer` on Windows), inspect plans first with [`/plan`](/docs/plan) (`--mode plan`), and manage rules via `/permissions` or `~/.gemini/antigravity-cli/settings.json`.
 
 [Agent permissions](/docs/permissions)Full syntax and precedence rules for allow, ask, and deny access lists in the App and CLI.

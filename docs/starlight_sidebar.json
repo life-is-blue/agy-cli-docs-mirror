@@ -252,6 +252,24 @@
     ]
   },
   {
+    "label": "Antigravity Mobile",
+    "collapsed": true,
+    "items": [
+      {
+        "label": "Antigravity Mobile overview",
+        "slug": "antigravity/mobile/overview"
+      },
+      {
+        "label": "Get started with Antigravity Mobile",
+        "slug": "antigravity/mobile/getting-started"
+      },
+      {
+        "label": "Mobile workflows and UI",
+        "slug": "antigravity/mobile/workflows"
+      }
+    ]
+  },
+  {
     "label": "Antigravity CLI",
     "collapsed": true,
     "items": [
@@ -282,6 +300,10 @@
       {
         "label": "Managing conversations",
         "slug": "antigravity/cli/conversations"
+      },
+      {
+        "label": "Agent View",
+        "slug": "antigravity/cli/agent-view"
       },
       {
         "label": "Choose an execution mode",

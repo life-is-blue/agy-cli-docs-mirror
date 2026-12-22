@@ -30,7 +30,7 @@ Before adding extra agents, try turning up **reasoning depth** (letting the assi
 *   **Vs. one fast model:** hands back to the planner when something gets tricky or fails twice.
 *   **Vs. `/boost`, `/swarm`, or `/run-workflow`:** no extra helpers to coordinate or wait on.
 
-Check [Choose a model](/docs/models#orchestrator) for your plan’s models, or change them in **Settings** > **Models** > **Orchestrator Settings** or `/model` (fixed pair on [Gemini Enterprise](/docs/enterprise#supported-models-in-gemini-enterprise)).
+Check [Choose a model](/docs/models#orchestrator) for your plan’s models, or change them in **Settings** > **Models** > **Orchestrator Settings** or `/model`.
 
 ![Orchestrator Settings in the Antigravity App showing planner and executor model menus](/assets/image/docs/models/orchestrator-settings-v3.png)
 

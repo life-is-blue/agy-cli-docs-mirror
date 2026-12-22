@@ -6,7 +6,7 @@ The `/swarm` command runs a team of named agents that split your task, work on t
 
 Note
 
-**Plan availability**: The `/swarm` command is available on **all plans** across the Google Antigravity App and the Antigravity CLI (on business and enterprise accounts, when allowed by organization admin settings), and in [Remote Agents](/docs/remote-agents#automations-and-swarm).
+**Plan availability**: The `/swarm` command is available on **all plans** across the Google Antigravity App and the Antigravity CLI (on business and enterprise accounts, when allowed by organization admin settings), and in [Remote Agents](/docs/remote-agents#automations-and-swarm). In **[Antigravity Mobile](/docs/mobile/workflows/)** (Android, iOS, and iPadOS), you can follow Swarm sessions on Cloud or paired Remote Control computers and open the **Swarm** sheet from coordinator messages to inspect board posts and jump into workers.
 
 **Preview**: Swarm is in preview. Every worker is its own agent, so a swarm uses quota much faster than a single conversation.
 

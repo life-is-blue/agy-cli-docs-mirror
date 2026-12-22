@@ -26,7 +26,7 @@ Starting in `v2.39.0`, the separate **Default** and **Request Review** presets a
 
 You can change the preset in three places:
 
-*   **For all projects**: Open **Settings** > **General** > **Global Permissions** > **Permission Preset** (**Permissions** > **This Computer** if remote agents are available to you).
+*   **For all projects**: Open **Settings** > **Permissions** > **Permission Preset** (**This Computer** if remote agents are available to you).
 *   **For a single project**: Override the global preset under **Settings** > **Projects**. Projects default to **Inherit Global**, which follows your global preset.
 *   **From the message box** (`v2.23.0+`): Choose a preset from the permissions picker. Picking a preset applies to the **active conversation** (or the next conversation started from the home screen) without changing your global or project default. To return the conversation to your configured default, select the preset marked **From settings**.
 

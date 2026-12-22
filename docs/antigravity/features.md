@@ -1,12 +1,12 @@
 # Antigravity features
 
-Available on: Antigravity App, Antigravity CLI, Web
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web
 
-The Antigravity App and the Antigravity CLI run the same agent, so most features work on both. This page starts with the features they share, and then covers the features that are specific to the [Antigravity App](#antigravity-app-features) and the [Antigravity CLI](#antigravity-cli-features).
+The Antigravity App, Antigravity Mobile, and Antigravity CLI run on the same agent harness, so core capabilities carry across surfaces. This page starts with shared features across surfaces, then covers features specific to the [Antigravity App](#antigravity-app-features), [Antigravity Mobile](#antigravity-mobile-features), and [Antigravity CLI](#antigravity-cli-features).
 
-## Features in the app and CLI
+## Shared features across surfaces
 
-Where a feature works differently in the App and the CLI, select your surface in the tabs. Your choice applies to every tab on this page and is remembered across the docs.
+Where a feature works differently across the App, Mobile, and CLI, select your surface in the tabs. Your choice applies to every tab on this page and is remembered across the docs.
 
 ### Projects
 
@@ -18,6 +18,12 @@ Agents work in **projects**, which define the folders an agent can access and th
 *   **Scoped settings**: Settings are scoped, allowing you to have different security settings per project. This means you can have a more permissive setting for a trusted project and a more restrictive security setting for an untrusted folder. For the available presets, refer to [Permission presets](/docs/permissions#permission-presets).
 *   **Scoped permissions**: Attach permission grants to projects to control what the agents are allowed to access. Permissions manually granted during a conversation can persist, allowing the agent to learn trusted actions over time.
 *   **Multi-folder access**: You can configure a project to work in multiple folders, allowing agents to operate across different codebases within the same conversation.
+
+### Antigravity Mobile
+
+*   **Remote projects and standalone runs**: Select **Remote** in the composer to create a project from a connected GitHub repository (**From GitHub repo…**, on personal Google Accounts), launch a standalone cloud run without a project (**No project**, or **Empty project** in Android’s project picker), or continue an existing remote project.
+*   **Remote Control repositories, folders, and worktrees**: Connect to a paired desktop, Googlebook, or CLI computer to pick a local repository and branch, select **Clone from GitHub…** or **Open Folder…** (including **New Folder**), or create an isolated Git worktree.
+*   **Inherited project settings**: Per-project permissions and multi-folder layouts configured in the desktop App apply automatically over Remote Control, and you can adjust the permission preset per conversation.
 
 ### Antigravity CLI
 
@@ -39,6 +45,11 @@ By default, agents ask before sensitive actions and limit their file access to y
     
 *   **Workspace trust**: Unfamiliar local repositories open in Restricted Mode, blocking repository-defined MCP servers, hooks, custom agents, Python workflows, executable plugin components, and workspace environment variables until you explicitly trust every folder in the project.
 
+### Antigravity Mobile
+
+*   **Interactive approval cards**: Review and approve terminal commands, file access, tool invocations, and external browser URLs with clear scopes—**Allow** (or **Allow once**), **Allow for this conversation**, or **Always allow** (with explicit confirmation before saving a rule).
+*   **Private lock-screen notifications**: Separate **Needs you** and **Finished runs** push channels redact sensitive details on locked screens until you unlock your device.
+
 ### Antigravity CLI
 
 *   **Interactive approvals**: The default `request-review` permission asks before the agent writes files, runs shell commands, or uses web tools, unless one of your allow rules matches. In [`auto` mode](/docs/cli/modes), the CLI approves workspace file edits, allows reading files outside your workspace (`v1.5.14+`), runs shell commands inside the [terminal sandbox](/docs/sandbox), and evaluates commands outside the sandbox so only risky or irreversible actions ask for your approval.
@@ -49,7 +60,7 @@ By default, agents ask before sensitive actions and limit their file access to y
 
 ### Orchestrator
 
-Select **Orchestrator** in the model selector (or with `/model` in the CLI) to get the quality of a larger planner model with faster turnaround and fewer tokens used. The planner explores the codebase, plans the work, and reviews progress, while a faster executor model (such as Gemini 4 Hydrogen) carries out the searches, edits, builds, and test runs, handing control back to the planner whenever the plan needs repair. On Google AI Ultra and Google AI Pro, you can customize your default **Orchestrator Model** and **Executor Model** in the Antigravity App under **Settings** > **Models** > **Orchestrator Settings** or pick a planner for a single conversation from the **Orchestrator** submenu, and step the **Planner** bar on the **Orchestrator** row in `/model` in the CLI; in Gemini Enterprise, Orchestrator only runs Gemini 4 Carbon paired with Gemini 4 Hydrogen (custom role selection isn’t available). Orchestrator is available on Google AI Ultra, Google AI Pro (paid plans, or trials with eligible premium devices), [Gemini Team plans](/docs/teams), [Google Workspace pay-as-you-go](/docs/workspace), and [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise).
+Select **Orchestrator** in the model selector (or with `/model` in the CLI) to get the quality of a larger planner model with faster turnaround and fewer tokens used. The planner explores the codebase, plans the work, and reviews progress, while a faster executor model (Gemini Helium by default, falling back to Gemini Hydrogen where Gemini Helium isn’t available) carries out the searches, edits, builds, and test runs, handing control back to the planner whenever the plan needs repair. In local sessions on supported builds, customize your default **Orchestrator Model** and **Executor Model** in the Antigravity App under **Settings** > **Models** > **Orchestrator Settings** (or pick a planner for a single conversation from the **Orchestrator** submenu). In the CLI, configure **Planner** and **Executor** roles on the **Orchestrator** row in `/model`. Orchestrator is available on Google AI Ultra, Google AI Pro (paid plans, or trials with eligible premium devices), [Gemini Team plans](/docs/teams), [Google Workspace pay-as-you-go](/docs/workspace), and [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise).
 
 [Learn more about Orchestrator](/docs/models#orchestrator).
 
@@ -60,6 +71,10 @@ The main agent can delegate work, such as research, builds, or test runs, to sub
 ### Antigravity App
 
 In the side panel’s **Overview**, open **Subagents** and select a subagent to follow its conversation.
+
+### Antigravity Mobile
+
+Track active child agents from the status pill above the composer, open **Subagents** from the conversation overflow menu to browse **Active** and **Previous** subagents, tap any inline subagent card to inspect its read-only transcript, or tap **Stop** to interrupt a subagent from your phone, foldable, tablet, or iPad.
 
 ### Antigravity CLI
 
@@ -85,6 +100,11 @@ Let the `browser` subagent open pages, click through flows, inspect console and 
 *   **Parallel tabs and live handoff**: Run multiple `browser` subagents simultaneously in isolated tabs with an animated live cursor, zero focus theft, a one-click **Stop** takeover button, and pause-and-resume sign-in handoff.
 *   **Chrome DevTools on business and enterprise accounts**: Run [`/browser`](/docs/commands/browser) to drive your local Google Chrome (`v144+`) through Chrome DevTools MCP.
 
+### Antigravity Mobile
+
+*   **Live browser streaming**: Tap **Watch live** on a running `browser` subagent card to watch frames in real time on both Remote Agents (view-only) and paired Remote Control desktops.
+*   **Interactive takeover on Remote Control**: Tap **Take control** / **Hand back** (Android) or **Take Control** / **Hand Back** (iOS and iPadOS) to tap, scroll, navigate, or sign in on your paired workstation’s browser and return control when ready.
+
 ### Antigravity CLI
 
 *   **On-demand via `/browser`**: Run [`/browser`](/docs/commands/browser) to drive local Google Chrome (`v144+`) through Chrome DevTools MCP in an isolated subagent context.
@@ -106,6 +126,10 @@ Point the agent at the right context so it doesn’t have to search for it.
 
 Type `@` in the message box to mention files, folders, rules, and past conversations, or select text in a response, file, diff, or artifact and click **Quote** to add it to your next message.
 
+### Antigravity Mobile
+
+Select any passage in an agent response and tap **Quote** to stage it above your composer, or type `@` on both Android and iOS to mention files, past conversations, and rules.
+
 ### Antigravity CLI
 
 Type `@` in the prompt box to mention files and directories, or start your prompt with `@` and a subagent’s name to send that subagent a message.
@@ -123,6 +147,12 @@ Antigravity features built-in live voice transcription, allowing you to prompt a
 *   **Conversational awareness**: Antigravity gives the speech recognizer your recent conversation and the text around your cursor, so project-specific terms are more likely to come through correctly.
 *   **Where it works**: Use voice in the message box to start conversations and send prompt updates, and in artifact comments to leave precise, inline feedback on plans, code diffs, and deliverables.
 *   **Talk with the agent**: To have a spoken, two-way conversation with the agent instead of dictating, use [voice mode](/docs/voice-mode).
+
+### Antigravity Mobile
+
+*   **Built-in composer dictation**: Tap the microphone button in the composer on both **Android** and **iOS / iPadOS** to dictate prompts directly into a run.
+*   **Android quick capture**: Add the **Voice run** Quick Settings tile on Android to start a dictated run from anywhere.
+*   **Two-way Voice mode**: Real-time Gemini Live voice mode is not supported on mobile.
 
 ### Antigravity CLI
 
@@ -145,7 +175,11 @@ To turn on Remote Control:
 
 ### Antigravity App
 
-In **Settings**, open **Application** and turn on **Enable Remote Control**. You can then enter a **Device Name** to identify the machine.
+In **Settings**, open **Environments** (under **System**) and turn on **Enable Remote Control**. You can then enter a **Device name** to identify the computer and scan the QR code or click **copy link** (or click **Pair a new device** on supported work accounts).
+
+### Antigravity Mobile
+
+Sign in with the same [eligible Google Account](/docs/mobile/overview/#eligibility), scan your host QR code with the built-in in-app QR scanner or open a `/r/` link, or pick any online workstation (**Connected · Direct** or **Connected · Relayed**) from the **Devices** sheet to steer local repositories, branches, and Git worktrees over encrypted WebRTC.
 
 ### Antigravity CLI
 
@@ -170,6 +204,10 @@ To start a remote conversation:
 ### Antigravity App
 
 In the left sidebar, click the new-project button next to **Projects** to create a remote project, or open [antigravity.google.com](https://antigravity.google.com) in any browser.
+
+### Antigravity Mobile
+
+Select **Remote** in the **Devices** sheet on any [eligible account](/docs/mobile/overview/#eligibility), pick a connected GitHub repository and branch (on personal Google Accounts)—or start a standalone cloud run—and follow progress with private push notifications.
 
 ### Antigravity CLI
 
@@ -199,6 +237,10 @@ Plugins are namespaced bundles that can contain skills, agents, rules, MCP serve
 ### Antigravity App
 
 In the left sidebar, click **Plugins**, and then open the **Marketplace** tab to browse and install plugins. Plugins that you install in the App also appear in the CLI.
+
+### Antigravity Mobile
+
+Open **Settings > Manage plugins** (Android) or **Settings > Plugins** (iOS and iPadOS) to browse and manage plugins for **Remote** (**Remote plugins** / **Remote Plugins**; OAuth Marketplace plugins require a personal Google Account, and **Google Cloud: Antigravity Apps** requires Google AI Pro or Google AI Ultra) or any paired Remote Control computer, check **Connected**, **Installed**, and **Needs reconnect** status, toggle installed plugins on or off, and complete OAuth or credential sign-in in-app.
 
 ### Antigravity CLI
 
@@ -330,6 +372,37 @@ The Antigravity App provides a Git-native **Review** pane for the changes in you
 
 [Learn more about reviewing changes](/docs/review-changes).
 
+## Antigravity Mobile features
+
+These features are tailored to native **Android 14+**, **iOS 26+**, and **iPadOS 26+** devices.
+
+### Live agent dashboard and push triage
+
+Open straight to a live dashboard grouped by **Status** (**Pinned**, **Unread**, **Running**, **Idle**) or **Project** with a badged **View options** menu (**Needs you** and **Archived** filters), device scoping (**All devices**, **Remote**, or a paired workstation), and separate **Needs you** and **Finished runs** push notification channels that redact sensitive code on locked screens.
+
+### Adaptive foldable, tablet, iPhone Duo, and iPad split view
+
+On unfolded Android foldables (`600dp+`, such as Pixel Fold), Android tablets, unfolded iPhone Duo, and iPad, Antigravity Mobile expands into a two-pane inspector so you can follow active turns on the left while reviewing unified **Review Changes** diffs, interactive artifact previews, inline PDFs, or HTML embeds on the right.
+
+### Android
+
+![Antigravity Mobile running side by side on Android across Pixel 11 Pro and unfolded Pixel 11 Pro Fold in two-pane split view](/assets/image/product/antigravity-mobile/form-factors-android.jpg)
+
+### iOS and iPadOS
+
+![Antigravity Mobile running side by side on iOS and iPadOS across iPhone 18 Pro, unfolded iPhone Duo, and landscape iPad Pro](/assets/image/product/antigravity-mobile/form-factors-ios.jpg)
+
+### Live browser streaming and `localhost` previews
+
+Watch `browser` subagents run live inside mobile (with interactive **Take control** / **Hand back** on paired Remote Control desktops) and tap `http://localhost:<port>` links started by an agent to inspect an isolated in-app preview.
+
+### Native Android and iOS integrations
+
+*   **Android**: Inline notification **Reply**, floating **Android Bubbles**, **New run** and **Voice run** Quick Settings tiles, launcher shortcuts, OS Share sheet and **Ask Antigravity** text selection, and built-in composer voice dictation.
+*   **iOS and iPadOS**: Two-channel push alerts (**Needs you** and **Finished runs**) with lock-screen redaction, Universal Links (`/r/`, `/remote/`) and `antigravity://` deep links, built-in composer voice dictation, and inline PDFKit and video viewers.
+
+[Explore Antigravity Mobile overview](/docs/mobile/overview) and [Mobile workflows and UI](/docs/mobile/workflows).
+
 ## Antigravity CLI features
 
 These features are specific to the Antigravity CLI.
@@ -342,6 +415,14 @@ Run `agy` to work with the agent in an interactive terminal UI. Besides the shar
 *   **Execution modes**: [Choose an execution mode](/docs/cli/modes) to control whether the CLI pauses to ask before it modifies files or runs commands.
 
 [Browse all CLI commands](/docs/cli/reference).
+
+### Agent View and shared local server
+
+Run `agy agentview` (or press Option + \[ on macOS or Alt + \[ on Windows and Linux) to monitor, search, and triage parallel conversations in a split terminal workspace (`v1.6.0+`). Conversations group automatically by urgency (**Pinned**, **Needs you**, **Working**, **Unread**, **Recent**, and **Older**), and you can preview the latest turn or approve pending requests inline without leaving your active chat.
+
+A persistent shared local CLI server (`agy server`) backs Agent View so multiple terminals share live state. Run `/detach` to leave active turns running in the background, then reattach later with `agy agentview` or `agy --server -c`.
+
+[Learn more about Agent View](/docs/cli/agent-view).
 
 ### Review changes with `/diff`
 

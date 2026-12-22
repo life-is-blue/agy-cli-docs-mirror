@@ -105,7 +105,7 @@ For a quick follow-up on a regular chat reply, highlight the phrase and click **
 
 ### Know what approvals cover and protect your originals
 
-Antigravity starts in **Request Review** (adjustable in **Settings** > **General** > **Global Permissions** > **Permission preset**, or in the permissions picker beside the message box). Under **Request Review**, Antigravity can read and edit files inside your open project folder without pausing, while stopping with a plain-language summary before touching files outside that folder, running sensitive commands, or creating, editing, sharing, sending, or deleting in connected apps. Read-only Google Workspace lookups run automatically on personal Google Accounts, while changes ask separately.
+Antigravity starts in **Request Review** (adjustable in **Settings** > **Permissions** > **Permission preset**, or in the permissions picker beside the message box). Under **Request Review**, Antigravity can read and edit files inside your open project folder without pausing, while stopping with a plain-language summary before touching files outside that folder, running sensitive commands, or creating, editing, sharing, sending, or deleting in connected apps. Read-only Google Workspace lookups run automatically on personal Google Accounts, while changes ask separately.
 
 Because Antigravity can edit files inside your active folder directly when asked, protect original templates and earlier drafts by asking for an **artifact** first or a new versioned filename.
 

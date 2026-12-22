@@ -125,6 +125,8 @@ You can also resume a conversation when you start the CLI:
 
 To learn how to rename, delete, and import conversations, see [Resume command (`/resume`)](/docs/cli/commands/resume).
 
+To run full-text search across past conversation messages and filter by status or workspace in Antigravity CLI `v1.6.0` and later, open [Agent View](/docs/cli/agent-view#search-and-filter) with `agy agentview` and press /, or pass a query directly (for example, `agy agentview webhook`).
+
 ### Search code
 
 Ask the agent directly in the prompt box to search for symbols, strings, or patterns across your workspace.

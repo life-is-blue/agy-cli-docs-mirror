@@ -1,6 +1,6 @@
 # Artifacts
 
-Available on: Antigravity App, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
 
 An **artifact** is a structured deliverable created by the agent to accomplish its task and communicate its progress and thinking to you. Artifacts include rich Markdown plans (implementation plans), code diffs, architecture diagrams, images, and browser recordings.
 
@@ -8,7 +8,7 @@ As agents become more autonomous and execute complex tasks over longer periods, 
 
 ## Reviewing artifacts across surfaces
 
-Artifacts are primarily generated during the agent’s **Planning mode** and are accessible across both the Antigravity App and the Antigravity CLI.
+Artifacts are primarily generated during the agent’s **Planning mode** and are accessible across the Antigravity App, Antigravity Mobile, and Antigravity CLI.
 
 ### Antigravity App
 
@@ -18,6 +18,14 @@ The desktop app features a visual sidebar and review pane specifically optimized
 *   **Export as PDF**: On rendered Markdown artifacts, open the overflow menu in the artifact header and choose **Export as PDF** to save or print a formatted copy.
 *   **Interactive HTML**: Open interactive widgets that the agent builds, for example with [`/generative_ui`](/docs/commands/generative-ui), and use them in the side panel. Press Cmd + F (macOS) or Ctrl + F (Windows and Linux) to search inside the view, or select text to choose **Comment** or **Add to Chat**.
 *   **Refresh from disk**: Click **Refresh** in the artifact header to reload the latest contents after external edits.
+
+### Antigravity Mobile
+
+Antigravity Mobile renders deliverables natively on Android, iOS, and iPadOS so you can verify progress on the go:
+
+*   **Rich viewers**: Inspect Markdown plans, syntax-highlighted code blocks, LaTeX math, carousels, interactive HTML embeds, inline PDFs (Jetpack PDF on Android; PDFKit on iOS), inline video playback, zoomable images, and **Review Changes** unified diffs—then export via native **Save** or **Share**.
+*   **Foldable, tablet, iPhone Duo, and iPad split view**: Open artifacts and code diffs in a persistent right-hand inspector alongside your conversation on unfolded Android foldables, Android tablets, unfolded iPhone Duo, and iPad.
+*   **Inline artifact comments and Quote**: Select passages in Markdown artifacts to add inline **Comments** (queued into a review or sent immediately), or select text in an agent response and tap **Quote** to stage the passage above the composer. (For inline diff line comments, open the synced conversation in the desktop Antigravity App.)
 
 ### Antigravity CLI
 

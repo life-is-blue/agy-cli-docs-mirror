@@ -24,7 +24,7 @@ _(developers, CI/CD, CLI & SDK)_ |
 | **Admin console** | [Gemini Admin Console](/docs/business/gemini-admin-console) | [Gemini Admin Console](/docs/business/gemini-admin-console) | [Gemini Admin Console](/docs/business/gemini-admin-console) _(no GCP setup)_  
 or Google Cloud console _(BYOID, DRZ, VPC-SC, Audit Logs, HIPAA)_ | Google Cloud console (`Gemini Platform API`)  
 or Google AI Studio (`Gemini API`) |
-| **Included usage** | Per-user usage shared with Gemini agent (**Team Standard**, or **Team Premium** with 5x more usage; see [Plans and pricing](/pricing?tab=business)) | Consumption-only | Pooled 7-day quota per Standard/Plus seat; consumption-only for Pay-as-you-go | Consumption-only |
+| **Included usage** | Per-user 5-hour and weekly quota shared with Gemini agent (**Team Standard**, or **Team Premium** with 5x more usage; see [Plans and pricing](/pricing?tab=business)) | Consumption-only | Pooled 7-day quota per Standard/Plus seat; consumption-only for Pay-as-you-go | Consumption-only |
 | **Billing & terms** | Per-seat subscription  
 [Antigravity Terms](/terms) _(company data not used for training by default)_ | Shared **prepaid credits** (optional auto-reload)  
 [Antigravity Terms](/terms) _(company data not used for training by default)_ | Seat licenses + optional pay-as-you-go overages  

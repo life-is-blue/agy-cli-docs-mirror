@@ -55,6 +55,10 @@ The Antigravity CLI has two ways to use your voice:
 
 To learn more about dictation, see [Voice dictation in the CLI](/docs/cli/commands/voice).
 
+Voice on Antigravity Mobile
+
+Two-way real-time **Voice mode** (Gemini Live) is not supported on Antigravity Mobile. Both **Android** and **iOS / iPadOS** include a built-in composer voice dictation button, and Android also adds a **Voice run** Quick Settings tile for starting dictated runs from anywhere. See [Mobile workflows and UI](/docs/mobile/workflows).
+
 ## Start voice mode
 
 ### Antigravity App
@@ -236,13 +240,13 @@ To dictate a prompt instead, end voice mode first, and then run `/voice dictate`
 
 ### Antigravity App
 
-Voice settings are in **Settings** > **General** > **Voice mode**:
+Voice settings are in **Settings** > **Voice** > **Voice mode**:
 
 ![The Voice mode section in Settings, with a Voice row described as The voice used in Voice mode. Powered by Gemini Live. that shows Fola and a Change button, a Microphone row set to System default, and a Volume row described as How loud Antigravity's voice is. with a slider at 100%](/assets/image/docs/voice-mode/voice-mode-settings-voice.png)
 
 To change your voice settings, do the following:
 
-1.  Open **Settings**: press Cmd + , on macOS or Ctrl + , on Windows and Linux, or click **Settings** at the bottom of the left sidebar. Then go to **General**.
+1.  Open **Settings**: press Cmd + , on macOS or Ctrl + , on Windows and Linux, or click **Settings** at the bottom of the left sidebar. Then go to **Voice**.
     
 2.  In the **Voice mode** section, do any of the following:
     
@@ -311,7 +315,7 @@ If voice mode doesn’t work as expected, try the following solutions:
 *   **“Microphone blocked. Allow mic access.”**: the Antigravity App can’t use your microphone. Allow microphone access for the Antigravity App in your operating system’s privacy settings, and then start voice mode again:
     *   **macOS**: go to **System Settings** > **Privacy & Security** > **Microphone**.
     *   **Windows**: go to **Settings** > **Privacy & security** > **Microphone**, and make sure that **Let desktop apps access your microphone** is on.
-*   **No audio from your microphone**: if **No audio from** followed by your microphone’s name, or **No mic audio detected**, appears above the voice mode panel, the Antigravity App isn’t getting any sound from your microphone. Click **Switch mic** and choose another microphone, or choose one in **Settings** > **General** > **Voice mode** > **Microphone**.
+*   **No audio from your microphone**: if **No audio from** followed by your microphone’s name, or **No mic audio detected**, appears above the voice mode panel, the Antigravity App isn’t getting any sound from your microphone. Click **Switch mic** and choose another microphone, or choose one in **Settings** > **Voice** > **Voice mode** > **Microphone**.
 *   **“Couldn’t connect” or “Disconnected”**: click **Try again**. If voice mode still can’t connect, it might not be available for your account yet.
 *   **“Usage limit reached”**: you’ve reached a usage limit for your plan. To learn about limits, see [Plans](/docs/plans).
 

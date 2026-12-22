@@ -1,6 +1,6 @@
 # Choose a model
 
-Available on: Antigravity App, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode), Antigravity IDE
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode), Antigravity IDE
 
 Antigravity gives you access to leading frontier reasoning models from Google DeepMind and partner providers. You can switch models at any time and choose a thinking level (`Low`, `Medium`, `High`, or `Extra` on supported models) to balance response speed for quick edits against deeper multi-step reasoning for complex architecture and debugging tasks. To pair a top-tier planner model with a faster executor model in the same conversation, select [Orchestrator](#orchestrator).
 
@@ -10,7 +10,7 @@ You can select which reasoning model you want to use from the model selector men
 
 † Available with paid Google AI Pro plans or on trial with eligible premium devices. To switch to a paid Google AI Pro plan, [submit a request](https://one.google.com/support).
 
-‡ In [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise), Orchestrator only runs Gemini Carbon (High) as the planner paired with Gemini Hydrogen (High) as the executor; custom planner and executor selection is available on Google AI Pro and Google AI Ultra only.
+‡ In [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise) (including Google Cloud project pay-as-you-go and ADC), Gemini Team plans, and Google Workspace pay-as-you-go, Orchestrator resolves planner and executor models dynamically from your administrator-enabled catalog and supports custom selection in local App and CLI sessions on App v2.40.0+ and CLI v1.5.28+. Earlier builds on Gemini Enterprise, Google Cloud project pay-as-you-go, and ADC fall back to Gemini Carbon (High) paired with Gemini Hydrogen (High).
 
 Greyed-out models are shown for reference and require a paid Google AI Pro or Google AI Ultra plan. See [Plans](/docs/plans/) for details.
 
@@ -41,7 +41,7 @@ For the core reasoning model, Antigravity offers leading frontier models. Availa
 
 † Available with paid Google AI Pro plans or on trial with eligible premium devices. To switch to a paid Google AI Pro plan, [submit a request](https://one.google.com/support).
 
-‡ In [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise), Orchestrator only runs Gemini Carbon (High) as the planner paired with Gemini Hydrogen (High) as the executor; custom planner and executor selection is available on Google AI Pro and Google AI Ultra only.
+‡ In [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise) (including Google Cloud project pay-as-you-go and ADC), Gemini Team plans, and Google Workspace pay-as-you-go, Orchestrator resolves planner and executor models dynamically from your administrator-enabled catalog and supports custom selection in local App and CLI sessions on App v2.40.0+ and CLI v1.5.28+. Earlier builds on Gemini Enterprise, Google Cloud project pay-as-you-go, and ADC fall back to Gemini Carbon (High) paired with Gemini Hydrogen (High).
 
 To learn more about reasoning model rate limits—including differences between paid Google AI Pro plans and Google AI Pro trials—refer to the [plans page](/docs/plans). If you are using Antigravity with Gemini Enterprise, see [Supported models in Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise).
 
@@ -53,8 +53,8 @@ To learn more about reasoning model rate limits—including differences between 
 
 *   **Thinking levels**: `Low`, `Medium` (default), `High`, and `Extra`. In the [Antigravity CLI](/docs/cli/commands/effort), these are `low`, `medium`, `high`, and `xhigh` (for example, `--model gemini-4-neon-xhigh`).
 *   **Context window**: Up to 512K tokens.
-*   **Availability**: Google AI Ultra, Google AI Pro (paid plans, or trials with eligible premium devices), and [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise). Gemini Neon isn’t available on Free and Plus plans.
-*   **Orchestrator**: On Google AI Ultra and Google AI Pro, select [Orchestrator](#orchestrator) to plan with Gemini Neon and hand implementation steps to a faster executor, or choose Gemini Neon as the executor itself (in Gemini Enterprise, Orchestrator only pairs Gemini Carbon with Gemini Hydrogen).
+*   **Availability**: Google AI Ultra, Google AI Pro (paid plans, or trials with eligible premium devices), [Gemini Team plans](/docs/teams), [Google Workspace pay-as-you-go](/docs/workspace), and [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise). Gemini Neon isn’t available on Free and Plus plans.
+*   **Orchestrator**: Select [Orchestrator](#orchestrator) on Google AI Ultra, Google AI Pro, Gemini Team plans, Google Workspace pay-as-you-go, or Gemini Enterprise (where enabled) to plan with Gemini Neon by default and hand implementation steps to a faster executor, or choose Gemini Neon as the executor itself.
 
 ### Gemini Helium
 
@@ -63,24 +63,26 @@ To learn more about reasoning model rate limits—including differences between 
 *   **Thinking levels**: `Low`, `Medium`, `High` (default), and `Extra`. In the [Antigravity CLI](/docs/cli/commands/effort), these are `low`, `medium`, `high`, and `xhigh` (for example, `--model gemini-helium-xhigh`).
 *   **Context window**: Up to 512K tokens.
 *   **Availability**: All plans, including Free, Google AI Plus, Google AI Pro (trials and paid plans), Google AI Ultra, [Gemini Team plans](/docs/teams), [Google Workspace pay-as-you-go](/docs/workspace), and [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise).
-*   **Orchestrator**: On Google AI Ultra and Google AI Pro, select [Orchestrator](#orchestrator) to pair a larger planner model (such as Gemini 4 Neon or Gemini Carbon) with Gemini Helium as the executor model.
+*   **Orchestrator**: **Gemini Helium** is the default executor model for [Orchestrator](#orchestrator) whenever it’s available on your plan, region, and client version—pairing a larger planner model (such as Gemini Neon, Gemini Carbon, Gemini Argon, or Claude Opus 5.5) with Gemini Helium for fast implementation (falling back to Gemini Hydrogen when Gemini Helium isn’t available).
 
 ## Orchestrator
 
-**Orchestrator** is a model selector option available on **Google AI Ultra**, **Google AI Pro** (paid plans, or trials with eligible premium devices), and **[Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise)** that pairs two models in a single conversation: a larger **orchestrator (planner) model** plans and reviews the work, while a faster **executor model** carries out searches, file edits, builds, and tests.
+**Orchestrator** pairs two models in a single conversation: a larger **orchestrator (planner) model** plans and reviews the work, while a faster **executor model** carries out searches, file edits, builds, and tests. It’s available on **Google AI Ultra**, **Google AI Pro** (paid plans, or trials with eligible premium devices), **[Gemini Team plans](/docs/teams)**, **[Google Workspace pay-as-you-go](/docs/workspace)**, and **[Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise)** (including Google Cloud project pay-as-you-go and Application Default Credentials).
 
-On **Google AI Ultra** and **Google AI Pro** in the **Antigravity App**, you can choose the orchestrator and executor models and their thinking levels under **Settings** > **Models** > **Orchestrator Settings**, or hover **Orchestrator** in the model selector to override the planner for a single conversation:
+In the **Antigravity App**, choose your default orchestrator and executor models and thinking levels under **Settings** > **Models** _(labeled **Models & Usage** in `v2.42`)_ > **Orchestrator Settings**, or hover **Orchestrator** in the model selector to override the planner for a single conversation:
 
 | Role | Responsibilities | Supported models |
 | --- | --- | --- |
-| **Orchestrator Model** (planner) | Explores the codebase, writes the plan, and reviews progress | [**Gemini Neon**](#gemini-neon) (default), [**Gemini Carbon**](/blog/gemini-4-carbon-in-google-antigravity), **Claude Opus 5.5** |
-| **Executor Model** | Searches, edits files, runs builds and tests | [**Gemini Helium**](#gemini-helium), [**Gemini Hydrogen**](/blog/gemini-4-hydrogen-in-google-antigravity) (default), [**Gemini Neon**](#gemini-neon), **Claude Sonnet 5.5** |
+| **Orchestrator Model** (planner) | Explores the codebase, writes the plan, and reviews progress | [**Gemini Neon**](#gemini-neon) (default), [**Gemini Carbon**](/blog/gemini-4-carbon-in-google-antigravity), [**Gemini Argon**](/blog/gemini-4-argon-in-google-antigravity) _(Gemini Enterprise via Google Cloud console or Gemini Platform API only)_, **Claude Opus 5.5** |
+| **Executor Model** | Searches, edits files, runs builds and tests | [**Gemini Helium**](#gemini-helium) (default), [**Gemini Hydrogen**](/blog/gemini-4-hydrogen-in-google-antigravity) _(fallback when Gemini Helium isn’t available)_, [**Gemini Neon**](#gemini-neon), **Claude Sonnet 5.5** |
 
-Available models and thinking levels match your plan (refer to the [reasoning model table](#reasoning-model)). If you select **Gemini Neon** as both the orchestrator and executor at different thinking levels (for example, `High` for planning and `Low` for execution), Orchestrator hands off between them as usual; if you set both to the same thinking level, Antigravity runs that model directly without a separate hand-off. In the **Antigravity CLI** on Google AI Ultra and Google AI Pro, `/model` offers a single **Orchestrator** row where you can choose a **Planner** (and, in `v1.5.14+`, press Tab to choose an **Executor** and their effort levels).
+Available models and thinking levels match your plan and administrator-enabled catalog (refer to the [reasoning model table](#reasoning-model)). Each role defaults to the first enabled model listed above at `High` thinking effort (or the highest enabled effort level if `High` isn’t available). If you select **Gemini Neon** as both the orchestrator and executor at different thinking levels (for example, `High` for planning and `Low` for execution), Orchestrator hands off between them as usual; if you set both to the same thinking level (`v2.36.0+` App or `v1.5.17+` CLI), Antigravity runs that model directly without a separate hand-off. In the **Antigravity CLI**, `/model` offers a single **Orchestrator** row where you can choose a **Planner**, an **Executor**, and their effort levels.
 
-Gemini Enterprise
+Business, Enterprise, and Antigravity Mobile
 
-In [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise) (and with [Application Default Credentials](/docs/business/authentication#application-default-credentials-adc)), **Orchestrator** (`gemini-pro-orchestrator`) only runs **Gemini Carbon** (`High`) as the planner paired with **Gemini Hydrogen** (`High`) as the executor, and appears whenever both models are available to your account. The planner slide-out submenu, **Orchestrator Settings**, and `/model` **Planner** bar—including **Gemini Neon** and **Claude** options—are available only on Google AI Ultra and Google AI Pro.
+*   **Business and Enterprise plans**: Custom planner and executor selection works in local **Antigravity App** (`v2.40.0+`) and **Antigravity CLI** (`v1.5.28+`) sessions across **[Gemini Enterprise](/docs/business/models#selecting-models-and-thinking-levels)**, **Google Cloud project pay-as-you-go**, **[Application Default Credentials (ADC)](/docs/business/authentication#application-default-credentials-adc)**, **[Gemini Team plans](/docs/teams)**, and **[Google Workspace pay-as-you-go](/docs/workspace)** (not on hosted [Remote Agents](/docs/remote-agents)). Roles resolve dynamically from your administrator-enabled catalog; see [Business Orchestrator details](/docs/business/models#selecting-models-and-thinking-levels) for earlier-build fallbacks and regional availability for **Gemini Helium** (`global` and `us` on `v2.41.1+` App / `v1.5.32+` CLI).
+*   **Antigravity Enterprise Gateway**: With [Antigravity Enterprise Gateway](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools/deploy-enterprise-gateway) and Antigravity App `v2.42.0+`, you can select Orchestrator planner and executor models from your gateway model catalog. Only enabled non-image models with a resolved provider qualify (built-in IDs, `google/`/`anthropic/`/`openai/`\-prefixed IDs, or custom aliases with `provider` set).
+*   **Antigravity Mobile**: Standard frontier models, thinking levels (`Low`, `Medium`, `High`, `Extra`, and `Max` where supported), and plan-eligible preset **Orchestrator** variants (such as **Orchestrator (Neon)** and **Orchestrator (Carbon)**) work on Remote Agents across Android, iOS, and iPadOS; paired [Remote Control](/docs/remote-control/?tab=mobile) sessions also include custom **Orchestrator** planner and effort selection.
 
 Each planner and executor model is also available as a standalone option in the model selector, depending on your plan. Orchestrator coordinates them automatically, so you get top-tier planning quality while finishing faster and using fewer tokens than running the planner alone.
 
@@ -99,16 +101,23 @@ These hand-offs happen automatically within a single response, so you don’t ne
 
 1.  Click the model selector under the conversation prompt box.
     
-2.  Click **Orchestrator** to select it. On Google AI Ultra and Google AI Pro, clicking **Orchestrator** uses your active **Orchestrator Model** from **Settings** > **Models** > **Orchestrator Settings** (shown next to **Orchestrator**, such as `Gemini Neon Medium`), or you can hover **Orchestrator** to pick a planner model and thinking level for the current conversation only.
+2.  Click **Orchestrator** to use your active **Orchestrator Model** from **Settings** > **Models** > **Orchestrator Settings** (shown next to **Orchestrator**), or hover **Orchestrator** to pick a planner model and thinking level for the current conversation only.
     
 
 Selecting Orchestrator in the Antigravity App: open the model selector under the prompt box, hover the New badge on Orchestrator to view its summary, open the Orchestrator submenu to pick Gemini Carbon High as the planner for the conversation, and type a task.
 
-To change the default **Orchestrator Model** and **Executor Model** used across new Orchestrator conversations, open **Settings** > **Models** and update **Orchestrator Settings**:
+To change the default **Orchestrator Model** and **Executor Model** used across new Orchestrator conversations, open **Settings** > **Models** _(labeled **Models & Usage** in `v2.42`)_ and update **Orchestrator Settings**:
 
-![Orchestrator Settings under Settings > Models in the Antigravity App, showing default Orchestrator Model and Executor Model selectors.](/assets/image/docs/models/orchestrator-settings-v3.png)
+![Orchestrator Settings under Settings > Models in the Antigravity App, showing Orchestrator Model and Executor Model selectors.](/assets/image/docs/models/orchestrator-settings-v3.png)
 
-Like any other model, Orchestrator stays selected for the rest of the conversation until you choose a different model. Custom orchestrator and executor model selection in the App applies to local conversations.
+Like any other model, Orchestrator stays selected for the rest of the conversation until you choose a different model. Custom orchestrator and executor model selection applies to local conversations and to personal Google Accounts on hosted [Remote Agents](/docs/remote-agents); business and enterprise hosted remote sessions don’t support custom selection.
+
+### Antigravity Mobile
+
+On **Android**, **iOS**, and **iPadOS**, you can switch models and thinking levels (Low, Medium, High, Extra, or Max where supported) directly from the composer model sheet on both **Remote** and **Remote Control** runs:
+
+*   **Remote runs**: Tap the model selector in the mobile composer and pick any plan-eligible preset **Orchestrator** option (such as **Orchestrator (Neon)** or **Orchestrator (Carbon)**) alongside standalone frontier models.
+*   **Paired Remote Control runs**: Connect to a paired desktop, Googlebook, or CLI computer via [Remote Control](/docs/remote-control/?tab=mobile), tap the model selector, choose **Orchestrator**, and (on eligible plans) customize your planner model and thinking effort for the conversation.
 
 ### Antigravity CLI
 
@@ -116,13 +125,13 @@ Selecting Orchestrator in the Antigravity CLI: complete /model with Tab, highlig
 
 You can select Orchestrator in any of the following ways:
 
-*   **Interactive picker**: Run `/model`, highlight **Orchestrator** (on Google AI Ultra and Google AI Pro, use ← / → to choose a **Planner**—and in `v1.5.14+`, press Tab to choose an **Executor** and their effort levels), and press Enter. Your choice persists across sessions.
+*   **Interactive picker**: Run `/model`, highlight **Orchestrator**, use ← / → to change a role or effort level, press Tab to move between **Planner**, **Executor**, and their effort controls, and press Enter. Your choice persists across sessions (requires `v1.5.14+` on personal plans, or `v1.5.28+` on business and enterprise plans).
     
-*   **At startup**: Pass the model’s name or identifier when you launch the CLI or run it in [headless mode](/docs/cli/headless) (use `--model gemini-pro-orchestrator` in [Gemini Enterprise](/docs/business/models#selecting-models-and-thinking-levels)):
+*   **At startup**: Pass `gemini-pro-orchestrator` (or another Orchestrator identifier from `agy models`) when you launch the CLI or run it in [headless mode](/docs/cli/headless). In local sessions on supported builds, Orchestrator uses your saved `/model` planner and executor roles (or your plan’s defaults):
     
     ```bash
-    agy --model "Orchestrator (Neon)"
-    agy -p "Add input validation to the signup form and run the tests." --model "Orchestrator (Carbon)"
+    agy --model gemini-pro-orchestrator
+    agy -p "Add input validation to the signup form and run the tests." --model gemini-pro-orchestrator
     ```
     
 
@@ -130,7 +139,7 @@ Run `agy models` to list every model identifier available to your account. Becau
 
 ### When to use Orchestrator
 
-*   **Orchestrator (recommended default)**: Most day-to-day development, such as feature work, bug fixes, refactoring, and multi-file debugging, where you want a top-tier planner model (such as Gemini Neon, Gemini Carbon, or Claude Opus 5.5) to plan and review the work while an executor model (Gemini Helium, Gemini Hydrogen, Gemini Neon, or Claude Sonnet 5.5) carries out implementation steps.
+*   **Orchestrator (recommended default)**: Most day-to-day development, such as feature work, bug fixes, refactoring, and multi-file debugging, where you want a top-tier planner model (such as Gemini Neon, Gemini Carbon, Gemini Argon on Enterprise, or Claude Opus 5.5) to plan and review the work while an executor model (Gemini Helium, Gemini Hydrogen, Gemini Neon, or Claude Sonnet 5.5) carries out implementation steps.
 *   **Gemini Neon or Gemini Carbon**: Work where every intermediate step needs maximum reasoning depth on a single model, such as designing complex distributed systems from scratch, untangling subtle concurrency race conditions, or running multi-repository migrations.
 *   **Gemini Helium or Gemini Hydrogen**: Fast, everyday coding and maintenance tasks where you don’t need a separate planning phase, such as package upgrades, code deduplication, scaffolding boilerplate, writing unit tests for well-defined functions, updating documentation, or generating quick scripts.
 

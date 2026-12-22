@@ -1,6 +1,6 @@
 # Review changes
 
-Available on: Antigravity App, Antigravity CLI, Web
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web
 
 Check what the agent changed before you keep it. Review the diffs file by file, send line-by-line feedback to the agent, and, in the Antigravity App, commit the result to Git without leaving Antigravity.
 
@@ -125,6 +125,23 @@ Click the arrow next to **Commit** for more actions:
 *   **Push**: pushes the branch’s commits to its upstream branch, or publishes the branch to `origin` if it doesn’t have an upstream yet. If you can’t push, the menu shows why, such as **No commits to push** or **No remote configured**.
 
 When nothing is left to commit but the branch has commits to push, the button changes from **Commit** to **Push**.
+
+## Antigravity Mobile
+
+In **Antigravity Mobile** (Android, iOS, and iPadOS), tap **Review Changes** on a turn summary card to inspect the unified diff of files modified by the agent across both **Remote Agents** and **Remote Control** sessions.
+
+### Inspect diffs on phones, foldables, tablets, iPhone Duo, and iPad
+
+*   **Phone view**: Opens a dedicated unified diff sheet with per-file added and removed line highlighting so you can verify edits before approving the next step.
+*   **Android foldables and tablets, iPhone Duo & iPad**: Automatically expands into a two-pane split inspector so you can follow the live conversation on the left while scrolling through `Review Changes` diffs or interactive previews on the right (with a draggable divider on `600dp+` Android foldables and tablets, hinge-aware on foldables such as Pixel Fold):
+
+![Antigravity Mobile interactive artifact preview on iOS alongside Review Changes unified diffs on iOS and Android](/assets/image/docs/mobile-diffs-artifacts-dec6.jpg)
+
+### Request follow-up edits
+
+Select any message passage and tap **Quote** or send a follow-up prompt in the composer to guide revisions from mobile. Inline diff line comments and Git stage/commit/push actions remain available when you open the synced conversation in the desktop **Antigravity App** or **Antigravity CLI** (`/diff`).
+
+See [Mobile workflows and UI](/docs/mobile/workflows) for more mobile review screens.
 
 ## Antigravity CLI
 

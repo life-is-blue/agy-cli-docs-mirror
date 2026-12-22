@@ -1,8 +1,8 @@
 # Slash commands overview
 
-Available on: Antigravity App, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode), Antigravity IDE
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode), Antigravity IDE
 
-Slash commands are shortcuts for agent workflows and tools. Type `/` in the prompt box of the **Antigravity App** or the **Antigravity CLI** to open the command menu, and keep typing to filter it.
+Slash commands are shortcuts for agent workflows and tools. Type `/` in the prompt box of the **Antigravity App**, **Antigravity Mobile**, or the **Antigravity CLI** to open the command menu, and keep typing to filter it. (In [Antigravity Mobile](/docs/mobile/workflows/) on Android, iOS, and iPadOS, the `/` menu surfaces available slash commands, installed skills, workflows, and—on paired Remote Control sessions—MCP prompts from your active Cloud or host environment.)
 
 The commands below are grouped by what you want to do, and each one links to its guide. **Available on** lists where you can use it: the Antigravity App (App), the Antigravity CLI (CLI), Antigravity Web (Web), or IDE extensions. IDE extensions means VS Code, Visual Studio, and Eclipse unless noted. The standalone Antigravity IDE has the same commands as the VS Code extension.
 

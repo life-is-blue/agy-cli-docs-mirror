@@ -1,6 +1,6 @@
 # Remote Agents
 
-Available on: Antigravity App, Antigravity CLI, Web
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web
 
 Antigravity Remote Agents run your agent sessions and tools in an isolated, Google-managed cloud environment rather than on your local machine.
 
@@ -8,14 +8,14 @@ Because execution happens in the cloud, Remote Agents keep working on long-runni
 
 Availability
 
-*   **Personal Google Accounts**: Available on all individual plans (Free, Google AI Plus, Google AI Pro, and Google AI Ultra).
-*   **Work accounts**: Available on eligible **[Gemini Team plans](/docs/teams)** and **[Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility)** organizations (with pay-as-you-go turned on in a [supported region](/docs/faq#business-and-workspace-regional-availability)) when an administrator enables **Hosted remote agents** (off by default) in the [Gemini Admin Console](/docs/business/gemini-admin-console#remote-features). Local clients require Antigravity App `2.40.0` or later or Antigravity CLI `1.5.28` or later (no minimum version on the web).
+*   **Personal Google Accounts**: Available on all individual plans (Free, Google AI Plus, Google AI Pro, and Google AI Ultra), including on [Antigravity Mobile](/docs/mobile/overview) for Android, iOS, and iPadOS.
+*   **Work accounts**: Available on eligible **[Gemini Team plans](/docs/teams)** and **[Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility)** organizations (with pay-as-you-go turned on in a [supported region](/docs/faq#business-and-workspace-regional-availability)) when an administrator enables **Hosted remote agents** (off by default) in the [Gemini Admin Console](/docs/business/gemini-admin-console#remote-features), across Antigravity App (`2.40.0+`), Antigravity CLI (`1.5.28+`), the web, and [Antigravity Mobile](/docs/mobile/overview/#eligibility) (Android, iOS, and iPadOS). On work accounts, [GitHub repository connections](#projects-and-resources) and OAuth Marketplace [plugins](#plugins) (such as Gmail, Google Docs, Sheets, Slides, Drive, and Calendar) aren’t available on Remote Agents (personal Google Accounts only).
 *   **Not available**: Standalone **Gemini Team** free trials (organizations without another active paid Google Workspace subscription) and **Gemini Enterprise** accounts.
 *   **Cloud [scheduled Automations](#automations-and-swarm)**: Require **Google AI Pro**, **Google AI Ultra**, an eligible **Gemini Team plan**, or **Google Workspace pay-as-you-go**.
 
 | Goal | Section |
 | --- | --- |
-| **Start a remote session** | **[Getting started](#getting-started)** — launch from the web, Antigravity App, or Antigravity CLI. |
+| **Start a remote session** | **[Getting started](#getting-started)** — launch from the web, Antigravity App, Antigravity Mobile, or Antigravity CLI. |
 | **Connect repos and files** | **[Projects and resources](#projects-and-resources)** — attach GitHub repositories, Google Drive files, and local uploads. |
 | **Automate setup and store secrets** | **[Environment and credentials](#environment-and-credentials)** — configure setup scripts, `/env-setup`, Network secrets, and Environment variables. |
 | **Load rules, skills, and plugins** | **[Rules and skills](#rules-and-skills)** and **[Plugins](#plugins)** — use `AGENTS.md`, repo or uploaded skills, and Marketplace integrations. |
@@ -39,7 +39,7 @@ To connect the Antigravity App directly to your own remote Linux machine over Op
 
 ## Getting started
 
-Start and continue Remote Agents conversations from any desktop or mobile browser at [antigravity.google.com](https://antigravity.google.com), the **Antigravity App**, or the **Antigravity CLI**.
+Start and continue Remote Agents conversations from any desktop or mobile browser at [antigravity.google.com](https://antigravity.google.com), the **Antigravity App**, **Antigravity Mobile** on Android, iOS, and iPadOS, or the **Antigravity CLI**.
 
 ### Start on the web
 
@@ -48,15 +48,15 @@ Use Remote Agents without installing a local app:
 1.  Open [antigravity.google.com](https://antigravity.google.com) and sign in with a personal Google Account (any plan) or an [eligible work account](#availability) with **Hosted remote agents** enabled.
 2.  Enter a prompt in the message box to start a quick remote conversation without a project, or click the new-project button next to **Projects** in the left sidebar to create a project with GitHub repositories, Google Drive files, or uploaded files.
 
-If you also use [Remote Control](/docs/remote-control) to connect to local machines, use the instance switcher on [antigravity.google.com](https://antigravity.google.com) (below **Settings** in the desktop sidebar, or in the top bar on mobile) to switch between **Remote Conversations** and your connected host machines.
+If you also use [Remote Control](/docs/remote-control/) to connect to local machines, use the instance switcher on [antigravity.google.com](https://antigravity.google.com) (below **Settings** in the desktop sidebar, or in the top bar on mobile) to switch between **Remote Conversations** and your connected host machines.
 
-### Start in the app or CLI
+### Start in the app, mobile app, or CLI
 
 ### Antigravity App
 
 Switch the runtime selector in the message box from **This Computer** to **Remote** to run a conversation in a cloud environment (requires Antigravity App `2.28.3` or later for personal accounts, or `2.40.0` or later for work accounts):
 
-![The Antigravity App composer showing the runtime switcher open with This Computer and Remote options](/assets/image/docs/remote-agents/app-runtime-switcher.png)
+![The Antigravity App composer showing the runtime switcher open with This Computer, Remote, and SSH Host options](/assets/image/docs/remote-agents/app-runtime-switcher.png)
 
 To create a remote project with attached repositories or files:
 
@@ -68,6 +68,26 @@ To create a remote project with attached repositories or files:
 ![The Create Project dialog in the Antigravity App with the Remote tab selected and the Add Resource button](/assets/image/docs/remote-agents/app-create-remote-project.png)
 
 **Quick GitHub start**: Open the project selector in the message box, select **Remote** > **GitHub Repositories** (connecting GitHub with OAuth if prompted), and pick a repository to select or auto-create a project for it. To copy a GitHub-backed project setup between your computer and Remote Agents, choose **Clone from This Computer** (under **Remote**) or **Clone from Remote** (under **This Computer**).
+
+### Antigravity Mobile
+
+#### Start and monitor remote agents on mobile
+
+Use **Antigravity Mobile** on **Android 14+** phones, foldables, and tablets and **iOS 26+ / iPadOS 26+** to launch Cloud Agent runs, follow live execution and browser frames, preview `localhost` servers in-app, inspect `Review Changes` diffs, and approve actions without opening a laptop.
+
+![Antigravity Mobile live artifact preview on iPhone alongside Review Changes unified diff on Pixel](/assets/image/docs/mobile-live-run-dec6.jpg)
+
+1.  Install **Google Antigravity** ([Get started with Antigravity Mobile](/docs/mobile/getting-started/)) and sign in with an [eligible Google Account](/docs/mobile/overview/#eligibility).
+2.  Tap the bottom composer (**Ask anything, or start a run**) and confirm **Remote** is selected in the **Devices** switcher.
+3.  Choose a connected GitHub repository and branch (on personal Google Accounts; authorize GitHub via in-app OAuth if needed)—or start a standalone remote run without a project (**No project**, or **Empty project** in Android’s project picker)—pick your model, thinking effort (Low, Medium, High, Extra, or Max where supported), and permission preset (**Request Review** / **Request review** or **Turbo**; new **Remote** conversations default to **Turbo** via **Settings > Permissions**), attach up to 10 files or photos (up to 8 MiB each; inline remote attachments support text, code, and images—plus PDFs where enabled—and exclude audio, video, and archives), and tap **Send**.
+4.  Switch apps freely—Antigravity keeps running in the cloud sandbox and sends private lock-screen push notifications (**Needs you** and **Finished runs**) when input is needed or the run completes.
+
+Mobile cloud notes
+
+*   **Resources and standalone runs**: Creating projects from GitHub repositories (**From GitHub repo…**, on personal Google Accounts), launching standalone runs without a project, continuing existing remote projects, and managing **Remote plugins** / **Remote Plugins** all work directly on mobile; uploading persistent project files and using the Google Drive file picker are configured on the desktop App or web.
+*   **Orchestrator**: Standard frontier models, thinking effort levels, and plan-eligible preset **Orchestrator** variants work on Remote Agents; custom **Orchestrator** planner and effort selection is available on local and [Remote Control](/docs/remote-control/?tab=mobile) sessions.
+
+For side-by-side comparisons of **Remote Agents** and **Remote Control** on mobile, see [Mobile workflows and UI](/docs/mobile/workflows/).
 
 ### Antigravity CLI
 
@@ -93,6 +113,7 @@ The first time you run `--remote-agent` on a machine, the CLI creates a default 
 | **Switch projects mid-session** | Run `/projects`, select a project, press Enter, and choose **Switch to project** |
 | **Continue your most recent remote conversation** | `agy --remote-agent -c` |
 | **Search or resume a remote conversation** | Run `/resume` in session to search and switch (warming up the remote environment automatically), or pass `agy --remote-agent --conversation=<conversation_id>` |
+| **Monitor and triage remote conversations** | Run `agy agentview --remote-agent` to open [Agent View](/docs/cli/agent-view#remote-agents-sessions) on your cloud sessions (`v1.6.0+`) |
 | **Reference another remote conversation in a prompt** | Type `@conversation:` in the prompt box to search and attach past remote conversations |
 
 Note
@@ -101,7 +122,7 @@ Remote agent CLI sessions run in their own remote environment rather than your l
 
 Finding archived conversations
 
-In the Antigravity App and on the web, open the sidebar display menu and select **Archived Only** to view conversations you’ve archived.
+In the Antigravity App and on the web, open the sidebar display menu and select **Archived Only** to view conversations you’ve archived (on Antigravity Mobile, open **View options** and select **Archived**).
 
 * * *
 
@@ -109,7 +130,7 @@ In the Antigravity App and on the web, open the sidebar display menu and select 
 
 While local [projects](/docs/projects) mount folders from your workstation, projects in Remote Agents attach external context under **Resources**:
 
-*   **GitHub**: Authorize GitHub with OAuth and select one or more repositories to attach. Conversations clone and mount your connected repositories into the cloud workspace automatically. All private repositories within the same project must belong to the same GitHub user or organization owner; to work with private repositories from multiple owners, create a separate project for each owner.
+*   **GitHub** _(personal Google Accounts)_: Authorize GitHub with OAuth and select one or more repositories to attach (not available on Gemini Team or Google Workspace pay-as-you-go accounts). Conversations clone and mount your connected repositories into the cloud workspace automatically. All private repositories within the same project must belong to the same GitHub user or organization owner; to work with private repositories from multiple owners, create a separate project for each owner.
 *   **Google Drive**: Attach files or folders from Google Drive (such as Google Docs, Sheets, Slides, PDFs, or folders). The agent reads attached Drive files on demand during conversations.
 *   **Uploaded files**: Upload local files from your device (up to 8 MiB per file, 50 files and 100 MiB per project, and 2 GiB total across your account), including source code, text and data files, images, PDFs, and `.zip` archives. Uploaded files persist across conversations in the project and are available to the agent at `/home/antigravity/upload`. Inline files and images attached directly to a remote conversation prompt are also limited to 8 MiB per file (checked before upload; voice recordings are exempt).
 
@@ -158,7 +179,7 @@ Store credentials globally (applied across all remote projects) or per project (
 
 ### Antigravity App
 
-Configure global credentials under **Settings** > **Environment** or per-project credentials under **Project Settings** > **Environment** in the Antigravity App or on [antigravity.google.com](https://antigravity.google.com). Click **\+ Add secret** to add a network secret or **\+ Add variable** to add environment variables (with `.env` paste support).
+Configure global credentials under **Settings** > **Environments** or per-project credentials under **Project Settings** > **Environment** in the Antigravity App or on [antigravity.google.com](https://antigravity.google.com). Click **\+ Add secret** to add a network secret or **\+ Add variable** to add environment variables (with `.env` paste support).
 
 ![The Environment settings screen showing Network secrets with an Add secret button and Environment variables with an Add variable button](/assets/image/docs/remote-agents/environment-settings.png)
 
@@ -200,12 +221,12 @@ In Antigravity CLI `--remote-agent` sessions, press ! on an empty prompt to ente
 
 ### Previews
 
-*   **Live app previews** _(desktop web)_: When an agent starts a web server on a localhost port inside the cloud environment, preview the running web app directly in a desktop browser at [antigravity.google.com](https://antigravity.google.com).
-*   **Interactive HTML previews** _(App and web)_: Remote Agents render interactive HTML artifacts and visual previews directly in the conversation and artifact pane.
+*   **Live app previews** _(desktop web and mobile)_: When an agent starts a web server on a localhost port inside the cloud environment, preview the running web app directly in a desktop browser at [antigravity.google.com](https://antigravity.google.com) or tap `http://localhost:<port>` in **Antigravity Mobile** to open an isolated in-app preview (HTTP requests; WebSockets and SSE are not supported on mobile).
+*   **Interactive HTML previews** _(App, web, and mobile)_: Remote Agents render interactive HTML artifacts and visual previews directly in the conversation and artifact pane.
 
 ### Browser use
 
-Remote Agents include a built-in browser agent that runs inside the cloud environment so the agent can open web pages, interact with running apps, inspect console and network activity, and verify visual changes as part of a task. In the Antigravity App and on desktop browsers at [antigravity.google.com](https://antigravity.google.com), you can watch the remote browser live as the agent navigates and tests pages. See [Browser use](/docs/browser) for general browser agent capabilities.
+Remote Agents include a built-in browser agent that runs inside the cloud environment so the agent can open web pages, interact with running apps, inspect console and network activity, and verify visual changes as part of a task. In the Antigravity App, on desktop browsers at [antigravity.google.com](https://antigravity.google.com), and in **Antigravity Mobile** (**Watch live** on running `browser` subagent cards), you can watch the remote browser live as the agent navigates and tests pages. See [Browser use](/docs/browser) for general browser agent capabilities.
 
 _(Source control UI, interactive terminal tabs, previews, and live browser view aren’t displayed in the Antigravity CLI; use ! bash mode to run shell commands in the remote environment from the CLI.)_
 
@@ -223,6 +244,10 @@ In the Antigravity App or on [antigravity.google.com](https://antigravity.google
 2.  Browse supported Marketplace plugins—including **GitHub**, **Google Workspace** apps (such as Drive, Docs, and Gmail), and partner integrations. For an overview of available plugins, see the [Marketplace](/docs/marketplace) guide.
 3.  Click **`+`** (**Add**) next to a plugin. OAuth plugins open sign-in automatically; skills, keyless, and API-key plugins install directly.
 
+### Antigravity Mobile
+
+Open **Settings > Manage plugins** (Android) or **Settings > Plugins** (iOS and iPadOS) to browse supported integrations under **Remote plugins** / **Remote Plugins** and authorize OAuth plugins in-app (on personal Google Accounts).
+
 ### Antigravity CLI
 
 In a `--remote-agent` session, run `/plugin` to open the cloud plugins panel:
@@ -231,7 +256,7 @@ In a `--remote-agent` session, run `/plugin` to open the cloud plugins panel:
 *   **Installed**: View connected OAuth plugins, keyless plugins, and configured credential-backed plugins, inspect details, or disconnect an account.
 *   **Subcommands**: Run `/plugin list` to list cloud plugins and their status, or `/plugin disconnect <plugin-id>` to disconnect one. Local-disk subcommands (`install`, `uninstall`, `enable`, and `disable`) aren’t used in remote sessions.
 
-Newly added plugins take effect in new conversations. Your OAuth credentials are encrypted at rest and supplied securely when the agent makes requests to authorized services.
+Newly added plugins take effect in new conversations. Your OAuth credentials are encrypted at rest and supplied securely when the agent makes requests to authorized services. OAuth Marketplace plugins (including GitHub, Gmail, Google Docs, Sheets, Slides, Drive, and Calendar) and third-party Marketplace plugins require a personal Google Account and aren’t available on Gemini Team or Google Workspace pay-as-you-go accounts; **Google Cloud: Antigravity Apps** requires a **Google AI Pro** or **Google AI Ultra** personal plan.
 
 * * *
 
@@ -253,14 +278,19 @@ Available permission presets:
 
 Note
 
-In the Antigravity App’s **Remote** dropdown (**Settings** > **General** > **Permissions**), the sandboxed preset still appears as **Default** until remote dropdown labels finish syncing, and selecting **Request review** there resolves to the same sandboxed preset.
+In the Antigravity App’s **Remote** dropdown (**Settings** > **Permissions**), the sandboxed preset still appears as **Default** until remote dropdown labels finish syncing, and selecting **Request review** there resolves to the same sandboxed preset.
 
 ### Antigravity App
 
-*   **Global remote permissions**: Open **Settings** > **General** > **Permissions** to configure **Remote** permissions separately from **This computer** (on [antigravity.google.com](https://antigravity.google.com), open **Settings** > **Permissions**).
+*   **Global remote permissions**: In the Antigravity App, open **Settings** > **Permissions** to configure **Remote** permissions separately from **This computer**. On [antigravity.google.com](https://antigravity.google.com), open **Settings** > **Permissions** to set the global **Permission preset** for remote conversations.
 *   **Per-conversation presets**: Override the permission preset for an individual remote conversation from the conversation composer without changing your global default.
 
 ![The Permissions section in Antigravity App Settings showing separate This computer and Remote permission presets](/assets/image/docs/remote-agents/app-permissions-remote.png)
+
+### Antigravity Mobile
+
+*   **Default Remote permissions**: Open **Settings > Permissions** on Android, iOS, or iPadOS (shown for accounts with Remote Agents access) to set the default preset for new **Remote** conversations (**Request review** / **Request Review** or **Turbo**; defaults to **Turbo**).
+*   **Per-conversation presets**: Override the preset directly from the mobile composer before sending (with your saved default badged **From settings**).
 
 ### Antigravity CLI
 

@@ -1,14 +1,14 @@
 # Remote Control
 
-Available on: Antigravity App, Antigravity CLI, Web
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web
 
-Antigravity Remote Control allows you to securely connect to and drive your Antigravity desktop sessions and CLI instances running across your machines from any web browser.
+Antigravity Remote Control allows you to securely connect to and drive your Antigravity desktop sessions and CLI instances running across your machines from the native **Antigravity Mobile** apps (Android, iOS, and iPadOS) or from any web browser.
 
 As AI agents take on larger-scope tasks—such as full-subsystem refactorings, extensive test suite runs, and complex dependency migrations—operations can run for extended periods. Remote Control untethers you from your physical desk while preserving your entire local development environment.
 
 Availability and organization controls
 
-Remote Control is available on personal Google Accounts, **[Gemini Team plans](/docs/workspace#gemini-team-plans)**, and **[Google Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go)** accounts when enabled by your administrator in the [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) (**Developer tools > Antigravity > Remote Control**). When disabled by organization policy, reverse tunnels are blocked and remote handoff options appear disabled in the app and on `antigravity.google.com`. It isn’t available on **Gemini Enterprise** accounts on Google Cloud.
+Remote Control is available on personal Google Accounts, and on eligible **[Gemini Team plans](/docs/teams)** (excluding standalone free trials without another active paid Google Workspace subscription) and **[Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility)** accounts when enabled by your administrator (off by default) in the [Gemini Admin Console](/docs/business/gemini-admin-console#remote-features) (**Developer tools > Antigravity > Remote Control**), including on [Antigravity Mobile](/docs/mobile/overview/#eligibility) for Android, iOS, and iPadOS (work accounts require Antigravity App `2.40.0+` or Antigravity CLI `1.5.28+` on the host). When disabled by organization policy, reverse tunnels are blocked and remote handoff options appear disabled in the app and on `antigravity.google.com`. It isn’t available on **Gemini Enterprise** accounts.
 
 ## Antigravity App
 
@@ -17,9 +17,12 @@ Remote Control is available on personal Google Accounts, **[Gemini Team plans](/
 You can enable Remote Control directly from the Antigravity App settings:
 
 1.  Open the **Settings** panel by pressing Cmd + , (or Ctrl + , on Linux and Windows), or click **Settings** at the bottom of the left sidebar.
-2.  Navigate to the **Application** section.
-3.  Toggle **Enable Remote Control** to **On**.
-4.  _(Optional)_ Enter a **Device Name** (for example, `workstation-primary` or `server-machine`) to easily identify this machine in your instance list.
+2.  Under **System**, select **Environments**.
+3.  In the **Remote Control** section, toggle **Enable Remote Control** on.
+4.  _(Optional)_ Enter a **Device name** (for example, `workstation-primary` or `server-machine`) to identify this computer in your device list.
+5.  To connect from another device, scan the QR code displayed beside **Device name**, click **copy link** to copy the device link (or click **Pair a new device** on supported work accounts), or open **Remote Control** from a conversation’s title-bar menu (**⋮**).
+
+![Settings > Environments in the Antigravity App showing the Remote Control section with Enable Remote Control toggled on, Device name, and the pairing QR code](/assets/image/docs/remote-control-settings-environments.png)
 
 #### Connecting from a web browser
 
@@ -42,6 +45,22 @@ If you encounter issues connecting to your desktop instance, review the followin
     *   Check that you are signed in with the same Google Account in both the desktop app and the web browser.
 *   **Reconnection and disconnects**:
     *   If your local network connectivity drops temporarily, the web interface automatically tries to reconnect. Any running background agent tasks and shell commands continue executing on your host machine uninterrupted as long as the host maintains an internet connection.
+
+## Antigravity Mobile
+
+### Control local hosts from Antigravity Mobile
+
+Once **Remote Control** is enabled on your desktop Antigravity App (`2.11.0+`; `2.40.0+` for work accounts), Googlebook (`2026.11.30+`), or CLI (`1.1.18+`; `1.5.28+` for work accounts) host, your paired workstation connects over encrypted WebRTC and appears right inside **Antigravity Mobile** alongside **Remote** (see [mobile eligibility](/docs/mobile/overview/#eligibility) for supported accounts and host versions).
+
+![Devices switcher on iPhone in dark and light mode alongside Android Pixel toggling across All devices, Remote, and paired Remote Control computers](/assets/image/docs/mobile-remote-control-devices.jpg)
+
+1.  Install **Antigravity Mobile** ([Get started with Antigravity Mobile](/docs/mobile/getting-started/)) on **Android 14+** or **iOS 26+ / iPadOS 26+** and sign in with the same [eligible Google Account](/docs/mobile/overview/#eligibility) used on your host machine.
+2.  Pair directly by scanning the QR code shown under **Settings** > **Environments** > **Remote Control** in the desktop Antigravity App (or from a conversation’s title-bar menu (**⋮**) > **Remote Control**) using the built-in in-app QR scanner or opening an `antigravity.google.com` `/r/` or `/remote/` link (via Android App Links or iOS Universal Links; the in-app parser also accepts `antigravity.google` links), **or** open the **All devices** picker on Home (including **Connect a Computer…**) or the **Devices** sheet in the composer.
+3.  Unlock the host with biometrics or your device screen lock if prompted (**Require authentication** is on by default under **Settings > Connected machines** on Android and **Settings > Connected Machines** on iOS and iPadOS), then select your online computer (**Connected · Direct** on your local network, **Connected · Relayed** remotely, or **Available** on standby when more than two computers are online). Hosts that are locked, offline, or reconnecting (**Locked**, **Connecting…**, **Reconnecting…**, **Offline**) display live status badges in the list.
+4.  Pick a local repository and branch—or select **Clone from GitHub…**, **Open Folder…** (including **New Folder**), or create an isolated Git worktree—from the native bottom sheet, then send your prompt.
+5.  Tap **Watch live** on running `browser` subagent cards to view frames (and **Take control** / **Hand back** on Android or **Take Control** / **Hand Back** on iOS and iPadOS to interact directly), open `http://localhost:<port>` links inside an isolated in-app preview, manage that computer’s plugins from **Plugins**, and keep **Needs you** and **Finished runs** push notifications enabled (sensitive details are redacted on locked screens).
+
+On unfolded **Android foldables** and **Android tablets** (`600dp+`), unfolded **iPhone Duo**, and **iPad**, opening **Review Changes** or a generated artifact expands into a two-pane split view beside the live Remote Control conversation. For a full walkthrough of the mobile UI, see [Mobile workflows and UI](/docs/mobile/workflows/).
 
 ## Antigravity CLI
 
@@ -136,6 +155,8 @@ agy remote-control status    Show the daemon's status and instance name
 agy remote-control stop      Stop the daemon and unregister it
 ```
 
+In Antigravity CLI `v1.6.0` and later, a running Remote Control daemon also acts as the [shared local CLI server](/docs/cli/agent-view#remote-control-integration) for `agy agentview`, `agy --server`, and sessions configured with `sharedServer` set to `attach` or `auto-start`. Because Remote Control owns that process, stop or restart it with `agy remote-control stop` and `agy remote-control start` rather than `agy server stop` or `agy server restart`.
+
 #### Windows notes
 
 Keep the following behavior in mind when running the daemon on Windows:
@@ -200,7 +221,7 @@ Use the table below to choose between interactive Remote Control and the persist
 
 Review the following solutions for common interactive mode issues:
 
-*   **`Remote control is not enabled for your account.`**: Account or organization policy has not enabled the Remote Control feature. For Workspace organizations on **[Gemini Team plans](/docs/workspace#gemini-team-plans)**, ask your administrator to enable **Remote Control** under **Developer tools > Antigravity** in the [Gemini Admin Console](/docs/workspace#configure-antigravity-settings). Otherwise, verify that your account plan supports Remote Control.
+*   **`Remote control is not enabled for your account.`**: Account or organization policy has not enabled the Remote Control feature. For eligible **[Gemini Team](/docs/teams)** and **[Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility)** organizations, ask your administrator to enable **Remote Control** under **Developer tools > Antigravity** in the [Gemini Admin Console](/docs/business/gemini-admin-console#remote-features). Otherwise, verify that your account plan supports Remote Control.
 *   **Instance disappears from the web dashboard**: `/remote-control` and `agy --remote-control` create tunnels that automatically disconnect when the interactive terminal session exits (`/exit` or Ctrl + C), or when `/remote-control off` is run. To keep a machine reachable when no terminal is open, run `agy remote-control start` to install the headless daemon.
 *   **Multiple CLI instances listed for the same machine**: Each interactive CLI session uses a distinct session hostname so you can control multiple terminal windows simultaneously.
 

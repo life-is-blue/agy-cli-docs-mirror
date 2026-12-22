@@ -34,7 +34,7 @@ If your computer doesn’t support the sandbox, both the App and CLI play it saf
 
 ### Antigravity App
 
-Pick a global preset in **Settings** > **General** > **Global Permissions** > **Permission preset**, override per project in **Settings** > **Projects**, or switch from the permissions menu in the message box. See [Permissions](/docs/permissions).
+Pick a global preset in **Settings** > **Permissions** > **Permission preset**, override per project in **Settings** > **Projects**, or switch from the permissions menu in the message box. See [Permissions](/docs/permissions).
 
 ![Local Permissions picker open above the Antigravity App message box showing Request Review checked alongside Default, Auto, and Turbo](/assets/image/docs/learn/permissions-picker-learn.png)
 

@@ -1,20 +1,20 @@
 # Mentions and quoting
 
-Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
 
 Type `@` to point the agent at specific files, folders, rules, or past conversations, or quote text that you select, so the agent starts from the right context instead of searching for it. You can also send a message straight to a subagent.
 
 ## What you can add
 
-This table compares the Antigravity App and the Antigravity CLI:
+This table compares the Antigravity App, Antigravity Mobile, and Antigravity CLI:
 
-| Context | Antigravity App | Antigravity CLI |
-| --- | --- | --- |
-| Files and folders | Type `@` and part of the name | Type `@` and part of the path |
-| Rules | Type `@`, then choose **Rules** | Not available |
-| Past conversations | Type `@`, then choose **Conversation** | Not available |
-| Selected text | Select the text, then click **Quote** | Not available |
-| Subagent messages | Open the subagent and use its message box | Start your prompt with `@` and the subagent’s name |
+| Context | Antigravity App | Antigravity Mobile | Antigravity CLI |
+| --- | --- | --- | --- |
+| Files and folders | Type `@` and part of the name | Type `@` on Android and iOS | Type `@` and part of the path |
+| Rules | Type `@`, then choose **Rules** | Type `@` on Android and iOS | Not available |
+| Past conversations | Type `@`, then choose **Conversation** | Type `@` on Android and iOS | Not available |
+| Selected text | Select the text, then click **Quote** | Select response text, then tap **Quote** | Not available |
+| Subagent messages | Open the subagent and use its message box | Read-only subagent transcript and **Stop** control | Start your prompt with `@` and the subagent’s name |
 
 ### Antigravity App
 
@@ -68,6 +68,20 @@ Select output in the integrated terminal and click **Quote** to add it to the me
 #### Message a subagent
 
 To send a running or idle subagent a message directly, select the subagent in the conversation to open it in the side panel, and then type in the subagent’s own message box. Your message goes to that subagent instead of the parent agent. Subagents don’t appear in the `@` menu, and you can’t message a subagent that was killed. For more about subagent states, see [Custom subagents](/docs/subagents).
+
+### Antigravity Mobile
+
+#### Mention files, folders, rules, and conversations (`@`)
+
+On both **Android** and **iOS / iPadOS**, type `@` in the composer to reference files, folders, rules, and past conversations so the agent starts from the right context.
+
+![Antigravity Mobile @ Mentions context picker on iOS and Android filtering All, Files, Runs, and Rules](/assets/image/docs/mobile-mentions-ios-android.jpg)
+
+#### Quote a selection
+
+Select any passage in an agent response and tap **Quote** to stage the quoted snippet above your composer so the agent knows the exact paragraph or code block you are referring to.
+
+See [Mobile workflows and UI](/docs/mobile/workflows) for mobile composer shortcuts and input features.
 
 ### Antigravity CLI
 

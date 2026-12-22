@@ -1,6 +1,6 @@
 # Custom subagents
 
-Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
+Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
 
 Delegate parallel builds, multi-file code generation, and research sweeps to concurrent background subagents while maintaining your active programming flow.
 
@@ -173,6 +173,19 @@ Note
 **Plan availability**: The `/teamwork` command is available on **paid plans** across the Google Antigravity App and the Antigravity CLI.
 
 Using [`/teamwork`](/docs/teamwork) coordinates a team of specialized AI agents designed for large software projects, multi-file refactoring, and complex research. After a short scoping interview, the team handles milestone decomposition, parallel implementation in a dedicated project directory, and independent verification checks (`Critic`, `Challenger`, `Auditor`, and `Success Auditor`). Learn more in the [Teamwork documentation](/docs/teamwork).
+
+## Antigravity Mobile
+
+### Monitor and stop subagents on mobile
+
+When your Cloud Agent or Remote Control session delegates work to background subagents, each subagent appears as an inline card in the mobile conversation timeline:
+
+*   **Active status pill and `Subagents` sheet**: Follow running or waiting child agents from the persistent status pill above the composer (for example, **1 subagent running**, **1 subagent waiting** on iOS and iPadOS, or **1 subagent needs approval** on Android)—tap to jump straight into a single active subagent or pick among multiple—or open **Subagents** from the conversation overflow menu to browse **Active** and **Previous** subagents.
+*   **Inspect live transcripts**: Tap any subagent card to open its read-only transcript and verify progress, tool calls, and outputs.
+*   **Live browser streaming**: Tap **Watch live** on a running `browser` subagent card to watch frames in real time—view-only on Remote Agents, or tap **Take control** / **Hand back** (Android) or **Take Control** / **Hand Back** (iOS and iPadOS) to interact directly on a paired Remote Control desktop.
+*   **Interrupt safely**: Tap **Stop** inside the subagent view to cancel a background subagent without stopping the rest of your workspace.
+
+Custom `.md` subagent definitions under `.agents/agents/` or `~/.gemini/config/agents/` are authored on your desktop workstation or CLI and run automatically when invoked on paired hosts.
 
 ## Antigravity CLI
 

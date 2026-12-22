@@ -1,6 +1,6 @@
 # Choosing a surface
 
-Antigravity meets you where you already work: a desktop app, a terminal, your code editor, or Python code. You don’t have to pick just one forever, since the Antigravity App, Antigravity CLI (command-line interface in your terminal), and IDE extensions (for code editors like VS Code) share the same assistant and sign-in.
+Antigravity meets you where you already work: a desktop app, native mobile apps, a browser, a terminal, your code editor, or Python code. You don’t have to pick just one forever, since the Antigravity App, Antigravity Mobile, Antigravity Web, Antigravity CLI (command-line interface in your terminal), and IDE extensions (for code editors like VS Code) share the same assistant and sign-in.
 
 For a filterable feature matrix, see [Choose your Antigravity](/docs/overview).
 
@@ -11,6 +11,7 @@ For a filterable feature matrix, see [Choose your Antigravity](/docs/overview).
 | If you want to… | Start with | Why it fits |
 | --- | --- | --- |
 | Build code, review drafts, PDFs, or web pages visually, multitask, or schedule jobs | **Antigravity App** | Desktop workspace, no command line needed, plus a **Knowledge Work** layout on personal Google Accounts. |
+| Start, monitor, review, and approve runs away from your desk | **[Antigravity Mobile](/docs/mobile/overview/)** (or **[Antigravity Web](/docs/remote-agents/)**) | Native Android, iOS, and iPadOS apps (plus browser access) for cloud agents and [paired computers](/docs/learn/working-remotely/). |
 | Work in a terminal, use remote servers, or automate steps in scripts | **Antigravity CLI** (`agy`) | Keyboard-friendly and easy to run as a single command. |
 | Stay inside your current code editor while editing and debugging | **IDE extensions** | Adds a chat panel and inline edit previews beside your files. |
 | Let your software call Antigravity, or run offline on local models | **Python SDK** (developer library, `google-antigravity`) | Runs the assistant from code with custom functions or offline models. |
@@ -52,7 +53,7 @@ The CLI (`agy`) runs the same assistant inside your terminal. Besides back-and-f
 
 ### IDE extensions (and other editors)
 
-[IDE extensions](/docs/ide/extensions) add chat and inline edit previews to Visual Studio Code, Visual Studio, JetBrains IDEs, Zed, Xcode, Eclipse, and Android Studio (Gemini Enterprise preview). Other code editors can also connect through the open [Agent Client Protocol](https://agentclientprotocol.com) (ACP), a standard bridge between editors and AI assistants; see [Other editors](/docs/ide/extensions/acp) for setup.
+[IDE extensions](/docs/ide/extensions) add chat and inline edit previews to Visual Studio Code, Visual Studio, JetBrains IDEs, Zed, Xcode, Eclipse, and Android Studio. Other code editors can also connect through the open [Agent Client Protocol](https://agentclientprotocol.com) (ACP), a standard bridge between editors and AI assistants; see [Other editors](/docs/ide/extensions/acp) for setup.
 
 ![Visual Studio Code showing green inline edit previews in src/format.js on the left beside the Google Antigravity extension side panel explaining the changes on the right](/assets/image/docs/learn/vscode-extension-side-panel.png)
 

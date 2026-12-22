@@ -8,7 +8,7 @@ All business plans
 
 **[Gemini Team plans](/docs/teams)**, **[Workspace pay-as-you-go](/docs/workspace)**, and **[Gemini Enterprise](/docs/enterprise)**:
 
-*   **First-party Gemini**: **Gemini Neon**, **Gemini Carbon**, **Gemini Helium**, **Gemini Hydrogen**, and **[Orchestrator](/docs/models#orchestrator)** _(Carbon + Hydrogen)_.
+*   **First-party Gemini**: **Gemini Neon**, **Gemini Carbon**, **Gemini Helium**, **Gemini Hydrogen**, and **[Orchestrator](/docs/models#orchestrator)** _(dynamically pairs enabled planner and executor models)_.
 *   **Third-party models**: **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)** _(via pay-as-you-go prepaid credits in [Gemini Admin Console](/docs/business/gemini-admin-console), or Google Cloud console opt-in on Enterprise; see [FAQ](/docs/faq#how-can-i-access-third-party-models-with-a-work-account))_.
 
 Gemini Enterprise only
@@ -41,7 +41,7 @@ The table below lists all **Gemini Enterprise** models and their CLI / API ident
 
 \*\* Off by default; requires [administrator opt-in](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings#enable-third-party-models) and pay-as-you-go billing. Available on Gemini Enterprise managed in the **Google Cloud console** (with **Pay-as-you-go usage above quota** enabled first on Standard and Plus), Google Cloud project Pay As You Go via Model Garden, and on **Gemini Team plans** and **Google Workspace pay-as-you-go** via prepaid credits in the Gemini Admin Console. First-party Gemini models are enabled by default; Gemini Team plans, Workspace pay-as-you-go, and Gemini Admin Console deployments include Gemini Neon, Gemini Carbon, Gemini Helium, and Gemini Hydrogen (plus Orchestrator), while Gemini Argon and Gemini 3.8 Flash are available in the Google Cloud console and Gemini Platform API only.
 
-† In Gemini Enterprise, Orchestrator only runs Gemini Carbon (High) as the planner paired with Gemini Hydrogen (High) as the executor (requires both models to be available); custom planner and executor selection (such as Gemini Neon or Claude models) is available on Google AI Pro and Google AI Ultra only.
+† In Gemini Enterprise, Google Cloud project pay-as-you-go, ADC, Gemini Team plans, and Google Workspace pay-as-you-go, Orchestrator resolves planner and executor models dynamically from your administrator-enabled catalog (defaulting to Gemini Neon (High) and Gemini Helium (High), or Gemini Hydrogen (High) where Gemini Helium isn't available) and supports custom selection in local App and CLI sessions on App v2.40.0+ and CLI v1.5.28+. Earlier builds on Gemini Enterprise, Google Cloud project pay-as-you-go, and ADC fall back to Gemini Carbon (High) and Gemini Hydrogen (High).
 
 ## Selecting models and thinking levels
 
@@ -71,9 +71,18 @@ agy --model claude-sonnet-5-5 --effort high
 
 ### Orchestrator
 
-When both **Gemini Carbon** and **Gemini Hydrogen** are available to your account (including via [ADC](/docs/business/authentication#application-default-credentials-adc)), **[Orchestrator](/docs/models#orchestrator)** (`gemini-pro-orchestrator`) appears automatically in the model picker (or run `agy --model gemini-pro-orchestrator`).
+**[Orchestrator](/docs/models#orchestrator)** (`gemini-pro-orchestrator`) appears automatically in the **Antigravity App** and **Antigravity CLI** (`agy --model gemini-pro-orchestrator`) whenever your account has eligible planner and executor models enabled. It is supported across **Gemini Enterprise**, **Google Cloud project pay-as-you-go**, **[Application Default Credentials (ADC)](/docs/business/authentication#application-default-credentials-adc)**, **Gemini Team plans**, and **Google Workspace pay-as-you-go**.
 
-In Gemini Enterprise, Orchestrator always pairs **Gemini Carbon (`High`)** for planning and review with **Gemini Hydrogen (`High`)** for implementation—custom planner/executor selection, **Orchestrator Settings**, and `--effort` aren’t available.
+Each role resolves dynamically from your administrator-enabled catalog, defaulting to the first enabled model at `High` thinking effort (or the highest enabled effort level if `High` isn’t available):
+
+*   **Planner (Orchestrator Model)**: **Gemini Neon** _(default)_, **Gemini Carbon**, **Gemini Argon** _(Gemini Enterprise via Google Cloud console or Gemini Platform API only)_, or **Claude Opus 5.5**
+*   **Executor Model**: **Gemini Helium** _(default)_, **Gemini Hydrogen** _(fallback when Gemini Helium isn’t available)_, **Gemini Neon**, or **Claude Sonnet 5.5**
+
+In local App and CLI sessions on supported builds, customize planner and executor models and effort levels under **Settings** > **Models** _(labeled **Models & Usage** in `v2.42`)_ > **Orchestrator Settings** (or the composer **Orchestrator** submenu) in the App, or under the **Orchestrator** row in `/model` in the CLI. Standalone `--effort` and `/effort` don’t apply to Orchestrator because effort is set per role.
+
+*   **Custom selection versions**: Requires **Antigravity App `v2.40.0+`** or **CLI `v1.5.28+`** across all business and enterprise plans listed above. Earlier builds on Gemini Enterprise, Google Cloud project pay-as-you-go, and ADC fall back to pairing **Gemini Carbon (`High`)** with **Gemini Hydrogen (`High`)**.
+*   **Gemini Helium on Enterprise and Google Cloud pay-as-you-go**: Requires **Antigravity App `v2.41.1+`** or **CLI `v1.5.32+`** plus administrator enablement, and is currently available in `global` and `us` locations. Organizations pinned to other regions fall back to **Gemini Hydrogen** as the default executor.
+*   **Hosted Remote Agents**: Custom Orchestrator selection isn’t available on hosted [Remote Agents](/docs/remote-agents) (`antigravity.google.com/remote`) for business and enterprise accounts.
 
 ## Architectural transparency: Hybrid execution
 

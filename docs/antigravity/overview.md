@@ -1,6 +1,6 @@
 # Choose your Antigravity
 
-Antigravity delivers native agentic assistance across purpose-built product surfaces, with dynamic reasoning controls, multi-agent orchestration, and enterprise-grade security. Evolved from the Agent Manager into a standalone desktop command center (Antigravity App) and web app ([Antigravity Web](https://antigravity.google.com)) alongside native terminal, editor, and programmatic SDK interfaces, Antigravity supports both synchronous interactive pair-programming and asynchronous cloud or background agent workflows independent of a single IDE. Select any surface below to explore live interface previews, core workflows, and quickstart paths:
+Antigravity delivers native agentic assistance across purpose-built product surfaces, with dynamic reasoning controls, multi-agent orchestration, and enterprise-grade security. Evolved from the Agent Manager into a standalone desktop command center (Antigravity App), native Android, iOS, and iPadOS apps ([Antigravity Mobile](/docs/mobile/overview/)), and web app ([Antigravity Web](https://antigravity.google.com)) alongside terminal, editor, and programmatic SDK interfaces, Antigravity supports both synchronous interactive pair-programming and asynchronous cloud or background agent workflows independent of a single IDE. Select any surface below to explore live interface previews, core workflows, and quickstart paths:
 
 ## Antigravity App
 
@@ -45,6 +45,57 @@ Coordinate specialist workers on a shared board while reviewing their workspace 
 A standalone desktop application for launching, orchestrating, and inspecting autonomous agent teams with visual diff and plan inspection.
 
 [Get started with Antigravity App](/docs/getting-started/) · [Desktop features guide](/docs/features/)
+
+## Antigravity Mobile
+
+### Previews and diffs
+
+![Antigravity Mobile on iPhone 18 Pro and Google Pixel 11 Pro showing a live interactive Canary rollout dashboard artifact preview alongside a Review Changes unified diff](/assets/image/docs/mobile-live-run-dec6.jpg?v=77461672)
+
+Open live interactive artifact previews with Preview and Code toggles and inspect unified Review Changes diffs directly on Android and iOS.
+
+* **Interactive artifact preview:** Interact with generated apps, diagrams, and documents directly in the run, switch between Preview and Code, or leave inline feedback. ([Mobile workflows](/docs/mobile/workflows/))
+* **Review Changes unified diffs:** Inspect every added, edited, and deleted file with syntax-highlighted line diffs and quote feedback straight back into the prompt. ([Review changes](/docs/review-changes/?tab=mobile))
+
+### Approvals and alerts
+
+![Antigravity Mobile Home dashboard on iOS filtered to Needs you with pending approvals alongside Android showing All devices across Remote and paired computers](/assets/image/product/antigravity-mobile/dashboard-needs-you.jpg?v=93edd7fd)
+
+Triage pending approvals across cloud Remote Agents and paired Remote Control machines from the Needs you filter, private push channels, and Android Bubbles.
+
+* **Needs you approval queue:** Filter Home to runs waiting on a command approval, plugin permission, or clarifying question across Remote and paired computers. ([Permissions guide](/docs/permissions/?tab=mobile))
+* **Instant alerts and quick reply:** Jump straight back in from separate Needs you and Finished runs push channels with lock-screen redaction, inline replies, and floating Android Bubbles. ([Mobile setup](/docs/mobile/getting-started/))
+
+### Plugins
+
+![Antigravity Mobile Plugins screen on iOS and Android showing Google Workspace and Build with Google connections](/assets/image/docs/mobile-plugins-dec6.jpg?v=9b31e763)
+
+Browse and connect Google Workspace, Build with Google, GitHub, and developer plugins with in-app OAuth for remote runs and paired Remote Control hosts.
+
+* **Google Workspace and Build with Google:** Connect Gmail, Docs, Slides, Calendar, Drive, Sheets, Firebase, and Gemini API with in-app OAuth under Remote Plugins on personal accounts. ([Plugin Marketplace](/docs/marketplace/?tab=mobile))
+* **Developer integrations and host scoping:** Add and reconnect GitHub, Linear, Notion, Sentry, and installed plugins scoped to Remote or a connected Remote Control computer. ([Plugins guide](/docs/plugins/?tab=mobile))
+
+### Android
+
+![Antigravity Mobile running side by side on Android across Google Pixel 11 Pro and unfolded Pixel 11 Pro Fold in native two-pane split view](/assets/image/product/antigravity-mobile/form-factors-android.jpg?v=0ed62090)
+
+Move from one-handed Review Changes triage on Android phones like Pixel 11 Pro to a hinge-aware two-pane Material 3 workspace on unfolded Pixel 11 Pro Fold.
+
+* **Android phone triage:** Start runs, reply to approvals from notifications or floating Bubbles, and scroll Review Changes diffs one-handed on Android 14+. ([Mobile workflows](/docs/mobile/workflows/))
+* **Android foldable & tablet split view:** Expand Pixel 11 Pro Fold, 600dp+ Android foldables, and Android tablets into a draggable two-pane layout with the live thread beside interactive HTML previews and diffs. ([Mobile overview](/docs/mobile/overview/))
+
+### iOS and iPad
+
+![Antigravity Mobile running side by side across iPhone 18 Pro, unfolded iPhone Duo, and landscape iPad Pro in native two-pane split view](/assets/image/product/antigravity-mobile/form-factors-ios.jpg?v=f9670813)
+
+Adapt automatically from single-hand runs on iPhone 18 Pro to full two-pane SwiftUI split workspaces on unfolded iPhone Duo and iPad Pro.
+
+* **iPhone and iPhone Duo split view:** Check live previews one-handed on iPhone and expand automatically into a two-pane conversation and preview layout on unfolded iPhone Duo. ([Mobile overview](/docs/mobile/overview/))
+* **iPad side-by-side workspace:** Keep the full agent transcript, subagent activity, and Review Changes unified diffs open together on iPadOS 26+. ([Mobile overview](/docs/mobile/overview/))
+
+Native Android, iOS, and iPadOS apps for launching and steering cloud Remote Agents and connected Remote Control machines with live approvals, diffs, and interactive previews.
+
+[Get started with Antigravity Mobile](/docs/getting-started?tab=mobile) · [Mobile overview](/docs/mobile/overview/)
 
 ## Antigravity Web
 
@@ -238,7 +289,7 @@ Experience the model selector directly below. Antigravity lets you adjust reason
 
 † Available with paid Google AI Pro plans or on trial with eligible premium devices. To switch to a paid Google AI Pro plan, [submit a request](https://one.google.com/support).
 
-‡ In [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise), Orchestrator only runs Gemini Carbon (High) as the planner paired with Gemini Hydrogen (High) as the executor; custom planner and executor selection is available on Google AI Pro and Google AI Ultra only.
+‡ In [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise) (including Google Cloud project pay-as-you-go and ADC), Gemini Team plans, and Google Workspace pay-as-you-go, Orchestrator resolves planner and executor models dynamically from your administrator-enabled catalog and supports custom selection in local App and CLI sessions on App v2.40.0+ and CLI v1.5.28+. Earlier builds on Gemini Enterprise, Google Cloud project pay-as-you-go, and ADC fall back to Gemini Carbon (High) paired with Gemini Hydrogen (High).
 
 Greyed-out models are shown for reference and require a paid Google AI Pro or Google AI Ultra plan. See [Plans](/docs/plans/) for details.
 
@@ -252,6 +303,10 @@ AllCore workflowExtensibilitySecurity & enterprise
 
 | Capability | 
 App
+
+ | 
+
+Mobile
 
  | 
 
@@ -270,29 +325,30 @@ IDE Ext.
 SDK
 
  |
-| --- | --- | --- | --- | --- | --- |
-| Desktop application |  |  |  |  |  |
-| [Web application (antigravity.google.com)](/docs/remote-agents/) |  |  |  |  |  |
-| [Remote Agents (cloud environment)](/docs/remote-agents/) |  |  |  |  |  |
-| Terminal user interface (TUI) |  |  |  |  |  |
-| [Editor extensions (VS Code, JetBrains, Android Studio, VS, Zed, Xcode, Eclipse)](/docs/ide/extensions/) |  |  |  |  |  |
-| [Programmatic Python SDK](/docs/sdk/overview/) |  |  |  |  |  |
-| [Remote control & headless execution](/docs/remote-control/) |  |  |  |  |  |
-| [Workspace & Git worktree isolation](/docs/projects/) |  |  |  |  |  |
-| [Agent swarms (/swarm)](/docs/swarm/) |  |  |  |  |  |
-| [Teamwork orchestration (/teamwork)](/docs/teamwork/) |  |  |  |  |  |
-| [Deep reasoning mode (/boost)](/docs/boost/) |  |  |  |  |  |
-| [Interactive visual artifacts & diffs](/docs/artifacts/) |  |  |  |  |  |
-| [Sandboxed Chromium browser automation](/docs/browser/) |  |  |  |  |  |
-| [Custom skills (SKILL.md) & rule files](/docs/skills/) |  |  |  |  |  |
-| [Model Context Protocol (MCP) clients](/docs/mcp/) |  |  |  |  |  |
-| [Scheduled tasks & cron sidecars](/docs/sidecars/) |  |  |  |  |  |
-| [Corporate SSO & BYOID (Workforce Identity)](/docs/enterprise/) |  |  |  |  |  |
-| [Regional data residency (US & EU)](/docs/enterprise/) |  |  |  |  |  |
-| [VPC Service Controls (VPC-SC)](/docs/enterprise/) |  |  |  |  |  |
-| [Request, response & telemetry logging](/docs/enterprise/) |  |  |  |  |  |
+| --- | --- | --- | --- | --- | --- | --- |
+| Desktop application |  |  |  |  |  |  |
+| [Native mobile apps (Android, iOS, iPadOS)](/docs/mobile/overview/) |  |  |  |  |  |  |
+| [Web application (antigravity.google.com)](/docs/remote-agents/) |  |  |  |  |  |  |
+| [Remote Agents (cloud environment)](/docs/remote-agents/) |  |  |  |  |  |  |
+| Terminal user interface (TUI) |  |  |  |  |  |  |
+| [Editor extensions (VS Code, JetBrains, Android Studio, VS, Zed, Xcode, Eclipse)](/docs/ide/extensions/) |  |  |  |  |  |  |
+| [Programmatic Python SDK](/docs/sdk/overview/) |  |  |  |  |  |  |
+| [Remote control & headless execution](/docs/remote-control/) |  |  |  |  |  |  |
+| [Workspace & Git worktree isolation](/docs/projects/) |  |  |  |  |  |  |
+| [Agent swarms (/swarm)](/docs/swarm/) |  |  |  |  |  |  |
+| [Teamwork orchestration (/teamwork)](/docs/teamwork/) |  |  |  |  |  |  |
+| [Deep reasoning mode (/boost)](/docs/boost/) |  |  |  |  |  |  |
+| [Interactive visual artifacts & diffs](/docs/artifacts/) |  |  |  |  |  |  |
+| [Sandboxed Chromium browser automation](/docs/browser/) |  |  |  |  |  |  |
+| [Custom skills (SKILL.md) & rule files](/docs/skills/) |  |  |  |  |  |  |
+| [Model Context Protocol (MCP) clients](/docs/mcp/) |  |  |  |  |  |  |
+| [Scheduled tasks & cron sidecars](/docs/sidecars/) |  |  |  |  |  |  |
+| [Corporate SSO & BYOID (Workforce Identity)](/docs/enterprise/) |  |  |  |  |  |  |
+| [Regional data residency (US & EU)](/docs/enterprise/) |  |  |  |  |  |  |
+| [VPC Service Controls (VPC-SC)](/docs/enterprise/) |  |  |  |  |  |  |
+| [Request, response & telemetry logging](/docs/enterprise/) |  |  |  |  |  |  |
 
-Capabilities are tailored to each surface's execution target. Remote Agents on Antigravity Web is available on all personal Google Account plans, plus eligible Gemini Team plans and Google Workspace pay-as-you-go when enabled by an administrator (off by default; not Gemini Enterprise). It supports /swarm, curated Marketplace plugins, and cloud Automations (/automation; requires Google AI Pro, Google AI Ultra, or an eligible work plan). Local MCP client configs, local cron sidecars, and /teamwork apply to local surfaces. Enterprise features under IDE Ext. apply to Antigravity IDE extensions (GA in VS Code, Visual Studio, JetBrains, Zed, Xcode, and Eclipse; Preview in Android Studio).
+Capabilities are tailored to each surface's execution target. Remote Agents and Remote Control are available on all personal Google Account plans, plus eligible Gemini Team plans and Google Workspace pay-as-you-go accounts on Antigravity Web and Antigravity Mobile (Android, iOS, and iPadOS) when enabled by an administrator (off by default). Gemini Enterprise is not supported on Web or Mobile. Both support /swarm, curated Marketplace plugins, and cloud Automations (/automation on App and Web; requires Google AI Pro, Google AI Ultra, or an eligible work plan), plus Git worktree selection on Mobile over Remote Control. Local MCP client configs, local cron sidecars, and /teamwork apply to local surfaces. Enterprise features under IDE Ext. apply to Antigravity IDE extensions (VS Code, Visual Studio, JetBrains, Android Studio, Zed, Xcode, and Eclipse).
 
 [Features guide](/docs/features/)
 
@@ -308,7 +364,7 @@ Start here
 
 Get started
 
-Install the Antigravity App, set up the CLI, integrate the SDK, and configure IDE extensions.
+Install the Antigravity App or mobile apps, launch Antigravity Web, set up the CLI and SDK, and configure IDE extensions.
 
 ](/docs/getting-started/)[
 

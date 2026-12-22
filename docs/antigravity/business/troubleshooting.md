@@ -31,7 +31,7 @@ Use this guide to resolve common sign-in, plan selection, billing, IAM, policy, 
 ****Antigravity shows “Starter Quota” on a Team Standard free trial**:**
 
 *   **Symptom**: Users on a **Team Standard** free trial can sign in to Antigravity, but the app displays **Starter Quota** instead of full Team Standard quota, and [Remote Agents](/docs/remote-agents) and [Remote Control](/docs/remote-control) aren’t available.
-*   **Cause**: This is expected for standalone **Team Standard** free trials (organizations without another active paid Google Workspace subscription). Organizations with an existing active paid Google Workspace subscription receive full quota and remain eligible for remote features during a Team Standard trial. Verifying your domain doesn’t change trial quota.
+*   **Cause**: This is expected for standalone **Team Standard** free trials (organizations without another active paid Google Workspace subscription); Starter Quota access is also subject to account eligibility. Organizations with an existing active paid Google Workspace subscription receive full quota and remain eligible for remote features during a Team Standard trial. Verifying your domain doesn’t change trial quota.
 *   **Resolution**: Full quota and remote-feature eligibility unlock automatically when your trial converts to a paid subscription (remote features are off by default; see [Remote features](/docs/business/gemini-admin-console#remote-features)). To unlock full quota right away, ask your administrator to end the free trial early and start paid service in the [Google Admin console](https://admin.google.com) under **Billing > Subscriptions** (click **Start paid service**, then **Start paid service now**). Ending a free trial early prorates charges for the current month and can’t be undone. Quota typically updates within **15 minutes**. See [Gemini Team plans](/docs/teams) for details.
 
 ****Pay-as-you-go isn’t available** (subscription, free trial, or region error):**
@@ -51,6 +51,11 @@ Use this guide to resolve common sign-in, plan selection, billing, IAM, policy, 
 *   **Error message**: `"Your organization's prepaid balance is insufficient. Contact your administrator to add prepaid credits."`
 *   **Cause**: Shared prepaid credits are `$0` or slightly negative (from asynchronous usage deduction), auto-reload is off or reached its monthly cap, or the billing account is on hold/closed.
 *   **Resolution**: Ask your Workspace super administrator to click **Buy credits** (clearing any negative balance) or raise the auto-reload limit under **Usage & spend** in the [Gemini Admin Console](https://gemini.admin.google.com), and allow up to **5 minutes** for access to resume (or ask your Cloud Billing administrator for self-serve Gemini Enterprise credits). If the switch is disabled with `...Please make sure your payments info is updated in admin console.` or `...Please contact support.`, update payment details in [admin.google.com](https://admin.google.com) or contact **Google Workspace Support**.
+
+****5-hour or weekly per-user quota is exhausted** (Gemini Team plans):**
+
+*   **Cause**: You reached your individual 5-hour or weekly Gemini quota limit on a **Gemini Team Standard** or **Team Premium** plan and pay-as-you-go overages are off.
+*   **Resolution**: Check your remaining quota and local reset time in **Settings** > **Models** (or **View Usage** in the model selector) in the Antigravity App, or by running [`/usage`](/docs/cli/commands/usage) in the Antigravity CLI, and wait for the window to reset—or ask your administrator to enable pay-as-you-go prepaid credits under **Usage & spend** in the [Gemini Admin Console](https://gemini.admin.google.com).
 
 ****Weekly pooled quota is exhausted** (with a reset time shown):**
 

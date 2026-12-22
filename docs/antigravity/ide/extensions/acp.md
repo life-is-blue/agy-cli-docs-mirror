@@ -137,9 +137,9 @@ After you connect, prompt the agent the same way you would in the terminal. The 
 *   **Tool calls** appear as they run, with the command or file they touch.
 *   **Edits** stream back as diffs, so you can review a change in the editor.
 *   **Permission requests** pause the turn until you allow or deny the action.
-*   **Slash commands** that Antigravity CLI supports appear in the client’s command menu.
+*   **Slash commands** that Antigravity CLI supports appear in the client’s command menu, including `/usage` to view session token usage, context usage, and account quota without consuming a model turn.
 *   **Conversation titles** update automatically as the session progresses.
-*   **Attachments and embedded resources**: Paste or attach images, audio, video, PDFs, and workspace files as context in your prompt.
+*   **Attachments and embedded resources**: Paste or attach images, audio, video, PDFs, and workspace files as context in your prompt (up to 20 MiB per media attachment and 30 MiB of total inline media per prompt).
 *   **Questions**: When the agent asks a question, clients that support ACP elicitation forms show a native form. Other clients show the question in chat.
 *   **Steering**: Sending a prompt while a turn runs steers that turn instead of starting a new one.
 *   **Cancel**: Cancelling a turn ends open tool calls and abandons pending permission requests.
@@ -167,17 +167,17 @@ Every ACP client receives the models available to your account. The `Mode` optio
 
 ### Permissions
 
-When the agent wants to run a command or change a file, the client shows a permission request with **Allow** and **Deny** options. Your [CLI permission rules](/docs/permissions?tab=cli) still apply: actions that your rules already allow or deny don’t prompt.
+When the agent wants to run a command or change a file, the client shows a permission request with **Allow** and **Deny** options. Your [CLI permission rules](/docs/permissions?tab=cli) from `settings.json` (`allow`, `deny`, and `ask`) still apply: actions that your rules already allow or deny don’t prompt.
 
 To skip prompts entirely in a custom local configuration, add `--dangerously-skip-permissions` to the agent’s `args`. Only do this in a [sandboxed](/docs/sandbox) or disposable environment.
 
 ### Sessions
 
-The server supports loading, resuming, listing, forking, and closing sessions. Clients that support these ACP features can reopen a previous Antigravity conversation instead of starting a new one. Resuming a session reopens the conversation without replaying its history. Editors with multi-root workspaces, such as Zed, can also send extra workspace folders.
+The server supports loading, resuming, listing, forking, and closing sessions. Clients that support these ACP features can reopen a previous Antigravity conversation instead of starting a new one. Resuming a session reopens the conversation without replaying its history, and reopening a session in a different directory runs subsequent shell commands from that directory. Editors with multi-root workspaces, such as Zed, can also send extra workspace folders.
 
 Forking a session (`session/fork`) starts a new session from a copy of an existing conversation so you can explore a different direction without changing the original. The new session is ready for prompts immediately and doesn’t replay copied history. Clients that support fork points (such as JetBrains IDEs) can also fork from a specific agent message.
 
-The session list shows conversations saved by Antigravity CLI, along with un-imported conversations from earlier ACP extension releases, which are imported automatically under the same session ID when you load, resume, or fork them. Conversations saved by other Antigravity surfaces, such as the Antigravity App or Antigravity IDE, aren’t listed, and loading, resuming, or forking one fails with error code `-32002`. Calling `session/load`, `session/fork`, `session/prompt`, `session/set_model`, `session/set_mode`, or `session/set_config_option` with a session ID that doesn’t exist also returns `-32002` with `Session not found: <id>`.
+The session list shows conversations saved by Antigravity CLI, along with unimported conversations from earlier ACP extension releases, which are imported automatically under the same session ID when you load, resume, or fork them. Conversations saved by other Antigravity surfaces, such as the Antigravity App or Antigravity IDE, aren’t listed, and loading, resuming, or forking one fails with error code `-32002`. Calling `session/load`, `session/fork`, `session/prompt`, `session/set_model`, `session/set_mode`, or `session/set_config_option` with a session ID that doesn’t exist also returns `-32002` with `Session not found: <id>`.
 
 ### Hooks
 
@@ -187,6 +187,13 @@ The session list shows conversations saved by Antigravity CLI, along with un-imp
 *   **Working directory**: Each hook command starts in the directory containing its `hooks.json` file (for example, `.agents/` or `~/.gemini/config/`). The workspace directory is passed in the `cwd` field of the JSON payload on `stdin`.
 *   **`Stop` hooks**: `Stop` hooks run at the end of every turn when the execution loop terminates.
 *   **Strict config validation**: Malformed `hooks.json` files are rejected instead of partially loaded.
+
+### MCP servers
+
+In addition to servers configured in `mcp_config.json` and installed plugins, `agy acp` accepts editor-configured `stdio` and Streamable HTTP [MCP servers](/docs/mcp) in both default single-process mode and `--process-per-session` mode:
+
+*   **Lazy tool loading**: Editor-configured MCP servers load tools on demand by default (matching `mcp_config.json`), so large tool catalogs don’t exhaust your prompt context.
+*   **Session isolation**: Editor-configured servers stay scoped to the active session, don’t modify `mcp_config.json` or affect other sessions, keep explicit `Authorization` headers separate from your shared OAuth token store, and aren’t saved into conversation history or forks.
 
 ## Authentication
 
