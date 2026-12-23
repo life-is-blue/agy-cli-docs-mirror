@@ -284,7 +284,7 @@ Google
 
 Build with Google
 
-Build applications and shell workflows with the Gemini Interactions API, Decisions API, Live API, Genie 4 interactive worlds, and Gemini API CLI, including text, image, video, speech, and music gen…
+Build applications and shell workflows with the Gemini Interactions API, Decisions API, Live API, Embeddings and File Search RAG, Genie 4 interactive worlds, and Gemini API CLI, including text, ima…
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/gemini-api "Open Gemini API in the Antigravity App")
 
@@ -940,6 +940,18 @@ Explore Braintrust traces, investigate agent failures, manage prompts and datase
 
 [Docs](https://docs.braintrust.dev/integrations/developer-tools/mcp "Docs / repository")
 
+### Bright Data
+
+Partner
+
+Developer Tools
+
+Search the live web and read public pages with Bright Data. Pages come back as clean markdown, one at a time or up to five in a single call.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/bright-data "Open Bright Data in the Antigravity App")
+
+[Docs](https://docs.brightdata.com/products/mcp-server/overview "Docs / repository")
+
 ### Browserbase
 
 Partner
@@ -1430,6 +1442,18 @@ Create and edit images with Kling Image 4.0, generate Kling 4.0 and Flash videos
 
 [Docs](https://kling.ai/ "Docs / repository")
 
+### Laurel
+
+Partner
+
+Business
+
+Record work, get insights about your time.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/laurel "Open Laurel in the Antigravity App")
+
+[Docs](https://github.com/pinginc/antigravity-plugin "Docs / repository")
+
 ### Lawstronaut Legal Research
 
 Partner
@@ -1739,6 +1763,18 @@ U.S. immigration law research: published and unpublished BIA/AAO and federal cas
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/passim "Open Passim AI in the Antigravity App")
 
 [Docs](https://passimai.com/ "Docs / repository")
+
+### Perplexity API
+
+Partner
+
+Developer Tools
+
+Search the live web, fetch content from known URLs, and get cited answers, step-by-step reasoning, and deep research in Antigravity via Perplexity's hosted MCP server and skill.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/perplexity "Open Perplexity API in the Antigravity App")
+
+[Docs](https://docs.perplexity.ai/docs/getting-started/integrations/antigravity "Docs / repository")
 
 ### PingOne
 

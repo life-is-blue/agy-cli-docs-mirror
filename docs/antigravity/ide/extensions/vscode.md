@@ -90,6 +90,22 @@ Voice dictation isn’t available in remote workspaces (such as Remote-SSH, Dev 
 
 * * *
 
+## Check quota and usage
+
+Monitor your remaining model quota and AI credit overages directly inside VS Code:
+
+*   **Full quota and credits view**: Open **Antigravity Settings** and select **Usage** _(labeled **Models & Usage** or **Models** in earlier releases)_ using any of these shortcuts:
+    *   Command Palette: **Antigravity: Open Settings** (`antigravity.openSettings`)
+    *   Keyboard shortcut: Cmd + Shift + , (macOS) or Ctrl + Shift + , (Windows and Linux) in **VS Code Default** mode (refer to [Keybinding schemes](#keybinding-schemes) for **Antigravity Style**)
+    *   Status bar: click **Antigravity** in the bottom-right status bar and select **Open Settings** _(the status bar item itself shows sign-in state, not live quota percentages)_
+    *   Antigravity panel: click **More Actions…** (`...`) > **Open Settings**
+*   **Quick check inside chat**: Click the **Model selector** in the chat composer and select **View Usage**.
+*   **Inline context and quota ring**: Turn on the opt-in **[Context and quota indicator](/docs/settings#context-and-quota-indicator)** under Antigravity **Settings** > **Appearance** > **Advanced Settings** > **Chat Layout** to show a clickable usage ring next to the send button.
+
+The `/usage` slash command applies to Antigravity CLI and ACP editors only, not the VS Code extension. For quota visibility across plans and other surfaces, refer to [Check your usage and quota](/docs/plans#check-your-usage-and-quota).
+
+* * *
+
 ## Review agent changes
 
 When the agent edits files, its changes appear as inline diffs in the editor:

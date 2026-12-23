@@ -9,7 +9,7 @@ Use Google Antigravity with your Google Workspace `@yourcompany.com` account—n
 
 Prefer predictable per-seat usage instead of (or stacked with) Workspace pay-as-you-go? Subscribe directly and manage seats in the Gemini Admin Console—no Google Cloud setup required:
 
-*   **[Start Team Standard trial](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtstandard)** or **[Buy Team Premium](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtpremium)** (5x more usage; see [Plans and pricing](/pricing?tab=business)).
+*   **[Buy Team Standard](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtstandard)** or **[Buy Team Premium](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtpremium)** (5x more usage; see [Plans and pricing](/pricing?tab=business)).
 *   **Shared per-user quota**: Each seat includes a per-user quota shared between Antigravity and Gemini agent.
 *   **Terms and privacy**: Governed by the [Antigravity Terms of Service](/terms) and [Google Privacy Policy](/privacy); by default, data processed by Antigravity in Gemini Team plans is not used to train AI models.
 
@@ -31,9 +31,12 @@ If your organization falls outside these requirements, deploy [Gemini Enterprise
 
 ## Accounts and supported clients
 
-*   **Verified work accounts**: Sign in with a domain-verified or email-verified `@yourcompany.com` account. `@gmail.com` accounts (including personal accounts and Google Workspace Individual) use [individual plans](/docs/plans).
-*   **Supported clients**: **Antigravity App**, **Antigravity CLI (`agy`)**, and **[IDE extensions](/docs/ide/extensions)** (VS Code, Visual Studio, Eclipse, JetBrains IDEs, Android Studio, Zed, and Xcode). **[Remote Control](/docs/remote-control)** and **[Remote Agents](/docs/remote-agents)** (`antigravity.google.com/remote` and [Antigravity Mobile](/docs/mobile/overview/#eligibility) on Android, iOS, and iPadOS) are also available once pay-as-you-go is turned on (or on an eligible [Gemini Team plan](/docs/teams)) and enabled by your administrator (off by default; see [remote feature requirements](/docs/business/gemini-admin-console#remote-features)).
-*   **Not supported**: The standalone Antigravity IDE is for personal Google Accounts only, and **Antigravity Web** and **Antigravity Mobile** are not supported for **Gemini Enterprise** accounts.
+| Category | Details |
+| --- | --- |
+| **Verified work accounts** | Domain- or email-verified `@yourcompany.com` accounts. `@gmail.com` accounts (including personal and Google Workspace Individual) use [individual plans](/docs/plans). |
+| **Supported clients** | **Antigravity App**, **Antigravity CLI (`agy`)**, and **[IDE extensions](/docs/ide/extensions)** (VS Code, Visual Studio, Eclipse, JetBrains IDEs, Android Studio, Zed, Xcode). |
+| **Remote features** | **[Remote Control](/docs/remote-control)** and **[Remote Agents](/docs/remote-agents)** (`antigravity.google.com/remote` and [Antigravity Mobile](/docs/mobile/overview/#eligibility) on Android, iOS, iPadOS) are available on pay-as-you-go or eligible [Gemini Team plans](/docs/teams) once enabled by an admin (off by default; see [remote feature requirements](/docs/business/gemini-admin-console#remote-features)). |
+| **Not supported** | Standalone **Antigravity IDE** is personal Google Accounts only; **Antigravity Web** and **Antigravity Mobile** aren’t supported for **Gemini Enterprise** accounts. |
 
 How credits work alongside other plans
 
@@ -61,20 +64,16 @@ Select your role to sign in or set up Antigravity for your organization:
     
 3.  **Confirm or request your plan**
     
-    *   **Single plan available**: Antigravity selects your Workspace plan automatically.
-        
-    *   **Multiple plans available**: On **Select plan**, choose your organization’s plan under **Your plans**—listed as **`<Tier name> for <Organization>`** (for example, **Google Workspace Business Standard for acme.com** or **Google AI Expanded Access for acme.com**)—and click **Next**.
-        
-        ![The Select plan screen in the Antigravity App, showing Google Workspace Business Standard for acme.com (Managed by acme.com) selected under Your plans alongside Gemini Enterprise Plus - acme-cloud-prod (Location: Global) and Other plan options](/assets/image/docs/enterprise/select-billing-model-subscription.png)
-        
-    *   **No plan found**: Pay-as-you-go isn’t active for your organization yet:
-        
-        *   Click **Get access through my organization** (or **Request access**) to email your Workspace super administrator.
-        *   Or click **Use a Google Cloud project ID** to connect a [Google Cloud project](/docs/gemini-api) or [Gemini Enterprise license](/docs/enterprise).
-        *   Once your administrator enables pay-as-you-go and adds prepaid credits, reopen Antigravity or go to **Settings > Account > Manage**.
-        
-        ![The Select plan screen in the Antigravity App when no plan is configured yet, showing No plan found for this account, the Get access through my organization button, and Use a Google Cloud project ID](/assets/image/docs/enterprise/workspace-no-plan-found.png)
-        
+    | What you see | What to do |
+    | --- | --- |
+    | **Single plan** | Antigravity selects your Workspace plan automatically—no action needed. |
+    | **Multiple plans** | On **Select plan**, pick **`<Tier name> for <Organization>`** under **Your plans** (for example, **Google Workspace Business Standard for acme.com** or **Google AI Expanded Access for acme.com**) and click **Next**. |
+    | **No plan found** | Click **Get access through my organization** (or **Request access**) to email your Workspace super administrator, or click **Use a Google Cloud project ID** to connect a [Google Cloud project](/docs/gemini-api) or [Gemini Enterprise license](/docs/enterprise). Once pay-as-you-go and prepaid credits are enabled, reopen Antigravity or open **Settings > Account > Manage**. |
+    
+    ![The Select plan screen in the Antigravity App, showing Google Workspace Business Standard for acme.com (Managed by acme.com) selected under Your plans alongside Gemini Enterprise Plus - acme-cloud-prod (Location: Global) and Other plan options](/assets/image/docs/enterprise/select-billing-model-subscription.png)
+    
+    ![The Select plan screen in the Antigravity App when no plan is configured yet, showing No plan found for this account, the Get access through my organization button, and Use a Google Cloud project ID](/assets/image/docs/enterprise/workspace-no-plan-found.png)
+    
 4.  **Accept the data-use notice**
     
     On your first business sign-in, review **Terms of Service & Data Use** and click **Continue**. Prompts and responses aren’t used to train models.

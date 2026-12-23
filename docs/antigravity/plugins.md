@@ -44,26 +44,24 @@ Once a plugin is installed and enabled, its bundled components are available acr
 
 ### MCP tools and credential setup
 
-*   **Calling MCP tools**: Ask the agent to query or act on the connected service (such as Firebase, Dart and Flutter, Stripe, Datadog, Figma, or Jira). Bundled MCP tools are namespaced as `<plugin-name>_<server-name>`.
-*   **API keys and configuration variables**: If a plugin declares required configuration variables (such as an API token or project URL), installing the plugin via the CLI leaves it disabled until configured. Toggling the plugin on in **Plugins > Installed** (or pressing Space on the plugin in the CLI’s `/plugin` **Installed** tab) opens a setup dialog prompting for each variable.
-*   **OAuth sign-in**: If a plugin uses OAuth 2.0 without required configuration variables, it installs in an enabled state and prompts you in the browser to complete sign-in when its tools connect. Plugins waiting for authentication show a **Sign in required** badge under **Plugins > Installed**—open the plugin’s detail page to sign in or manage connected accounts. Marketplace plugins manage their own sign-in and do not appear in `~/.gemini/config/mcp_config.json` or the standalone **MCP Servers** section.
+| Scenario | Behavior and setup |
+| --- | --- |
+| **Calling MCP tools** | Ask the agent to query or act on the connected service (such as Firebase, Dart and Flutter, Stripe, Datadog, Figma, or Jira). Bundled tools are namespaced as `<plugin-name>_<server-name>`. |
+| **API keys and variables** | CLI installs start disabled until required variables are set. Toggle the plugin on in **Plugins > Installed** (or press Space in `/plugin` **Installed**) to enter credentials in the setup dialog. |
+| **OAuth sign-in** | OAuth 2.0 plugins without required variables install enabled and prompt for browser sign-in on first tool use. Open any **Sign in required** plugin under **Plugins > Installed** to sign in or manage accounts (Marketplace plugins manage their own sign-in and don’t appear in `~/.gemini/config/mcp_config.json` or standalone **MCP Servers**). |
 
 ### Custom agents and subagents
 
-*   **Automatic background delegation**: When `subagent: true` (the default), the primary agent automatically delegates specialized tasks—such as security reviews, accessibility audits, or framework migrations—to the plugin’s bundled subagents in the background.
-*   **Running a plugin agent directly**: When `mainAgent: true` (the default), you can select the plugin’s custom agent as your primary session agent:
-    *   **Antigravity App**: Choose the agent from the agent selector in the conversation view or under **Plugins > Installed > Custom Agents**.
-    *   **Antigravity CLI (interactive)**: Run `/agents` to inspect and switch agents.
-    *   **Antigravity CLI (shell)**: List all available agents (including plugin agents) and launch a session with a specific agent:
-        
-        ```bash
-        # List built-in, workspace, and plugin agents
-        agy agents
-        
-        # Start an interactive or headless session with a plugin agent
-        agy --agent <agent-name>
-        ```
-        
+*   **Automatic background delegation** (`subagent: true`, default): The primary agent delegates specialized tasks—such as security reviews, accessibility audits, or framework migrations—to bundled subagents automatically.
+*   **Select as primary agent** (`mainAgent: true`, default): Pick the agent in the **Antigravity App** conversation agent selector (**Plugins > Installed > Custom Agents**), run `/agents` in the **Antigravity CLI**, or launch from your shell:
+
+```bash
+# List built-in, workspace, and plugin agents
+agy agents
+
+# Start an interactive or headless session with a plugin agent
+agy --agent <agent-name>
+```
 
 ### Rules and lifecycle hooks
 
@@ -86,15 +84,15 @@ Follow the instructions below to install, configure, enable, disable, or uninsta
 
 [Open Marketplace in Antigravity](antigravity://customizations/marketplaces "Open Customizations > Marketplace in the Antigravity App")[Browse all plugins](/docs/marketplace/#browse-marketplace-plugins)
 
-1.  Open the **Plugins** tab, located below **Automations** in the left sidebar (labeled **Customizations** in earlier 2.x releases).
+1.  Open the **Plugins** tab below **Automations** in the left sidebar (labeled **Customizations** in earlier 2.x releases).
     
-2.  Use the top segmented toggle to switch between **Marketplace** (all available plugins) and **Installed** (your installed plugins, plus skills, rules, custom agents, and MCP servers in the **Software Engineering** layout):
+2.  Switch between **Marketplace** (all available plugins) and **Installed** (your installed plugins, plus skills, rules, custom agents, and MCP servers in the **Software Engineering** layout):
     
     ![The Installed tab of the Plugins page in the Antigravity App, with five installed plugins, two of them marked Sign in required, above the Skills & Rules list](/assets/image/docs/plugins/installed-plugins.png)
     
-3.  In the **Marketplace** tab, click **+** on a plugin card to install it, or click the card to inspect its starter prompts, **Overview**, **Skills**, **MCP**, **Agents**, and **Rules** tabs before clicking **Add**.
+3.  In **Marketplace**, click **+** on a card to install, or open the card to inspect its starter prompts, **Overview**, **Skills**, **MCP**, **Agents**, and **Rules** tabs before clicking **Add**.
     
-4.  In the **Installed** tab, click the **⋮** menu beside any plugin (or open the plugin card) to enable, disable, or uninstall it.
+4.  In **Installed**, click **⋮** beside any plugin (or open its card) to enable, disable, or uninstall it.
     
 
 For a complete step-by-step walkthrough with screenshots, refer to the [Marketplace guide](/docs/marketplace).
@@ -118,9 +116,10 @@ Open **Settings > Manage plugins** (Android) or **Settings > Plugins** (iOS and 
 
 ![Antigravity Mobile Plugins screen on iOS and Android in dark mode showing Browse and Installed tabs with Google Workspace and Build with Google integrations](/assets/image/docs/mobile-plugins-dec6.jpg)
 
-1.  Choose **Remote** or a paired Remote Control computer (when connected), then switch between **Browse** (discover curated integrations such as **Google Workspace**, **GitHub**, **Build with Google** (including **Google Cloud: Antigravity Apps** on Google AI Pro and Google AI Ultra personal accounts), and partner plugins such as **Linear**, **Notion**, and **Sentry**) and **Installed** (inspect **Connected**, **Installed**, and **Needs reconnect** status, or toggle installed plugins on and off). On **Remote**, OAuth Marketplace plugins require a personal Google Account (see [Remote Agents availability](/docs/remote-agents#availability)).
-2.  Tap a plugin and tap **Connect** (or **Add**) to authorize via the secure system browser sheet (Chrome Custom Tabs on Android; `ASWebAuthenticationSession` on iOS), including paste-code OAuth, API-key or HTTP Basic credentials, and multi-account connections where supported. Inline plugin cards inside a Remote Control conversation install directly on that paired computer (with a confirmation prompt on Android before installing a plugin or skill on the host) and resume the turn once connected.
-3.  Installed plugin skills are available via `/` in the mobile composer.
+1.  Select **Remote** or a paired Remote Control computer (when connected).
+2.  Switch between **Browse** (**Google Workspace**, **GitHub**, **Build with Google** including **Google Cloud: Antigravity Apps** on Google AI Pro/Ultra personal accounts, and partners such as **Linear**, **Notion**, and **Sentry**) and **Installed** (**Connected**, **Installed**, or **Needs reconnect** status, plus toggles). On **Remote**, OAuth Marketplace plugins require a personal Google Account ([availability](/docs/remote-agents#availability)).
+3.  Tap a plugin and tap **Connect** (or **Add**) to authorize in the system browser sheet (Chrome Custom Tabs on Android; `ASWebAuthenticationSession` on iOS), supporting paste-code OAuth, API-key/HTTP Basic credentials, and multi-account connections. Inline cards in Remote Control runs install directly on the paired host (with confirmation on Android) and resume the turn once connected.
+4.  Trigger installed plugin skills with `/` in the mobile composer.
 
 Local plugin directories
 

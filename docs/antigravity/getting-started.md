@@ -12,7 +12,7 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     **macOS:**
     
-    [Download for Apple Silicon](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.42.0-6194469217894400/darwin-arm/Antigravity.dmg) · [Download for Intel](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.42.0-6194469217894400/darwin-x64/Antigravity.dmg)
+    [Download for Apple Silicon](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/darwin-arm/Antigravity.dmg) · [Download for Intel](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/darwin-x64/Antigravity.dmg)
     
     **Requirements:** macOS 13 (Ventura) or later (Apple Silicon or 64-bit Intel)
     
@@ -20,7 +20,7 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     **Windows:**
     
-    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.42.0-6194469217894400/windows-x64/Antigravity-x64.exe) · [Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.42.0-6194469217894400/windows-arm/Antigravity-arm64.exe)
+    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/windows-x64/Antigravity-x64.exe) · [Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/windows-arm/Antigravity-arm64.exe)
     
     **Requirements:** Windows 10 (64-bit) or Windows 11
     
@@ -28,11 +28,38 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     **Linux:**
     
-    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.42.0-6194469217894400/linux-x64/Antigravity.tar.gz) · [Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.42.0-6194469217894400/linux-arm/Antigravity.tar.gz)
+    [Download .deb (x64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/linux-x64/Antigravity.deb) · [Download .deb (ARM64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/linux-arm/Antigravity.deb)
     
-    **Requirements:** Linux with glibc >= 2.28, glibcxx >= 3.4.25 (Ubuntu 20+, Debian 10+, Fedora 36+, RHEL 8+)
+    Installs **Antigravity App** (`antigravity-app`) and configures automatic APT updates on Debian, Ubuntu, and ChromeOS.
     
-    Extract the archive with `tar -xzf Antigravity.tar.gz` and launch `./Antigravity`.
+    **Or install via APT repository in terminal:**
+    
+    ```bash
+    sudo mkdir -p /etc/apt/keyrings
+    curl -fsSL https://us-central1-apt.pkg.dev/doc/repo-signing-key.gpg | \
+      sudo gpg --dearmor --yes -o /etc/apt/keyrings/antigravity-repo-key.gpg
+    echo "deb [signed-by=/etc/apt/keyrings/antigravity-repo-key.gpg] https://us-central1-apt.pkg.dev/projects/antigravity-auto-updater-dev/ antigravity-app-debian main" | \
+      sudo tee /etc/apt/sources.list.d/antigravity-app.list > /dev/null
+    sudo apt update && sudo apt install antigravity-app
+    ```
+    
+    [Download .AppImage (x64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/linux-x64/Antigravity.AppImage) · [Download .AppImage (ARM64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/linux-arm/Antigravity.AppImage)
+    
+    Universal package with built-in auto-updates for Fedora, Arch, and other Linux distros.
+    
+    ```bash
+    chmod +x Antigravity.AppImage && ./Antigravity.AppImage
+    ```
+    
+    [Download .tar.gz (x64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/linux-x64/Antigravity.tar.gz) · [Download .tar.gz (ARM64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/linux-arm/Antigravity.tar.gz)
+    
+    Standalone archive with manual updates.
+    
+    ```bash
+    tar -xzf Antigravity.tar.gz && ./Antigravity-*/antigravity-app
+    ```
+    
+    **Requirements:** Linux (glibc >= 2.28, glibcxx >= 3.4.25) or ChromeOS ([setup guide](/docs/getting-started/#chromeos))
     
     **Googlebook:**
     
@@ -50,21 +77,76 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     Open [antigravity.google.com](https://antigravity.google.com) to start cloud [Remote Agents](/docs/remote-agents/) with no local install, or connect to your desktop and CLI sessions via [Remote Control](/docs/remote-control/).
     
-2.  Launch Google Antigravity from your applications launcher or menu.
+    **Installing on ChromeOS (Chromebooks):**
     
-3.  Sign in and choose how you want to set up your workspace:
+    1.  Turn on the [Linux development environment](https://support.google.com/chromebook/answer/9145439) in ChromeOS **Settings** > **About ChromeOS** > **Developers**, then open **Terminal**.
+        
+    2.  Check your architecture (`x86_64` for **x64**, `aarch64` for **ARM64**):
+        
+        ```bash
+        uname -m
+        ```
+        
+    3.  Download the matching `.deb` installer (`x64` or `ARM64`) from the **Linux** tab above or the [Linux download page](/download/?os=linux).
+        
+    4.  Install `Antigravity.deb` using either option:
+        
+        *   **Recommended:** Open the ChromeOS **Files** app, right-click `Antigravity.deb`, and select **Install with Linux**.
+            
+        *   Move `Antigravity.deb` into **Linux files** and from a terminal, run:
+            
+            ```bash
+            sudo apt install ./Antigravity.deb
+            ```
+            
+    5.  Launch **Antigravity App** using either option:
+        
+        *   Open **Linux apps** in the ChromeOS **Launcher** and select **Antigravity App**.
+            
+        *   From the terminal, run:
+            
+            ```bash
+            antigravity-app
+            ```
+            
     
-    *   **Personal Google Accounts** (`v2.30.0+`): After signing in through your browser, Antigravity asks what best describes your work—**Software Engineering**, **Knowledge Work**, **Data & Analytics**, **Science**, **Design**, or **Other** (click **Skip** to start with the default **Software Engineering** setup):
+    Installing the `.deb` handles required Linux dependencies and adds the `antigravity-app-debian` APT repository so future updates arrive with `sudo apt update && sudo apt upgrade`.
+    
+    **Alternative (no local setup):** Open [antigravity.google.com](https://antigravity.google.com) in Chrome—useful if Linux is disabled on a managed Chromebook. _(The Google Play app isn’t available on Chromebooks.)_
+    
+    Prefer the terminal? Follow the [CLI install steps](/docs/getting-started/?tab=cli). Hitting a display error? See [ChromeOS display troubleshooting](/docs/troubleshooting/#chromeos-display-errors).
+    
+    **Upgrading from an older Linux install:**
+    
+    *   **Debian and Ubuntu:** Download the `.deb` above and install it once to turn on automatic APT updates via `antigravity-app-debian` (cleanly replaces older Antigravity App `.deb` installs and leaves **Antigravity IDE** (`antigravity`) untouched side by side; delete your old `.tar.gz` folder if you used one previously):
         
-        ![First-launch role selection screen in Antigravity App asking What best describes your work? with Knowledge Work selected and a Continue button](/assets/image/docs/onboarding-role-selection.png)
+        ```bash
+        sudo apt install ./Antigravity.deb
+        ```
         
-        Your selection sets the initial [interface layout](/docs/settings#interface-layout) (**Knowledge Work** for _Knowledge Work_, _Science_, _Design_, and _Other_; **Software Engineering** for _Software Engineering_ and _Data & Analytics_) and surfaces up to three dismissible starter prompts above the Home message box after you confirm the **Terms & Data Use** notice:
+    *   **Fedora, Arch, and other Linux:** Switch to the auto-updating `.AppImage`:
         
-        ![Home message box in Antigravity App with three starter prompts for Google Calendar, Google Drive, and Google Slides](/assets/image/docs/onboarding-starter-suggestions.png)
+        ```bash
+        chmod +x Antigravity.AppImage && ./Antigravity.AppImage
+        ```
         
-        No plugins are installed when you pick a role—clicking a starter prompt installs its paired [Marketplace](/docs/marketplace) plugin in the background if needed, prefills `@<Plugin>` and the prompt without sending it, and selects the first `<...>` placeholder so you can edit it first (connected services such as Google Calendar, Drive, Slides, or Figma prompt you to sign in when you run the prompt). Selecting **Software Engineering** also includes **Bring over my setup from other Agentic Developer Tools** to import MCP servers, skills, rules, and instructions from [Claude Code](/docs/migration/claude-code), [Codex](/docs/migration/codex), [Cursor](/docs/migration/cursor), and [Gemini CLI](/docs/cli/gcli-migration). You can dismiss any suggestion or switch layouts anytime in **Settings** > **General** > **[Interface Layout](/docs/settings#interface-layout)**. If you choose **Knowledge Work**, follow [Getting started with Knowledge Work](/docs/learn/knowledge-work) for a guided Day-1 walkthrough with Google Workspace and inline document review.
-        
-    *   **Business, Google Workspace & Gemini Enterprise accounts**: Sign in with **Continue with Google** using your work account (or **Use enterprise SSO (Workforce Identity Federation)**) during [sign-in](/docs/install) and confirm your organization’s plan on **Select plan**—or choose **Use a Google Cloud project ID** to connect a Google Cloud project. Using a Google Workspace account? Refer to [Google Workspace accounts](/docs/workspace).
+    
+2.  Launch **Google Antigravity** from your applications launcher or menu (on Linux, look for **Antigravity App** or run `antigravity-app` in a terminal).
+    
+3.  Sign in and choose your workspace setup:
+    
+    *   **Personal Google Accounts** (`v2.30.0+`): Sign in through your browser, select what best describes your work (**Software Engineering**, **Knowledge Work**, **Data & Analytics**, **Science**, **Design**, or **Other**—or click **Skip** for **Software Engineering**), and confirm **Terms & Data Use**.
+    *   **Business, Google Workspace, and Gemini Enterprise**: Click **Continue with Google** (or **Use enterprise SSO (Workforce Identity Federation)**) during [sign-in](/docs/install) and confirm your plan on **Select plan**, or choose **Use a Google Cloud project ID**. See [Google Workspace accounts](/docs/workspace).
+
+![First-launch role selection screen in Antigravity App asking What best describes your work? with Knowledge Work selected and a Continue button](/assets/image/docs/onboarding-role-selection.png)
+
+| Role setting | What it configures |
+| --- | --- |
+| **Initial layout** | **Knowledge Work** (_Knowledge Work_, _Science_, _Design_, _Other_; see [Knowledge Work guide](/docs/learn/knowledge-work)) or **Software Engineering** (_Software Engineering_, _Data & Analytics_). Change anytime in **Settings** > **General** > **[Interface Layout](/docs/settings#interface-layout)**. |
+| **Starter prompts** | Shows up to 3 dismissible prompts on **Home**. Clicking one installs its [Marketplace](/docs/marketplace) plugin on demand and prefills an editable prompt (connected apps prompt for sign-in on first run). |
+| **Import setup** | Choosing **Software Engineering** offers to import MCP servers, skills, rules, and instructions from [Claude Code](/docs/migration/claude-code), [Codex](/docs/migration/codex), [Cursor](/docs/migration/cursor), and [Gemini CLI](/docs/cli/gcli-migration). |
+
+![Home message box in Antigravity App with three starter prompts for Google Calendar, Google Drive, and Google Slides](/assets/image/docs/onboarding-starter-suggestions.png)
 
 ### Antigravity Mobile
 
@@ -90,10 +172,10 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     ![Google Antigravity welcome screen side by side on iPhone and Android Pixel ready to sign in with a Google Account](/assets/image/docs/mobile-welcome-ios-android-dec6.jpg)
     
-3.  Choose how you want to run sessions from mobile (or switch between both anytime):
+3.  Choose how you want to run sessions from mobile (or switch anytime):
     
-    *   **Remote Agents (cloud environment)**: Available on all personal Google Account plans (with higher usage limits and expanded model access on **Google AI Pro** and **Google AI Ultra**, plus in-app **Manage subscription** and upgrade options where available) and on eligible Google Workspace accounts with **Hosted remote agents** enabled (see [Remote Agents availability](/docs/remote-agents#availability)). Cloud runs execute in an isolated, Google-managed environment and keep progressing if you lock your phone or switch devices.
-    *   **Remote Control (connected machines)**: Works on any personal Google Account—and on eligible admin-enabled Google Workspace accounts—paired with **Antigravity App** `2.11.0+` (`2.40.0+` for work accounts), **Antigravity CLI** `1.1.18+` (`1.5.28+` for work accounts), or **Antigravity on Googlebook** `2026.11.30+` with [Remote Control](/docs/remote-control/?tab=mobile) enabled. Machines signed in to the same Google Account appear automatically (or pair from the Home **All devices** picker, in-app QR scanner, or **Settings** > **Connected machines** / **Connected Machines**), gated behind your device biometric or screen lock by default.
+    *   **Remote Agents (cloud)**: Runs in an isolated, Google-managed cloud environment that keeps progressing when you lock your phone or switch devices. Available on all personal Google Account plans (higher limits and expanded models on **Google AI Pro** and **Google AI Ultra**, with in-app **Manage subscription** upgrades) and on eligible Google Workspace accounts with **Hosted remote agents** enabled ([availability](/docs/remote-agents#availability)).
+    *   **Remote Control (connected machines)**: Pairs with **Antigravity App** `2.11.0+` (`2.40.0+` work), **Antigravity CLI** `1.1.18+` (`1.5.28+` work), or **Antigravity on Googlebook** `2026.11.30+` with [Remote Control](/docs/remote-control/?tab=mobile) enabled. Machines signed in to the same personal or admin-enabled Google Workspace account appear automatically (or pair from **All devices**, QR scanner, or **Settings** > **Connected machines** / **Connected Machines**), protected by device biometric or screen lock by default.
 
 Note
 
@@ -120,13 +202,13 @@ For supported accounts (including Google Workspace eligibility), host versions, 
 
 1.  Install the Antigravity CLI (`agy`) binary using the automated installer for your operating system:
     
-    **macOS / Linux / Googlebook:**
+    **macOS / Linux / ChromeOS / Googlebook:**
     
     ```bash
     curl -fsSL https://antigravity.google/cli/install.sh | bash
     ```
     
-    Default binary location: `~/.local/bin/agy`
+    Default binary location: `~/.local/bin/agy`. On ChromeOS, run this command in the Linux Terminal after enabling the [Linux development environment](https://support.google.com/chromebook/answer/9145439).
     
     **Windows (PowerShell):**
     
@@ -216,7 +298,7 @@ For authentication options or work accounts, see the **[Authenticate guide](/doc
     
     [Download Antigravity IDE](/download#antigravity-ide)
     
-    **Requirements:** macOS 12 (Monterey)+, Windows 10 (64-bit)+, or Linux / Googlebook (glibc >= 2.28, glibcxx >= 3.4.25).
+    **Requirements:** macOS 12 (Monterey)+, Windows 10 (64-bit)+, or Linux / ChromeOS (Linux development environment) / Googlebook (glibc >= 2.28, glibcxx >= 3.4.25).
     
     Download the standalone **Antigravity IDE** installer for your platform from [antigravity.google/download](/download). When a new version is available on macOS or Windows, Antigravity IDE downloads it in the background and prompts you to click **Restart to Update** (a system-wide Windows installation shows **Install Update** instead). On Linux, an **Update Available** button appears in the title bar and a badge appears on your account icon. Click **Update Available** for instructions: if you installed Antigravity IDE with a package manager such as apt, update it through your system’s update process; if you installed it from the tarball, download the new tarball yourself:
     
@@ -259,21 +341,9 @@ For authentication options or work accounts, see the **[Authenticate guide](/doc
     
     On Windows PowerShell, run `$env:GEMINI_API_KEY = "your_api_key_here"`.
     
-    Note
+    Other authentication options
     
-    **Gemini Platform API and local models**: For the Gemini Platform API (formerly Vertex AI), use Express Mode with `LocalAgentConfig(vertex=True, api_key="your_api_key_here")`, or configure Standard Mode with Application Default Credentials:
-    
-    ```bash
-    # Either GOOGLE_GENAI_USE_VERTEXAI or GOOGLE_GENAI_USE_ENTERPRISE enables Standard Mode.
-    export GOOGLE_GENAI_USE_VERTEXAI=True
-    export GOOGLE_CLOUD_PROJECT="your-gcp-project"
-    export GOOGLE_CLOUD_LOCATION="us-central1"
-    gcloud auth application-default login
-    ```
-    
-    On Windows PowerShell, set each variable with `$env:NAME = "value"` instead of `export NAME="value"`.
-    
-    To run offline without an API key, use `LiteRTAgentConfig` (with `litert-lm`) or `LocalOpenAIAgentConfig` (Ollama, LM Studio, or vLLM). See [Local models](/docs/sdk/local-models).
+    For the **Gemini Platform API** (Express Mode with `LocalAgentConfig(vertex=True, api_key=...)` or Standard Mode with `GOOGLE_GENAI_USE_VERTEXAI=True` and ADC), see [SDK authentication](/docs/sdk/authentication). To run offline without an API key (`LiteRTAgentConfig` or `LocalOpenAIAgentConfig`), see [Local models](/docs/sdk/local-models).
 
 ## Start a project
 

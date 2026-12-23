@@ -63,7 +63,7 @@ To maintain platform reliability, capacity, and security, **Gemini Team plans** 
 
 Antigravity Mobile availability
 
-Both the Android and iOS/iPadOS apps are available in all Google Antigravity countries and territories listed below, except the European Economic Area (EEA), the United Kingdom (UK), and Switzerland (including associated territories). See [Antigravity Mobile eligibility](/docs/mobile/overview/#eligibility) for device and account details.
+**Antigravity Mobile** (Android, iOS, and iPadOS) is available in all supported countries and territories listed below, **except** the **European Economic Area (EEA)**—including all European Union (EU) member states, Iceland, Liechtenstein, and Norway—the **United Kingdom (UK)**, and **Switzerland** (including associated territories). In those regions, Google Antigravity remains supported on desktop (macOS, Windows, Linux, and Googlebook), the web, the IDE, and the CLI. See [Antigravity Mobile eligibility](/docs/mobile/overview/#eligibility) for full device and account details.
 
 **Americas (51 countries and territories):**
 
@@ -120,6 +120,8 @@ Both the Android and iOS/iPadOS apps are available in all Google Antigravity cou
 *   Venezuela
 
 **Europe (47 countries and territories):**
+
+Google Antigravity on desktop (macOS, Windows, Linux, and Googlebook), the web, the IDE, and the CLI is supported across all European countries and territories listed below. **[Antigravity Mobile](#mobile-regional-availability)** (Android, iOS, and iPadOS) is **not** available in the EEA (EU member states, Iceland, Liechtenstein, and Norway), the UK, Switzerland, or their associated territories.
 
 *   Albania
 *   Armenia
@@ -411,7 +413,7 @@ Google Antigravity supports any public text-based programming language or framew
 
 ## Which devices and accounts work with Antigravity Mobile?
 
-[Antigravity Mobile](/docs/mobile/overview/) runs on **Android 14+** (phones, foldables, and tablets via Google Play) and **iOS 26 / iPadOS 26+** (iPhone, iPhone Duo, and iPad via the Apple App Store), and supports **personal Google Accounts** on all plans as well as eligible admin-enabled **[Google Workspace](/docs/workspace)** accounts on Android, iOS, and iPadOS (**Gemini Enterprise** is not supported). For full device, plan, host version, and [regional availability](#mobile-regional-availability) details, see [Supported devices, OS versions, and plans](/docs/mobile/overview/#eligibility).
+[Antigravity Mobile](/docs/mobile/overview/) runs on **Android 14+** (phones, foldables, and tablets via Google Play) and **iOS 26 / iPadOS 26+** (iPhone, iPhone Duo, and iPad via the Apple App Store), and supports **personal Google Accounts** on all plans as well as eligible admin-enabled **[Google Workspace](/docs/workspace)** accounts on Android, iOS, and iPadOS (**Gemini Enterprise** is not supported). It is available across [supported Antigravity countries and territories](#mobile-regional-availability) outside the EEA (including the EU), the UK, and Switzerland; in those regions, Google Antigravity remains supported on desktop (macOS, Windows, Linux, and Googlebook), the web, the IDE, and the CLI. For full device, plan, and host version details, see [Supported devices, OS versions, and plans](/docs/mobile/overview/#eligibility).
 
 ## Does Google Antigravity currently support worktrees?
 

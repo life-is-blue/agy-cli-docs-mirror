@@ -6,6 +6,43 @@ New versions roll out gradually and may take a few days to reach all users.
 
 ## Antigravity App
 
+### [v2.43.0](/releases?tab=hub&version=2.43.0 "View release 2.43.0")
+
+Latest
+
+December 22, 2026
+
+### Enhanced file viewer, custom themes, and Remote Agents on all personal plans
+
+This release adds an enhanced file viewer, custom theme plugins with `/theme`, plugin sync between the desktop app and Remote Agents, and Remote Agents access on all personal Google Account plans. It also starts rolling out workspace trust, internationalization, adds new Marketplace plugins, and includes 15 improvements and 4 fixes.
+
+**Improvements:**
+
+*   Enabled the enhanced file viewer in the desktop app, adding CSV and TSV table previews, offline sandboxed HTML and SVG previews with a Preview and Raw toggle, a file tree filter bar, a word-wrap toggle, and line-change indicators in the gutter.
+*   Added two-way plugin sync between the desktop app and Remote Agents on the web for personal Google Accounts, syncing supported Marketplace plugin installs, enable and disable changes, and uninstalls, and sharing plugin sign-ins from Remote Agents on desktop. Newly synced plugins with local hooks pause for review before running.
+*   Added workspace trust for local projects in the desktop app, rolling out gradually. Untrusted folders open in Restricted Mode and block repository-level MCP servers, hooks, custom agents, workflows, and executable plugin components until you trust them.
+*   Added custom theme plugins and `/theme` in the desktop app so you can create and apply light and dark color palettes, syntax highlighting, and optional Home and Chat wallpapers, then switch presets under Settings > Appearance > Preset.
+*   Expanded Remote Agents to all personal Google Account plans, adding Free, Google AI Plus, and Google AI Pro trials alongside Google AI Pro and Google AI Ultra.
+*   Added interactive MCP Apps, conversation forking, custom Orchestrator planner and executor model selection, and multi-account sign-in with Add account for cloud plugins to Remote Agents on the web for personal Google Accounts, along with voice dictation, Live Voice, and `/btw` side questions.
+*   Added projects and conversations from your other paired Remote Control computers directly to the desktop app sidebar for personal Google Accounts and eligible work accounts when enabled by an administrator.
+*   Enabled asking a Gemini agent to run a subagent on a specific Gemini model from your model selector, in addition to standard model tiers, on personal Google Accounts in the desktop app.
+*   Enabled automatic approval in Auto mode for MCP tools marked as read-only and non-destructive on personal Google Accounts in the desktop app.
+*   Added the Robotics & Hardware Engineering shelf to the Marketplace and split the legacy Robotics plugin into five plugins: Robotics Overview, Robotics Simulation (MuJoCo), Robotics Planning & Control, Robotics Hardware Design, and Human-Robot Interaction. Existing desktop installs migrate automatically.
+*   Added four plugins to the Marketplace: Stitch Design on the Build with Google shelf, Earth Science on the Science shelf, Deep Review, and GitHub for desktop with sign-in from its Accounts tab.
+*   Enabled click-to-load confirmation by default for external images in Markdown, showing the destination host before loading while skipping tiny tracking pixels and keeping local files and artifacts visible immediately. Enterprise sessions continue to block external images.
+*   Split Models & Usage into separate Models and Usage screens under the Agent section in Settings, moving your plan, model credits, and model quota into Usage.
+*   Updated Open File in the side-panel New Tab view to open a tab with the workspace file tree instead of the command palette when a workspace is open.
+*   Added a spinning loading indicator to the Refresh button in side-panel file and directory views so you can see when a reload runs.
+
+**Fixes:**
+
+*   Fixed an issue where configuring Gemini Helium on an Enterprise LLM Gateway could fail with an HTTP 400 error, and added Gemini Helium across Low, Medium, High, and Extra thinking levels to Enterprise LLM Gateway and Application Default Credentials fallback model catalogs.
+*   Fixed an issue on macOS where standard Edit menu shortcuts such as Copy did not work in native panels like the About Antigravity dialog.
+*   Fixed an issue on Linux where Check for Updates still appeared on `.deb` and tarball installs that do not use the built-in updater.
+*   Fixed an issue on Windows where bundled ripgrep and Python binaries were unsigned and could be blocked by security tools.
+
+---
+
 Model launch·December 18, 2026
 
 ### Gemini Helium
@@ -17,8 +54,6 @@ Gemini Helium is now available across all plans, including Gemini for business a
 ---
 
 ### [v2.42.0](/releases?tab=hub&version=2.42.0 "View release 2.42.0")
-
-Latest
 
 December 17, 2026
 

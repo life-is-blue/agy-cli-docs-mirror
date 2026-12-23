@@ -70,6 +70,10 @@
         "slug": "antigravity/remote-agents"
       },
       {
+        "label": "Deploy and host apps",
+        "slug": "antigravity/apps"
+      },
+      {
         "label": "Remote Control",
         "slug": "antigravity/remote-control"
       },

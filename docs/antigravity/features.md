@@ -60,7 +60,11 @@ By default, agents ask before sensitive actions and limit their file access to y
 
 ### Orchestrator
 
-Select **Orchestrator** in the model selector (or with `/model` in the CLI) to get the quality of a larger planner model with faster turnaround and fewer tokens used. The planner explores the codebase, plans the work, and reviews progress, while a faster executor model (Gemini Helium by default, falling back to Gemini Hydrogen where Gemini Helium isn’t available) carries out the searches, edits, builds, and test runs, handing control back to the planner whenever the plan needs repair. In local sessions on supported builds, customize your default **Orchestrator Model** and **Executor Model** in the Antigravity App under **Settings** > **Models** > **Orchestrator Settings** (or pick a planner for a single conversation from the **Orchestrator** submenu). In the CLI, configure **Planner** and **Executor** roles on the **Orchestrator** row in `/model`. Orchestrator is available on Google AI Ultra, Google AI Pro (paid plans, or trials with eligible premium devices), [Gemini Team plans](/docs/teams), [Google Workspace pay-as-you-go](/docs/workspace), and [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise).
+Select **Orchestrator** in the model selector (or `/model` in the CLI) to combine a larger planner model with a faster executor model for higher quality, faster turnaround, and lower token usage:
+
+*   **How it works**: The planner explores the codebase, writes the plan, and reviews progress, while the executor (**Gemini Helium** by default, falling back to **Gemini Hydrogen**) runs searches, edits, builds, and tests—returning control to the planner whenever the plan needs repair.
+*   **Customize roles**: In local sessions on supported builds, set default **Orchestrator Model** and **Executor Model** roles in **Settings** > **Models** > **Orchestrator Settings** (or the composer **Orchestrator** submenu) in the App, or on the **Orchestrator** row in `/model` in the CLI.
+*   **Availability**: Included on Google AI Ultra, Google AI Pro (paid plans, or trials with eligible premium devices), [Gemini Team plans](/docs/teams), [Google Workspace pay-as-you-go](/docs/workspace), and [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise).
 
 [Learn more about Orchestrator](/docs/models#orchestrator).
 
@@ -215,6 +219,12 @@ Start the CLI with `agy --remote-agent`. Add `--project` to open a specific proj
 
 [Learn more about Remote Agents](/docs/remote-agents).
 
+### Deploy and host apps
+
+Build, deploy, and host live full-stack web apps on Google Cloud Run directly from [Remote Agents](/docs/remote-agents) across the **Antigravity App** (**Remote** mode), the web ([antigravity.google.com](https://antigravity.google.com)), [Antigravity Mobile](/docs/mobile/overview), and Antigravity CLI (personal Google Accounts on **Google AI Pro** and **Google AI Ultra** plans). Host up to **10 no-cost live apps** on an eligible Google Cloud Starter Tier project (or deploy to any standard billed Google Cloud project), map `.cloud.run` domains, wire up Cloud Firestore and Firebase Auth Google Sign-In, and manage live deployments from the **Apps** sidecar.
+
+[Learn more about deploying and hosting apps](/docs/apps).
+
 ### Skills, rules, and MCP servers
 
 Extend what the agent knows and can do. These customizations work in both the App and the CLI:
@@ -327,12 +337,18 @@ Use the built-in browser to check your running app or read documentation in the 
 
 ![The Antigravity App with a conversation on the left, where the agent summarizes the Gemini 4 Argon announcement and links to it, and the built-in browser in the side panel on the right showing that blog post on antigravity.google with its hero image](/assets/image/docs/browser/built-in-browser.png)
 
-*   **Open a page**: Click a web link in an agent response to open it in the built-in browser (`v2.30.0+`: hold Cmd on macOS or Ctrl on Windows and Linux—or middle-click—to open in a background tab, Cmd + Shift or Ctrl + Shift for a new foreground tab, or Shift to open in your default external browser). To open a blank browser tab, press Cmd + T (macOS) or Ctrl + T (Windows and Linux), or click **+** in the side panel, and then choose **Browser**.
-*   **Go to a URL or search**: Type in the address bar. For local servers that don’t use HTTPS, include `http://`, for example `http://localhost:3000`.
-*   **Navigate and capture**: Use **Back**, **Forward**, **Reload**, the **Downloads** drawer, **Add screenshot to conversation**, or **Open in external browser** in the toolbar. Press Cmd + F (macOS) or Ctrl + F (Windows and Linux) to search in the page, and right-click an image to choose **Save Image**. Click the connection security icon in the address bar to check certificate details or delete cookies and site data for that site (`v2.30.0+`).
-*   **Keep sign-ins separate**: The built-in browser keeps its own cookies and sign-ins per Antigravity account, separate from your Chrome profile. Configure link behavior, download folder, browsing history, and actuation rules in **Settings** > **Browser** (`v2.30.0+`).
+*   **Open pages and links**: Click any link in chat to open it in the built-in browser, or click **+** > **Browser** in the side panel (include `http://` for local HTTP servers such as `http://localhost:3000`).
+*   **Navigate, capture, and manage cookies**: Use **Back**, **Forward**, **Reload**, **Downloads**, **Add screenshot to conversation**, or **Open in external browser** in the toolbar. Right-click images to **Save Image**, or click the address-bar security icon to inspect certificates and clear site cookies (`v2.30.0+`).
+*   **Separate sign-in profile**: Cookies and sign-ins are stored per Antigravity account, separate from Chrome. Configure defaults and actuation rules in **Settings** > **Browser** (`v2.30.0+`).
 
-To point the agent to part of a page (`v2.30.0+`), select text and right-click to choose **Comment** (or press C) to leave anchored feedback, or **Quote** (or press Cmd + L on macOS, Ctrl + L on Windows and Linux) to insert the selected passage and page URL into your message box.
+| Action (`v2.30.0+`) | macOS | Windows and Linux |
+| --- | --- | --- |
+| Open link in background tab | Cmd + click (or middle-click) | Ctrl + click (or middle-click) |
+| Open link in foreground tab | Cmd + Shift + click | Ctrl + Shift + click |
+| Open link in external browser | Shift + click | Shift + click |
+| New blank browser tab | Cmd + T | Ctrl + T |
+| Find in page | Cmd + F | Ctrl + F |
+| Comment / Quote selected text | C / Cmd + L | C / Ctrl + L |
 
 On personal Google Accounts (`v2.30.0+`), the agent can also drive the built-in browser directly across single or parallel tabs—ask in plain language or run [`/browser`](/docs/commands/browser). On business and enterprise accounts, `/browser` connects to Google Chrome. [Learn more about browser use](/docs/browser).
 

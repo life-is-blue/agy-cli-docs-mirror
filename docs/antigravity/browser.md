@@ -4,13 +4,11 @@ Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web, IDE ext
 
 In Google Antigravity, the agent can open web pages, interact with your running application, inspect console errors and failed network requests, take screenshots, and verify visual fixes before finishing a task.
 
-Note
-
-**Availability across surfaces and accounts**:
-
-*   **Built-in browser agent (Antigravity App `v2.30.0+`)**: Rolling out on macOS, Windows, and Linux for **personal Google Accounts** across Free, Plus, Google AI Pro, and Google AI Ultra plans. No separate browser install or setup is required. Not yet available for business or enterprise accounts or SSH workspace windows. For browser automation inside remote environments, see [Remote Agents](/docs/remote-agents#browser-use).
-*   **Chrome DevTools browser subagent ([`/browser`](/docs/commands/browser))**: Available in the **Antigravity CLI**, on business and enterprise accounts in the Antigravity App (unless disabled by your administrator), and in local workspaces in the [Antigravity IDE](/docs/ide/browser) (`v2.6.0+`, and the Google Antigravity VS Code extension `v1.9.0+`). The manual **built-in browser** side panel is available on all desktop Antigravity App accounts (`v2.26.0+`).
-*   **[Antigravity Mobile](/docs/mobile/workflows/)** _(Android, iOS, and iPadOS)_: Tap **Watch live** on a running `browser` subagent card to stream live frames on both Cloud and Remote Control runs, and tap **Take control** / **Hand back** (Android) or **Take Control** / **Hand Back** (iOS and iPadOS) on paired [Remote Control](/docs/remote-control/?tab=mobile) computers to interact or sign in directly.
+| Surface or mode | Availability |
+| --- | --- |
+| **Built-in browser agent** _(App `v2.30.0+`)_ | Rolling out on macOS, Windows, and Linux for **personal Google Accounts** (Free, Plus, Google AI Pro, Google AI Ultra) with zero browser setup. Not yet available on business/enterprise accounts or SSH windows. For cloud runs, see [Remote Agents](/docs/remote-agents#browser-use). |
+| **Chrome DevTools subagent** ([`/browser`](/docs/commands/browser)) | Available in **Antigravity CLI**, business/enterprise **Antigravity App** (unless disabled by admin), and local workspaces in [Antigravity IDE](/docs/ide/browser) (`v2.6.0+`) and VS Code (`v1.9.0+`). The manual **built-in browser** side panel is available on all desktop App accounts (`v2.26.0+`). |
+| **[Antigravity Mobile](/docs/mobile/workflows/)** _(Android, iOS, iPadOS)_ | Tap **Watch live** on running `browser` cards (Cloud and Remote Control); tap **Take control** / **Hand back** (Android) or **Take Control** / **Hand Back** (iOS/iPadOS) on paired [Remote Control](/docs/remote-control/?tab=mobile) hosts to interact or sign in. |
 
 Browser use in the Antigravity App: ask the agent to playtest a local checkout page, watch the browser subagent open localhost:5174/checkout in the built-in browser and reproduce a calculation error, inspect the Review diff after the code fix, and verify the updated total with zero console errors.
 
@@ -40,9 +38,9 @@ As the task runs, the built-in browser stays open in the side panel beside your 
 
 For quick questions answered by static documentation text, the agent reads pages directly without opening a browser tab. It delegates to the `browser` subagent when a task needs live rendering, clicks or form input, responsive layout checks, visual screenshots, console or network inspection, or pages where you’re signed in.
 
-Note
+Check your active browser backend
 
-**Check which browser backend is active**: Open **Settings** > **Browser** and look under **Browser Actuation Rules**. When the built-in browser agent is active on your account, it displays _“It runs in the built-in browser, so no separate browser install is needed.”_ On business and enterprise accounts—or if the rollout hasn’t reached your personal account yet, or you’re on a version earlier than `v2.30.0`—it displays _“Requires Google Chrome”_, and typing [`/browser`](/docs/commands/browser) connects to your local Google Chrome with remote debugging turned on (refer to [Set up Chrome](/docs/commands/browser#set-up-chrome)).
+Open **Settings** > **Browser** > **Browser Actuation Rules**. Active built-in browser accounts show _“It runs in the built-in browser, so no separate browser install is needed.”_ Business/enterprise accounts, accounts not yet rolled out, or builds before `v2.30.0` show _“Requires Google Chrome”_, and [`/browser`](/docs/commands/browser) connects to local Chrome ([Set up Chrome](/docs/commands/browser#set-up-chrome)).
 
 #### Model usage
 
@@ -94,11 +92,13 @@ Parallel browser subagents in the Antigravity App: three browser subagents open 
 
 ### Pause, take over, and sign in
 
-*   **Stop and take over**: Click the red **Stop** button at the bottom of any agent-controlled tab to halt that browser subagent immediately and return the tab to your manual control (**Browser: you took over**). Stopping the main conversation also stops its active browser subagents.
-*   **Sign in and resume**: The built-in browser keeps an isolated, persistent cookie profile for each account you sign in with in Antigravity—separate from your Chrome profile—so your site sessions stay signed in across tabs and app restarts. When a browser task hits Google Sign-In, a third-party OAuth or SSO provider (such as Microsoft, Apple, Okta, or Auth0), multi-factor authentication, a passkey prompt, or a CAPTCHA:
-    1.  The agent leaves the login page open in the built-in browser tab, pauses, and asks you to finish signing in.
-    2.  Sign in directly in that tab (or sign in ahead of time in any built-in browser tab).
-    3.  Reply in the conversation—for example, `Signed in, continue`—and the browser subagent reclaims the authenticated tab and picks up where it stopped.
+**Stop and take over:** Click the red **Stop** button at the bottom of any agent-controlled tab to halt that browser subagent and take manual control (**Browser: you took over**). Stopping the main conversation also stops its active browser subagents.
+
+**Sign in and resume:** The built-in browser keeps an isolated, persistent cookie profile per Antigravity account (separate from Chrome) so site sessions stay signed in across restarts. When a task hits Google Sign-In, third-party OAuth/SSO (Microsoft, Apple, Okta, Auth0), MFA, passkeys, or a CAPTCHA:
+
+1.  Let the agent pause with the login page open in the built-in browser tab.
+2.  Sign in directly in that tab (or sign in ahead of time in any built-in browser tab).
+3.  Reply in chat (for example, `Signed in, continue`) so the browser subagent resumes from the authenticated tab.
 
 * * *
 
@@ -123,18 +123,13 @@ You can use the Antigravity App’s built-in browser on any desktop account to p
 
 Browser subagents combine your [permission preset](/docs/permissions) with dedicated site, upload, download, and page-isolation protections:
 
-*   **Site navigation approvals (`execute_url`)**: Under the **Request Review** and **Auto** presets, navigating to an unapproved site pauses with **Allow executing actions on this URL?** so you can choose **Yes, allow this time**, **Yes, allow** _domain_ **in this conversation**, or **Yes, always allow** _domain_ (or edit the domain target before approving). Every cross-origin redirect hop is checked before the agent reads or interacts with the destination:
-    *   **Per-port `localhost` isolation**: Loopback addresses (`localhost`, `127.0.0.1`, `[::1]`) are isolated by port—approving `localhost:3000` doesn’t grant access to `localhost:8080`. To allow every port on `localhost`, enter `localhost` without a port in **Browser Actuation Rules**.
-    *   **Sensitive Google subdomains**: Sensitive Google properties—such as `mail.google.com`, `docs.google.com`, `drive.google.com`, `calendar.google.com`, `chat.google.com`, and `console.cloud.google.com`—are never covered by a general `google.com` or `cloud.google.com` grant and always require their own explicit rule.
-*   **One-time file upload confirmation**: A browser subagent cannot attach arbitrary files from disk. Only files staged for the task (up to 20 files, 50 MiB each, 100 MiB total) can be selected, and every upload pauses with **Allow uploading** _files_ **to** _origin_**?** (**Yes, allow this time**)—even under the **Turbo** preset.
-*   **File download approvals (`download_url`)**: Pre-configure **Download files** rules in **Browser Actuation Rules** (`v2.30.0+`). When the built-in browser subagent triggers a file download (`v2.31.0+`), the download pauses on **Allow the browser agent to download a file?**, showing the file name, origin, any redirect source, MIME type, and destination folder. You can allow downloads from that domain for the current run, for the conversation, or always (`data:` and `blob:` downloads require one-time approval, including under **Turbo**):
-    *   Approved downloads save to your configured **Download Location**, appear with an **Agent** badge in the **Downloads** drawer (**Show in folder** only, so agent downloads cannot be launched with a click), and make safe exported files readable to the subagent.
-    *   Executable, installer, script, and active markup downloads—including `.exe`, `.dmg`, `.pkg`, `.msi`, `.bat`, `.cmd`, `.ps1`, `.sh`, `.dll`, `.so`, `.dylib`, `.html`, `.svg`, `.xml`, and `.wasm`—are automatically blocked for agent-controlled tabs.
-*   **What the Turbo preset changes**: **Turbo** automatically approves general `execute_url` site navigation and standard HTTP(S) `download_url` downloads, except for sites on your Deny list or outside your administrator’s allowed domains. File uploads, `data:`/`blob:` downloads, sign-in pages, payment surfaces, and blocked file types remain gated or blocked even in **Turbo**.
-*   **Always-on protections**:
-    *   **No credential, payment, or CAPTCHA entry**: Identity provider pages (`accounts.google.com`, `myaccount.google.com`, Microsoft, Apple, Okta, Auth0) and payment processors (such as Stripe, PayPal, Adyen, Braintree, and Google Pay) are blocked from agent actuation. Payment, sign-in, and unapproved cross-origin iframes are automatically masked out of screenshots and snapshots before reaching the model.
-    *   **Isolated browser actions and scrubbed logs**: In the built-in browser, the subagent acts through structured browser actions inside an isolated worker with no workspace/shell tools and no arbitrary in-page JavaScript evaluation, and network diagnostics strip cookies, `Authorization` headers, and OAuth/JWT tokens.
-    *   **No fullscreen, pointer lock, or local-network hijacks**: Agent-controlled pages cannot enter fullscreen, lock your mouse pointer or keyboard (`v2.31.0+`), redirect external sites to `localhost` or private LAN IPs, or reach cloud metadata and link-local addresses.
+| Guardrail | Behavior and rules |
+| --- | --- |
+| **Site navigation (`execute_url`)** | Under **Request Review** and **Auto**, unapproved sites pause on **Allow executing actions on this URL?** (**Yes, allow this time**, **Yes, allow** _domain_ **in this conversation**, or **Yes, always allow** _domain_, with editable targets). Every cross-origin redirect hop is checked. Loopback (`localhost`, `127.0.0.1`, `[::1]`) is isolated per port (enter bare `localhost` in **Browser Actuation Rules** for all ports), and sensitive Google subdomains (`mail.google.com`, `docs.google.com`, `drive.google.com`, `calendar.google.com`, `chat.google.com`, `console.cloud.google.com`) always require explicit rules. |
+| **File uploads** | Agents can select only task-staged files (up to 20 files, 50 MiB each, 100 MiB total), never arbitrary disk files. Every upload pauses on **Allow uploading** _files_ **to** _origin_**?** (**Yes, allow this time**)—even in **Turbo**. |
+| **File downloads (`download_url`)** | Pre-configure **Download files** in **Browser Actuation Rules** (`v2.30.0+`). Built-in agent downloads (`v2.31.0+`) pause on **Allow the browser agent to download a file?** (showing filename, origin, redirect source, MIME type, and folder; `data:` and `blob:` always ask once, even in **Turbo**). Approved files save to **Download Location** with an **Agent** badge (**Show in folder** only). Executables, scripts, and active markup (`.exe`, `.dmg`, `.pkg`, `.msi`, `.bat`, `.cmd`, `.ps1`, `.sh`, `.dll`, `.so`, `.dylib`, `.html`, `.svg`, `.xml`, `.wasm`) are blocked. |
+| **Turbo preset** | Auto-approves general `execute_url` navigation and standard HTTP(S) `download_url` downloads outside your Deny list or admin domain restrictions. Uploads, `data:`/`blob:` downloads, sign-in pages, payment surfaces, and blocked file types stay gated or blocked. |
+| **Always-on protections** | **Blocked & masked surfaces**: Identity providers (`accounts.google.com`, `myaccount.google.com`, Microsoft, Apple, Okta, Auth0) and payment processors (Stripe, PayPal, Adyen, Braintree, Google Pay) are blocked from actuation; sign-in, payment, and unapproved cross-origin iframes are masked in screenshots/snapshots. **Isolated worker**: Uses structured actions with no workspace/shell tools or arbitrary in-page JS, and scrubs cookies, `Authorization` headers, and OAuth/JWT tokens from logs. **Hijack blocks**: No fullscreen, pointer/keyboard lock (`v2.31.0+`), external-to-`localhost`/LAN redirects, or cloud metadata/link-local access. |
 
 * * *
 

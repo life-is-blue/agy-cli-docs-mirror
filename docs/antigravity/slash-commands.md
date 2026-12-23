@@ -121,6 +121,8 @@ Check your quota and credits, and see what’s new in the CLI.
 | [`/credits`](/docs/cli/commands/credits) | Shows your AI credit balance, with links to buy more. | CLI |
 | [`/changelog`](/docs/cli/commands/changelog) | Opens the Antigravity CLI release notes in your terminal. | CLI |
 
+In the **Antigravity App** and built-in IDE extensions (**VS Code**, **Visual Studio**, and **Eclipse**), use **Settings** > **Usage** _(labeled **Models & Usage** or **Models** in earlier releases)_ or **Model selector** > **View Usage** instead (refer to [Check your usage and quota](/docs/plans#check-your-usage-and-quota)).
+
 ## Custom and plugin skill commands
 
 User, workspace, and installed plugin [skills](/docs/skills) automatically appear in the `/` menu as `/<skill-name>`. Plugin skills use their skill name directly (`/<skill-name>`), without a `/<plugin>:<skill>` prefix.

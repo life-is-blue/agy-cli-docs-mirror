@@ -10,7 +10,11 @@ The terminal sandbox isolates agent shell commands inside OS-level container bou
 
 #### Overview
 
-Antigravity includes a **terminal sandbox**, enabled by default, that isolates shell commands executed by agents. Sandboxed commands can write to your project folders, temporary directories, and common build caches, and read system directories (such as `/usr` and `/etc` on macOS and Linux) so your tools keep working. Sensitive files and directories, such as `~/.ssh`, `.env`, `~/.git-credentials`, and user configuration folders (`~/.config` or `XDG_CONFIG_HOME`, `~/Library/Application Support` on macOS, and `AppData\Roaming` on Windows, outside built-in developer toolchains such as Git, Go, npm, and Python), are blocked by default, and network access is limited to domains you’ve approved. On macOS and Linux, anything not explicitly mounted is invisible inside the sandbox. On Windows, folders outside your user profile are readable but not writable inside the sandbox, and other files in your user profile and other users’ profiles stay hidden.
+Antigravity includes a **terminal sandbox**, enabled by default, that isolates agent shell commands with OS-level boundaries:
+
+*   **Allowed by default**: Write to project folders, temporary directories, and common build caches; read system directories (such as `/usr` and `/etc` on macOS and Linux) so toolchains keep working.
+*   **Blocked by default**: Sensitive files (`~/.ssh`, `.env`, `~/.git-credentials`), user config folders (`~/.config`, `XDG_CONFIG_HOME`, `~/Library/Application Support`, `AppData\Roaming` outside built-in Git, Go, npm, and Python toolchains), and unapproved network domains.
+*   **OS visibility**: On macOS and Linux, unmounted paths are invisible. On Windows, folders outside your user profile are read-only while other files in your profile and other users’ profiles stay hidden.
 
 The sandbox is built on native operating system primitives, so there are no virtual machines or Docker images to manage and no startup delay:
 
@@ -38,9 +42,10 @@ You can change your preset in three places:
 
 Refer to **[Agent permissions](/docs/permissions)** for the full preset behavior, including file access, MCP tools, and web page reads.
 
-Note
+Preset consolidation and Auto availability
 
-Starting in `v2.39.0`, the separate **Default** and **Request Review** presets are consolidated into **Request Review**, which is selected by default (in `v2.38.0` and earlier, the sandboxed option was labeled **Default**). **Auto** (shown as **Auto (Preview)** in version 2.29.0 and earlier) is available in `v2.23.0+` on macOS and Linux and `v2.26.0+` on Windows when the sandbox is available. It isn’t currently available for business or enterprise accounts, including [Antigravity in Gemini Enterprise](/docs/enterprise).
+*   **`v2.39.0+` consolidation**: **Default** and **Request Review** are merged into **Request Review** (earlier versions labeled the sandboxed preset **Default**).
+*   **Auto availability**: Requires the sandbox (`v2.23.0+` macOS/Linux, `v2.26.0+` Windows; shown as **Auto (Preview)** in `v2.29.0` and earlier). Not available on business or enterprise accounts, including [Antigravity in Gemini Enterprise](/docs/enterprise).
 
 #### Unsandboxed commands
 
@@ -121,7 +126,11 @@ The sandbox derives its access boundaries from your **[Permissions](/docs/permis
 
 ### How it works
 
-With the terminal sandbox enabled, Antigravity CLI executes commands inside an OS-level isolation boundary. Commands can write to your workspace, temporary directories, and common build caches, and read system directories (such as `/usr` and `/etc` on macOS and Linux) so your tools keep working. Sensitive files and directories, such as `~/.ssh`, `.env`, `~/.git-credentials`, and user configuration folders (`~/.config` or `XDG_CONFIG_HOME`, `~/Library/Application Support` on macOS, and `AppData\Roaming` on Windows, outside built-in developer toolchains such as Git, Go, npm, and Python), are blocked by default, and network access is limited to domains you’ve approved. On macOS and Linux, anything not explicitly mounted is invisible inside the sandbox. On Windows, folders outside your user profile are readable but not writable inside the sandbox, and other files in your user profile and other users’ profiles stay hidden.
+With the terminal sandbox enabled, Antigravity CLI isolates commands inside an OS-level boundary:
+
+*   **Allowed by default**: Write to your workspace, temp directories, and common build caches; read system directories (`/usr`, `/etc` on macOS/Linux).
+*   **Blocked by default**: Sensitive files (`~/.ssh`, `.env`, `~/.git-credentials`), user config folders (`~/.config`, `XDG_CONFIG_HOME`, `~/Library/Application Support`, `AppData\Roaming` outside built-in Git, Go, npm, and Python toolchains), and unapproved network domains.
+*   **OS visibility**: Unmounted paths are hidden on macOS/Linux; on Windows, folders outside your user profile are read-only while other profile files remain hidden.
 
 The sandbox is built on native operating system primitives, so there are no virtual machines or Docker images to manage and no startup delay:
 
@@ -142,11 +151,11 @@ The sandbox is built on native operating system primitives, so there are no virt
 }
 ```
 
-The configuration supports the following settings:
-
-*   **`agentMode`** (string, default: `"auto"` where available in `v1.5.7+`, otherwise `""` for `default` mode): Setting `"agentMode": "auto"` enables the terminal sandbox automatically so commands run inside the sandbox by default, and automatically evaluates commands that need to run outside the sandbox so safe, reversible commands run without prompting while risky or irreversible commands pause for approval. Refer to [Choose an execution mode](/docs/cli/modes).
-*   **`enableTerminalSandbox`** (boolean, default: `false`): Runs agent commands inside the sandbox. `auto` mode turns it on automatically.
-*   **`toolPermission`** (string, default: `"request-review"`): Outside `auto` mode, setting this to `"proceed-in-sandbox"` lets sandboxed commands run automatically, while commands that need to run outside the sandbox still prompt for review. Refer to [Settings](/docs/settings) for the other modes.
+| Key | Type and default | Description |
+| --- | --- | --- |
+| **`agentMode`** | `string` (`"auto"` where available in `v1.5.7+`, else `""`) | `"auto"` enables the sandbox automatically and auto-evaluates commands outside it so safe, reversible ones proceed while risky or irreversible ones ask ([Choose an execution mode](/docs/cli/modes)). |
+| **`enableTerminalSandbox`** | `boolean` (`false`) | Runs agent commands inside the sandbox (`auto` mode turns this on automatically). |
+| **`toolPermission`** | `string` (`"request-review"`) | Outside `auto` mode, `"proceed-in-sandbox"` runs sandboxed commands automatically and asks before commands outside it ([Settings](/docs/settings)). |
 
 Note
 

@@ -33,16 +33,14 @@ Use unified Google sign-in for [Google Workspace pay-as-you-go](/docs/workspace)
     
 3.  **Choose your plan or Google Cloud project**
     
-    If your account has only one business plan (such as [Workspace pay-as-you-go](/docs/workspace)), Antigravity selects it automatically.
+    Single-plan accounts (such as [Workspace pay-as-you-go](/docs/workspace)) are selected automatically. Otherwise, pick a billing option on **Select plan** and click **Next**:
     
-    When multiple options are available, **Select plan** opens so you can choose how your session is billed and click **Next**:
-    
-    *   **Your plans**: Pick an assigned plan from your organization:
-        *   **Google Workspace or Gemini Admin Console**: Listed as **`<Tier name> for <Organization>`** (for example, **Google Workspace Business Standard for acme.com**, **Gemini Enterprise Standard for acme.com**, or **Google AI Expanded Access for acme.com**).
-        *   **Google Cloud console**: Listed as **Gemini Enterprise <Edition> - <project-id>** with **Location: Global**, **United States**, or **Europe**.
-    *   **Use a Google Cloud project ID** (**Other billing options** in the CLI): Connect a Google Cloud project directly:
-        *   **Gemini Enterprise**: Enter your **Google Cloud Project ID** and location (**Global**, **United States**, or **Europe**—`global`, `us`, or `eu` in the CLI) to discover or self-assign a license on that project.
-        *   **Gemini platform API** (**Pay As You Go** in the CLI): Enter your **Google Cloud Project ID** and choose a multi-region (**Global**, **United States**, or **Europe**) to pay per token without a Gemini Enterprise license.
+    | Option | What to choose |
+    | --- | --- |
+    | **Your plans** _(Workspace / Gemini Admin Console)_ | Pick **`<Tier name> for <Organization>`** (for example, **Google Workspace Business Standard for acme.com**, **Gemini Enterprise Standard for acme.com**, or **Google AI Expanded Access for acme.com**). |
+    | **Your plans** _(Google Cloud console)_ | Pick **Gemini Enterprise `<Edition>` - `<project-id>`** with **Location: Global**, **United States**, or **Europe**. |
+    | **Use a Google Cloud project ID** _(CLI: **Other billing options**)_ → **Gemini Enterprise** | Enter your **Google Cloud Project ID** and location (**Global**/`global`, **United States**/`us`, or **Europe**/`eu`) to discover or self-assign a license. |
+    | **Use a Google Cloud project ID** → **Gemini platform API** _(CLI: **Pay As You Go**)_ | Enter your **Google Cloud Project ID** and multi-region (**Global**, **United States**, or **Europe**) to pay per token without a Gemini Enterprise license. |
     
     ![The Select plan screen in the Antigravity App, showing Google Workspace Business Standard for acme.com (Managed by acme.com) selected under Your plans alongside Gemini Enterprise Plus - acme-cloud-prod (Location: Global) and Other plan options](/assets/image/docs/enterprise/select-billing-model-subscription.png)
     
@@ -60,7 +58,7 @@ Use Workforce Identity Federation (WIF) when your organization authenticates thr
 
 Skip “Continue with Google” for BYOID / WIF
 
-If your organization authenticates through an external identity provider, **do not** select **Continue with Google**—that button is only for standard Google Workspace, Google Cloud, or Cloud Identity accounts and can route you to the wrong tenant or trigger `PERMISSION_DENIED` errors. Expand **Use enterprise SSO (Workforce Identity Federation)** in the App (or select **Use Advanced SSO** in the CLI) instead.
+Don’t select **Continue with Google**—it’s only for Google Workspace, Google Cloud, or Cloud Identity accounts and can route you to the wrong tenant or trigger `PERMISSION_DENIED`. Use **Use enterprise SSO (Workforce Identity Federation)** in the App (or **Use Advanced SSO** in the CLI) instead.
 
 1.  **Open the enterprise SSO option**
     
@@ -128,10 +126,10 @@ For remote servers, containers, and headless workflows, authenticate with Google
         ```
         
 
-**How ADC resolves project and location:**
-
-*   **Project ID**: Read in order from (1) `quota_project_id` in the ADC JSON file, (2) `GOOGLE_CLOUD_QUOTA_PROJECT` (CLI), or (3) the GCE/Cloud Run metadata server (for service accounts).
-*   **Location**: Read from `GOOGLE_CLOUD_LOCATION` (CLI) or `"location"` in `application_default_credentials.json` (Antigravity App, for example `"location": "us"`), defaulting to `global`.
+| Setting | Resolution order |
+| --- | --- |
+| **Project ID** | 1) `quota_project_id` in the ADC JSON file → 2) `GOOGLE_CLOUD_QUOTA_PROJECT` (CLI) → 3) GCE/Cloud Run metadata server (service accounts). |
+| **Location** | `GOOGLE_CLOUD_LOCATION` (CLI) or `"location"` in `application_default_credentials.json` (Antigravity App, for example `"location": "us"`), defaulting to `global`. |
 
 ### API Keys
 

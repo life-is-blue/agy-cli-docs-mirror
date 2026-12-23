@@ -75,25 +75,25 @@ System > Environments hosts Remote Control pairing, cloud network secrets, envir
 
 ### Preferences
 
-Configure your interface layout, composer shortcuts, visual theme, voice, and alerts:
-
-*   **General**: Switch between **Knowledge Work** and **Software Engineering** [interface layouts](#interface-layout) (personal Google Accounts), set **Input Box** options (**Queued messages** and **Send message** shortcut), and configure **Application** behavior (**Prevent sleep**, **Keep in menu bar**, and **Automatic check for updates**).
-*   **Appearance**: Control **Chat** detail (**Conversation steps**), **Theme** (system, light, or dark), **Contrast**, **Font**, **Font size**, built-in or [custom theme presets](/docs/themes?tab=2-0), and **Advanced Settings** (such as [context and quota indicator](#context-and-quota-indicator) under **Chat Layout** and **Screen reader mode** under **Accessibility**).
-*   **Voice**: Pick your **Voice mode** voice, microphone, and volume, and manage speech dictation preferences (refer to **[Voice mode](/docs/voice-mode)**).
-*   **Keyboard Shortcuts**: View and customize app keyboard shortcuts.
-*   **Notifications**: Toggle **Enable notifications for agent**, **Enable sounds for agent**, and alert **Volume**.
+| Page | Controls |
+| --- | --- |
+| **General** | **Knowledge Work** / **Software Engineering** [interface layouts](#interface-layout) (personal accounts), **Input Box** (**Queued messages**, **Send message** shortcut), and **Application** (**Prevent sleep**, **Keep in menu bar**, **Automatic check for updates**). |
+| **Appearance** | **Conversation steps**, **Theme** (system, light, dark), **Contrast**, **Font**, **Font size**, built-in or [custom themes](/docs/themes?tab=2-0), and **Advanced Settings** ([context and quota indicator](#context-and-quota-indicator) under **Chat Layout**, **Screen reader mode** under **Accessibility**). |
+| **Voice** | **Voice mode** voice, microphone, volume, and dictation preferences ([Voice mode](/docs/voice-mode)). |
+| **Keyboard Shortcuts** | View and customize app keyboard shortcuts. |
+| **Notifications** | **Enable notifications for agent**, **Enable sounds for agent**, and alert **Volume**. |
 
 ### Agent
 
-Configure models, quota, tool permissions, and browser behavior across all projects:
+| Page | Controls |
+| --- | --- |
+| **Usage** _(or **Models & Usage** / **Models**)_ | Plan details, model quota, AI credit overages ([Plans and quotas](/docs/plans)), personal Gemini API key under **API Keys** (`v2.38.0+`, personal accounts; [BYOK guide](/docs/models#bring-your-own-gemini-api-key)), and default **Orchestrator Model** / **Executor Model** thinking levels under **Orchestrator Settings** ([Choose a model](/docs/models#orchestrator)). |
+| **Permissions** | Global **Permission preset** (**Request Review** default in `v2.39.0+`, **Auto** `v2.23.0+` macOS/Linux & `v2.26.0+` Windows, or **Turbo**), **Tool permissions**, and **Network access rules** ([Agent permissions](/docs/permissions)). Override per conversation in the composer picker and select **From settings** to reset. |
+| **Browser** (`v2.30.0+`) | **Built-in Browser** (**Open links in**, **Download location**, **Browsing history** / **Browsing data**) and **Browser Subagent** (**Browser JavaScript execution policy**, **Browser actuation rules**; [Browser use](/docs/browser#configure-browser-settings)). |
 
-*   **Usage** _(labeled **Models & Usage** or **Models** depending on account and release)_: View plan details and model quota, toggle AI credit overages ([Plans and quotas](/docs/plans)), configure a personal Gemini API key under **API Keys** (`v2.38.0+`, personal Google Accounts only; refer to **[Bring your own Gemini API key](/docs/models#bring-your-own-gemini-api-key)**), and configure default **Orchestrator Model** and **Executor Model** choices, including their thinking levels, under **Orchestrator Settings** (refer to **[Choose a model](/docs/models#orchestrator)**).
-*   **Permissions**: Set your global **Permission preset**—**Request Review** (_default_; consolidated with the former **Default** preset starting in `v2.39.0`), **Auto** (`v2.23.0+` on macOS and Linux, `v2.26.0+` on Windows), or **Turbo**—and manage **Tool permissions** and **Network access rules** (refer to **[Agent permissions](/docs/permissions)**). You can also override the preset for an active conversation from the composer’s permissions picker, and select **From settings** to return to your default.
-*   **Browser** (`v2.30.0+`): Configure **Built-in Browser** (**Open links in**, **Download location**, and **Browsing history** / **Browsing data**) and **Browser Subagent** (**Browser JavaScript execution policy** and **Browser actuation rules**; refer to **[Browser use](/docs/browser#configure-browser-settings)**).
+Enterprise and managed accounts
 
-Note
-
-[Gemini Enterprise](/docs/business/security) accounts managed through **Settings > AI developer tools** in the Google Cloud console show individual file, terminal, and sandbox settings instead of a bundled **Permission preset**, whereas accounts using [Google Cloud project pay-as-you-go](/docs/gemini-api) (`v2.30.0+`) or managed in the [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) (`v2.37.0+`, capped at the organization’s preset ceiling) use **Permission preset**.
+Google Cloud console–managed [Gemini Enterprise](/docs/business/security) accounts (**Settings > AI developer tools**) show individual file, terminal, and sandbox settings instead of **Permission preset**. [Google Cloud pay-as-you-go](/docs/gemini-api) (`v2.30.0+`) and [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) (`v2.37.0+`, capped at org ceiling) use **Permission preset**.
 
 ### System
 

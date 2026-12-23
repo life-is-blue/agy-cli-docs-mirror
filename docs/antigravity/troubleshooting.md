@@ -11,6 +11,7 @@ Fix common problems with starting the Antigravity App, signing in, and errors yo
 | Download failed during install or update, or the App stops updating | [Download or update fails](#download-or-update-fails) |
 | Browser doesn’t open, sign-in never finishes, or your account can’t sign in | [Sign-in doesn’t finish](#sign-in-doesnt-finish) |
 | Sign-in times out on a work network | [Sign-in times out behind a proxy](#sign-in-times-out-behind-a-proxy) |
+| `Missing X server` or `$DISPLAY` error on ChromeOS | [ChromeOS display errors](#chromeos-display-errors) |
 | **Model unavailable, retrying** | [Model unavailable, retrying](#model-unavailable-retrying) |
 | **Agent execution terminated due to error** | [Agent execution terminated due to error](#agent-execution-terminated-due-to-error) |
 
@@ -71,6 +72,7 @@ The download was interrupted, or a firewall or proxy on your network blocks the 
 ### Resolution
 
 *   Download the latest installer directly from the [download page](/download) and install it.
+*   **Upgrading from an older Linux install:** See [Upgrading from an older Linux install](/docs/getting-started/#upgrading-from-an-older-linux-install) to switch to the auto-updating `.deb` or `.AppImage` package.
 *   On a work network, ask your administrator to allow the update and download hosts listed in [Network allowlists and mTLS endpoints](/docs/business/networking#network-allowlists-and-mtls-endpoints).
 
 * * *
@@ -104,6 +106,29 @@ Sign-in or requests to Antigravity time out on a work network that uses a proxy.
 *   **Windows and macOS:** update to version 2.39.0 or later. The App uses your system proxy settings.
 *   **Linux:** set the `HTTPS_PROXY` environment variable (and `NO_PROXY` for hosts that should skip the proxy), then start the App from that same terminal so it picks them up.
 *   If your network still blocks the connection, ask your administrator to allow the hosts listed in [Network allowlists and mTLS endpoints](/docs/business/networking#network-allowlists-and-mtls-endpoints).
+
+* * *
+
+## ChromeOS display errors
+
+### Symptom
+
+Launching Antigravity on ChromeOS fails with a `Missing X server` or `$DISPLAY` error.
+
+### Resolution
+
+*   Launch Antigravity with Wayland/X11 auto-detection from the Linux **Terminal**:
+    
+    ```bash
+    antigravity-app --ozone-platform-hint=auto
+    ```
+    
+*   **Missing shared libraries (`.tar.gz` archive):** If launching an extracted `.tar.gz` build fails with missing Linux shared libraries (such as `libnss3` or `libnspr4`), install the `.deb` package (`sudo apt install ./Antigravity.deb`) so `apt` resolves all required Linux dependencies automatically.
+    
+*   If display errors persist, right-click **Terminal** in the ChromeOS shelf, select **Shut down Linux**, reopen **Terminal**, and launch Antigravity again.
+    
+*   For full Chromebook setup steps (including running in Chrome with no local install), see [Installing on ChromeOS](/docs/getting-started/#chromeos).
+    
 
 * * *
 

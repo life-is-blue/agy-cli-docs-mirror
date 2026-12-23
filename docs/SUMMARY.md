@@ -17,6 +17,7 @@
   - [Search and command palette](antigravity/search.md)
   - [Side panel and Overview panel](antigravity/side-panel.md)
   - [Remote Agents](antigravity/remote-agents.md)
+  - [Deploy and host apps](antigravity/apps.md)
   - [Remote Control](antigravity/remote-control.md)
   - [Connect over SSH](antigravity/ssh.md)
   - [Settings](antigravity/settings.md)
