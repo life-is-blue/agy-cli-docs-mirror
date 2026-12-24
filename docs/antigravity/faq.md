@@ -12,7 +12,7 @@ Personal Google Accounts (such as `@gmail.com` addresses) can use Google Antigra
 
 Yes. Google Workspace subscriptions don’t include Antigravity usage, higher rate limits, or AI credits—even if your organization subscribes to a Workspace plan with Gemini features. Instead, Workspace organizations can get Antigravity in two ways without needing a Google Cloud project:
 
-*   **[Gemini Team plans](/docs/teams)** _(up to 200 seats, available to any team or business with or without Google Workspace)_: **Team Standard** or **Team Premium** (5x more usage) with per-user usage shared with Gemini agent (see [Plans and pricing](/pricing?tab=business)). The [Antigravity Terms of Service](/terms) govern usage, and by default, your company data is not used to train AI models.
+*   **[Gemini Team plans](/docs/teams)** _(up to 200 seats, available to eligible direct-online teams with or without Google Workspace; resold accounts and net-terms billing are not yet available)_: **Team Standard** or **Team Premium** (5x more usage) with per-user usage shared with Gemini agent (see [Plans and pricing](/pricing?tab=business)). The [Antigravity Terms of Service](/terms) govern usage, and by default, your company data is not used to train AI models.
 *   **[Pay-as-you-go](/docs/workspace#set-up-pay-as-you-go)** _(no seat license required, no seat caps; requires a Google Workspace account)_: A Workspace super administrator turns on **pay-as-you-go** and purchases shared **prepaid credits** in the [Gemini Admin Console](https://gemini.admin.google.com) so developers can sign in with their `@yourcompany.com` accounts under the [Antigravity Terms of Service](/terms).
 
 Organizations that need more than 200 seats, regional data residency (`us` or `eu`), API keys, or pooled per-seat quotas can also connect a [Google Cloud project](/docs/gemini-api) or deploy [Gemini Enterprise](/docs/enterprise). For setup and sign-in steps, refer to [Google Workspace accounts](/docs/workspace).
@@ -37,7 +37,7 @@ If your organization uses Google Workspace without Gemini Enterprise, refer to [
 For **work and business accounts** (Google Workspace, Gemini Team plans, Gemini Enterprise, and Google Cloud), third-party partner models such as Claude aren’t included in the free tier or in **Gemini Team plan** base quotas. Your organization must be on a **plan with pay-as-you-go enabled**:
 
 *   **Google Workspace (with or without a Gemini Team plan)**: Your administrator turns on **Pay-as-you-go** and adds prepaid credits in the [Gemini Admin Console](https://gemini.admin.google.com) (**Usage & spend**), then enables third-party models under **Developer tools > Antigravity** (see [Google Workspace accounts](/docs/workspace#set-up-pay-as-you-go)). Usage bills directly from your organization’s prepaid credit balance.
-*   **Standalone Gemini Team plans (Team Standard or Team Premium)**: Base plan quota covers Google Gemini models only. To unlock third-party models, your administrator enables **Pay-as-you-go** with prepaid credits in the [Gemini Admin Console](https://gemini.admin.google.com) (see [Gemini Team plans](/docs/teams)). Pay-as-you-go and third-party models aren’t available during free trial periods.
+*   **Standalone Gemini Team plans (Team Standard or Team Premium)**: Base plan quota covers Google Gemini models only. To unlock third-party models, your administrator enables **Pay-as-you-go** with prepaid credits in the [Gemini Admin Console](https://gemini.admin.google.com) (see [Gemini Team plans](/docs/teams)).
 *   **Google Cloud and Gemini Enterprise**: Connect Antigravity to an eligible Google Cloud billing project with pay-as-you-go enabled (see [Gemini Enterprise plans](/docs/enterprise) or [Gemini API](/docs/gemini-api)). For Gemini Enterprise managed in the Gemini Admin Console, administrators can enable third-party models and accept the Google Cloud third-party model terms once available.
 
 Personal Google Accounts & eligibility
@@ -352,7 +352,7 @@ To pay per token with your own Google Cloud project, follow [Pay As You Go](/doc
 
 ## How do I get support?
 
-Check out the communities on our [Support page](/support).
+Follow the Google Antigravity community channels on [X](https://x.com/antigravity), [YouTube](https://www.youtube.com/@GoogleAntigravity), and [LinkedIn](https://www.linkedin.com/showcase/google-antigravity/), or browse guides and troubleshooting in the [documentation](/docs/overview).
 
 ## How do I submit a legal notice or regulatory inquiry?
 

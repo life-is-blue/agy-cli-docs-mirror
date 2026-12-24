@@ -17,7 +17,7 @@ Choose the access path that matches your account and billing setup:
 | Detail | [Gemini Team plans](/docs/teams) | [Google Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go) | [Gemini Enterprise plans](/docs/enterprise) | [Gemini API](/docs/gemini-api) |
 | --- | --- | --- | --- | --- |
 | **Seats & best for** | Up to **200 seats**  
-_(any team or small business, with or without Workspace)_ | **No seat fee, no seat caps**  
+_(eligible direct-online teams, with or without Workspace; excludes resold and net-terms accounts)_ | **No seat fee, no seat caps**  
 _(existing Google Workspace orgs)_ | **Unlimited seats**  
 _(large organizations)_ | **No seat fee**  
 _(developers, CI/CD, CLI & SDK)_ |
@@ -61,21 +61,10 @@ No Google Cloud project required for most teams
 
 Business and enterprise accounts use the same core workflows documented across the main docs, with organization-level policies layered on top:
 
-Same core agent features
-
-Use [Projects](/docs/projects), Git worktrees, [Mentions](/docs/at-mentions), [Artifacts](/docs/artifacts), [Skills](/docs/skills), [Rules](/docs/rules), [Custom subagents](/docs/subagents), [Plugins](/docs/plugins), and multi-agent commands ([`/plan`](/docs/plan), [`/boost`](/docs/boost), [`/teamwork`](/docs/teamwork), [`/swarm`](/docs/swarm)).
-
-Supported surfaces
-
-Works in the **[Antigravity App](/docs/overview)**, **[CLI](/docs/cli/using)** (interactive and [headless `agy -p`](/docs/cli/headless)), **[IDE extensions](/docs/ide/extensions)**, and **[Python SDK](/docs/sdk/overview)**. Eligible Gemini Team plans and Workspace pay-as-you-go also support **[Remote Control](/docs/remote-control)** and **[Remote Agents](/docs/remote-agents#availability)** when enabled by an administrator (off by default).
-
-Administrator policies
-
-Control [MCP allowlists](/docs/mcp), [`/browser` access](/docs/browser), [file and terminal sandboxing](/docs/permissions), and [model availability](/docs/business/models) via the **[Gemini Admin Console](/docs/business/gemini-admin-console)** or Google Cloud console.
-
-Terms and data privacy
-
-Prompts and responses aren’t used to train AI models. Usage is governed by the [Antigravity Terms of Service](/terms) (Gemini Team plans and Workspace) or [Google Cloud Terms of Service](https://cloud.google.com/terms) (Enterprise and Gemini Platform API).
+*   **Same core agent features**: Use [Projects](/docs/projects), Git worktrees, [Mentions](/docs/at-mentions), [Artifacts](/docs/artifacts), [Skills](/docs/skills), [Rules](/docs/rules), [Custom subagents](/docs/subagents), [Plugins](/docs/plugins), and multi-agent commands ([`/plan`](/docs/plan), [`/boost`](/docs/boost), [`/teamwork`](/docs/teamwork), [`/swarm`](/docs/swarm)).
+*   **Supported surfaces**: Works in the **[Antigravity App](/docs/overview)**, **[CLI](/docs/cli/using)** (interactive and [headless `agy -p`](/docs/cli/headless)), **[IDE extensions](/docs/ide/extensions)**, and **[Python SDK](/docs/sdk/overview)**. Eligible Gemini Team plans and Workspace pay-as-you-go also support **[Remote Control](/docs/remote-control)** and **[Remote Agents](/docs/remote-agents#availability)** when enabled by an administrator (off by default).
+*   **Administrator policies**: Control [MCP allowlists](/docs/mcp), [`/browser` access](/docs/browser), [file and terminal sandboxing](/docs/permissions), and [model availability](/docs/business/models) via the **[Gemini Admin Console](/docs/business/gemini-admin-console)** or Google Cloud console.
+*   **Terms and data privacy**: Prompts and responses aren’t used to train AI models. Usage is governed by the [Antigravity Terms of Service](/terms) (Gemini Team plans and Workspace) or [Google Cloud Terms of Service](https://cloud.google.com/terms) (Enterprise and Gemini Platform API).
 
 ## Administration, security, and reference
 

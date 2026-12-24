@@ -152,7 +152,17 @@ Multi-agent Swarm coordination directly in your terminal with live member roster
 * **Terminal worker roster:** Track waiting and active workers directly inside SSH, tmux, or cloud shells. ([CLI agents](/docs/cli/commands/agents/))
 * **Board feed and diff summary:** Inspect branch commits, exported APIs, and verifier sign-offs in the TUI. ([Swarm guide](/docs/swarm/))
 
-A keyboard-first terminal client that runs Antigravity workflows in local shells, remote cloud environments, and SSH sessions.
+### Web UI (--hub)
+
+![Antigravity CLI Web UI served with agy --hub inside Google Chrome at localhost:4400 showing the checkout-api Idempotency-Key task and verified unit tests on the left alongside the multi-file Review diff panel on the right](/assets/image/docs/cli/cli-hub-workspace.png?v=50c5e8e3)
+
+Run agy --hub to open Antigravity’s visual workspace in any browser at http://localhost:4400—ideal for headless Linux, WSL, containers, ssh -L devboxes, or non-VS Code editors.
+
+* **Browser workspace served by agy --hub:** Runs on localhost:4400 directly from the CLI binary—giving you the conversation stream, test verification, and file change summary with zero desktop install. ([Web UI (--hub)](/docs/cli/hub/))
+* **Gemini message box:** Reference files with @, run / actions, pick Gemini models, and toggle Auto permissions right from your browser tab. ([Web UI (--hub)](/docs/cli/hub/))
+* **Side-by-side Review diff and Commit:** Inspect live multi-file diffs, leave inline review comments, and commit changes over localhost or ssh -L without a cloud relay. ([Web UI (--hub)](/docs/cli/hub/))
+
+A keyboard-first terminal client for local shells, remote devboxes, and SSH sessions—or open the visual web workspace on demand with agy --hub.
 
 [Get started with Antigravity CLI](/docs/getting-started?tab=cli) · [CLI reference manual](/docs/cli/reference/)
 
@@ -331,6 +341,7 @@ SDK
 | [Web application (antigravity.google.com)](/docs/remote-agents/) |  |  |  |  |  |  |
 | [Remote Agents (cloud environment)](/docs/remote-agents/) |  |  |  |  |  |  |
 | Terminal user interface (TUI) |  |  |  |  |  |  |
+| [Web UI (agy --hub)](/docs/cli/hub/) |  |  |  |  |  |  |
 | [Editor extensions (VS Code, JetBrains, Android Studio, VS, Zed, Xcode, Eclipse)](/docs/ide/extensions/) |  |  |  |  |  |  |
 | [Programmatic Python SDK](/docs/sdk/overview/) |  |  |  |  |  |  |
 | [Remote control & headless execution](/docs/remote-control/) |  |  |  |  |  |  |

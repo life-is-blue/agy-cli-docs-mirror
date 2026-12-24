@@ -36,7 +36,7 @@ A known cause is antivirus or endpoint security software interfering with the Ap
 1.  Update to the latest version from the [download page](/download).
 2.  If you use antivirus or endpoint security software, allow Antigravity in it.
 3.  Quit the App fully and open it again.
-4.  If the window is still blank on the latest version, you can’t reach the in-app feedback form, so get help from the [Support page](/support) instead. Gemini Enterprise users on macOS can find the App log path in [Collect diagnostic logs for support](/docs/business/troubleshooting#collect-diagnostic-logs-for-support).
+4.  If the window is still blank on the latest version, you can’t reach the in-app feedback form, so get help from the [FAQ](/docs/faq/) instead. Gemini Enterprise users on macOS can find the App log path in [Collect diagnostic logs for support](/docs/business/troubleshooting#collect-diagnostic-logs-for-support).
 
 * * *
 
@@ -148,7 +148,7 @@ The turn stopped because of an error that Antigravity couldn’t recover from, s
 
 If these steps don’t fix the problem, go to **Settings** > **Give Feedback**, or type `/feedback` in the message box. Describe what happened and leave **Attach Antigravity server logs** turned on. The logs help the team find what went wrong.
 
-If the App won’t open far enough to send feedback, visit the [Support page](/support).
+If the App won’t open far enough to send feedback, visit the [FAQ](/docs/faq/).
 
 ## Next steps
 

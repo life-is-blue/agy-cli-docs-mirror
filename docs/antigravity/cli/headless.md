@@ -572,6 +572,7 @@ echo "$result" | jq -r '.response' > result.txt
 Explore the following guides to learn more about CLI capabilities:
 
 *   **[Prompting and interaction](/docs/cli/prompting)**: Write effective prompts for the agent.
+*   **[Web UI (`--hub`)](/docs/cli/hub/)**: Open the visual workspace in a browser over `localhost` or SSH.
 *   **[Permissions](/docs/permissions?tab=cli)**: Configure allow, deny, and ask rules.
 *   **[Background tasks and subagents](/docs/subagents?tab=cli)**: Delegate work to specialized agents.
 *   **[Reference](/docs/cli/reference)**: Full command and flag reference.

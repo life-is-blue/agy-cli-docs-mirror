@@ -10,10 +10,12 @@ If your organization needs Workforce Identity Federation (BYOID), regional data 
 
 ## Service access
 
-*   **Gemini Team plans and Workspace pay-as-you-go**: Service access is managed in the [Google Admin console](https://admin.google.com) (not the Gemini Admin Console) under **Apps > Additional Google services > Google Cloud Platform > AI developer tools settings**. Allow access for **AI developer tools** to enable Antigravity for your organization (enabled by default unless an administrator has already turned it off). Individual users accept the [Antigravity Terms of Service](/terms) in-app on first sign-in.
-*   **Gemini Enterprise (Gemini Admin Console)**: Antigravity is always enabled for Gemini Enterprise plans managed in the Gemini Admin Console.
-*   **Policies**: Security, feature, and model policies for all three plans remain in the Gemini Admin Console below. All policies apply organization-wide and take up to **5 minutes** to reach local clients, or apply immediately when a developer restarts Antigravity.
-*   **Workspace super admins**: Don’t disable the **Gemini Enterprise** service in the [Google Admin console](https://admin.google.com) solely to turn off Antigravity.
+| Plan or setting | Where to manage it |
+| --- | --- |
+| **Gemini Team plans and Workspace pay-as-you-go** | Manage service access in the [Google Admin console](https://admin.google.com) under **Apps > Additional Google services > Google Cloud Platform > AI developer tools settings**. Allow access for **AI developer tools** (enabled by default unless turned off). Users accept the [Antigravity Terms of Service](/terms) in-app on first sign-in. |
+| **Gemini Enterprise (Gemini Admin Console)** | Always enabled for Gemini Enterprise plans managed in the Gemini Admin Console. |
+| **Policies** | Security, feature, and model policies for all three plans live in the Gemini Admin Console below. All policies apply organization-wide within **5 minutes**, or immediately when a developer restarts Antigravity. |
+| **Turning off Antigravity** | Workspace super admins shouldn’t disable the **Gemini Enterprise** service in the [Google Admin console](https://admin.google.com) solely to turn off Antigravity. |
 
 ## Security and local client policies
 
@@ -31,7 +33,7 @@ Developers in the Antigravity App (`v2.37.0+`) can choose the selected preset or
 
 ### Browser and MCP
 
-*   **Browser access**: Turn **Browser** on or off, set **Browser JavaScript** (**Disabled**, **Request review**, or **Allow** \[default\]), and restrict navigation with **Allowed URLs**.
+*   **Browser access**: Turn **Browser** on or off _(enabled by default)_, set **Browser JavaScript** (**Disabled**, **Request review**, or **Allow** \[default\]—applies to Chrome-based `/browser` sessions), and restrict agent navigation with **Allowed URLs**. Controls both the [built-in browser and browser agent](/docs/browser) in the Antigravity App and Chrome DevTools `/browser` access.
 *   **MCP servers**: Turn **MCP servers** on or off, with an optional **Allowed server configuration** JSON allowlist.
 
 ### Voice dictation
@@ -42,11 +44,13 @@ Voice dictation is generally available under the [Cloud Data Processing Addendum
 
 ## Remote features
 
-Available on eligible **[Gemini Team plans](/docs/teams)** (excluding standalone free trials without another active paid Google Workspace subscription) and **[Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility)** (with pay-as-you-go turned on) when enabled by an administrator. Local clients require Antigravity App `2.40.0` or later or Antigravity CLI `1.5.28` or later (no minimum version on the web; [Antigravity Mobile](/docs/mobile/overview/#eligibility) supports eligible work accounts on Android, iOS, and iPadOS). These features, Antigravity Web, and Antigravity Mobile aren’t supported for **Gemini Enterprise** accounts.
+Available on eligible **[Gemini Team plans](/docs/teams)** and **[Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility)** (with pay-as-you-go turned on) when enabled by an administrator. Local clients require Antigravity App `2.40.0` or later or Antigravity CLI `1.5.28` or later (no minimum version on the web; [Antigravity Mobile](/docs/mobile/overview/#eligibility) supports eligible work accounts on Android, iOS, and iPadOS). These features, Antigravity Web, and Antigravity Mobile aren’t supported for **Gemini Enterprise** accounts.
 
-*   **[Remote Control](/docs/remote-control)** _(off by default)_: Allow or block remote control of local Antigravity sessions from the web (`antigravity.google.com`) and [Antigravity Mobile](/docs/mobile/overview) on Android. When off, reverse tunnels and remote handoff options are disabled.
-*   **[Hosted remote agents](/docs/remote-agents)** _(off by default)_: Allow or block cloud-hosted remote agent conversations across the App, CLI, web (`antigravity.google.com/remote`), and Antigravity Mobile on Android. Requires **Google Cloud Platform** and **Additional Google services** (without individual control) to be turned on in the Google Admin console.
-*   **Remote agent permission preset**: Independently cap the most permissive preset allowed for cloud-hosted remote agents (**Request Review**, **Auto**, or **Turbo**).
+| Control | Default | Behavior |
+| --- | --- | --- |
+| **[Remote Control](/docs/remote-control)** | Off | Allow or block remote control of local Antigravity sessions from the web (`antigravity.google.com`) and [Antigravity Mobile](/docs/mobile/overview). When off, reverse tunnels and remote handoff options are disabled. |
+| **[Hosted remote agents](/docs/remote-agents)** | Off | Allow or block cloud-hosted remote agent conversations across the App, CLI, web (`antigravity.google.com/remote`), and Antigravity Mobile. Requires **Google Cloud Platform** and **Additional Google services** (without individual control) enabled in the Google Admin console. |
+| **Remote agent permission preset** | — | Independently cap the most permissive preset allowed for cloud-hosted remote agents (**Request Review**, **Auto**, or **Turbo**). |
 
 ## Model availability
 
@@ -62,7 +66,7 @@ Under **Allowed models**, choose which models developers can access:
 
 Third-party model billing
 
-On **Gemini Team** plans, base plan quota covers Google Gemini models only—third-party partner models such as Claude require **Pay-as-you-go** with prepaid credits enabled in the Gemini Admin Console. Pay-as-you-go and third-party models are not available during free trial periods. See [How do I access third-party models with a work account?](/docs/faq#how-can-i-access-third-party-models-with-a-work-account).
+On **Gemini Team** plans, base plan quota covers Google Gemini models only—third-party partner models such as Claude require **Pay-as-you-go** with prepaid credits enabled in the Gemini Admin Console. See [How do I access third-party models with a work account?](/docs/faq#how-can-i-access-third-party-models-with-a-work-account).
 
 ## Usage, spend, and prepaid credits
 
@@ -70,11 +74,13 @@ Track your organization’s credit balance and spending under **Usage & spend** 
 
 ![The Usage & spend page in the Gemini Admin Console for Acme Corp, showing Pay-as-you-go usage toggled on with a $100.00 prepaid credit balance, auto reload enabled, and a Buy credits action](/assets/image/docs/enterprise/workspace-gac-paygo.png)
 
-*   **Per-user quota activity (Gemini Team plans)**: View live counts of users near or at their 5-hour or weekly quota limit, plus a per-user table showing percentage used, pay-as-you-go spillover status, and local reset times (visible even when pay-as-you-go is off; shown as percentages only, without dollar or token amounts).
-*   **Balance & purchases**: View remaining prepaid credits and organization-level spend totals (per-user and per-product dollar/token breakdowns aren’t available), and click **Buy credits** to top up.
-*   **Credit terms**: Prepaid credits expire **1 year** after purchase, are non-refundable (except as allowed by the [Supplemental Paid Credit Terms](https://cloud.google.com/terms/supplemental-paid-credit)), and bill separately from Google Workspace (see [Manage prepaid credits](https://docs.cloud.google.com/gemini/enterprise/docs/manage-prepaid-credits)). Because usage deducts asynchronously, a brief negative balance can occur and must be cleared before usage resumes.
-*   **Monthly spend limit**: Set a monthly maximum on auto-reload to cap replenishment. Per-project and per-user spend caps aren’t available on Workspace prepaid credits.
-*   **Organization usage limits**: Limits for newly onboarded organizations start conservatively and increase automatically as billing history grows.
+| Topic | Details |
+| --- | --- |
+| **Per-user quota activity** _(Gemini Team plans)_ | View live counts of users near or at their 5-hour or weekly quota limit, plus a per-user table showing percentage used, pay-as-you-go spillover status, and local reset times (visible even when pay-as-you-go is off; shown as percentages only, without dollar or token amounts). |
+| **Balance and purchases** | View remaining prepaid credits and organization-level spend totals (per-user and per-product dollar/token breakdowns aren’t available), and click **Buy credits** to top up. |
+| **Credit terms** | Prepaid credits expire **1 year** after purchase, are non-refundable (except as allowed by the [Supplemental Paid Credit Terms](https://cloud.google.com/terms/supplemental-paid-credit)), and bill separately from Google Workspace (see [Manage prepaid credits](https://docs.cloud.google.com/gemini/enterprise/docs/manage-prepaid-credits)). Asynchronous deduction can cause a brief negative balance that must be cleared before usage resumes. |
+| **Monthly spend limit** | Set a monthly maximum on auto-reload to cap replenishment. Per-project and per-user spend caps aren’t available on Workspace prepaid credits. |
+| **Organization usage limits** | Limits for newly onboarded organizations start conservatively and increase automatically as billing history grows. |
 
 ## Related guides
 

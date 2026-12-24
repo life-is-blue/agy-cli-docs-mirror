@@ -17,7 +17,7 @@ See **[Gemini Team plans](/docs/teams)** for full setup steps, included models, 
 
 ## Pay-as-you-go eligibility
 
-While **Gemini Team plans** are open to any business, Workspace pay-as-you-go with prepaid credits has specific subscription requirements:
+**Gemini Team plans** are not yet available for reseller-managed (resold) Google Workspace accounts or net-terms (invoiced) billing (see [Gemini Team plans](/docs/teams)). Workspace pay-as-you-go with prepaid credits also has specific subscription requirements:
 
 | Status | Google Workspace subscriptions & capabilities |
 | --- | --- |
@@ -35,6 +35,7 @@ If your organization falls outside these requirements, deploy [Gemini Enterprise
 | --- | --- |
 | **Verified work accounts** | Domain- or email-verified `@yourcompany.com` accounts. `@gmail.com` accounts (including personal and Google Workspace Individual) use [individual plans](/docs/plans). |
 | **Supported clients** | **Antigravity App**, **Antigravity CLI (`agy`)**, and **[IDE extensions](/docs/ide/extensions)** (VS Code, Visual Studio, Eclipse, JetBrains IDEs, Android Studio, Zed, Xcode). |
+| **Built-in browser** | **Workspace pay-as-you-go** and **[Gemini Team plans](/docs/teams)** include the [built-in browser and browser agent](/docs/browser) in the Antigravity App, enabled by default unless turned off in the [Gemini Admin Console](/docs/business/gemini-admin-console). Free-tier or unmanaged Google Workspace accounts (without Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, or a connected Google Cloud project) don’t include the built-in browser and use [`/browser`](/docs/commands/browser) with local Google Chrome (`v144+`). |
 | **Remote features** | **[Remote Control](/docs/remote-control)** and **[Remote Agents](/docs/remote-agents)** (`antigravity.google.com/remote` and [Antigravity Mobile](/docs/mobile/overview/#eligibility) on Android, iOS, iPadOS) are available on pay-as-you-go or eligible [Gemini Team plans](/docs/teams) once enabled by an admin (off by default; see [remote feature requirements](/docs/business/gemini-admin-console#remote-features)). |
 | **Not supported** | Standalone **Antigravity IDE** is personal Google Accounts only; **Antigravity Web** and **Antigravity Mobile** aren’t supported for **Gemini Enterprise** accounts. |
 
@@ -163,7 +164,7 @@ Workspace pay-as-you-go shares the **[Gemini Admin Console](/docs/business/gemin
 
 Third-party models on work and business accounts
 
-On **Gemini Team plans**, base plan quota covers Google Gemini models—third-party models require **pay-as-you-go** with prepaid credits (pay-as-you-go and third-party models aren’t available during free trial periods). For full requirements across work and business accounts (as distinct from personal Google One plans), see [How do I access third-party models with a work account?](/docs/faq#how-can-i-access-third-party-models-with-a-work-account).
+On **Gemini Team plans**, base plan quota covers Google Gemini models—third-party models require **pay-as-you-go** with prepaid credits. For full requirements across work and business accounts (as distinct from personal Google One plans), see [How do I access third-party models with a work account?](/docs/faq#how-can-i-access-third-party-models-with-a-work-account).
 
 ## Google Workspace for Education
 

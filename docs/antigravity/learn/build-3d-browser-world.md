@@ -9,7 +9,7 @@ Skycrest Archipelago walkthrough: run one /swarm prompt, watch four parallel age
 Availability and prerequisites
 
 *   **`/swarm` (Preview)**: Available on **all plans** in the **Antigravity App** and **Antigravity CLI** (when admin settings allow it on business and enterprise accounts). Parallel workers use quota faster than a single thread.
-*   **`/browser`**: Built-in browser checks require **Antigravity App `v2.30.0+`** (`v2.31.0+` for download prompts) on a personal Google Account. In the **Antigravity CLI** and on business or enterprise accounts, `/browser` uses local **Google Chrome `v144+`**. Turn on `chrome://inspect/#remote-debugging` first (and keep `npx` on your `PATH` in the CLI).
+*   **`/browser`**: Built-in browser checks run in the **Antigravity App** on personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans (when **Browser access** is enabled by your administrator), and connected Google Cloud pay-as-you-go projects (refer to [Browser use](/docs/browser) for minimum App versions). In the **Antigravity CLI** and on free-tier or unmanaged Google Workspace accounts, `/browser` uses local **Google Chrome `v144+`**. Turn on `chrome://inspect/#remote-debugging` first (and keep `npx` on your `PATH` in the CLI).
 
 * * *
 
@@ -20,7 +20,7 @@ Availability and prerequisites
 | **Format** | Single starter prompt + live visual check |
 | **Antigravity surface** | [Antigravity App](/download) (`v2.30.0+` for the built-in browser; `v2.31.0+` for download prompts) or Antigravity CLI (`agy`) |
 | **Local tools** | Node.js `22+` (for `node --test`, plus `npx` for CLI `/browser`) and Python 3 (to serve static files). Internet access is required for the Three.js CDN module. |
-| **Browser backend** | Built-in browser on personal App accounts (`v2.30.0+`). Local Google Chrome `v144+` with `chrome://inspect/#remote-debugging` turned on for CLI and business or enterprise accounts. |
+| **Browser backend** | Built-in browser on eligible App accounts (personal, Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, and Google Cloud pay-as-you-go). Local Google Chrome `v144+` with `chrome://inspect/#remote-debugging` turned on for CLI and free-tier or unmanaged Workspace accounts. |
 | **MCP or plugins** | None. No Blender, Unity, or external texture packs required. |
 
 ## What you’ll practice
@@ -160,7 +160,7 @@ In the Antigravity App built-in browser (`v2.31.0+`), `blob:` file downloads pau
 
 *   **Site approval prompt for `localhost:4173`**: Under **Request Review** or **Auto**, `/browser` asks **Allow executing actions on this URL?**. Choose **Yes, allow `localhost:4173` in this conversation**.
 *   **Port `4173` is already in use**: `@verifier` may still be serving the folder. Open `http://localhost:4173` directly, ask Antigravity in your conversation to restart Skycrest Archipelago on another port, or run `python3 -m http.server 4174` from the terminal.
-*   **CLI or enterprise `/browser` cannot connect**: Open local Google Chrome (`v144+`) and go to `chrome://inspect/#remote-debugging`. Turn on **Allow remote debugging for this browser instance**, then click **Allow** within 60 seconds when prompted.
+*   **CLI or Chrome `/browser` cannot connect**: Open local Google Chrome (`v144+`) and go to `chrome://inspect/#remote-debugging`. Turn on **Allow remote debugging for this browser instance**, then click **Allow** within 60 seconds when prompted.
 *   **Alt + S does not open the CLI board on macOS**: Set your terminal to send Option as Alt (Meta). You can also run `/swarm board`, which works in every terminal.
 
 * * *

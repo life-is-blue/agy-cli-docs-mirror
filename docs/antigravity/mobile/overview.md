@@ -23,7 +23,7 @@ Narrated walkthrough of Antigravity Mobile across Android (Pixel 11 Pro and Pixe
 
 ## Two ways to run agents from mobile
 
-Antigravity Mobile shares the same account state, conversation history, and agent harness as the desktop [Antigravity App](/docs/overview/?tab=hub), [Antigravity CLI](/docs/cli/using/), and web dashboard. Use the tabs below to compare the two execution modes available inside the mobile app:
+Antigravity Mobile shares the same account state, conversation history, and agent harness as the desktop [Antigravity App](/docs/overview/?tab=app), [Antigravity CLI](/docs/cli/using/), and web dashboard. Use the tabs below to compare the two execution modes available inside the mobile app:
 
 ### Remote Agents
 
@@ -31,7 +31,7 @@ Run autonomous tasks in an isolated, Google-managed cloud sandbox without keepin
 
 *   Start new runs against connected GitHub repositories and branches—or launch a standalone cloud run without a project—directly from your Android phone, foldable, or tablet, iPhone, iPhone Duo, or iPad, and continue existing cloud projects.
 *   Follow live tool calls, test runs, interactive HTML and `localhost` previews, browser subagent frames, and summaries in real time while away from your desk.
-*   Build and publish live full-stack web apps to Google Cloud Run (up to 10 no-cost apps per user on Starter Tier with `.cloud.run` domains) using [Antigravity Apps](/docs/apps) on Google AI Pro and Google AI Ultra personal accounts.
+*   Build and publish live full-stack web apps to Google Cloud Run (up to 10 no-cost apps per Google Cloud Starter Tier project with `.cloud.run` domains) using [Antigravity Apps](/docs/apps) on Google AI Pro and Google AI Ultra personal accounts.
 *   Continue the exact same conversation when you return to the desktop Antigravity App, CLI, or web dashboard.
 
 See [Remote Agents](/docs/remote-agents/?tab=mobile) for plan eligibility and cloud sandbox details.

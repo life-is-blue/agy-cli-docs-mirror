@@ -4,19 +4,20 @@ Available on: Antigravity App
 
 Connect the Antigravity App to a remote Linux machine over SSH in its own window. Antigravity sets up its remote server automatically over OpenSSH so your [projects](/docs/projects), agents, Git worktrees, terminals, and customizations run directly on the host, and running agents keep working even if you close the window or put your laptop to sleep.
 
-Working in a terminal instead?
+Working in a terminal or browser instead?
 
-To use Antigravity inside your own `ssh` session, install the **Antigravity CLI** on the host. See [Remote SSH OAuth](/docs/install?tab=cli#remote-ssh-oauth-flow) and [Voice dictation over SSH](/docs/cli/commands/voice).
+To use Antigravity inside your own `ssh` session, install the **Antigravity CLI** on the host—see [Remote SSH OAuth](/docs/install?tab=cli#remote-ssh-oauth-flow) and [Voice dictation over SSH](/docs/cli/commands/voice). Prefer a visual browser workspace over `ssh -L` with zero desktop install? Run [`agy --hub`](/docs/cli/hub/) on the host.
 
 ## Choose how to work remotely
 
 Use this table to compare Antigravity’s remote options:
 
-| Option | Where agents run | Client | Host setup |
-| --- | --- | --- | --- |
-| **Connect over SSH** | Your remote Linux machine | Antigravity App | None (automatic over OpenSSH) |
-| **[Remote Control](/docs/remote-control)** | Your own desktop or server | Web browser ([antigravity.google.com](https://antigravity.google.com)) | Install and sign in to the App or CLI |
-| **[Remote Agents](/docs/remote-agents)** | Google-managed environment | App, CLI, or web browser | None (attach repos or files) |
+| Option | Where agents run | Client | Network path | Best for |
+| --- | --- | --- | --- | --- |
+| **Connect over SSH** | Your remote 64-bit Linux host | Antigravity App | Managed OpenSSH tunnel | Persistent remote server managed from a desktop window (VS Code Remote - SSH model) |
+| **[Web UI (`agy --hub`)](/docs/cli/hub/)** | Local machine, WSL, or remote host | Any web browser | Direct `localhost` or `ssh -L` (no cloud relay) | Visual workspace with zero desktop install, WSL/containers, or non-VS Code editors |
+| **[Remote Control](/docs/remote-control)** | Your own desktop or server | [Antigravity Mobile](/docs/mobile/overview/) or browser ([antigravity.google.com](https://antigravity.google.com)) | Encrypted WebRTC / cloud relay | Monitoring or driving your own machine from a phone, tablet, or other laptop |
+| **[Remote Agents](/docs/remote-agents)** | Google-managed environment | App, Mobile, CLI, or browser | Cloud | Background tasks that run even when your local machine is offline |
 
 ## Requirements
 
@@ -118,6 +119,7 @@ Use this table to resolve error codes:
 
 Explore related documentation:
 
+*   [Web UI (`agy --hub`)](/docs/cli/hub/): Serve Antigravity’s visual workspace directly from the CLI over `localhost` or `ssh -L` without a cloud relay.
 *   [Projects](/docs/projects): Organize remote folders, Git worktrees, and scoped settings.
 *   [Remote Control](/docs/remote-control): Control Antigravity App and CLI sessions from any web browser.
 *   [Remote Agents](/docs/remote-agents): Run tasks in a Google-managed remote environment.

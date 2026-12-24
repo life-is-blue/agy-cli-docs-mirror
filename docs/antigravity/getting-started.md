@@ -12,7 +12,7 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     **macOS:**
     
-    [Download for Apple Silicon](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/darwin-arm/Antigravity.dmg) · [Download for Intel](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/darwin-x64/Antigravity.dmg)
+    [Download for Apple Silicon](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/darwin-arm/Antigravity.dmg) · [Download for Intel](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/darwin-x64/Antigravity.dmg)
     
     **Requirements:** macOS 13 (Ventura) or later (Apple Silicon or 64-bit Intel)
     
@@ -20,7 +20,7 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     **Windows:**
     
-    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/windows-x64/Antigravity-x64.exe) · [Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/windows-arm/Antigravity-arm64.exe)
+    [Download for x64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/windows-x64/Antigravity-x64.exe) · [Download for ARM64](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/windows-arm/Antigravity-arm64.exe)
     
     **Requirements:** Windows 10 (64-bit) or Windows 11
     
@@ -28,7 +28,7 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     **Linux:**
     
-    [Download .deb (x64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/linux-x64/Antigravity.deb) · [Download .deb (ARM64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/linux-arm/Antigravity.deb)
+    [Download .deb (x64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/linux-x64/Antigravity.deb) · [Download .deb (ARM64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/linux-arm/Antigravity.deb)
     
     Installs **Antigravity App** (`antigravity-app`) and configures automatic APT updates on Debian, Ubuntu, and ChromeOS.
     
@@ -43,7 +43,7 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     sudo apt update && sudo apt install antigravity-app
     ```
     
-    [Download .AppImage (x64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/linux-x64/Antigravity.AppImage) · [Download .AppImage (ARM64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/linux-arm/Antigravity.AppImage)
+    [Download .AppImage (x64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/linux-x64/Antigravity.AppImage) · [Download .AppImage (ARM64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/linux-arm/Antigravity.AppImage)
     
     Universal package with built-in auto-updates for Fedora, Arch, and other Linux distros.
     
@@ -51,7 +51,7 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     chmod +x Antigravity.AppImage && ./Antigravity.AppImage
     ```
     
-    [Download .tar.gz (x64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/linux-x64/Antigravity.tar.gz) · [Download .tar.gz (ARM64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.0-5263520628080640/linux-arm/Antigravity.tar.gz)
+    [Download .tar.gz (x64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/linux-x64/Antigravity.tar.gz) · [Download .tar.gz (ARM64)](https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/linux-arm/Antigravity.tar.gz)
     
     Standalone archive with manual updates.
     
@@ -87,28 +87,16 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
         uname -m
         ```
         
-    3.  Download the matching `.deb` installer (`x64` or `ARM64`) from the **Linux** tab above or the [Linux download page](/download/?os=linux).
+    3.  Download the matching `.deb` installer (`x64` or `ARM64`) from the [Linux download page](/download/?os=linux).
         
-    4.  Install `Antigravity.deb` using either option:
+    4.  Move `Antigravity.deb` from **Downloads** into **Linux files** in the ChromeOS **Files** app, then install it in **Terminal**:
         
-        *   **Recommended:** Open the ChromeOS **Files** app, right-click `Antigravity.deb`, and select **Install with Linux**.
-            
-        *   Move `Antigravity.deb` into **Linux files** and from a terminal, run:
-            
-            ```bash
-            sudo apt install ./Antigravity.deb
-            ```
-            
-    5.  Launch **Antigravity App** using either option:
+        ```bash
+        sudo apt install ./Antigravity.deb
+        ```
         
-        *   Open **Linux apps** in the ChromeOS **Launcher** and select **Antigravity App**.
-            
-        *   From the terminal, run:
-            
-            ```bash
-            antigravity-app
-            ```
-            
+    5.  Open **Antigravity App** from **Linux apps** in the ChromeOS **Launcher** (or run `antigravity-app` in **Terminal**).
+        
     
     Installing the `.deb` handles required Linux dependencies and adds the `antigravity-app-debian` APT repository so future updates arrive with `sudo apt update && sudo apt upgrade`.
     
@@ -507,7 +495,7 @@ For more about searching conversations, files, and commands, see [Search and com
 | [`/goal`](/docs/commands/goal) | Runs the task autonomously until completion without pausing for intermediate input. |
 | [`/grill-me`](/docs/commands/grill-me) | Prompts the agent to interview you about requirements before beginning implementation. |
 | [`/schedule`](/docs/commands/schedule) | Runs an instruction as a one-time delayed task or recurring cron schedule. |
-| [`/browser`](/docs/commands/browser) | Delegates live UI testing, screenshots, and web inspection to the [browser subagent](/docs/browser) (built-in browser on personal accounts `v2.30.0+`, or Google Chrome). |
+| [`/browser`](/docs/commands/browser) | Delegates live UI testing, screenshots, and web inspection to the [browser subagent](/docs/browser) (built-in browser on eligible App accounts, or Google Chrome). |
 | [`/plugin`](/docs/plugins) | Manages installed [Marketplace](/docs/marketplace) plugins or creates and configures custom plugin bundles. |
 
 ### Antigravity Mobile
@@ -545,6 +533,7 @@ Explore all gestures, two-pane foldable, tablet, and iPad layouts, and notificat
 | Command | Description |
 | --- | --- |
 | `agy` | Launches the interactive TUI in the current directory. |
+| `agy --hub` | Serves the [Antigravity Web UI](/docs/cli/hub/) on `http://localhost:4400` (`v1.6.0+`; override with `--hub-port`). |
 | `agy -i "prompt"` | Launches an interactive session with an initial prompt. |
 | `agy -p "prompt"` | Runs a single prompt non-interactively and prints the response. |
 | `/agents` | Switches between active background subagents. |

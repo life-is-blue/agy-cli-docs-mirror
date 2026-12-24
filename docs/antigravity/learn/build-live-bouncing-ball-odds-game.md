@@ -9,7 +9,7 @@ BounceOdds walkthrough: type /plan in a clean folder, review the implementation 
 Availability and prerequisites
 
 *   **`/plan`**: Available on **all plans** in the **Antigravity App**, **Antigravity CLI**, and **Antigravity IDE**. Antigravity drafts a reviewable [Implementation Plan](/docs/implementation-plan) artifact and waits for your approval before editing files.
-*   **`/browser`**: Built-in browser checks require **Antigravity App `v2.30.0+`** on a personal Google Account. In the **Antigravity CLI** and on business or enterprise accounts, `/browser` connects to local **Google Chrome `v144+`**. Turn on `chrome://inspect/#remote-debugging` first (and keep `npx` on your `PATH` in the CLI).
+*   **`/browser`**: Built-in browser checks run in the **Antigravity App** on personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans (when **Browser access** is enabled by your administrator), and connected Google Cloud pay-as-you-go projects (refer to [Browser use](/docs/browser) for minimum App versions). In the **Antigravity CLI** and on free-tier or unmanaged Google Workspace accounts, `/browser` connects to local **Google Chrome `v144+`**. Turn on `chrome://inspect/#remote-debugging` first (and keep `npx` on your `PATH` in the CLI).
 *   **Model & quota profile**: Runs in a single thread (no parallel workers) on any model, including **Gemini 4 Hydrogen (`Medium`)** across all plans (Free, Google AI Plus, Google AI Pro, Google AI Ultra, and Gemini Enterprise) or **Orchestrator** on paid Google AI Pro, Google AI Ultra, and Gemini Enterprise plans.
 
 * * *
@@ -21,7 +21,7 @@ Availability and prerequisites
 | **Format** | Single `/plan` starter prompt + review + targeted `/browser` smoke check |
 | **Antigravity surface** | [Antigravity App](/download) (`v2.30.0+` for the built-in browser) or Antigravity CLI (`agy`) |
 | **Local tools** | Node.js `20.19+` (for built-in `http`, `node --test`, and Server-Sent Events, plus `npx` for CLI `/browser`). Zero external npm packages or API keys required. |
-| **Browser backend** | Built-in browser on personal App accounts (`v2.30.0+`). Local Google Chrome `v144+` with `chrome://inspect/#remote-debugging` turned on for CLI and business or enterprise accounts. |
+| **Browser backend** | Built-in browser on eligible App accounts (personal, Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, and Google Cloud pay-as-you-go). Local Google Chrome `v144+` with `chrome://inspect/#remote-debugging` turned on for CLI and free-tier or unmanaged Workspace accounts. |
 | **MCP or plugins** | None. Everything works out of the box with no external services. |
 
 ## What you’ll practice
@@ -153,7 +153,7 @@ Add a toggleable 3-Ball Drop mode where three color-coded balls drop at once, li
 
 *   **Site approval prompt for `127.0.0.1:3000`**: Under **Default**, **Auto**, or **Request Review**, `/browser` asks **Allow executing actions on this URL?**. Choose **Yes, allow `127.0.0.1:3000` in this conversation**.
 *   **Port `3000` is already in use**: The verification server from the build step may still be running, or another local app is bound to `3000`. Open `http://127.0.0.1:3000` directly, ask Antigravity in your conversation to restart BounceOdds on another port, or run `PORT=3001 npm start` from the terminal.
-*   **CLI or enterprise `/browser` cannot connect**: Open local Google Chrome (`v144+`) and go to `chrome://inspect/#remote-debugging`. Turn on **Allow remote debugging for this browser instance**, then click **Allow** within 60 seconds when prompted.
+*   **CLI or Chrome `/browser` cannot connect**: Open local Google Chrome (`v144+`) and go to `chrome://inspect/#remote-debugging`. Turn on **Allow remote debugging for this browser instance**, then click **Allow** within 60 seconds when prompted.
 *   **No live odds updates after opening the page**: Confirm the local server is still listening (in the **Antigravity App**, ask Antigravity to restart BounceOdds; in the **Antigravity CLI**, check the terminal running `npm start`), and hard-refresh the browser tab so the EventSource stream reconnects to the local server.
 
 * * *

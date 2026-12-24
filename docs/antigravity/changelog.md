@@ -6,9 +6,23 @@ New versions roll out gradually and may take a few days to reach all users.
 
 ## Antigravity App
 
-### [v2.43.0](/releases?tab=hub&version=2.43.0 "View release 2.43.0")
+### [v2.43.1](/releases?tab=app&version=2.43.1 "View release 2.43.1")
 
 Latest
+
+December 24, 2026
+
+### Restores the Language setting in Appearance for returning signed-in users.
+
+This release fixes an issue where returning signed-in users could miss the Language menu under Settings > Appearance until signing out and back in.
+
+**Fixes:**
+
+*   Restores the Settings > Appearance > Language menu after sign-in and late configuration updates without requiring a restart or re-authentication.
+
+---
+
+### [v2.43.0](/releases?tab=app&version=2.43.0 "View release 2.43.0")
 
 December 22, 2026
 
@@ -53,7 +67,7 @@ Gemini Helium is now available across all plans, including Gemini for business a
 
 ---
 
-### [v2.42.0](/releases?tab=hub&version=2.42.0 "View release 2.42.0")
+### [v2.42.0](/releases?tab=app&version=2.42.0 "View release 2.42.0")
 
 December 17, 2026
 
@@ -107,7 +121,7 @@ This release adds sectioned settings organized into Preferences, Agent, and Syst
 
 ---
 
-### [v2.41.3](/releases?tab=hub&version=2.41.3 "View release 2.41.3")
+### [v2.41.3](/releases?tab=app&version=2.41.3 "View release 2.41.3")
 
 December 17, 2026
 
@@ -121,7 +135,7 @@ Restores inline HTML and artifact previews in the Antigravity desktop app.
 
 ---
 
-### [v2.41.2](/releases?tab=hub&version=2.41.2 "View release 2.41.2")
+### [v2.41.2](/releases?tab=app&version=2.41.2 "View release 2.41.2")
 
 December 15, 2026
 
@@ -135,7 +149,7 @@ Antigravity App 2.41.2 fixes an issue that could unexpectedly sign users out of 
 
 ---
 
-### [v2.41.1](/releases?tab=hub&version=2.41.1 "View release 2.41.1")
+### [v2.41.1](/releases?tab=app&version=2.41.1 "View release 2.41.1")
 
 December 15, 2026
 
@@ -190,7 +204,7 @@ This release adds manual plan and quota refresh across settings and menus, a bui
 
 ---
 
-### [v2.40.1](/releases?tab=hub&version=2.40.1 "View release 2.40.1")
+### [v2.40.1](/releases?tab=app&version=2.40.1 "View release 2.40.1")
 
 December 14, 2026
 
@@ -205,7 +219,7 @@ This releases reduces background disk I/O during active sessions and long-runnin
 
 ---
 
-### [v2.40.0](/releases?tab=hub&version=2.40.0 "View release 2.40.0")
+### [v2.40.0](/releases?tab=app&version=2.40.0 "View release 2.40.0")
 
 December 11, 2026
 
@@ -255,7 +269,7 @@ This release adds a mute toggle for built-in browser tabs, a scroll to top butto
 
 ---
 
-### [v2.39.0](/releases?tab=hub&version=2.39.0 "View release 2.39.0")
+### [v2.39.0](/releases?tab=app&version=2.39.0 "View release 2.39.0")
 
 December 8, 2026
 
@@ -315,7 +329,7 @@ This release introduces local conversation forking, personal Gemini API key supp
 
 ---
 
-### [v2.38.0](/releases?tab=hub&version=2.38.0 "View release 2.38.0")
+### [v2.38.0](/releases?tab=app&version=2.38.0 "View release 2.38.0")
 
 December 3, 2026
 
@@ -365,7 +379,7 @@ This release lets scheduled automations continue in the same conversation, adds 
 
 ---
 
-### [v2.37.0](/releases?tab=hub&version=2.37.0 "View release 2.37.0")
+### [v2.37.0](/releases?tab=app&version=2.37.0 "View release 2.37.0")
 
 November 30, 2026
 
@@ -392,7 +406,7 @@ This release adds plan upgrade prompts to the model selector and resolves links 
 
 ---
 
-### [v2.36.0](/releases?tab=hub&version=2.36.0 "View release 2.36.0")
+### [v2.36.0](/releases?tab=app&version=2.36.0 "View release 2.36.0")
 
 November 27, 2026
 
@@ -447,7 +461,7 @@ This release adds a floating composer with live status inside maximized side pan
 
 ---
 
-### [v2.35.2](/releases?tab=hub&version=2.35.2 "View release 2.35.2")
+### [v2.35.2](/releases?tab=app&version=2.35.2 "View release 2.35.2")
 
 November 25, 2026
 
@@ -461,7 +475,7 @@ This release lets you change the selected model while a conversation turn is run
 
 ---
 
-### [v2.35.1](/releases?tab=hub&version=2.35.1 "View release 2.35.1")
+### [v2.35.1](/releases?tab=app&version=2.35.1 "View release 2.35.1")
 
 November 24, 2026
 
@@ -480,7 +494,7 @@ This release automatically resumes active conversations after an app restart or 
 
 ---
 
-### [v2.35.0](/releases?tab=hub&version=2.35.0 "View release 2.35.0")
+### [v2.35.0](/releases?tab=app&version=2.35.0 "View release 2.35.0")
 
 November 23, 2026
 
@@ -535,7 +549,7 @@ This release keeps your local conversation history unlimited by default, offers 
 
 ---
 
-### [v2.34.0](/releases?tab=hub&version=2.34.0 "View release 2.34.0")
+### [v2.34.0](/releases?tab=app&version=2.34.0 "View release 2.34.0")
 
 November 20, 2026
 
@@ -600,7 +614,7 @@ Gemini 4 Neon is now available on Google AI Ultra, Google AI Pro, and Gemini Ent
 
 ---
 
-### [v2.33.0](/releases?tab=hub&version=2.33.0 "View release 2.33.0")
+### [v2.33.0](/releases?tab=app&version=2.33.0 "View release 2.33.0")
 
 November 17, 2026
 
@@ -653,7 +667,7 @@ This release adds SSH host connections for running projects and agents on remote
 
 ---
 
-### [v2.32.2](/releases?tab=hub&version=2.32.2 "View release 2.32.2")
+### [v2.32.2](/releases?tab=app&version=2.32.2 "View release 2.32.2")
 
 November 16, 2026
 
@@ -671,7 +685,7 @@ This release brings multi-turn /btw side-question tabs with read-only tool acces
 
 ---
 
-### [v2.32.1](/releases?tab=hub&version=2.32.1 "View release 2.32.1")
+### [v2.32.1](/releases?tab=app&version=2.32.1 "View release 2.32.1")
 
 November 13, 2026
 
@@ -685,7 +699,7 @@ This release adds Gemini 4 Hydrogen to the model selector when you sign in with 
 
 ---
 
-### [v2.32.0](/releases?tab=hub&version=2.32.0 "View release 2.32.0")
+### [v2.32.0](/releases?tab=app&version=2.32.0 "View release 2.32.0")
 
 November 13, 2026
 
@@ -735,7 +749,7 @@ Gemini 4 Hydrogen brings fast, dependable coding and agentic execution across fo
 
 ---
 
-### [v2.31.2](/releases?tab=hub&version=2.31.2 "View release 2.31.2")
+### [v2.31.2](/releases?tab=app&version=2.31.2 "View release 2.31.2")
 
 November 11, 2026
 
@@ -749,7 +763,7 @@ This release adds Gemini 4 Carbon to the model selector when you sign in with Go
 
 ---
 
-### [v2.31.1](/releases?tab=hub&version=2.31.1 "View release 2.31.1")
+### [v2.31.1](/releases?tab=app&version=2.31.1 "View release 2.31.1")
 
 November 11, 2026
 
@@ -773,7 +787,7 @@ Gemini 4 Carbon is our strongest model for long-horizon software engineering, kn
 
 ---
 
-### [v2.31.0](/releases?tab=hub&version=2.31.0 "View release 2.31.0")
+### [v2.31.0](/releases?tab=app&version=2.31.0 "View release 2.31.0")
 
 November 9, 2026
 
@@ -817,7 +831,7 @@ This release adds a font size setting, lets you open plugin views next to a conv
 
 ---
 
-### [v2.30.0](/releases?tab=hub&version=2.30.0 "View release 2.30.0")
+### [v2.30.0](/releases?tab=app&version=2.30.0 "View release 2.30.0")
 
 November 9, 2026
 
@@ -885,7 +899,7 @@ This release adds a Knowledge Work layout with a simpler interface for research,
 
 ---
 
-### [v2.29.1](/releases?tab=hub&version=2.29.1 "View release 2.29.1")
+### [v2.29.1](/releases?tab=app&version=2.29.1 "View release 2.29.1")
 
 November 7, 2026
 
@@ -902,7 +916,7 @@ This release fixes several voice mode issues. Voice mode now asks you to sign in
 
 ---
 
-### [v2.29.0](/releases?tab=hub&version=2.29.0 "View release 2.29.0")
+### [v2.29.0](/releases?tab=app&version=2.29.0 "View release 2.29.0")
 
 November 3, 2026
 
@@ -953,7 +967,7 @@ Voice mode, enabled by Gemini Live, and remote agents, which run conversations i
 
 ---
 
-### [v2.28.2](/releases?tab=hub&version=2.28.2 "View release 2.28.2")
+### [v2.28.2](/releases?tab=app&version=2.28.2 "View release 2.28.2")
 
 October 29, 2026
 
@@ -971,7 +985,7 @@ This release brings plugins from partners such as Figma, Linear, Notion, and Str
 
 ---
 
-### [v2.28.1](/releases?tab=hub&version=2.28.1 "View release 2.28.1")
+### [v2.28.1](/releases?tab=app&version=2.28.1 "View release 2.28.1")
 
 October 28, 2026
 
@@ -987,7 +1001,7 @@ This release adds a conversation navigator, so you can jump to any turn in a lon
 
 ---
 
-### [v2.28.0](/releases?tab=hub&version=2.28.0 "View release 2.28.0")
+### [v2.28.0](/releases?tab=app&version=2.28.0 "View release 2.28.0")
 
 October 27, 2026
 
@@ -1036,7 +1050,7 @@ This release adds a built-in browser that opens web pages in the side panel, a b
 
 ---
 
-### [v2.27.0](/releases?tab=hub&version=2.27.0 "View release 2.27.0")
+### [v2.27.0](/releases?tab=app&version=2.27.0 "View release 2.27.0")
 
 October 26, 2026
 
@@ -1071,7 +1085,7 @@ This release shows Markdown code blocks as a rendered preview with a Raw toggle 
 
 ---
 
-### [v2.26.0](/releases?tab=hub&version=2.26.0 "View release 2.26.0")
+### [v2.26.0](/releases?tab=app&version=2.26.0 "View release 2.26.0")
 
 October 22, 2026
 
@@ -1110,7 +1124,7 @@ This release adds a Notifications page in Settings with sound and volume control
 
 ---
 
-### [v2.25.0](/releases?tab=hub&version=2.25.0 "View release 2.25.0")
+### [v2.25.0](/releases?tab=app&version=2.25.0 "View release 2.25.0")
 
 October 20, 2026
 
@@ -1137,7 +1151,7 @@ This release shows plugin badges on managed projects in the sidebar, hides empty
 
 ---
 
-### [v2.24.0](/releases?tab=hub&version=2.24.0 "View release 2.24.0")
+### [v2.24.0](/releases?tab=app&version=2.24.0 "View release 2.24.0")
 
 October 15, 2026
 
@@ -1187,7 +1201,7 @@ Gemini 4 Argon is built for the most complex software engineering and knowledge 
 
 ---
 
-### [v2.23.1](/releases?tab=hub&version=2.23.1 "View release 2.23.1")
+### [v2.23.1](/releases?tab=app&version=2.23.1 "View release 2.23.1")
 
 October 13, 2026
 
@@ -1201,7 +1215,7 @@ This release fixes the license picker shown during onboarding, which could grow 
 
 ---
 
-### [v2.23.0](/releases?tab=hub&version=2.23.0 "View release 2.23.0")
+### [v2.23.0](/releases?tab=app&version=2.23.0 "View release 2.23.0")
 
 October 12, 2026
 
@@ -1241,7 +1255,7 @@ This release adds a permissions picker to the message box, opens images and vide
 
 ---
 
-### [v2.22.0](/releases?tab=hub&version=2.22.0 "View release 2.22.0")
+### [v2.22.0](/releases?tab=app&version=2.22.0 "View release 2.22.0")
 
 October 8, 2026
 
@@ -1257,7 +1271,7 @@ Now you can drag-and-drop conversations to organize threads across the sidebar a
 
 ---
 
-### [v2.21.1](/releases?tab=hub&version=2.21.1 "View release 2.21.1")
+### [v2.21.1](/releases?tab=app&version=2.21.1 "View release 2.21.1")
 
 October 7, 2026
 
@@ -1296,7 +1310,7 @@ Use ⌘+K (or CTRL+K on Windows) to search conversations based on their contents
 
 ---
 
-### [v2.19.1](/releases?tab=hub&version=2.19.1 "View release 2.19.1")
+### [v2.19.1](/releases?tab=app&version=2.19.1 "View release 2.19.1")
 
 September 30, 2026
 
@@ -1322,7 +1336,7 @@ You can now send messages straight to a subagent from the message box, export re
 
 ---
 
-### [v2.18.1](/releases?tab=hub&version=2.18.1 "View release 2.18.1")
+### [v2.18.1](/releases?tab=app&version=2.18.1 "View release 2.18.1")
 
 September 28, 2026
 
@@ -1367,7 +1381,7 @@ This release introduces a Customizations tab and marketplace for discovering and
 
 ---
 
-### [v2.17.0](/releases?tab=hub&version=2.17.0 "View release 2.17.0")
+### [v2.17.0](/releases?tab=app&version=2.17.0 "View release 2.17.0")
 
 September 22, 2026
 
@@ -1404,7 +1418,7 @@ Type `/plan` and the agent drafts a plan you can read and edit before it writes 
 
 ---
 
-### [v2.16.0](/releases?tab=hub&version=2.16.0 "View release 2.16.0")
+### [v2.16.0](/releases?tab=app&version=2.16.0 "View release 2.16.0")
 
 September 22, 2026
 
@@ -1447,7 +1461,7 @@ Connect to a Windows Subsystem for Linux distribution from Application Settings,
 
 ---
 
-### [v2.15.1](/releases?tab=hub&version=2.15.1 "View release 2.15.1")
+### [v2.15.1](/releases?tab=app&version=2.15.1 "View release 2.15.1")
 
 September 19, 2026
 
@@ -1461,7 +1475,7 @@ This release introduces file and network sandboxing on Windows.
 
 ---
 
-### [v2.15.0](/releases?tab=hub&version=2.15.0 "View release 2.15.0")
+### [v2.15.0](/releases?tab=app&version=2.15.0 "View release 2.15.0")
 
 September 18, 2026
 
@@ -1500,7 +1514,7 @@ Custom agents can now switch off the default prompts and tools, and the agent yo
 
 ---
 
-### [v2.14.0](/releases?tab=hub&version=2.14.0 "View release 2.14.0")
+### [v2.14.0](/releases?tab=app&version=2.14.0 "View release 2.14.0")
 
 September 15, 2026
 
@@ -1544,7 +1558,7 @@ Enterprise and Business accounts can now use the integrated terminal and Git ver
 
 ---
 
-### [v2.13.0](/releases?tab=hub&version=2.13.0 "View release 2.13.0")
+### [v2.13.0](/releases?tab=app&version=2.13.0 "View release 2.13.0")
 
 September 9, 2026
 
@@ -1592,7 +1606,7 @@ External files such as Google Drive links, PDFs, and Office documents now have t
 
 ---
 
-### [v2.12.2](/releases?tab=hub&version=2.12.2 "View release 2.12.2")
+### [v2.12.2](/releases?tab=app&version=2.12.2 "View release 2.12.2")
 
 September 3, 2026
 
@@ -1616,7 +1630,7 @@ Gemini 3.8 Flash builds on 3.7 Flash as an everyday model for agentic developmen
 
 ---
 
-### [v2.12.0](/releases?tab=hub&version=2.12.0 "View release 2.12.0")
+### [v2.12.0](/releases?tab=app&version=2.12.0 "View release 2.12.0")
 
 September 2, 2026
 
@@ -1648,7 +1662,7 @@ You can now highlight part of a response and quote it as context for a follow-up
 
 ---
 
-### [v2.11.0](/releases?tab=hub&version=2.11.0 "View release 2.11.0")
+### [v2.11.0](/releases?tab=app&version=2.11.0 "View release 2.11.0")
 
 August 26, 2026
 
@@ -1704,7 +1718,7 @@ Generative UI renders HTML artifacts inline in chat, with support for KaTeX math
 
 ---
 
-### [v2.10.0](/releases?tab=hub&version=2.10.0 "View release 2.10.0")
+### [v2.10.0](/releases?tab=app&version=2.10.0 "View release 2.10.0")
 
 August 24, 2026
 
@@ -1741,7 +1755,7 @@ An embedded terminal and Git-native version control now live directly in the sid
 
 ---
 
-### [v2.9.1](/releases?tab=hub&version=2.9.1 "View release 2.9.1")
+### [v2.9.1](/releases?tab=app&version=2.9.1 "View release 2.9.1")
 
 August 20, 2026
 
@@ -1793,7 +1807,7 @@ Gemini 3.7 Flash plans multi-step work and tool calls more carefully than 3.6 Fl
 
 ---
 
-### [v2.8.1](/releases?tab=hub&version=2.8.1 "View release 2.8.1")
+### [v2.8.1](/releases?tab=app&version=2.8.1 "View release 2.8.1")
 
 August 13, 2026
 
@@ -1807,7 +1821,7 @@ Bug fixes addressing message responsiveness when interacting with the agent.
 
 ---
 
-### [v2.8.0](/releases?tab=hub&version=2.8.0 "View release 2.8.0")
+### [v2.8.0](/releases?tab=app&version=2.8.0 "View release 2.8.0")
 
 August 12, 2026
 
@@ -1830,7 +1844,7 @@ Antigravity improves workspace organization by persisting your sidebar folder st
 
 ---
 
-### [v2.7.1](/releases?tab=hub&version=2.7.1 "View release 2.7.1")
+### [v2.7.1](/releases?tab=app&version=2.7.1 "View release 2.7.1")
 
 August 11, 2026
 
@@ -1877,7 +1891,7 @@ Antigravity 2.7.1 introduces visual side-by-side previews for image diffs alongs
 
 ---
 
-### [v2.6.0](/releases?tab=hub&version=2.6.0 "View release 2.6.0")
+### [v2.6.0](/releases?tab=app&version=2.6.0 "View release 2.6.0")
 
 August 7, 2026
 
@@ -1923,7 +1937,7 @@ Conversations with long histories now open faster, improved custom hooks and sub
 
 ---
 
-### [v2.5.0](/releases?tab=hub&version=2.5.0 "View release 2.5.0")
+### [v2.5.0](/releases?tab=app&version=2.5.0 "View release 2.5.0")
 
 July 31, 2026
 
@@ -1972,7 +1986,7 @@ Added enterprise sign-in support for Gemini Enterprise user accounts (with admin
 
 ---
 
-### [v2.4.3](/releases?tab=hub&version=2.4.3 "View release 2.4.3")
+### [v2.4.3](/releases?tab=app&version=2.4.3 "View release 2.4.3")
 
 July 28, 2026
 
@@ -2025,7 +2039,7 @@ Gemini 3.6 Flash improves coding, knowledge work, and multimodal tasks over 3.5 
 
 ---
 
-### [v2.3.1](/releases?tab=hub&version=2.3.1 "View release 2.3.1")
+### [v2.3.1](/releases?tab=app&version=2.3.1 "View release 2.3.1")
 
 July 16, 2026
 
@@ -2039,7 +2053,7 @@ Fixes a bug where an empty or malformed configuration file caused AGY to fail to
 
 ---
 
-### [v2.3.0](/releases?tab=hub&version=2.3.0 "View release 2.3.0")
+### [v2.3.0](/releases?tab=app&version=2.3.0 "View release 2.3.0")
 
 July 13, 2026
 
@@ -2066,7 +2080,7 @@ Added support for queued messages, settings to configure message execution, a se
 
 ---
 
-### [v2.2.1](/releases?tab=hub&version=2.2.1 "View release 2.2.1")
+### [v2.2.1](/releases?tab=app&version=2.2.1 "View release 2.2.1")
 
 June 25, 2026
 
@@ -2118,7 +2132,7 @@ New built-in Antigravity Guide skill, audio file rendering, improved substring f
 
 ---
 
-### [v2.1.4](/releases?tab=hub&version=2.1.4 "View release 2.1.4")
+### [v2.1.4](/releases?tab=app&version=2.1.4 "View release 2.1.4")
 
 June 11, 2026
 
@@ -2145,7 +2159,7 @@ Quota screen redesign, PDF attachment support, new /btw slash command, and other
 
 ---
 
-### [v2.0.11](/releases?tab=hub&version=2.0.11 "View release 2.0.11")
+### [v2.0.11](/releases?tab=app&version=2.0.11 "View release 2.0.11")
 
 June 3, 2026
 
@@ -2160,7 +2174,7 @@ Startup and Open IDE button fixes
 
 ---
 
-### [v2.0.10](/releases?tab=hub&version=2.0.10 "View release 2.0.10")
+### [v2.0.10](/releases?tab=app&version=2.0.10 "View release 2.0.10")
 
 May 28, 2026
 
@@ -2178,7 +2192,7 @@ AGY 2.0 Bug fixes
 
 ---
 
-### [v2.0.6](/releases?tab=hub&version=2.0.6 "View release 2.0.6")
+### [v2.0.6](/releases?tab=app&version=2.0.6 "View release 2.0.6")
 
 May 22, 2026
 
@@ -2203,7 +2217,7 @@ Gemini 3.5 Flash launched at Google I/O 2026 as the default Gemini Flash model i
 
 ---
 
-### [v2.0.1](/releases?tab=hub&version=2.0.1 "View release 2.0.1")
+### [v2.0.1](/releases?tab=app&version=2.0.1 "View release 2.0.1")
 
 May 19, 2026
 

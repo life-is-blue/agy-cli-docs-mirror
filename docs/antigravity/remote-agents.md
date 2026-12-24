@@ -10,8 +10,8 @@ Because execution happens in the cloud, Remote Agents keep working on long-runni
 | --- | --- | --- |
 | **Personal Google Accounts** | Free, Google AI Plus, Google AI Pro, and Google AI Ultra | Supported on web, desktop App, CLI, and [Antigravity Mobile](/docs/mobile/overview) (Android, iOS, iPadOS). |
 | **Work accounts** | [Gemini Team plans](/docs/teams) and [Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility) ([supported regions](/docs/faq#business-and-workspace-regional-availability)) | Admin must enable **Hosted remote agents** (off by default) in [Gemini Admin Console](/docs/business/gemini-admin-console#remote-features). Requires App `2.40.0+`, CLI `1.5.28+`, web, or [Mobile](/docs/mobile/overview/#eligibility). [GitHub repos](#projects-and-resources) and OAuth Marketplace [plugins](#plugins) (Gmail, Docs, Sheets, Slides, Drive, Calendar) are personal-only. |
-| **Not supported** | Standalone **Gemini Team** free trials and **Gemini Enterprise** | Organizations on standalone free trials need another active paid Google Workspace subscription. |
-| **Cloud [Automations](#automations-and-swarm)** | Google AI Pro, Google AI Ultra, eligible Gemini Team, or Workspace pay-as-you-go | Not included on Free, Google AI Plus, or standalone Gemini Team free trials. |
+| **Not supported** | **Gemini Enterprise** | Use local Antigravity App, CLI, IDE extensions, or [Connect over SSH](/docs/ssh) instead. |
+| **Cloud [Automations](#automations-and-swarm)** | Google AI Pro, Google AI Ultra, eligible Gemini Team, or Workspace pay-as-you-go | Not included on Free or Google AI Plus. |
 
 | Goal | Section |
 | --- | --- |
@@ -34,7 +34,7 @@ Antigravity provides multiple ways to work with agents remotely depending on whe
 | **Workspace and files** | Attached **Resources** (GitHub repositories, Google Drive files, and uploaded files) | Local filesystem folders, local toolchains, and Git worktrees |
 | **Best for** | Repository tasks, mobile workflows, and background execution while away | Tasks that require local hardware, local dev servers, or uncommitted local checkouts |
 
-To connect the Antigravity App directly to your own remote Linux machine over OpenSSH, see [Connect over SSH](/docs/ssh).
+To connect the Antigravity App directly to your own remote Linux machine over OpenSSH, see [Connect over SSH](/docs/ssh). To open Antigravity’s visual workspace directly from Antigravity CLI over `localhost` or `ssh -L` without a cloud relay, see [Web UI (`agy --hub`)](/docs/cli/hub/).
 
 * * *
 
@@ -226,7 +226,7 @@ In Antigravity CLI `--remote-agent` sessions, press ! on an empty prompt to ente
 
 *   **Live app previews** _(desktop web and mobile)_: When an agent starts a web server on a localhost port inside the cloud environment, preview the running web app directly in a desktop browser at [antigravity.google.com](https://antigravity.google.com) or tap `http://localhost:<port>` in **Antigravity Mobile** to open an isolated in-app preview (HTTP requests; WebSockets and SSE are not supported on mobile).
 *   **Interactive HTML previews** _(App, web, and mobile)_: Remote Agents render interactive HTML artifacts and visual previews directly in the conversation and artifact pane.
-*   **Live cloud hosting** _(Antigravity Apps)_: Connect **Google Cloud: Antigravity Apps** to publish full-stack web apps directly to Google Cloud Run with up to 10 no-cost live apps per user on Google Cloud Starter Tier and `.cloud.run` domains. See [Antigravity Apps](/docs/apps).
+*   **Live cloud hosting** _(Antigravity Apps)_: Connect **Google Cloud: Antigravity Apps** to publish full-stack web apps directly to Google Cloud Run with up to 10 no-cost live apps per Google Cloud Starter Tier project and `.cloud.run` domains. See [Antigravity Apps](/docs/apps).
 
 ### Browser use
 
@@ -353,6 +353,7 @@ Explore related documentation and guides:
 
 *   [Antigravity Apps](/docs/apps): Build, deploy, and host up to 10 no-cost live full-stack web apps on Google Cloud Run directly from Remote Agents.
 *   [Connect over SSH](/docs/ssh): Open a remote Linux machine directly in an Antigravity App window over OpenSSH.
+*   [Web UI (`agy --hub`)](/docs/cli/hub/): Serve Antigravity’s visual workspace directly from Antigravity CLI over `localhost` or `ssh -L` with no cloud relay.
 *   [Remote Control](/docs/remote-control): Connect to and control local Antigravity App and CLI sessions running on your own machines.
 *   [Projects](/docs/projects): Learn how projects organize workspaces, scoped settings, and conversations.
 *   [Plugins](/docs/plugins): Configure plugins and external integrations across Antigravity surfaces.

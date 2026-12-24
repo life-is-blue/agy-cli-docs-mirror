@@ -6,7 +6,7 @@ In the Antigravity IDE (`v2.6.0+`) and the Google Antigravity VS Code extension 
 
 Tip
 
-Looking for zero-setup built-in browser automation? The built-in side-panel browser, plain-language auto-invocation, parallel browser tabs, live animated cursor, and pause-and-resume sign-in handoff are available exclusively in the **[Antigravity App](/docs/browser)** (`v2.30.0+`, personal Google Accounts). Antigravity IDE doesn’t include a built-in browser and always runs browser tasks in your local Google Chrome when you invoke [`/browser`](/docs/commands/browser).
+Looking for zero-setup built-in browser automation? The built-in side-panel browser, plain-language auto-invocation, parallel browser tabs, live animated cursor, and pause-and-resume sign-in handoff are available exclusively in the **[Antigravity App](/docs/browser)** (personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans when **Browser access** is enabled by an administrator, and connected Google Cloud pay-as-you-go projects). Antigravity IDE doesn’t include a built-in browser and always runs browser tasks in your local Google Chrome when you invoke [`/browser`](/docs/commands/browser).
 
 * * *
 

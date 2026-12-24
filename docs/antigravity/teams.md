@@ -4,7 +4,11 @@
 
 ## Plans and included usage
 
-Available to any team or business (with or without Google Workspace) in [supported regions](/docs/faq#business-and-workspace-regional-availability) for up to **200 seats** combined across Standard and Premium (see [Plans and pricing](/pricing?tab=business)):
+Available to eligible direct-online teams and businesses (with or without Google Workspace) in [supported regions](/docs/faq#business-and-workspace-regional-availability) for up to **200 seats** combined across Standard and Premium (see [Plans and pricing](/pricing?tab=business)):
+
+Eligibility: resold accounts and net-terms billing
+
+**Reseller-managed (resold) Google Workspace accounts** and **net-terms (invoiced) billing** are not yet available for Gemini Team plans. If your organization uses a resold account or net-terms billing, deploy **[Gemini Enterprise plans](/docs/enterprise)** (via the [Google Cloud console](https://console.cloud.google.com), [Google Cloud Sales](https://cloud.google.com/contact/gemini-enterprise), or your authorized reseller) or connect a [Google Cloud project via the Gemini API](/docs/gemini-api) instead.
 
 Team Standard
 
@@ -18,9 +22,11 @@ Per-seat subscription with **5x more usage** per user for high-volume engineerin
 
 [Buy Team Premium →](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtpremium)
 
-*   **Shared per-user 5-hour and weekly quotas**: Each licensed seat includes independent **5-hour** and **weekly** per-user Gemini quotas shared between Antigravity and Gemini agent. Both windows start on your first prompt and reset back to 0% used (100% remaining in Antigravity) when the window expires. You can view your live usage and next reset time in **Settings** > **Models** (or **View Usage** in the model selector) in the Antigravity App, or by running [`/usage`](/docs/cli/commands/usage) in the Antigravity CLI. [Learn more](/docs/faq#how-do-i-access-third-party-models-with-a-work-account) about model availability in Gemini Team plans.
-*   **Existing free trial quota**: Existing standalone **Team Standard** free trials (organizations without another active paid Google Workspace subscription) include **Starter Quota** in Antigravity (subject to eligibility) rather than full Team Standard quota, and don’t include [Remote Agents](/docs/remote-agents), cloud [scheduled Automations](/docs/remote-agents#automations-and-swarm), or [Remote Control](/docs/remote-control). Organizations with an existing active paid Google Workspace subscription receive full quota (and remain eligible for remote features when enabled by an administrator) during an existing Team Standard trial. Full quota starts after you upgrade to a paid subscription (typically updating within **15 minutes**); domain verification isn’t required and doesn’t unlock full quota.
-*   **Optional pay-as-you-go overages**: Add shared prepaid credits in the Gemini Admin Console for usage beyond included per-user limits—or stack Gemini Team plans with [Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go). When pay-as-you-go is on, hitting a 5-hour or weekly limit spills over automatically to prepaid credits; when it is off, requests pause until the displayed reset time. Pay-as-you-go and third-party partner models (such as Claude) aren’t available during free trial periods.
+| Feature | How it works |
+| --- | --- |
+| **5-hour and weekly quotas** | Each licensed seat includes independent **5-hour** and **weekly** Gemini quotas shared between Antigravity and Gemini agent. Both windows start on your first prompt and reset to 0% used (100% remaining in Antigravity) when they expire. |
+| **Check live usage** | Open **Settings** > **Models** (or **View Usage** in the model selector) in the Antigravity App, or run [`/usage`](/docs/cli/commands/usage) in the Antigravity CLI. See [model availability](/docs/faq#how-do-i-access-third-party-models-with-a-work-account). |
+| **Pay-as-you-go overages** | Add shared prepaid credits in the Gemini Admin Console—or stack Gemini Team plans with [Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go). When on, hitting a limit spills over automatically to prepaid credits; when off, requests pause until the displayed reset time. |
 
 ## Set up Gemini Team plans
 
@@ -43,18 +49,23 @@ Per-seat subscription with **5x more usage** per user for high-volume engineerin
 
 ## Models and supported surfaces
 
-*   **Included Gemini models**: Base plan quota covers **Gemini Neon**, **Gemini Carbon**, **Gemini Helium**, **Gemini Hydrogen**, and **[Orchestrator](/docs/models#orchestrator)** _(dynamically pairs administrator-enabled planner and executor models)_.
-*   **Third-party models**: **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)** are available via **pay-as-you-go** with prepaid credits when enabled in the Gemini Admin Console (see [third-party models FAQ](/docs/faq#how-can-i-access-third-party-models-with-a-work-account)).
-*   **Enterprise-only models**: **Gemini Argon** and **Gemini 3.8 Flash** are available on [Gemini Enterprise](/docs/business/models) only.
-*   **Supported clients**: **Antigravity App**, **Antigravity CLI (`agy`)**, **[IDE extensions](/docs/ide/extensions)** (VS Code, Visual Studio, Eclipse, JetBrains IDEs, Android Studio, Zed, and Xcode), plus **[Remote Control](/docs/remote-control)** and **[Remote Agents](/docs/remote-agents)** (`antigravity.google.com/remote` and [Antigravity Mobile](/docs/mobile/overview/#eligibility) on Android, iOS, and iPadOS) when enabled by your administrator (off by default; see [remote feature requirements](/docs/business/gemini-admin-console#remote-features) and [existing free trial limits](#plans-and-included-usage)). The standalone Antigravity IDE is for personal Google Accounts only.
+| Category | Details |
+| --- | --- |
+| **Included Gemini models** | Base plan quota covers **Gemini Neon**, **Gemini Carbon**, **Gemini Helium**, **Gemini Hydrogen**, and **[Orchestrator](/docs/models#orchestrator)** _(dynamically pairs administrator-enabled planner and executor models)_. |
+| **Third-party models** | **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)** are available via **pay-as-you-go** with prepaid credits when enabled in the Gemini Admin Console (see [third-party models FAQ](/docs/faq#how-can-i-access-third-party-models-with-a-work-account)). |
+| **Enterprise-only models** | **Gemini Argon** and **Gemini 3.8 Flash** are available on [Gemini Enterprise](/docs/business/models) only. |
+| **Supported clients** | **Antigravity App**, **Antigravity CLI (`agy`)**, and **[IDE extensions](/docs/ide/extensions)** (VS Code, Visual Studio, Eclipse, JetBrains IDEs, Android Studio, Zed, and Xcode). |
+| **Built-in browser** | Includes the [built-in browser and browser agent](/docs/browser) in the Antigravity App, enabled by default unless turned off by your administrator in the [Gemini Admin Console](/docs/business/gemini-admin-console). |
+| **Remote features** | **[Remote Control](/docs/remote-control)** and **[Remote Agents](/docs/remote-agents)** (`antigravity.google.com/remote` and [Antigravity Mobile](/docs/mobile/overview/#eligibility) on Android, iOS, and iPadOS) when enabled by your administrator _(off by default; see [remote feature requirements](/docs/business/gemini-admin-console#remote-features))_. |
+| **Not supported** | Standalone **Antigravity IDE** is for personal Google Accounts only. |
 
 ## Terms and compliance scope
 
 Team Standard and Team Premium usage is governed by the [Antigravity Terms of Service](/terms) and [Google’s privacy notices](/privacy). By default, your company data is not used to train AI models. **Regional data residency (DRZ)**, **Workforce Identity Federation (BYOID)**, **VPC Service Controls**, self-serve **Cloud Audit Logs** (and CMEK on Cloud Logging buckets), and [Google Cloud compliance offerings](https://cloud.google.com/security/compliance) such as **HIPAA** are not supported on Gemini Team plans.
 
-Need Google Cloud governance or more than 200 seats?
+Need Google Cloud governance, resold or invoiced billing, or more than 200 seats?
 
-Organizations requiring more than 200 seats, pooled quotas, invoiced billing, or Google Cloud compliance controls should deploy **[Gemini Enterprise plans](/docs/enterprise)** on Google Cloud.
+Organizations with reseller-managed (resold) accounts, net-terms (invoiced) billing, more than 200 seats, pooled quotas, or Google Cloud compliance controls should deploy **[Gemini Enterprise plans](/docs/enterprise)** on Google Cloud.
 
 ## Related guides
 

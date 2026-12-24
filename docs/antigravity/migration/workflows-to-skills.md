@@ -16,21 +16,10 @@ Workflows were originally introduced in the Antigravity IDE as single Markdown f
 
 In May 2026, Antigravity adopted the open industry standard for [Agent Skills](https://agentskills.io/home). Migrating to skills provides significant architectural and operational improvements:
 
-Progressive context loading
-
-Skills load only essential metadata (name and description) into the agent’s context upfront. Full instructions and reference materials are loaded on demand, preventing prompt bloat.
-
-Multi-file directory bundling
-
-Unlike single-file workflows, a skill is a directory bundle. You can co-locate executable helper scripts, documentation, sample schemas, and reference assets directly alongside `SKILL.md`.
-
-Open ecosystem standard
-
-Skills adhere to the cross-platform agent specification, enabling you to share and reuse skills across Antigravity IDE, Antigravity CLI, and other compliant agent tools.
-
-Subagent integration
-
-Skills can define specialized system prompts, specify tool requirements, and delegate subtasks to custom subagents directly from the skill bundle.
+*   **Progressive context loading**: Skills load only essential metadata (name and description) into the agent’s context upfront. Full instructions and reference materials are loaded on demand, preventing prompt bloat.
+*   **Multi-file directory bundling**: Unlike single-file workflows, a skill is a directory bundle. You can co-locate executable helper scripts, documentation, sample schemas, and reference assets directly alongside `SKILL.md`.
+*   **Open ecosystem standard**: Skills adhere to the cross-platform agent specification, enabling you to share and reuse skills across Antigravity IDE, Antigravity CLI, and other compliant agent tools.
+*   **Subagent integration**: Skills can define specialized system prompts, specify tool requirements, and delegate subtasks to custom subagents directly from the skill bundle.
 
 * * *
 

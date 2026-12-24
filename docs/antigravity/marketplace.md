@@ -412,6 +412,16 @@ Core tools and knowledge required to develop for Android.
 
 [Guide](/docs/build-with-google/#android-cli "View in Build with Google")
 
+### Blender
+
+Google
+
+Build with Google
+
+Connect to the official Blender Lab MCP server to inspect, create, and edit 3D scenes in Blender.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/blender "Open Blender in the Antigravity App")
+
 ### CAD and Simulation
 
 Google
@@ -976,6 +986,18 @@ Create, edit, review, resize, and brand-check Canva designs with the Canva MCP s
 
 [Docs](https://www.canva.com/developers/ "Docs / repository")
 
+### Clarivate IPOne
+
+Partner
+
+Developer Tools
+
+Search global trademark registers, patent databases, and IP litigation records with Clarivate IPOne (CompuMark, Derwent, and Darts-IP).
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/ipone "Open Clarivate IPOne in the Antigravity App")
+
+[Docs](https://ipone.clarivate.com/trademarks/mcp/docs "Docs / repository")
+
 ### Clerk
 
 Partner
@@ -1143,6 +1165,16 @@ Connect Antigravity to Datasite to discover deal rooms, search permitted content
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/datasite "Open Datasite in the Antigravity App")
 
 [Docs](https://www.datasite.com/ "Docs / repository")
+
+### DeepJudge
+
+Partner
+
+Developer Tools
+
+Search your firm's documents, read source material, and run legal research tasks with DeepJudge.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/deepjudge "Open DeepJudge in the Antigravity App")
 
 ### Descrybe Legal Engine
 

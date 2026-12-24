@@ -8,7 +8,7 @@ As AI agents take on larger-scope tasks—such as full-subsystem refactorings, e
 
 Availability and organization controls
 
-Remote Control is available on personal Google Accounts, and on eligible **[Gemini Team plans](/docs/teams)** (excluding standalone free trials without another active paid Google Workspace subscription) and **[Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility)** accounts when enabled by your administrator (off by default) in the [Gemini Admin Console](/docs/business/gemini-admin-console#remote-features) (**Developer tools > Antigravity > Remote Control**), including on [Antigravity Mobile](/docs/mobile/overview/#eligibility) for Android, iOS, and iPadOS (work accounts require Antigravity App `2.40.0+` or Antigravity CLI `1.5.28+` on the host). When disabled by organization policy, reverse tunnels are blocked and remote handoff options appear disabled in the app and on `antigravity.google.com`. It isn’t available on **Gemini Enterprise** accounts.
+Remote Control is available on personal Google Accounts, and on eligible **[Gemini Team plans](/docs/teams)** and **[Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility)** accounts when enabled by your administrator (off by default) in the [Gemini Admin Console](/docs/business/gemini-admin-console#remote-features) (**Developer tools > Antigravity > Remote Control**), including on [Antigravity Mobile](/docs/mobile/overview/#eligibility) for Android, iOS, and iPadOS (work accounts require Antigravity App `2.40.0+` or Antigravity CLI `1.5.28+` on the host). When disabled by organization policy, reverse tunnels are blocked and remote handoff options appear disabled in the app and on `antigravity.google.com`. It isn’t available on **Gemini Enterprise** accounts.
 
 ## Antigravity App
 
@@ -245,6 +245,7 @@ Review the following solutions for common headless daemon issues:
 
 Explore related documentation and guides:
 
+*   [Web UI (`agy --hub`)](/docs/cli/hub/): Serve the Antigravity visual workspace directly from the CLI on `localhost` or over `ssh -L` without a cloud relay.
 *   [Connect over SSH](/docs/ssh): Open a remote Linux machine directly in an Antigravity App window over OpenSSH.
 *   [Remote Agents](/docs/remote-agents): Run agent sessions in an isolated remote environment without keeping a local machine online.
 *   [Settings overview](/docs/settings): Explore configuration options across Antigravity.

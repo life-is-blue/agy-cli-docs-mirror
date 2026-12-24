@@ -25,28 +25,29 @@ Global settings in the Antigravity App are grouped into three sidebar sections�
 
 ### General
 
-![Settings > General in the Antigravity App showing the Preferences, Agent, and System sidebar alongside Input Box and Application controls](/assets/image/docs/settings/settings-general.png?v=fa0c2a85)
+![Settings > General in the Antigravity App showing Search settings and the Preferences, Agent, and System sidebar alongside Interface Layout (Knowledge Work and Software Engineering), Input Box, and Application controls](/assets/image/docs/settings/settings-general.png?v=31f2dceb)
 
-General settings cover composer send shortcuts, queued message behavior, and desktop application controls.
+General settings cover Search settings in the sidebar, Knowledge Work vs. Software Engineering interface layouts, composer send shortcuts, and desktop application controls.
 
-* **Settings sidebar:** Groups global preferences under Preferences, Agent, and System. ([Settings areas](#preferences))
+* **Search and sidebar:** Search across settings or jump to Preferences, Agent (Models, Usage, Permissions, Browser), and System. ([Settings areas](#preferences))
+* **Interface layout:** Switch between the simplified Knowledge Work layout and the full Software Engineering interface. ([Interface layout](#interface-layout))
 * **Input box:** Configure queued messages and choose Enter or Cmd/Ctrl + Enter to send. ([Common settings](#common-app-settings))
-* **Application behavior:** Keep your computer awake, run in the menu bar, and check for updates. ([Common settings](#common-app-settings))
 * **Account and feedback:** Switch plans, hide name and email, toggle telemetry, or send feedback. ([Data collection](#data-collection-settings))
 
 ### Appearance
 
-![Settings > Appearance in the Antigravity App showing Chat conversation steps, Theme, Contrast, Font, Font size, and Dark Theme preset controls](/assets/image/docs/settings/settings-appearance.png?v=35720305)
+![Settings > Appearance in the Antigravity App showing Chat conversation steps, Language (System default), Theme, Contrast, Font, Font size, and Dark Theme preset controls](/assets/image/docs/settings/settings-appearance.png?v=17234328)
 
-Appearance controls conversation step verbosity, theme, contrast, typography, and built-in or custom theme presets.
+Appearance controls conversation step verbosity, display language, theme, contrast, typography, and built-in or custom theme presets.
 
 * **Conversation steps:** Switch between Default summaries and Verbose tool step detail. ([Preferences](#preferences))
-* **Theme, contrast, and font:** Set system, light, or dark mode, contrast level, font family, and UI font size. ([Custom themes](/docs/themes?tab=2-0))
-* **Theme presets:** Pick a built-in dark or light preset or select a custom theme plugin. ([Theme docs](/docs/themes?tab=2-0))
+* **Display language:** Follow your operating system language with System default or pick from 30 supported languages. ([Display language](#display-language))
+* **Theme, contrast, and font:** Set system, light, or dark mode, contrast level, font family, and UI font size. ([Custom themes](/docs/themes?tab=app))
+* **Theme presets:** Pick a built-in dark or light preset or select a custom theme plugin. ([Theme docs](/docs/themes?tab=app))
 
 ### Permissions
 
-![Settings > Permissions in the Antigravity App showing Global Permissions with Permission preset, Tool permissions, and Network access rules](/assets/image/docs/settings/settings-permissions.png?v=775363c2)
+![Settings > Permissions in the Antigravity App showing Global Permissions with Permission preset, Tool permissions, and Network access rules](/assets/image/docs/settings/settings-permissions.png?v=6571a1c4)
 
 Global permissions set the default autonomy preset and open granular tool and network allow/deny lists.
 
@@ -56,16 +57,16 @@ Global permissions set the default autonomy preset and open granular tool and ne
 
 ### Browser
 
-![Settings > Browser in the Antigravity App showing Built-in Browser preferences and Browser Subagent execution policy and actuation rules](/assets/image/docs/settings/settings-browser.png?v=dda6d0de)
+![Settings > Browser in the Antigravity App showing Built-in Browser preferences (Open links in, Download location, Browsing data Manage and Clear) and Browser Subagent execution policy and actuation rules](/assets/image/docs/settings/settings-browser.png?v=489def5b)
 
-Browser settings separate built-in link and download behavior from Browser Subagent JavaScript and URL actuation rules.
+Browser settings separate built-in link, download, and browsing data controls from Browser Subagent JavaScript and URL actuation rules.
 
-* **Built-in browser:** Choose where clicked links open, set your download folder, and clear history. ([Browser docs](/docs/browser#configure-browser-settings))
+* **Built-in browser:** Choose where clicked links open, set your download folder, and manage or clear browsing data. ([Browser docs](/docs/browser#configure-browser-settings))
 * **Browser subagent:** Control JavaScript execution policy and allowed or denied actuation URLs. ([Browser subagent](/docs/browser#configure-browser-settings))
 
 ### Environments
 
-![Settings > Environments in the Antigravity App showing the Remote Control section with Enable Remote Control toggled on, Device name, and the pairing QR code](/assets/image/docs/remote-control-settings-environments.png?v=4f20d628)
+![Settings > Environments in the Antigravity App showing the Remote Control section with Enable Remote Control toggled on, Device name, and the pairing QR code](/assets/image/docs/remote-control-settings-environments.png?v=6b9376d5)
 
 System > Environments hosts Remote Control pairing, cloud network secrets, environment variables, and WSL setup on Windows.
 
@@ -78,7 +79,7 @@ System > Environments hosts Remote Control pairing, cloud network secrets, envir
 | Page | Controls |
 | --- | --- |
 | **General** | **Knowledge Work** / **Software Engineering** [interface layouts](#interface-layout) (personal accounts), **Input Box** (**Queued messages**, **Send message** shortcut), and **Application** (**Prevent sleep**, **Keep in menu bar**, **Automatic check for updates**). |
-| **Appearance** | **Conversation steps**, **Theme** (system, light, dark), **Contrast**, **Font**, **Font size**, built-in or [custom themes](/docs/themes?tab=2-0), and **Advanced Settings** ([context and quota indicator](#context-and-quota-indicator) under **Chat Layout**, **Screen reader mode** under **Accessibility**). |
+| **Appearance** | **Language** ([display language](#display-language)), **Conversation steps**, **Theme** (system, light, dark), **Contrast**, **Font**, **Font size**, built-in or [custom themes](/docs/themes?tab=app), and **Advanced Settings** ([context and quota indicator](#context-and-quota-indicator) under **Chat Layout**, **Screen reader mode** under **Accessibility**). |
 | **Voice** | **Voice mode** voice, microphone, volume, and dictation preferences ([Voice mode](/docs/voice-mode)). |
 | **Keyboard Shortcuts** | View and customize app keyboard shortcuts. |
 | **Notifications** | **Enable notifications for agent**, **Enable sounds for agent**, and alert **Volume**. |
@@ -87,7 +88,8 @@ System > Environments hosts Remote Control pairing, cloud network secrets, envir
 
 | Page | Controls |
 | --- | --- |
-| **Usage** _(or **Models & Usage** / **Models**)_ | Plan details, model quota, AI credit overages ([Plans and quotas](/docs/plans)), personal Gemini API key under **API Keys** (`v2.38.0+`, personal accounts; [BYOK guide](/docs/models#bring-your-own-gemini-api-key)), and default **Orchestrator Model** / **Executor Model** thinking levels under **Orchestrator Settings** ([Choose a model](/docs/models#orchestrator)). |
+| **Models** _(split from **Models & Usage** in `v2.43.0+`)_ | Default **Orchestrator Model** / **Executor Model** thinking levels under **Orchestrator Settings** ([Choose a model](/docs/models#orchestrator)) and personal Gemini API key under **API Keys** (`v2.38.0+`, personal accounts; [BYOK guide](/docs/models#bring-your-own-gemini-api-key)). |
+| **Usage** | Plan details, model quota, and AI credit overages ([Plans and quotas](/docs/plans)). |
 | **Permissions** | Global **Permission preset** (**Request Review** default in `v2.39.0+`, **Auto** `v2.23.0+` macOS/Linux & `v2.26.0+` Windows, or **Turbo**), **Tool permissions**, and **Network access rules** ([Agent permissions](/docs/permissions)). Override per conversation in the composer picker and select **From settings** to reset. |
 | **Browser** (`v2.30.0+`) | **Built-in Browser** (**Open links in**, **Download location**, **Browsing history** / **Browsing data**) and **Browser Subagent** (**Browser JavaScript execution policy**, **Browser actuation rules**; [Browser use](/docs/browser#configure-browser-settings)). |
 
@@ -128,6 +130,7 @@ Use this quick reference to locate frequently adjusted preferences:
 | **Send message** | **Preferences** > **General** | Choose whether Enter or Cmd + Enter (macOS) / Ctrl + Enter (Windows and Linux) sends a message in the composer. |
 | **Queued messages** | **Preferences** > **General** | Choose **Queue** to hold mid-turn messages until the active turn finishes, or **Send Immediately** to deliver them after the current tool call. |
 | **Prevent sleep** and **Keep in menu bar** | **Preferences** > **General** | Keep your computer awake while the app runs and keep Antigravity accessible from the menu bar when all windows are closed. |
+| **Language** | **Preferences** > **Appearance** | Choose **System default** to match your operating system language or select a specific display language ([Display language](#display-language)). |
 | **Font**, **Font size**, and **Theme** | **Preferences** > **Appearance** | Choose your interface theme, contrast, font family, and UI font size (`12px`, `14px`, or `16px`). |
 | **Conversation width**, **Markdown artifact width**, and **Screen reader mode** | **Preferences** > **Appearance** > **Advanced Settings** | Configure maximum panel width (including **Fill**) and optimize the interface and terminal output for screen readers. |
 | **Enable notifications for agent**, **Enable sounds for agent**, and **Volume** | **Preferences** > **Notifications** | Show system notifications and play audio chimes when your action is needed or the agent finishes. |
@@ -155,6 +158,39 @@ Switching layouts updates open and new conversations immediately without restart
 | **Settings** | Displays developer subsections (**Terminal**, **Workspaces**, and **Labs**) and detailed permission rules directly. | Tucks advanced permission rules and developer subsections behind **Advanced Settings** in **Settings** > **General** and project settings, and hides the **Appearance** > **Conversation Steps** toggle and code syntax preview. |
 
 For a guided Day-1 walkthrough of the Knowledge Work workspace, see [Getting started with Knowledge Work](/docs/learn/knowledge-work).
+
+### Display language
+
+Surface availability
+
+**Settings** > **Appearance** > **Language** is rolling out gradually on **Antigravity App** (`v2.43.0+` on macOS, Windows, and Linux for personal accounts) and **Antigravity Web** (Remote Control). **Antigravity Mobile** follows your device language settings, **Antigravity IDE** uses your IDE’s display language, and **Antigravity CLI** is currently English-only.
+
+The Antigravity App can automatically match your operating system’s display language or use a language you choose manually.
+
+1.  Open **Settings** > **Appearance**.
+2.  Open the **Language** dropdown (_Display language for the application interface_).
+3.  Select **System default** to follow your operating system language, or choose a specific language from the list.
+
+*   **Automatic language notice**: When the app detects a supported non-English operating system language and switches automatically, a one-time notice appears at the top of the window. Select **Revert** to open **Settings** > **Appearance** > **Language** and choose another language (such as English), or select **Dismiss** to hide the notice permanently.
+*   **Interface vs. conversation language**: Changing **Language** updates the application menus, buttons, and labels. Agent replies continue to follow the language you write in your prompts.
+
+#### Supported languages
+
+The Antigravity App and Antigravity Web interface support 30 languages:
+
+| A–G | H–P | R–V |
+| --- | --- | --- |
+| Bengali | Hindi | Romanian |
+| Chinese (Simplified) | Indonesian | Russian |
+| Chinese (Traditional) | Italian | Sinhala |
+| Czech | Japanese | Spanish (Latin America) |
+| Dutch | Kazakh | Spanish (Spain) |
+| English | Korean | Swedish |
+| Filipino | Malay | Thai |
+| Finnish | Polish | Turkish |
+| French | Portuguese (Brazil) | Ukrainian |
+| German |  | Uzbek |
+|  |  | Vietnamese |
 
 ### Context and quota indicator
 
@@ -266,7 +302,7 @@ Antigravity Web manages global cloud credentials and variables under Settings > 
 
 ### Differences from the desktop app
 
-Antigravity Web shares the same core **General**, **Appearance**, **Permissions**, **Usage**, and **Account** layout as the desktop Antigravity App, with cloud-first differences:
+Antigravity Web shares the same core **General**, **Appearance** (including [Display language](#display-language)), **Permissions**, **Usage**, and **Account** layout as the desktop Antigravity App, with cloud-first differences:
 
 | Area | Antigravity Web (`antigravity.google.com`) | Desktop Antigravity App |
 | --- | --- | --- |

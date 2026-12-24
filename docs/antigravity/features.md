@@ -100,9 +100,9 @@ Let the `browser` subagent open pages, click through flows, inspect console and 
 
 ### Antigravity App
 
-*   **Built-in browser automation** (`v2.30.0+`, personal Google Accounts): Ask in plain language or run [`/browser`](/docs/commands/browser) to launch browser subagents directly inside the built-in browser—no Chrome install or setup required.
+*   **Built-in browser automation**: Ask in plain language or run [`/browser`](/docs/commands/browser) to launch browser subagents directly inside the built-in browser—no Chrome install or setup required (available on personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans when **Browser access** is enabled, and connected Google Cloud pay-as-you-go projects).
 *   **Parallel tabs and live handoff**: Run multiple `browser` subagents simultaneously in isolated tabs with an animated live cursor, zero focus theft, a one-click **Stop** takeover button, and pause-and-resume sign-in handoff.
-*   **Chrome DevTools on business and enterprise accounts**: Run [`/browser`](/docs/commands/browser) to drive your local Google Chrome (`v144+`) through Chrome DevTools MCP.
+*   **Chrome DevTools fallback**: On free-tier or unmanaged Google Workspace accounts (without Workspace pay-as-you-go, Gemini Team, or Gemini Enterprise) and older App builds, run [`/browser`](/docs/commands/browser) to drive your local Google Chrome (`v144+`) through Chrome DevTools MCP.
 
 ### Antigravity Mobile
 
@@ -221,7 +221,7 @@ Start the CLI with `agy --remote-agent`. Add `--project` to open a specific proj
 
 ### Deploy and host apps
 
-Build, deploy, and host live full-stack web apps on Google Cloud Run directly from [Remote Agents](/docs/remote-agents) across the **Antigravity App** (**Remote** mode), the web ([antigravity.google.com](https://antigravity.google.com)), [Antigravity Mobile](/docs/mobile/overview), and Antigravity CLI (personal Google Accounts on **Google AI Pro** and **Google AI Ultra** plans). Host up to **10 no-cost live apps** on an eligible Google Cloud Starter Tier project (or deploy to any standard billed Google Cloud project), map `.cloud.run` domains, wire up Cloud Firestore and Firebase Auth Google Sign-In, and manage live deployments from the **Apps** sidecar.
+Build, deploy, and host live full-stack web apps on Google Cloud Run directly from [Remote Agents](/docs/remote-agents) across the **Antigravity App** (**Remote** mode), the web ([antigravity.google.com](https://antigravity.google.com)), [Antigravity Mobile](/docs/mobile/overview), and Antigravity CLI (personal Google Accounts on **Google AI Pro** and **Google AI Ultra** plans). Host up to **10 no-cost live apps** on an eligible Google Cloud Starter Tier project (or deploy to any standard billed Google Cloud project), map `.cloud.run` domains, wire up Cloud Firestore and Firebase Auth Google Sign-In, and manage live deployments from chat (or the **Apps** sidecar, where available).
 
 [Learn more about deploying and hosting apps](/docs/apps).
 
@@ -350,7 +350,7 @@ Use the built-in browser to check your running app or read documentation in the 
 | Find in page | Cmd + F | Ctrl + F |
 | Comment / Quote selected text | C / Cmd + L | C / Ctrl + L |
 
-On personal Google Accounts (`v2.30.0+`), the agent can also drive the built-in browser directly across single or parallel tabs—ask in plain language or run [`/browser`](/docs/commands/browser). On business and enterprise accounts, `/browser` connects to Google Chrome. [Learn more about browser use](/docs/browser).
+On personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans (when **Browser access** is enabled by an administrator), and connected Google Cloud pay-as-you-go projects, the agent can also drive the built-in browser directly across single or parallel tabs—ask in plain language or run [`/browser`](/docs/commands/browser). Free-tier or unmanaged Google Workspace accounts (without Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, or a connected Google Cloud project) don’t include the built-in browser and connect [`/browser`](/docs/commands/browser) to local Google Chrome instead. [Learn more about browser use](/docs/browser).
 
 ### PDF viewer
 
@@ -451,6 +451,12 @@ Run `/diff` to open the interactive diff viewer, where you can inspect workspace
 Run the CLI non-interactively to script agent tasks, integrate with CI pipelines, and capture machine-readable output. Pass a prompt with `-p` (or its aliases `--print` and `--prompt`) to run it once and exit.
 
 [Learn more about headless mode](/docs/cli/headless).
+
+### Web UI (`agy --hub`)
+
+Serve Antigravity’s visual browser workspace directly from the CLI on a local HTTP port (`http://localhost:4400` by default; override with `--hub-port`, `v1.6.0+`). Use `agy --hub` on headless Linux machines, WSL, containers, or alongside any editor—or tunnel over `ssh -L` for direct browser access with no cloud relay.
+
+[Learn more about Web UI (`--hub`)](/docs/cli/hub/).
 
 ### Customize with `settings.json`
 

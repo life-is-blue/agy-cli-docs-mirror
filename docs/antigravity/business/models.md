@@ -4,19 +4,10 @@ Configure which first-party Gemini and third-party partner models are available 
 
 ## Supported models across business and enterprise plans
 
-All business plans
-
-**[Gemini Team plans](/docs/teams)**, **[Workspace pay-as-you-go](/docs/workspace)**, and **[Gemini Enterprise](/docs/enterprise)**:
-
-*   **First-party Gemini**: **Gemini Neon**, **Gemini Carbon**, **Gemini Helium**, **Gemini Hydrogen**, and **[Orchestrator](/docs/models#orchestrator)** _(dynamically pairs enabled planner and executor models)_.
-*   **Third-party models**: **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)** _(via pay-as-you-go prepaid credits in [Gemini Admin Console](/docs/business/gemini-admin-console), or Google Cloud console opt-in on Enterprise; see [FAQ](/docs/faq#how-can-i-access-third-party-models-with-a-work-account))_.
-
-Gemini Enterprise only
-
-Additional models exclusive to **[Gemini Enterprise plans](/docs/enterprise)** _(not available on Gemini Team plans or Workspace pay-as-you-go)_:
-
-*   **Gemini Argon**
-*   **Gemini 3.8 Flash**
+*   **All business plans** (**[Gemini Team plans](/docs/teams)**, **[Workspace pay-as-you-go](/docs/workspace)**, and **[Gemini Enterprise](/docs/enterprise)**):
+    *   **First-party Gemini**: **Gemini Neon**, **Gemini Carbon**, **Gemini Helium**, **Gemini Hydrogen**, and **[Orchestrator](/docs/models#orchestrator)** _(dynamically pairs enabled planner and executor models)_.
+    *   **Third-party models**: **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)** _(via pay-as-you-go prepaid credits in [Gemini Admin Console](/docs/business/gemini-admin-console), or Google Cloud console opt-in on Enterprise; see [FAQ](/docs/faq#how-can-i-access-third-party-models-with-a-work-account))_.
+*   **Gemini Enterprise only** _(exclusive to **[Gemini Enterprise plans](/docs/enterprise)**; not available on Gemini Team plans or Workspace pay-as-you-go)_: **Gemini Argon** and **Gemini 3.8 Flash**.
 
 ### Gemini Enterprise model list
 
@@ -80,9 +71,11 @@ Each role resolves dynamically from your administrator-enabled catalog, defaulti
 
 In local App and CLI sessions on supported builds, customize planner and executor models and effort levels under **Settings** > **Models** _(labeled **Models & Usage** in `v2.42`)_ > **Orchestrator Settings** (or the composer **Orchestrator** submenu) in the App, or under the **Orchestrator** row in `/model` in the CLI. Standalone `--effort` and `/effort` don’t apply to Orchestrator because effort is set per role.
 
-*   **Custom selection versions**: Requires **Antigravity App `v2.40.0+`** or **CLI `v1.5.28+`** across all business and enterprise plans listed above. Earlier builds on Gemini Enterprise, Google Cloud project pay-as-you-go, and ADC fall back to pairing **Gemini Carbon (`High`)** with **Gemini Hydrogen (`High`)**.
-*   **Gemini Helium on Enterprise and Google Cloud pay-as-you-go**: Requires **Antigravity App `v2.41.1+`** or **CLI `v1.5.32+`** plus administrator enablement, and is currently available in `global` and `us` locations. Organizations pinned to other regions fall back to **Gemini Hydrogen** as the default executor.
-*   **Hosted Remote Agents**: Custom Orchestrator selection isn’t available on hosted [Remote Agents](/docs/remote-agents) (`antigravity.google.com/remote`) for business and enterprise accounts.
+| Scope | Requirements and fallback |
+| --- | --- |
+| **Custom selection versions** | Requires **Antigravity App `v2.40.0+`** or **CLI `v1.5.28+`** across all business and enterprise plans listed above. Earlier builds on Gemini Enterprise, Google Cloud project pay-as-you-go, and ADC fall back to pairing **Gemini Carbon (`High`)** with **Gemini Hydrogen (`High`)**. |
+| **Gemini Helium on Enterprise and Google Cloud pay-as-you-go** | Requires **Antigravity App `v2.41.1+`** or **CLI `v1.5.32+`** plus administrator enablement; available in `global` and `us` locations. Organizations pinned to other regions fall back to **Gemini Hydrogen** as the default executor. |
+| **Hosted Remote Agents** | Custom Orchestrator selection isn’t available on hosted [Remote Agents](/docs/remote-agents) (`antigravity.google.com/remote`) for business and enterprise accounts. |
 
 ## Architectural transparency: Hybrid execution
 

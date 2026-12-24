@@ -294,6 +294,10 @@
         "slug": "antigravity/cli/headless"
       },
       {
+        "label": "Web UI (--hub)",
+        "slug": "antigravity/cli/hub"
+      },
+      {
         "label": "ACP server (agy acp)",
         "slug": "antigravity/cli/acp"
       },

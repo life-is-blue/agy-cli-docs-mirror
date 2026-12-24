@@ -28,17 +28,11 @@ Use this guide to resolve common sign-in, plan selection, billing, IAM, policy, 
 
 ### Billing, quotas, and prepaid credits
 
-****Antigravity shows “Starter Quota” on a Team Standard free trial**:**
-
-*   **Symptom**: Users on a **Team Standard** free trial can sign in to Antigravity, but the app displays **Starter Quota** instead of full Team Standard quota, and [Remote Agents](/docs/remote-agents) and [Remote Control](/docs/remote-control) aren’t available.
-*   **Cause**: This is expected for standalone **Team Standard** free trials (organizations without another active paid Google Workspace subscription); Starter Quota access is also subject to account eligibility. Organizations with an existing active paid Google Workspace subscription receive full quota and remain eligible for remote features during a Team Standard trial. Verifying your domain doesn’t change trial quota.
-*   **Resolution**: Full quota and remote-feature eligibility unlock automatically when your trial converts to a paid subscription (remote features are off by default; see [Remote features](/docs/business/gemini-admin-console#remote-features)). To unlock full quota right away, ask your administrator to end the free trial early and start paid service in the [Google Admin console](https://admin.google.com) under **Billing > Subscriptions** (click **Start paid service**, then **Start paid service now**). Ending a free trial early prorates charges for the current month and can’t be undone. Quota typically updates within **15 minutes**. See [Gemini Team plans](/docs/teams) for details.
-
 ****Pay-as-you-go isn’t available** (subscription, free trial, or region error):**
 
 *   **Error messages**: `"Antigravity is not currently available in your subscription."`, `"Pay-as-you-go isn't available for this account yet"`, `"Pay-as-you-go usage isn't available during your free trial."`, or `"Pay-as-you-go isn't available in your region"`.
 *   **Cause**: Your Google Workspace subscription is billed by **invoice (offline terms)**, managed through a **reseller (resold)**, uses a **non-card payment method** (such as PayPal or SEPA), is in a **free trial**, is in an **unsupported country/region**, or is on an ineligible edition ([Education](/docs/workspace#google-workspace-for-education), Nonprofit, Frontline, or Essentials).
-*   **Resolution**: Gemini Admin Console pay-as-you-go requires a paid, direct online, card-paying Business or Enterprise subscription (or the **Google AI Expanded Access** add-on) in a [supported region](/docs/faq#business-and-workspace-regional-availability). End your free trial in [admin.google.com](https://admin.google.com) to switch to a paid subscription, or deploy [Gemini Enterprise plans](/docs/enterprise) (via the Google Cloud console, Google Cloud Sales, or an authorized reseller) or connect a [Google Cloud project or API key](/docs/gemini-api).
+*   **Resolution**: Gemini Admin Console pay-as-you-go requires a paid, direct online, card-paying Business or Enterprise subscription (or the **Google AI Expanded Access** add-on) in a [supported region](/docs/faq#business-and-workspace-regional-availability). Resold accounts and net-terms (invoiced) billing are also not yet available for [Gemini Team plans](/docs/teams). End your free trial in [admin.google.com](https://admin.google.com) to switch to a paid subscription, or deploy [Gemini Enterprise plans](/docs/enterprise) (via the [Google Cloud console](https://console.cloud.google.com), [Google Cloud Sales](https://cloud.google.com/contact/gemini-enterprise), or your authorized reseller) or connect a [Google Cloud project or API key](/docs/gemini-api).
 
 ****Payment information or payment method needs updating**:**
 
@@ -89,12 +83,13 @@ Use this guide to resolve common sign-in, plan selection, billing, IAM, policy, 
     *   **Google Cloud console (Gemini Enterprise)**: Under **Gemini Enterprise > Settings > AI developer tools**, **Outside of file access policy** defaults to `Deny` on first setup—switch it to `Always ask` to let developers approve external file access.
     *   **Gemini Admin Console (Gemini Team plans and Workspace)**: Under **Developer tools > Antigravity > Security**, **Permission preset** defaults to **Auto** (outside-workspace file access requires approval); developers can approve prompts or admins can adjust the preset (see [Gemini admin console](/docs/business/gemini-admin-console)).
 
-****MCP tools or `/browser` aren’t available**:**
+****MCP tools, the built-in browser, or `/browser` aren’t available**:**
 
-*   **Cause**: Disabled by default in the Google Cloud console, or turned off by an administrator.
+*   **Cause**: Disabled by default in the Google Cloud console, turned off by an administrator, an older Antigravity App version, or a free-tier Google Workspace account without Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, or a connected Google Cloud project.
 *   **Resolution**:
-    *   **Google Cloud console (Gemini Enterprise)**: Enable **MCP servers** or **Browser access** under **Gemini Enterprise > Settings > AI developer tools** (disabled by default; see [Admin controls and security](/docs/business/security)).
-    *   **Gemini Admin Console (Gemini Team plans and Workspace)**: Check **Developer tools > Antigravity > Security** to confirm **MCP servers** and **Browser** are turned on (enabled by default).
+    *   **Google Cloud console (Gemini Enterprise)**: Enable **MCP servers** or **Browser access** under **Gemini Enterprise > Settings > AI developer tools** (disabled by default; see [Admin controls and security](/docs/business/security)), and update the Antigravity App to `v2.41.0` or later for the built-in browser.
+    *   **Gemini Admin Console (Gemini Team plans, Workspace pay-as-you-go, and Gemini Admin Console–managed Gemini Enterprise)**: Check **Developer tools > Antigravity > Security** to confirm **MCP servers** and **Browser** are turned on (enabled by default), and update the Antigravity App (`v2.40.0+` for Workspace pay-as-you-go and Gemini Team; `v2.41.0+` for Gemini Enterprise) for the built-in browser.
+    *   **Free-tier or unmanaged Google Workspace accounts**: Accounts without Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, or a connected Google Cloud project don’t include the built-in browser—use [`/browser`](/docs/commands/browser) with local Google Chrome (`v144+`) or ask your administrator to enable a supported plan.
 
 ****`x509` TLS certificate mismatch in `us` or `eu` regions**:**
 

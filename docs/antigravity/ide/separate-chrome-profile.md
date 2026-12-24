@@ -4,8 +4,8 @@ Available on: Antigravity App, IDE extensions, Antigravity IDE
 
 Which browser profile the browser subagent uses depends on where it runs:
 
-*   **Built-in browser in the Antigravity App (personal Google Accounts, `v2.30.0+`)**: The browser subagent runs directly inside the App’s built-in side-panel browser rather than Google Chrome. It keeps an isolated, persistent cookie profile per Antigravity account, separate from Chrome; refer to [Browser use](/docs/browser).
-*   **Google Chrome via [`/browser`](/docs/commands/browser) (Antigravity IDE, Antigravity CLI, and business/enterprise accounts in the Antigravity App)**: The subagent doesn’t create a separate Chrome profile. Instead, it connects to the Google Chrome that’s already running on your computer through Chrome’s remote debugging and works in that browser.
+*   **Built-in browser in the Antigravity App (eligible accounts)**: On personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans (with **Browser access** enabled), and connected Google Cloud pay-as-you-go projects, the browser subagent runs directly inside the App’s built-in side-panel browser rather than Google Chrome. It keeps an isolated, persistent cookie profile per Antigravity account, separate from Chrome; refer to [Browser use](/docs/browser).
+*   **Google Chrome with [`/browser`](/docs/commands/browser) (Antigravity IDE, Antigravity CLI, and free-tier or unmanaged Google Workspace accounts in the Antigravity App)**: The subagent doesn’t create a separate Chrome profile. Instead, it connects to the Google Chrome that’s already running on your computer through Chrome’s remote debugging and works in that browser.
 
 Because the Chrome-based `/browser` subagent works in your own Chrome, it shares the same cookies and sign-ins as your normal Chrome browsing. It can open pages on sites where you’re signed in, so allow only the sites that you want it to act on. For details, refer to [Allowlist and denylist](/docs/ide/allowlist-denylist).
 

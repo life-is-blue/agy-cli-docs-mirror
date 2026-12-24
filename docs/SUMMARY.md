@@ -72,6 +72,7 @@
   - [Migration](antigravity/cli/gcli-migration.md)
   - [Prompting and interaction](antigravity/cli/prompting.md)
   - [Headless mode](antigravity/cli/headless.md)
+  - [Web UI (--hub)](antigravity/cli/hub.md)
   - [ACP server (agy acp)](antigravity/cli/acp.md)
   - [Reviewing artifacts](antigravity/cli/artifacts.md)
   - [Managing conversations](antigravity/cli/conversations.md)

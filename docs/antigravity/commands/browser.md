@@ -8,12 +8,12 @@ Hand a web task directly to the **`browser` subagent** to open pages, interact w
 
 Many development tasks end in a browser: confirming that a layout fix rendered, reproducing a console error, filling in a form end to end, or verifying a signed-in flow. Typing `/browser` instructs the main agent to delegate your request to the specialized `browser` subagent in its own isolated context window:
 
-*   **Antigravity App (built-in browser, personal Google Accounts `v2.30.0+`)**: Runs directly inside the App’s built-in side-panel browser with zero external browser setup, parallel tabs across concurrent subagents, an animated live cursor, a one-click **Stop** takeover button, and pause-and-resume sign-in handoff. On these accounts, the main agent also starts `browser` subagents automatically from plain-language prompts—you don’t have to type `/browser` unless you want to force a browser subagent run. For the complete App walkthrough and demos, refer to [Browser use](/docs/browser).
-*   **Antigravity CLI, Antigravity IDE (`v2.6.0+`), and business/enterprise accounts in the Antigravity App (Chrome DevTools MCP)**: Controls your running local Google Chrome (`v144+`) through the Chrome DevTools MCP server, which Antigravity starts automatically when `/browser` is invoked (using `npx` in the CLI and IDE, or the App’s bundled Node.js runtime). Supports Chrome DevTools performance traces, Lighthouse audits, heap snapshots, device/network throttling, custom script evaluation (`evaluate_script`), and optional session recordings when interacting with a page (MP4 in Antigravity CLI `v1.5.9+`; WebM in earlier CLI versions and other surfaces). Chrome must already be running on the same machine with remote debugging enabled; refer to [Set up Chrome](#set-up-chrome).
+*   **Antigravity App (built-in browser, eligible accounts)**: Runs directly inside the App’s built-in side-panel browser with zero external browser setup, parallel tabs across concurrent subagents, an animated live cursor, a one-click **Stop** takeover button, and pause-and-resume sign-in handoff. Available on **personal Google Accounts**, **Google Workspace pay-as-you-go** and **Gemini Team plans**, **Gemini Enterprise** (when **Browser access** is enabled by your administrator), and unmanaged **[Google Cloud pay-as-you-go](/docs/gemini-api)** projects. On these accounts, the main agent also starts `browser` subagents automatically from plain-language prompts—you don’t have to type `/browser` unless you want to force a browser subagent run. For availability details, walkthroughs, and demos, refer to [Browser use](/docs/browser).
+*   **Antigravity CLI, Antigravity IDE (`v2.6.0+`), and Chrome fallback in the Antigravity App (Chrome DevTools MCP)**: Used in the CLI, in IDE workspaces, on free-tier or unmanaged Google Workspace accounts (without Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, or a connected Google Cloud project), and on older App builds. Controls your running local Google Chrome (`v144+`) through the Chrome DevTools MCP server, which Antigravity starts automatically when `/browser` is invoked (using `npx` in the CLI and IDE, or the App’s bundled Node.js runtime). Supports Chrome DevTools performance traces, Lighthouse audits, heap snapshots, device/network throttling, custom script evaluation (`evaluate_script`), and optional session recordings when interacting with a page (MP4 in Antigravity CLI `v1.5.9+`; WebM in earlier CLI versions and other surfaces). Chrome must already be running on the same machine with remote debugging enabled; refer to [Set up Chrome](#set-up-chrome).
 
 Note
 
-If you sign in with a Gemini Enterprise license, browser access is off by default. Until your administrator turns on **Browser access** in **Gemini Enterprise > Settings > AI developer tools** in the Google Cloud console, `/browser` doesn’t appear in the command menu, and Chrome DevTools MCP tools, including the Chrome DevTools plugin, fail with a permission error even if you haven’t set any deny rules. `/browser` is also supported in the Antigravity IDE (`v2.6.0+`) and the Google Antigravity VS Code extension (`v1.9.0+`) for local workspaces; refer to the [IDE browser overview](/docs/ide/browser).
+In Google Cloud–managed **Gemini Enterprise**, browser access is off by default. Until your administrator turns on **Browser access** in **Gemini Enterprise > Settings > AI developer tools** in the Google Cloud console, the built-in browser and `/browser` are unavailable and Chrome DevTools MCP tools, including the Chrome DevTools plugin, fail with a permission error even if you haven’t set any deny rules. In the **[Gemini Admin Console](/docs/business/gemini-admin-console)** (Google Workspace pay-as-you-go, Gemini Team plans, and Gemini Enterprise plans managed in the Gemini Admin Console), **Browser** is enabled by default unless an administrator turns it off. `/browser` is also supported in the Antigravity IDE (`v2.6.0+`) and the Google Antigravity VS Code extension (`v1.9.0+`) for local workspaces; refer to the [IDE browser overview](/docs/ide/browser).
 
 ## Run a browser task
 
@@ -21,15 +21,15 @@ Type `/browser` followed by the task. Describe a clear end condition so the suba
 
 ### Antigravity App
 
-Type `/browser` in the message box (or, on a personal Google Account in `v2.30.0+`, ask in plain language):
+Type `/browser` in the message box (or, on an eligible Antigravity App account with the built-in browser active, ask in plain language):
 
 ```prompt
 /browser Open http://localhost:3000, resize to a 390px-wide mobile viewport, verify the navigation drawer opens and closes, and capture a screenshot of each state
 ```
 
-On personal Google Accounts (`v2.30.0+`), the built-in browser opens a side-panel tab where you can watch the subagent live or click **Stop** to take over, or click the subagent’s name in your conversation to inspect its step log:
+When the built-in browser is active, it opens a side-panel tab where you can watch the subagent live or click **Stop** to take over, or click the subagent’s name in your conversation to inspect its step log:
 
-Running the browser subagent in the Antigravity App (via /browser or plain language on personal accounts v2.30.0+): watch the subagent open localhost:5174/checkout in a built-in browser tab, reproduce a calculation bug with the live animated cursor, and verify the updated total after applying a code fix.
+Running the browser subagent in the Antigravity App (using /browser or plain language on eligible accounts): watch the subagent open localhost:5174/checkout in a built-in browser tab, reproduce a calculation bug with the live animated cursor, and verify the updated total after applying a code fix.
 
 To comment on a screenshot, ask the agent to save it to the conversation’s artifacts or click **Add screenshot to conversation** in the browser toolbar. For parallel tabs and sign-in handoff demos, refer to [Browser use](/docs/browser) and [Screenshots](/docs/screenshots).
 
@@ -47,9 +47,9 @@ Press Alt + J or run [`/agents`](/docs/cli/commands/agents) to switch into the s
 
 Tip
 
-If you’re signed in to the Antigravity App (`v2.30.0+`) with a personal Google Account, skip this section—`/browser` runs inside the built-in browser with no Chrome or Node.js setup required.
+If you’re signed in to the Antigravity App with a personal Google Account, a Google Workspace pay-as-you-go, Gemini Team, or Gemini Enterprise plan (with **Browser access** enabled), or a connected Google Cloud pay-as-you-go project, skip this section—`/browser` runs inside the built-in browser with no Chrome or Node.js setup required.
 
-When running `/browser` in the Antigravity CLI, in the Antigravity IDE (`v2.6.0+`, or the Google Antigravity VS Code extension `v1.9.0+`), or on a business or enterprise account in the Antigravity App, the subagent attaches to Google Chrome (version 144 or later) that’s already running on the **same local machine** as your workspace (remote SSH, Dev Container, and cloud workstation sessions cannot attach to Chrome on your local computer). It doesn’t launch Chrome for you, and Chrome doesn’t need to be signed in. Before you run `/browser`:
+When running `/browser` in the Antigravity CLI, in the Antigravity IDE (`v2.6.0+`, or the Google Antigravity VS Code extension `v1.9.0+`), on a free-tier or unmanaged Google Workspace account in the Antigravity App, or on an older App build, the subagent attaches to Google Chrome (version 144 or later) that’s already running on the **same local machine** as your workspace (remote SSH, Dev Container, and cloud workstation sessions cannot attach to Chrome on your local computer). It doesn’t launch Chrome for you, and Chrome doesn’t need to be signed in. Before you run `/browser`:
 
 1.  **In the Antigravity CLI or IDE**: Ensure [Node.js](https://nodejs.org/) is installed so `npx` is on your `PATH` (used to launch `chrome-devtools-mcp`; the desktop Antigravity App includes its own bundled runtime).
 2.  Open Google Chrome (`v144+`).
@@ -62,7 +62,7 @@ If remote debugging is off, Antigravity displays **Remote Debugging Required** w
 
 Both browser engines navigate pages, click, hover, drag, type, upload approved files, capture screenshots and page snapshots, resize viewports, and inspect console errors and network requests. When connected to Chrome through Chrome DevTools MCP, the subagent additionally exposes DevTools profiling and auditing tools:
 
-| Capability | Built-in browser (App `v2.30.0+`, personal accounts) | Chrome DevTools MCP (CLI, IDE, and App business/enterprise) |
+| Capability | Built-in browser (App, eligible accounts) | Chrome DevTools MCP (CLI, IDE, and App Chrome fallback) |
 | --- | --- | --- |
 | **Navigate and manage tabs** | Open URLs, wait for pages, and run multiple `browser` subagents in parallel isolated tabs. | Open a URL, create or close pages, switch tabs, and wait for elements or text. |
 | **Interact with the page** | Click, double-click, right-click, hover, drag, scroll, press keys, type text, select options, and upload or download approved files, with live cursor visualization and **Stop** takeover. | Click, hover, drag, press keys, type text, fill fields or forms, upload files, and handle dialogs. |

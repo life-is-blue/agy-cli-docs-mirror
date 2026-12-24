@@ -4,9 +4,13 @@ Deploy Google Antigravity with **Gemini Enterprise** for unlimited seats, pooled
 
 Manage Gemini Enterprise in the **[Gemini Admin Console](https://gemini.admin.google.com)** (no Google Cloud project required) or in the **[Google Cloud console](https://console.cloud.google.com)** when you need BYOID, regional data residency, VPC Service Controls, CMEK, Cloud Audit Logs, or regulated compliance.
 
+Gemini Team plans eligibility: resold accounts and net-terms billing
+
+**Gemini Team plans** and **Workspace pay-as-you-go** are not yet available for **reseller-managed (resold) Google Workspace accounts** or **net-terms (invoiced) billing**. If your organization uses a resold account or invoiced billing—and you were redirected here from a Gemini Team sign-up link—follow the [Gemini Enterprise setup workflow](#administrator-setup-workflow) (via the [Google Cloud console](https://console.cloud.google.com), [Google Cloud Sales](https://cloud.google.com/contact/gemini-enterprise), or your authorized reseller) or connect a [Google Cloud project via the Gemini API](/docs/gemini-api).
+
 Looking for smaller team plans or $0-seat-fee usage billing?
 
-You don’t need Gemini Enterprise to use Antigravity at work. Teams up to 200 seats can subscribe to **[Gemini Team plans](/docs/teams)**, Workspace organizations can enable **[Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go)**, and developers can bill per token via the **[Gemini API](/docs/gemini-api)**.
+You don’t need Gemini Enterprise to use Antigravity at work. Eligible direct-online teams—with or without Google Workspace (up to 200 seats, excluding resold accounts and net-terms billing)—can subscribe to **[Gemini Team plans](/docs/teams)**, eligible Workspace organizations can also enable **[Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go)**, and developers can bill per token via the **[Gemini API](/docs/gemini-api)**.
 
 ## Choose your deployment model
 
@@ -44,11 +48,14 @@ Select where your organization administers Gemini Enterprise:
 
 If your organization manages Gemini Enterprise licenses in **[`gemini.admin.google.com`](https://gemini.admin.google.com)** with no customer-managed Google Cloud project:
 
-*   **Included by default**: Antigravity access is included automatically with each assigned Gemini Enterprise Standard or Plus license—no separate Antigravity license required, and Antigravity is turned on by default.
-*   **Shared weekly usage pool**: Antigravity shares a weekly usage pool with Gemini, and any single-user limit configured in the Gemini Admin Console applies across both. Pay-as-you-go licenses bill every request by consumption.
-*   **Admin controls**: Configure permission presets (**Request Review**, **Auto** \[default\], or **Turbo**), browser use, MCP servers, and model availability under **Developer tools > Antigravity** (see [Gemini Admin Console](/docs/business/gemini-admin-console)). Policy changes apply organization-wide and take up to **5 minutes** to reach local clients, or apply immediately on restart. Built-in voice dictation is also included in the Antigravity App and CLI. Compliance logging is enabled per customer on request via Google Cloud Support or your account team.
-*   **Models**: Allow all first-party Gemini models or select specific thinking levels across `Gemini Carbon`, `Gemini Neon`, `Gemini Helium`, and `Gemini Hydrogen` on the `global` endpoint. _(**Gemini Argon** is available in the Google Cloud console and Gemini Platform API only.)_
-*   **When to use Google Cloud console**: **Gemini Argon**, third-party partner models (Anthropic Claude), regional endpoints (`us` or `eu`; see [Gemini Enterprise locations](https://docs.cloud.google.com/gemini/enterprise/docs/locations)), Workforce Identity Federation (BYOID), VPC Service Controls, self-serve Cloud Audit Logs (with CMEK on Cloud Logging buckets), and [Google Cloud compliance offerings](https://cloud.google.com/security/compliance) such as HIPAA require the **Google Cloud console** path.
+| Area | Details |
+| --- | --- |
+| **Included by default** | Antigravity access is included automatically and turned on by default with each assigned Gemini Enterprise Standard or Plus license—no separate Antigravity license required. |
+| **Shared weekly usage pool** | Antigravity shares a weekly usage pool (and any single-user limit configured in the Gemini Admin Console) with Gemini. Pay-as-you-go licenses bill every request by consumption. |
+| **Admin controls** | Configure permission presets (**Request Review**, **Auto** \[default\], or **Turbo**), browser use, MCP servers, and model availability under **Developer tools > Antigravity** (see [Gemini Admin Console](/docs/business/gemini-admin-console)). Policy changes apply organization-wide within **5 minutes**, or immediately on restart. |
+| **Voice dictation and logging** | Built-in voice dictation is included in the Antigravity App and CLI. Compliance logging is enabled per customer on request via Google Cloud Support or your account team. |
+| **Models** | Allow all first-party Gemini models or select specific thinking levels across `Gemini Carbon`, `Gemini Neon`, `Gemini Helium`, and `Gemini Hydrogen` on the `global` endpoint. _(**Gemini Argon** is available in the Google Cloud console and Gemini Platform API only.)_ |
+| **When to use Google Cloud console** | Use the **Google Cloud console** path if you need **Gemini Argon**, third-party partner models (Anthropic Claude), regional endpoints (`us` or `eu`; see [Gemini Enterprise locations](https://docs.cloud.google.com/gemini/enterprise/docs/locations)), Workforce Identity Federation (BYOID), VPC Service Controls, self-serve Cloud Audit Logs (with CMEK on Cloud Logging buckets), or [Google Cloud compliance offerings](https://cloud.google.com/security/compliance) such as HIPAA. |
 
 ### Google Cloud console
 
@@ -57,7 +64,8 @@ Complete these steps in the [Google Cloud console](https://console.cloud.google.
 1.  **Prepare your Google Cloud project and billing**:
     
     *   [Select or create a Google Cloud project](https://console.cloud.google.com/projectselector2) and link an eligible [Cloud Billing account](https://console.cloud.google.com/billing).
-    *   If you’re purchasing a new subscription, enable **[Discovery Engine API (`discoveryengine.googleapis.com`)](https://console.cloud.google.com/apis/library/discoveryengine.googleapis.com)** and **[Business AI Code API (`businessaicode.googleapis.com`)](https://console.cloud.google.com/apis/library/businessaicode.googleapis.com)** and wait ~5 minutes before purchasing. For pay-as-you-go overages or third-party models, also enable **[Agent Platform API (`aiplatform.googleapis.com`)](https://console.cloud.google.com/apis/library/aiplatform.googleapis.com)** (the Gemini Platform API).
+    *   If you’re purchasing a new subscription, enable **[Discovery Engine API (`discoveryengine.googleapis.com`)](https://console.cloud.google.com/apis/library/discoveryengine.googleapis.com)** and **[Business AI Code API (`businessaicode.googleapis.com`)](https://console.cloud.google.com/apis/library/businessaicode.googleapis.com)** and wait ~5 minutes before purchasing.
+    *   For pay-as-you-go overages or third-party models, also enable **[Agent Platform API (`aiplatform.googleapis.com`)](https://console.cloud.google.com/apis/library/aiplatform.googleapis.com)** (the Gemini Platform API).
 2.  **Grant required IAM roles**:
     
     *   **Administrators**: Grant **Gemini Enterprise Admin** (`roles/discoveryengine.agentspaceAdmin`) to configure settings and view metrics.
