@@ -26,7 +26,7 @@ Antigravity automatically handles OAuth 2.0 with PKCE (`S256`) for remote MCP se
 When connecting to an OAuth-protected MCP server, Antigravity discovers the server’s Protected Resource Metadata (`/.well-known/oauth-protected-resource`, whose `resource` value must match the MCP server URL) and the first entry in `authorization_servers` (`/.well-known/oauth-authorization-server` or `/.well-known/openid-configuration`), then resolves client credentials in the following order:
 
 1.  **Manual or pre-registered client credentials**: Uses `oauth.clientId` (and optional `oauth.clientSecret`) if specified in `mcp_config.json`, or a pre-registered OAuth client configured for a built-in or Marketplace integration.
-2.  **Client ID Metadata Document (CIMD)** _(local surfaces only)_: Uses Antigravity’s hosted metadata URL as the `client_id` if the authorization server metadata includes `"client_id_metadata_document_supported": true` (supported in Antigravity App, Antigravity CLI, and Antigravity IDE 2.6.0 or later; not used by [Remote Agents](/docs/remote-agents)).
+2.  **Client ID Metadata Document (CIMD)** _(local surfaces only)_: Uses Antigravity’s hosted metadata URL as the `client_id` if the authorization server metadata includes `"client_id_metadata_document_supported": true` (supported in Antigravity App, Antigravity CLI, and Antigravity IDE; not used by [Remote Agents](/docs/remote-agents)).
 3.  **Dynamic Client Registration (DCR)**: Registers a client dynamically via [RFC 7591](https://datatracker.ietf.org/doc/html/rfc7591) if the authorization server metadata includes a `registration_endpoint`.
 
 ### Redirect URIs and Dynamic Client Registration
@@ -46,7 +46,7 @@ Configure your OAuth authorization server based on how it handles client registr
 
 ### Client ID Metadata Document (CIMD)
 
-Antigravity publishes its [OAuth Client ID Metadata Document](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document) for local surfaces (Antigravity App, Antigravity CLI, and Antigravity IDE 2.6.0 or later) at the following URL (Remote Agents uses Dynamic Client Registration or a pre-registered OAuth client instead of CIMD):
+Antigravity publishes its [OAuth Client ID Metadata Document](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document) for local surfaces (Antigravity App, Antigravity CLI, and Antigravity IDE) at the following URL (Remote Agents uses Dynamic Client Registration or a pre-registered OAuth client instead of CIMD):
 
 ```text
 https://antigravity.google/oauth/client-metadata.json

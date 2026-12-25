@@ -29,7 +29,7 @@ The App opens to a blank or dark window and never loads.
 
 ### Cause
 
-A known cause is antivirus or endpoint security software interfering with the App while it loads. Version 2.0.11 fixed the cases reported at the time.
+A known cause is antivirus or endpoint security software interfering with the App while it loads.
 
 ### Resolution
 
@@ -54,7 +54,7 @@ The App runs a background service on your computer. Startup can fail if security
 
 1.  Quit the App fully and open it again.
 2.  If you use antivirus or endpoint security software, check that it isn’t blocking Antigravity.
-3.  Free up disk space. Version 2.39.0 fixed crashes when the disk was full while the App was writing logs, and version 2.40.0 fixed more problems caused by a full disk.
+3.  Free up disk space. A full disk can cause the App to crash while writing logs (version 2.40.0 fixed full-disk crashes).
 4.  Update to the latest version from the [download page](/download).
 
 * * *
@@ -103,7 +103,7 @@ Sign-in or requests to Antigravity time out on a work network that uses a proxy.
 
 ### Resolution
 
-*   **Windows and macOS:** update to version 2.39.0 or later. The App uses your system proxy settings.
+*   **Windows and macOS:** update to the latest version from the [download page](/download). The App uses your system proxy settings.
 *   **Linux:** set the `HTTPS_PROXY` environment variable (and `NO_PROXY` for hosts that should skip the proxy), then start the App from that same terminal so it picks them up.
 *   If your network still blocks the connection, ask your administrator to allow the hosts listed in [Network allowlists and mTLS endpoints](/docs/business/networking#network-allowlists-and-mtls-endpoints).
 

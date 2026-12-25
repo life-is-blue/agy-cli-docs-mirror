@@ -39,12 +39,11 @@ How the two sandboxed presets behave when an action reaches outside the sandbox:
 *   **Request Review** _(default)_: Runs commands inside the isolated [Terminal sandbox](/docs/sandbox) (workspace and temp directories, **no network access**), and asks before commands that need network or host access unless covered by a `command(...)` allow rule. Without a sandbox (_“Every command requires approval.”_), every terminal command asks.
 *   **Auto** (_“Automatically decide if commands run.”_): Runs commands in the sandbox by default and auto-evaluates commands outside it so safe, reversible ones proceed while risky or irreversible ones ask. Outside your project, it also approves safe edits in other VCS repos and non-replacing additions (new files, appends, pure insertions) on safe, non-hidden, non-system paths; overwriting non-VCS files or editing hidden/system/config paths (`.git`, `.vscode`, `hooks.json`, `mcp_config.json`) still asks.
 
-See **[Agent settings](/docs/agent-settings)** for preset details and **[Workspace trust](/docs/workspace-trust)** for repository-level MCP servers, hooks, custom agents, and plugins.
+See **[Workspace trust](/docs/workspace-trust)** for repository-level MCP servers, hooks, custom agents, and plugins.
 
-Preset availability and `v2.39.0` consolidation
+Preset availability
 
-*   **Consolidated default (`v2.39.0+`)**: The separate **Default** and **Request Review** presets are merged into **Request Review** (earlier builds labeled the sandboxed preset **Default**).
-*   **Auto availability**: Requires the [Terminal sandbox](/docs/sandbox)—available in `v2.23.0+` (macOS/Linux) and `v2.26.0+` (Windows) for personal accounts, `v2.30.0+` for [Google Cloud pay-as-you-go](/docs/gemini-api), and `v2.37.0+` when enabled in [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) (shown as **Auto (Preview)** in `v2.29.0` and earlier).
+*   **Auto availability**: Requires the [Terminal sandbox](/docs/sandbox)—available for personal accounts, [Google Cloud pay-as-you-go](/docs/gemini-api), and organizations whose [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) **Permission preset** allows **Auto** or **Turbo**.
 *   **Gemini Enterprise**: Google Cloud console–managed accounts ([Admin controls](/docs/business/security)) configure individual file, terminal, and sandbox settings instead of bundled presets (no **Auto**).
 
 #### Change your permission preset
@@ -55,9 +54,9 @@ You can set a preset for all projects, override it for a single project, or swit
 
 To change the preset for all projects, open **Settings** > **Permissions** > **Permission Preset** (**This Computer** if remote agents are available to you):
 
-![The Permission Preset list open under Global Permissions in Settings > General, with Default checked and the options Request Review, Default, Auto, and Turbo](/assets/image/docs/permissions-preset-settings.png)
+![The Permission preset list open under Global Permissions in Settings > Permissions, with Request Review checked alongside Auto and Turbo](/assets/image/docs/permissions-preset-settings.png)
 
-_The checkmark marks your current global preset. Screenshot shows the menu prior to `v2.39.0`, before the separate **Default** row was consolidated into **Request Review**._
+_The checkmark marks your current global preset._
 
 ##### For a single project
 
@@ -65,11 +64,9 @@ To override the global preset for a single project, change the project’s prese
 
 ##### From the message box
 
-In `v2.23.0+`, you can also choose a preset from the permissions picker in the message box:
+You can also choose a preset from the permissions picker in the message box:
 
-![The permissions picker open above the message box, with Default checked and the options Request Review, Default, Auto, and Turbo](/assets/image/docs/permissions-composer-picker.png)
-
-_Screenshot shows the picker prior to `v2.39.0`, before the separate **Default** row was consolidated into **Request Review**._
+![The permissions picker open above the message box, with Request Review checked alongside Auto and Turbo](/assets/image/docs/permissions-composer-picker.png)
 
 Picking a preset from the message box applies to the **active conversation** (or the next conversation started from the home screen) without changing your global or project default. The picker marks your configured default with **From settings** and switches its header to **This Conversation** while overridden. To return the conversation to your configured default, select the preset marked **From settings**.
 
@@ -93,7 +90,7 @@ Each action matches its target as follows:
 *   **`write_file`**: Same as `read_file`. Implicitly grants `read_file` for the exact same target path.
 *   **`read_url`**: Matches hostnames and subdomains (for example, `google.com` covers `mail.google.com`). Ignores URL path segments. Using `read_url(*)` matches any domain.
 *   **`execute_url`**: Covers the [browser subagent](/docs/browser) opening or redirecting to a page on a domain. Matches hostnames and regular subdomains and ignores URL path segments, while isolating `localhost` by `:port` (for example, `localhost:3000` is separate from `localhost:8080`) and requiring explicit rules for sensitive Google subdomains (such as `mail.google.com`, `docs.google.com`, `drive.google.com`, and `console.cloud.google.com`). A `read_url` grant doesn’t cover it.
-*   **`download_url`**: Covers the built-in browser agent in the Antigravity App downloading files from a domain (configurable under **Browser Actuation Rules** in `v2.30.0+`, with interactive download prompts in `v2.31.0+`). Uses the same domain, `localhost:port`, and sensitive Google subdomain matching rules as `execute_url` (`data:` and `blob:` downloads always ask once, and executable or active-markup file types are blocked). Refer to [Browser use permissions and safety guardrails](/docs/browser#permissions-and-safety-guardrails).
+*   **`download_url`**: Covers the built-in browser agent in the Antigravity App downloading files from a domain (configurable under **Browser Actuation Rules**, with interactive download prompts). Uses the same domain, `localhost:port`, and sensitive Google subdomain matching rules as `execute_url` (`data:` and `blob:` downloads always ask once, and executable or active-markup file types are blocked). Refer to [Browser use permissions and safety guardrails](/docs/browser#permissions-and-safety-guardrails).
 *   **`command`**: Matches by exact word or token prefix literally by default on POSIX shells. To match by regular expression, start the target with the `regex:` prefix (each whitespace-separated token is evaluated as an anchored regular expression `^(?:pattern)$`, for example, `command(regex:npm run (build.*))`). Covers execution both inside and outside the sandbox.
 *   **`mcp`**: Matches exact MCP tools or all tools on a specified server (applies equally to local and remote MCP servers). Using `mcp(*)` matches any tool.
 
@@ -110,7 +107,7 @@ Antigravity disables prefix matching—and requires a **character-for-character*
 | **Shell expansions and redirects** | Command/process substitution (`$(...)`, backticks, `<(...)`), arithmetic (`$((...))`), brace expansion (`{a,b}`), non-literal command names, and network or file-descriptor redirections. |
 | **Subcommand-executing flags** | Developer-tool flags that run nested commands, such as `git -c core.pager=<cmd>` or `tar --to-command`. |
 | **Execution-hijacking env vars (POSIX)** | Setting or exporting `PATH`, `HOME`, `LD_*`, `DYLD_*`, `BASH_ENV`, `GIT_CONFIG*`, `GIT_SSH_COMMAND`, `GIT_EXTERNAL_DIFF`, `NODE_OPTIONS`, `PYTHONPATH`, or `LESSOPEN` directly or through wrappers such as `env`. |
-| **Windows shells (`v2.33.0+`)** | All commands in `PowerShell`, `pwsh`, and Command Prompt (due to differing quoting and chaining rules). |
+| **Windows shells** | All commands in `PowerShell`, `pwsh`, and Command Prompt (due to differing quoting and chaining rules). |
 
 Standard shell composition still prefix-matches normally: pipelines, `&&`/`||`/`;` chains, quoted literals, benign env assignments, plain `$VAR` arguments, simple file redirects, and transparent wrappers (`timeout`, `nohup`, `nice`, `env` without hijacking vars). For example, with `command(git)` allowed, `git status && git log` runs automatically while `git log $(whoami)` or `GIT_SSH_COMMAND=/tmp/script.sh git fetch` prompts.
 
@@ -119,7 +116,7 @@ Standard shell composition still prefix-matches normally: pipelines, `&&`/`||`/`
 | Surface / capability | Permission checked |
 | --- | --- |
 | **Web page reading** | Checks `read_url` grants when fetching web page Markdown for research. |
-| **Browser subagent** | Checks `execute_url` and `download_url` grants, not `read_url` (every file upload asks once, even in **Turbo**). See [Browser use](/docs/browser#permissions-and-safety-guardrails) and [Allowlist and denylist](/docs/ide/allowlist-denylist). |
+| **Browser subagent** | Checks `execute_url` and `download_url` grants, not `read_url` (every file upload asks once, even in **Turbo**). See [Browser use](/docs/browser#permissions-and-safety-guardrails) and [Allowlist and denylist](/docs/browser#allowlist-and-denylist). |
 | **Terminal sandboxing** | Compiles `read_url` domains into the sandbox outbound network allowlist so commands such as `curl` or `npm` can reach authorized hosts. |
 
 ##### Cross-platform command and path matching
@@ -155,7 +152,7 @@ Because some commands cannot run in the sandbox—for example, those requiring n
 Antigravity scopes plugin permissions to avoid unnecessary prompts while isolating plugin credentials:
 
 *   **Marketplace plugin upgrades**: Upgrading an installed Marketplace plugin only re-prompts for setup or permission review if the updated version adds or modifies `hooks.json`, declares additional MCP server environment variables, or changes declared sidecar permissions (arguments, argument types or defaults, workspaces, or access grants).
-*   **Pinned trusted CLIs for personal Google Accounts**: On macOS, Linux, and Windows (`v2.38.0+`) with the terminal sandbox enabled, authenticated plugins—including Google Workspace plugins—run their pinned, digest-verified CLIs as **trusted CLIs**. Each trusted CLI runs in its own isolated sandbox with access only to that plugin’s credentials, while the main terminal sandbox is denied direct access to those credentials and provider domains. If a pinned binary is missing or fails its digest check, Antigravity withholds its credentials and hosts. Granular permission rules control the operations these trusted CLIs perform.
+*   **Pinned trusted CLIs for personal Google Accounts**: On macOS, Linux, and Windows with the terminal sandbox enabled, authenticated plugins—including Google Workspace plugins—run their pinned, digest-verified CLIs as **trusted CLIs**. Each trusted CLI runs in its own isolated sandbox with access only to that plugin’s credentials, while the main terminal sandbox is denied direct access to those credentials and provider domains. If a pinned binary is missing or fails its digest check, Antigravity withholds its credentials and hosts. Granular permission rules control the operations these trusted CLIs perform.
 
 #### Default system behaviors and guardrails
 
@@ -208,7 +205,31 @@ mcp(sql/execute_mutation)          # Prompt modifying SQL queries
 
 Note
 
-Business and enterprise accounts use the permission system described in this section.
+Business and enterprise accounts managed through **Settings > AI developer tools** in the Google Cloud console show these individual file, terminal, and sandbox controls instead of a bundled **Permission preset**.
+
+#### Terminal command auto execution
+
+This setting controls how the agent executes generated shell commands:
+
+*   **Require Review**: The agent never executes terminal commands without prompting (except those explicitly added to your Allow list).
+*   **Proceed in Sandbox**: Commands run without prompting inside the [Terminal sandbox](/docs/sandbox); commands that need to run outside it still require review.
+*   **Always Proceed**: The agent executes commands without prompting (except those explicitly added to your Deny list).
+
+#### Agent non-workspace file access
+
+This setting controls whether the agent can view and edit files outside your active project folders:
+
+*   By default, the agent can only access the folders inside your project and the application’s local app data directory `~/.gemini/antigravity/` (which contains artifacts, knowledge items, and more).
+*   Enforcing this boundary protects your sensitive local data. Enable non-workspace access with caution.
+
+#### Terminal sandbox mode
+
+This setting restricts agent terminal commands to an isolated OS-level sandbox:
+
+*   When enabled, shell commands execute inside the sandbox without access to sensitive system paths or unauthorized networks.
+*   Configure this setting globally in application preferences or override it per project. Refer to **[Terminal sandbox](/docs/sandbox)** for details.
+
+#### Permission resources and access lists
 
 Antigravity uses a robust, unified permission engine to secure your environment while enabling autonomous workflows. Every sensitive operation the agent performs is represented as a **permission resource** formatted as `action(target)`.
 
@@ -243,7 +264,7 @@ Each action matches its target as follows:
 *   **`write_file`**: Same as `read_file`. Implicitly grants `read_file` for the exact same target path.
 *   **`read_url`**: Matches hostnames and subdomains (for example, `google.com` covers `mail.google.com`). Ignores URL path segments. Using `read_url(*)` matches any domain.
 *   **`execute_url`**: Covers the [browser subagent](/docs/browser) opening or redirecting to a page on a domain. Matches hostnames and regular subdomains and ignores URL path segments, while isolating `localhost` by `:port` (for example, `localhost:3000` is separate from `localhost:8080`) and requiring explicit rules for sensitive Google subdomains (such as `mail.google.com`, `docs.google.com`, `drive.google.com`, and `console.cloud.google.com`). A `read_url` grant doesn’t cover it.
-*   **`download_url`**: Covers the built-in browser agent in the Antigravity App downloading files from a domain (configurable under **Browser Actuation Rules** in `v2.30.0+`, with interactive download prompts in `v2.31.0+`). Uses the same domain, `localhost:port`, and sensitive Google subdomain matching rules as `execute_url` (`data:` and `blob:` downloads always ask once, and executable or active-markup file types are blocked). Refer to [Browser use permissions and safety guardrails](/docs/browser#permissions-and-safety-guardrails).
+*   **`download_url`**: Covers the built-in browser agent in the Antigravity App downloading files from a domain (configurable under **Browser Actuation Rules**, with interactive download prompts). Uses the same domain, `localhost:port`, and sensitive Google subdomain matching rules as `execute_url` (`data:` and `blob:` downloads always ask once, and executable or active-markup file types are blocked). Refer to [Browser use permissions and safety guardrails](/docs/browser#permissions-and-safety-guardrails).
 *   **`command`**: Matches by exact word or token prefix literally by default on POSIX shells. To match by regular expression, start the target with the `regex:` prefix (each whitespace-separated token is evaluated as an anchored regular expression `^(?:pattern)$`, for example, `command(regex:npm run (build.*))`).
 *   **`unsandboxed`**: Matches command prefixes word-by-word literally by default on POSIX shells (or with `regex:`). Commands matching this grant execute outside container isolation when terminal sandboxing is enabled.
 *   **`mcp`**: Matches exact MCP tools or all tools on a specified server (applies equally to local and remote MCP servers). Using `mcp(*)` matches any tool.
@@ -254,7 +275,7 @@ Note
 
 ##### When commands require an exact match
 
-Certain shell constructs can hide arbitrary command execution behind an otherwise benign prefix, such as command or process substitution (`$(...)`, backticks, `<(...)`), arithmetic contexts (`$((...))`), brace expansion (`{a,b}`), non-literal command names, network or file descriptor redirections, developer-tool flags that execute subcommands (such as `git -c core.pager=<cmd>` or `tar --to-command`), and commands on POSIX shells that set or export execution-hijacking environment variables (such as `PATH`, `HOME`, `LD_*`, `DYLD_*`, `BASH_ENV`, `GIT_CONFIG*`, `GIT_SSH_COMMAND`, `GIT_EXTERNAL_DIFF`, `NODE_OPTIONS`, `PYTHONPATH`, or `LESSOPEN`) directly or through wrappers such as `env`. All commands executed in Windows shells (`PowerShell`, `pwsh`, and Command Prompt) also require an exact match (`v2.33.0+`), because their quoting and statement-chaining rules differ from POSIX shells. When Antigravity detects any of these, it disables prefix matching for the entire command line: the command runs without prompting only if a rule matches the full line **character-for-character** (or across the full raw line for `regex:` rules, such as `command(regex:git( .*)?)`), and otherwise falls back to **Ask**.
+Certain shell constructs can hide arbitrary command execution behind an otherwise benign prefix, such as command or process substitution (`$(...)`, backticks, `<(...)`), arithmetic contexts (`$((...))`), brace expansion (`{a,b}`), non-literal command names, network or file descriptor redirections, developer-tool flags that execute subcommands (such as `git -c core.pager=<cmd>` or `tar --to-command`), and commands on POSIX shells that set or export execution-hijacking environment variables (such as `PATH`, `HOME`, `LD_*`, `DYLD_*`, `BASH_ENV`, `GIT_CONFIG*`, `GIT_SSH_COMMAND`, `GIT_EXTERNAL_DIFF`, `NODE_OPTIONS`, `PYTHONPATH`, or `LESSOPEN`) directly or through wrappers such as `env`. All commands executed in Windows shells (`PowerShell`, `pwsh`, and Command Prompt) also require an exact match, because their quoting and statement-chaining rules differ from POSIX shells. When Antigravity detects any of these, it disables prefix matching for the entire command line: the command runs without prompting only if a rule matches the full line **character-for-character** (or across the full raw line for `regex:` rules, such as `command(regex:git( .*)?)`), and otherwise falls back to **Ask**.
 
 Standard shell composition still prefix-matches normally: pipelines, `&&`/`||`/`;` chains, quoted literals, benign environment variable assignments, plain `$VAR` arguments, simple file redirects, and transparent wrappers (`timeout`, `nohup`, `nice`, `env`, whose inner command is evaluated on its own unless it sets an execution-hijacking variable). For example, with `command(git)` in your Allow list, `git status && git log` runs without prompting, while `git log $(whoami)` or `GIT_SSH_COMMAND=/tmp/script.sh git fetch` prompts for approval.
 
@@ -263,7 +284,7 @@ Standard shell composition still prefix-matches normally: pipelines, `&&`/`||`/`
 Antigravity checks `read_url` and `execute_url` in three areas:
 
 1.  **Web page reading**: When the agent fetches web page Markdown for research, it checks your `read_url` grants.
-2.  **Browser subagent**: When the browser subagent opens a page or triggers a file download, it checks your `execute_url` and `download_url` grants for that domain, not `read_url` (and every file upload requires one-time approval, even in **Turbo**). For details, refer to [Browser use](/docs/browser#permissions-and-safety-guardrails) and [Allowlist and denylist](/docs/ide/allowlist-denylist).
+2.  **Browser subagent**: When the browser subagent opens a page or triggers a file download, it checks your `execute_url` and `download_url` grants for that domain, not `read_url` (and every file upload requires one-time approval, even in **Turbo**). For details, refer to [Browser use](/docs/browser#permissions-and-safety-guardrails) and [Allowlist and denylist](/docs/browser#allowlist-and-denylist).
 3.  **Terminal sandboxing**: In sandbox mode, any domain granted under `read_url` is compiled directly into the container’s outbound network allowlist (`AllowedDomains`), permitting commands like `curl` or `npm` to connect to authorized hosts.
 
 ##### Cross-platform command and path matching
@@ -381,7 +402,7 @@ The supported actions, target format specifications, and default fallbacks are l
 
 | Action | Target Format | Default Fallback |
 | --- | --- | --- |
-| **`read_file`** | `read_file(/path)`, `read_file(dir)`, or `read_file(*)` | **Ask** (Auto-allowed in workspace, and outside workspace in `auto` mode in `v1.5.14+`) |
+| **`read_file`** | `read_file(/path)`, `read_file(dir)`, or `read_file(*)` | **Ask** (Auto-allowed in workspace, and outside workspace in `auto` mode) |
 | **`write_file`** | `write_file(/path)` or `write_file(*)` | **Ask** (Auto-allowed in workspace) |
 | **`read_url`** | `read_url(domain)` or `read_url(*)` | **Ask** |
 | **`execute_url`** | `execute_url(domain)` or `execute_url(*)` | **Ask** |
@@ -418,7 +439,7 @@ Antigravity ensures your permission rules work consistently whether you’re dev
 
 On POSIX shells, prefix allow rules require a full-line exact match whenever a command sets or exports execution-hijacking environment variables (such as `PATH`, `HOME`, `LD_*`, `DYLD_*`, `BASH_ENV`, `GIT_CONFIG*`, `GIT_SSH_COMMAND`, `GIT_EXTERNAL_DIFF`, `NODE_OPTIONS`, `PYTHONPATH`, or `LESSOPEN`) directly or through wrappers such as `env`, while benign variable assignments continue to prefix-match normally.
 
-On Windows shells (`PowerShell`, `pwsh`, and Command Prompt), all commands require a full-line exact match by default (`v1.5.8+`), because their quoting and statement-chaining rules differ from POSIX shells. To match a command and its subcommands on Windows, use the `regex:` prefix across the full command line (for example, `command(regex:git( .*)?)` to allow `git` and any `git` subcommand).
+On Windows shells (`PowerShell`, `pwsh`, and Command Prompt), all commands require a full-line exact match by default, because their quoting and statement-chaining rules differ from POSIX shells. To match a command and its subcommands on Windows, use the `regex:` prefix across the full command line (for example, `command(regex:git( .*)?)` to allow `git` and any `git` subcommand).
 
 * * *
 
@@ -429,7 +450,7 @@ When an action isn’t explicitly listed in your `allow`, `deny`, or `ask` lists
 1.  **Workspaces are auto-allowed**: In standard operation, reading and writing files inside your active project directory is automatically allowed (and approved without interactive diff prompts in `auto` and `accept-edits` modes).
 2.  **Commands run in the sandbox in `auto` mode**: When `auto` mode is active, commands run inside the [Terminal sandbox](/docs/sandbox) without prompting, and commands that need to run outside the sandbox are evaluated automatically so only risky or irreversible actions pause for approval.
 3.  **Web browsing defaults to Ask**: Actions for `read_url` and `execute_url` default to **Ask**. Before the agent reads or opens a web page, it pauses and prompts for your approval unless an allow rule is configured.
-4.  **Other unconfigured actions default to Ask**: Unconfigured `mcp` tools, non-workspace file writes (and non-workspace file reads outside `auto` mode in `v1.5.14+`), and commands outside `auto` mode default to **Ask**, subject to your active execution mode and `toolPermission` setting.
+4.  **Other unconfigured actions default to Ask**: Unconfigured `mcp` tools, non-workspace file writes (and non-workspace file reads outside `auto` mode), and commands outside `auto` mode default to **Ask**, subject to your active execution mode and `toolPermission` setting.
 
 ### Execution modes and the terminal sandbox
 
@@ -437,16 +458,16 @@ Your fine-grained `allow`, `ask`, and `deny` rules always take precedence (`Deny
 
 | Mode or setting | Behavior |
 | --- | --- |
-| **`auto` mode** (`--mode=auto`, default where available in `v1.5.7+`) | Auto-approves workspace edits, outside-workspace reads (`v1.5.14+`), safe edits in other VCS repos, and non-replacing additions on safe, non-hidden, non-system paths. Overwriting non-VCS files, touching hidden/protected paths (`.git`, `hooks.json`, `mcp_config.json`), accessing other projects’ conversations, or triggering org review policies still asks. Runs commands in the [Terminal sandbox](/docs/sandbox) and auto-evaluates commands outside it (status bar shows `auto`; prompt reads `Auto mode: edits & safe commands auto-approved (shift+tab to cycle)`). |
+| **`auto` mode** (`--mode=auto`, default where available) | Auto-approves workspace edits, outside-workspace reads, safe edits in other VCS repos, and non-replacing additions on safe, non-hidden, non-system paths. Overwriting non-VCS files, touching hidden/protected paths (`.git`, `hooks.json`, `mcp_config.json`), accessing other projects’ conversations, or triggering org review policies still asks. Runs commands in the [Terminal sandbox](/docs/sandbox) and auto-evaluates commands outside it (status bar shows `auto`; prompt reads `Auto mode: edits & safe commands auto-approved (shift+tab to cycle)`). |
 | **`accept-edits` mode** (`--mode=accept-edits`) | Auto-approves workspace file edits and creations; evaluates shell commands against `toolPermission` and fine-grained rules. |
 | **`default` mode** (`agentMode: ""` or `default` in `/config`) | Prompts for interactive diff review before editing/creating files; evaluates shell commands against `toolPermission` (`request-review` by default). |
-| **`toolPermission` overrides** | `strict` and `always-proceed` (`--dangerously-skip-permissions`) override `auto` mode. Outside `auto`, `proceed-in-sandbox` runs sandboxed commands without prompting and asks outside the sandbox (behaves like `request-review` when no sandbox is available in `v1.4.4+`; see [Terminal sandbox](/docs/sandbox)). |
+| **`toolPermission` overrides** | `strict` and `always-proceed` (`--dangerously-skip-permissions`) override `auto` mode. Outside `auto`, `proceed-in-sandbox` runs sandboxed commands without prompting and asks outside the sandbox (behaves like `request-review` when no sandbox is available; see [Terminal sandbox](/docs/sandbox)). |
 
 Refer to **[Choose an execution mode](/docs/cli/modes)** for details on switching modes with Shift + Tab, `--mode`, or `/config`.
 
 Note
 
-Since `v1.5.7`, the CLI starts in `auto` mode where `auto` mode is available, and in `default` mode (`request-review`) otherwise, unless you choose another mode. `auto` mode is available when the terminal sandbox is available (`v1.3.5+` on **macOS and Linux** and `v1.4.4+` on **Windows** for individual accounts, and `v1.5.6+` for [Google Cloud project pay-as-you-go](/docs/gemini-api); it isn’t available on organization-managed [Google Workspace](/docs/workspace) or [Gemini Enterprise](/docs/business/security) accounts yet).
+By default, the CLI starts in `auto` mode where `auto` mode is available, and in `default` mode (`request-review`) otherwise, unless you choose another mode. `auto` mode is available when the terminal sandbox is available on **macOS, Linux, and Windows** for individual accounts and [Google Cloud project pay-as-you-go](/docs/gemini-api) (it isn’t available on organization-managed [Google Workspace](/docs/workspace) or [Gemini Enterprise](/docs/business/security) accounts yet).
 
 * * *
 

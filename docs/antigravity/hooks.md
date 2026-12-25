@@ -51,7 +51,7 @@ You can manage active hooks from the **…** > **Customizations** > **Hooks** me
 
 Note
 
-This page documents Antigravity’s native `hooks.json` format. If you are building a cross-client plugin that targets the Agent Plugins 1.1.0 specification (`https://agent-plugins.org/schemas/1.1.0/hooks.schema.json`), Antigravity App `v2.39.0` and later also supports its portable `hooks.json` format (`SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, and `Stop`). See [Portable hooks](/docs/build-plugins#portable-hooks-hooksjson-110) for the schema, payload contract, and current limitations.
+This page documents Antigravity’s native `hooks.json` format. If you are building a cross-client plugin that targets the Agent Plugins 1.1.0 specification (`https://agent-plugins.org/schemas/1.1.0/hooks.schema.json`), Antigravity App also supports its portable `hooks.json` format (`SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, and `Stop`). See [Portable hooks](/docs/build-plugins#portable-hooks-hooksjson-110) for the schema, payload contract, and current limitations.
 
 The `hooks.json` file maps hook names to their event configurations:
 
@@ -254,7 +254,7 @@ All hooks receive the following system metadata fields in their input payload on
 | `lastUserInput` | string | The most recent user prompt in the conversation. |
 | `hookEventName` | string | The hook event being run, as written in `hooks.json` (for example, `"PreToolUse"`). |
 | `cwd` | string | The agent’s default working directory for commands (not the hook process’s working directory). Empty when the conversation has no workspace. |
-| `rootConversationId` | string | The ID of the top-level conversation. In a subagent, this is the ID of the top-level conversation it belongs to, so you can treat a conversation and all of its subagents as one unit. Equal to `conversationId` in a top-level conversation. Sent by Antigravity App `v2.38.0` and later and Antigravity CLI `v1.5.22` and later. |
+| `rootConversationId` | string | The ID of the top-level conversation. In a subagent, this is the ID of the top-level conversation it belongs to, so you can treat a conversation and all of its subagents as one unit. Equal to `conversationId` in a top-level conversation. |
 
 * * *
 
@@ -266,7 +266,7 @@ Fires once when a new conversation session starts, before the first model invoca
 
 | Field | Type | Description |
 | --- | --- | --- |
-| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, `cwd`, and `rootConversationId` (App `v2.38.0+`, CLI `v1.5.22+`). |
+| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, `cwd`, and `rootConversationId`. |
 
 **Output fields (stdout)**:
 
@@ -319,7 +319,7 @@ Fires before a tool is executed.
 | `toolCall.name` | string | The name of the tool being executed (for example, `run_command`). |
 | `toolCall.args` | object | Arguments passed to the tool call. |
 | `stepIdx` | integer | The 0-based index of the current step in the trajectory. |
-| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, `cwd`, and `rootConversationId` (App `v2.38.0+`, CLI `v1.5.22+`). |
+| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, `cwd`, and `rootConversationId`. |
 
 **Output fields (stdout)**:
 
@@ -383,15 +383,15 @@ Fires after a tool completes.
 | --- | --- | --- |
 | `toolCall` | object | Details of the executed tool call (`id`, `name`, and `args`). |
 | `stepIdx` | integer | The 0-based index of the completed step. |
-| `result` | string | The text output of the tool call, or empty for tools that return no text. If an earlier `PostToolUse` hook replaced the output, this is the replaced text. Sent by Antigravity App `v2.38.0` and later and Antigravity CLI `v1.5.22` and later. |
+| `result` | string | The text output of the tool call, or empty for tools that return no text. If an earlier `PostToolUse` hook replaced the output, this is the replaced text. |
 | `error` | string | Optional. The detailed runtime error message if the tool call failed. Empty if successful. |
-| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, `cwd`, and `rootConversationId` (App `v2.38.0+`, CLI `v1.5.22+`). |
+| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, `cwd`, and `rootConversationId`. |
 
 **Output fields (stdout)**: Return an empty JSON object `{}` to leave the tool output unchanged.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `overwriteResult` | string | **Optional.** Replaces the tool output before the agent sees it, for example to redact a secret. Set it to `""` to remove the output entirely. If several `PostToolUse` hooks match the same tool call, each one receives the current output and the last hook that sets this field wins. Supported in Antigravity App `v2.38.0` and later and Antigravity CLI `v1.5.21` and later. |
+| `overwriteResult` | string | **Optional.** Replaces the tool output before the agent sees it, for example to redact a secret. Set it to `""` to remove the output entirely. If several `PostToolUse` hooks match the same tool call, each one receives the current output and the last hook that sets this field wins. |
 
 **Example**:
 
@@ -441,7 +441,7 @@ Fires before the model is called.
 | --- | --- | --- |
 | `invocationNum` | integer | The 0-indexed sequence number of the current model invocation (the first invocation is 0). |
 | `initialNumSteps` | integer | The number of steps currently in the trajectory. |
-| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, `cwd`, and `rootConversationId` (App `v2.38.0+`, CLI `v1.5.22+`). |
+| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, `cwd`, and `rootConversationId`. |
 
 **Output fields (stdout)**:
 
@@ -556,7 +556,7 @@ Fires when the execution loop terminates.
 | `error` | string | Optional. The error message if termination was caused by a system error. |
 | `fullyIdle` | boolean | **Required.** `true` if the agent is completely finished and all background commands or asynchronous tasks have completed. `false` if active background tasks are still running. |
 | `continuationActive` | boolean | `true` when this turn is already a continuation triggered by an earlier `Stop` hook (`executionNum > 0`). Check this field before returning `{"decision": "continue"}` to avoid infinite loops. |
-| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, `cwd`, and `rootConversationId` (App `v2.38.0+`, CLI `v1.5.22+`). |
+| _(Common fields)_ |  | Includes `conversationId`, `workspacePaths`, `transcriptPath`, `artifactDirectoryPath`, `modelName`, `lastUserInput`, `hookEventName`, `cwd`, and `rootConversationId`. |
 
 **Output fields (stdout)**:
 

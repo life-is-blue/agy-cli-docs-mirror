@@ -143,7 +143,7 @@ These slash commands are available in the **Antigravity App** (not the CLI), gen
 
 ### Customize Antigravity App shortcuts
 
-In Antigravity App `v2.29.0` and later, you can edit shortcuts directly in **Settings** > **Shortcuts**. The list groups shortcuts into **Recommended**, **Navigation**, **Conversation**, and **Layout Controls**. Select any command to record a new key combination, add or remove bindings, or reset shortcuts back to their defaults. If a combination conflicts with another command, the recorder highlights the conflict before saving.
+You can edit shortcuts directly in **Settings** > **Shortcuts**. The list groups shortcuts into **Recommended**, **Navigation**, **Conversation**, and **Layout Controls**. Select any command to record a new key combination, add or remove bindings, or reset shortcuts back to their defaults. If a combination conflicts with another command, the recorder highlights the conflict before saving.
 
 ![The Shortcuts page in Antigravity App settings on Linux, showing the Recommended shortcuts Open Conversation Picker (Ctrl+K), Open File Search (Ctrl+P), Focus Input (Ctrl+L), and New Conversation (Ctrl+N), followed by the start of the Navigation section](/assets/image/docs/cheatsheet/app-settings-shortcuts.png)
 
@@ -160,6 +160,8 @@ Run `agy` from your shell to start an interactive session, resume work, or run a
 | Command | What it does |
 | --- | --- |
 | `agy` | Start an interactive CLI session in the current directory. |
+| `agy --hub` | Serve the [Browser web UI (`--hub`)](/docs/cli/hub/) on `http://localhost:4400` (`v1.6.0+`). |
+| `agy agentview` | Open [Agent View](/docs/cli/agent-view/) to monitor, search, and triage parallel CLI conversations (`v1.6.0+`). |
 | `agy -i "fix the failing test"` | Run an initial prompt interactively and keep the session open. |
 | `agy -p "summarize git diff"` | Run a single prompt in [headless mode](/docs/cli/headless) and print the response (`--output-format json` for JSON). |
 | `agy -c` | Continue the most recent conversation (`--continue`). |
@@ -210,7 +212,7 @@ Use these keys while writing a prompt:
 | Shift + Enter / Ctrl + J | Insert a new line (also Alt + Enter). |
 | ↑ / ↓ | Browse your prompt history. |
 | Ctrl + A / Ctrl + E | Move the cursor to the start or end of the line. |
-| Esc twice | Clear a non-empty prompt. On an empty idle prompt, open transcript mode (full-screen) or the chat-only rewind picker (inline mode, `v1.5.19+`). |
+| Esc twice | Clear a non-empty prompt. On an empty idle prompt, open transcript mode (full-screen) or the chat-only rewind picker (inline mode). |
 | Ctrl + G | Edit your prompt in your external editor (`$EDITOR`). |
 | Ctrl + V / Alt + V | Paste an image or video from the clipboard. |
 | Ctrl + \_ / Ctrl + Shift + \- | Undo your last edit. |
@@ -223,12 +225,13 @@ Use these keys to control modes, views, voice mode, swarms, and the CLI session:
 
 | Key | Action |
 | --- | --- |
-| Esc twice | On an empty idle prompt, open transcript mode (full-screen) or chat-only rewind picker (inline mode, `v1.5.19+`; workspace files stay untouched). |
+| Esc twice | On an empty idle prompt, open transcript mode (full-screen) or chat-only rewind picker (inline mode; workspace files stay untouched). |
 | Ctrl + C | Interrupt the agent. When it’s idle, press twice to exit. |
 | Ctrl + D | In an empty prompt box, exit the CLI. On non-empty text, forward delete. |
 | Shift + Tab | Cycle through [execution modes](/docs/cli/modes). |
 | Ctrl + O | Expand or collapse details of the agent’s steps. |
 | Ctrl + R | Open or close artifact review. |
+| Alt + \[ / Alt + \] | Open [Agent View](/docs/cli/agent-view/) or step between list-only, split, and single-conversation layouts (`v1.6.0+`). |
 | Alt + S | Open the [live swarm board](/docs/swarm#live-board) full screen. |
 | Alt + X | Dismiss a finished swarm’s [status row](/docs/swarm#live-status-line). |
 | F5 | Start or stop [voice dictation](/docs/cli/commands/voice). |
@@ -260,7 +263,6 @@ These slash commands are available in the **Antigravity CLI** (not the App), gen
 
 | Command | What it does | Available on |
 | :-- | :-- | :-- |
-| [`/codesearch`](/docs/cli/commands/codesearch) | Removed from Antigravity CLI; ask the agent to search your workspace instead. | CLI |
 | [`/voice`](/docs/cli/commands/voice) | Talks with the agent out loud in voice mode, or dictates a prompt with a live transcript. | CLI |
 | [`/diff`](/docs/cli/commands/diff) | Shows workspace changes, commit history, and the agent’s turns in an interactive diff viewer. | CLI |
 | [`/context`](/docs/cli/commands/context) | Shows how much of the model’s context window the conversation uses. | CLI |
@@ -314,9 +316,12 @@ Use these building blocks to tailor Antigravity to your codebase and workflow. P
 | [Skills](/docs/skills) | `skills/<name>/SKILL.md` | Type `/` or let the agent load automatically | Reusable task instructions, scripts, and references loaded on demand. |
 | [Rules](/docs/rules) | `rules/*.md`, `AGENTS.md`, `GEMINI.md` | Always on, file-scoped, or `@`\-mentioned | Persistent coding conventions, style guidelines, and repo constraints. |
 | [Subagents](/docs/subagents) | `agents/<name>.md` or `agents/<name>/agent.md` | Mention with `@` or manage with [`/agents`](/docs/cli/commands/agents) (CLI) | Specialized agents with their own prompts and tools for delegated tasks. |
-| [Plugins](/docs/plugins) | `plugins/<plugin-folder>/` | Manage with [`/plugin`](/docs/plugins) | Installable bundles of skills, rules, subagents, hooks, and MCP servers. |
+| [Plugins](/docs/plugins) and [Marketplace](/docs/marketplace) | `plugins/<plugin-folder>/` | Manage with [`/plugin`](/docs/plugins) or browse the [Marketplace](/docs/marketplace) | Installable bundles of skills, rules, subagents, hooks, and MCP servers. |
 | [Hooks](/docs/hooks) | `hooks.json` | Edit hooks JSON | Shell commands triggered on agent lifecycle events (such as before or after tool calls). |
 | [MCP servers](/docs/mcp) | `mcp_config.json` | Connect with MCP configuration | External tools, APIs, and data sources exposed to the agent. |
+| [MCP Apps](/docs/mcp-apps) | MCP server / plugin | Ship `ui://` HTML resources with MCP tools (App) | Interactive panels inline in chat, in the side panel, full page, or as file viewers. |
+| [Sidecars](/docs/sidecars) | `sidecars/<name>/sidecar.json` | Enable under **Automations** (App) | Background scripts and scheduled helpers managed alongside Antigravity App. |
+| [Custom themes](/docs/themes) | `plugins/<theme>/` (App) or `themes/` (CLI) | Run `/theme` in App or CLI | Custom UI color palettes, wallpapers, and terminal color schemes. |
 | [Dynamic workflows](/docs/dynamic-workflows) | — | Run with [`/run-workflow`](/docs/dynamic-workflows) | Python scripts that orchestrate multiple agents in parallel or staged pipelines. |
 | [`@` mentions](/docs/at-mentions) | — | Type `@` in the prompt or message box | Attach files, directories, rules, and other context directly to a prompt. |
 

@@ -20,7 +20,6 @@ Type `/` inside the prompt box to open the typeahead command selection menu.
 | **[`/btw`](/docs/commands/btw) `<query>`** | Utilities | — | Ask a [side question in the background](/docs/commands/btw) without interrupting the main conversation. |
 | **[`/changelog`](/docs/cli/commands/changelog)** | Utilities | — | Open the [interactive release notes viewer](/docs/cli/commands/changelog) or print CLI changes in headless mode. |
 | **`/clear`** | Utilities | `/new` | Clear the terminal and reset active conversation contexts. |
-| **[`/codesearch`](/docs/cli/commands/codesearch)** | Utilities | `/cs`, `/search` | Removed from Antigravity CLI. Typing `/codesearch`, `/cs`, or `/search` prints a removal notice and no longer opens a search panel. |
 | **[`/compact`](/docs/commands/compact) `[message]`** | Conversations | — | Summarize the conversation so far into a [compaction checkpoint](/docs/commands/compact) to free up context, and optionally continue with `<message>`. |
 | **`/config`** | Configurations | `/settings` | Open the interactive Settings Editor overlay. |
 | **[`/context`](/docs/cli/commands/context)** | Utilities | — | Open the [context usage visualization panel](/docs/cli/commands/context). |
@@ -76,9 +75,10 @@ These hotkeys are always active regardless of which panel, overlay, or prompt is
 | Key | TUI Command | Action Behavior |
 | --- | --- | --- |
 | Esc | `cli.escape` | Closes active panels, halts active streams, or clears empty prompts. |
-| Esc twice | `cli.escape` | On an empty prompt while the agent is idle, opens [transcript mode](/docs/cli/conversations#browsing-and-rewinding-with-transcript-mode) in full-screen mode, or the chat-only rewind picker in inline mode (`v1.5.19+`). |
+| Esc twice | `cli.escape` | On an empty prompt while the agent is idle, opens [transcript mode](/docs/cli/conversations#browsing-and-rewinding-with-transcript-mode) in full-screen mode, or the chat-only rewind picker in inline mode. |
 | Ctrl + C | `cli.escape` | Interrupts the agent’s current turn. When nothing is running, press it twice to exit the CLI. |
 | Ctrl + D | `cli.exit` | Exits the CLI session (only when the prompt box is empty). |
+| Ctrl + Z | `cli.suspend` | Suspends the CLI session to the terminal background. |
 | Ctrl + L | `cli.clear_screen` | Refreshes and clears the visual terminal buffer. |
 | Alt + \[ | `agent_view.focus_left` | Opens [Agent View](/docs/cli/agent-view) or steps one layout left toward the list-only view (`v1.6.0+`). See [Agent View keyboard shortcuts](/docs/cli/agent-view#keyboard-shortcuts) for list actions. |
 | Alt + \] | `agent_view.focus_right` | Steps one [Agent View](/docs/cli/agent-view) layout right toward the single-conversation view (`v1.6.0+`). |
@@ -90,9 +90,10 @@ These keys are active when writing instructions inside the prompt box.
 | Key | TUI Command | Action Behavior |
 | --- | --- | --- |
 | Enter | `cli.enter` | Submits your prompt or active menu selection to the agent. |
-| Shift + Enter / Ctrl + J | `prompt.insert_newline` | Inserts a clean newline without submitting. |
+| Alt + M | `prompt.submit_alternate` | Sends one message the opposite way from your **Queued Messages** setting: after the current step instead of queued until the turn ends, or queued instead of mid-turn. |
+| Alt + Enter / Ctrl + J / Shift + Enter | `prompt.insert_newline` | Inserts a clean newline without submitting. |
 | Shift + Tab | `cli.cycle_mode` | Cycles between execution modes (`default` > `accept-edits` > `auto` > `plan`; `auto` only where available). |
-| Ctrl + V | `edit.paste` | Pastes graphic media files or clipboard blocks into the prompt. |
+| Ctrl + V / Alt + V | `edit.paste` | Pastes text, graphic media files, or clipboard blocks into the prompt. |
 | Ctrl + O | `view.toggle_trajectory` | Expands or collapses detailed tool reasoning outputs. |
 | Ctrl + R | `view.review_artifact` | Opens the Artifact Review panel. |
 | Ctrl + G | `edit.open_editor` | Opens your prompt in your external editor (the `editor` setting; defaults to `$EDITOR`). |
@@ -104,6 +105,7 @@ These keys are active when writing instructions inside the prompt box.
 | Ctrl + E | `—` | Moves the prompt insertion cursor to the end of the line. |
 | Ctrl + \_ / Ctrl + Shift + \- | `edit.undo` | Reverts the last edit. |
 | Ctrl + Shift + Z | `edit.redo` | Redoes the last undone text operation. |
+| Ctrl + Y | `edit.yank` | Pastes (yanks) text from the kill ring. |
 | Ctrl + D | `—` | Forward delete (only when the prompt box is non-empty). |
 | F5 | `voice.start_dictation` | Starts or stops [voice dictation](/docs/cli/commands/voice). |
 | F6 | `live.toggle` | Starts a live voice call, or toggles mute during an active call. |
@@ -119,8 +121,11 @@ These keys are active inside select panels, menus, and scrollable text boxes.
 | ↑ / ↓ | `navigation.up` / `navigation.down` | Scrolls highlighted selections up or down by one item. |
 | PgUp / Shift + ↑ | `navigation.page_up` / `navigation.half_page_up` | PgUp scrolls the active text viewport up one page; Shift + ↑ scrolls up half a page. |
 | PgDn / Shift + ↓ | `navigation.page_down` / `navigation.half_page_down` | PgDn scrolls the active text viewport down one page; Shift + ↓ scrolls down half a page. |
+| Ctrl + Home / Ctrl + End | `navigation.go_to_top` / `navigation.go_to_bottom` | Jumps the active viewport directly to the top or bottom. |
 | ← / → | `navigation.left` / `navigation.right` | Swaps pages inside multipage structures (like the Session Picker). |
 | Tab | `navigation.tab` | Confirms the highlighted slash-command autofill option. |
+| F2 | `item.rename` | Renames the highlighted conversation in the conversation picker. |
+| F4 | `item.delete` | Deletes the highlighted conversation in the conversation picker. |
 
 ### Tool confirmations
 
@@ -130,6 +135,7 @@ These keys are active during confirmation prompts.
 | --- | --- | --- |
 | y | `confirm.yes` | Authorizes the proposed tool, command, or active artifact. |
 | n | `confirm.no` | Rejects the proposed tool, command, or active artifact. |
+| Ctrl + G | `—` | Expands a pending shell command into a full-screen editor inside the CLI so you can edit it before approving (fixed shortcut; doesn’t open your external editor). |
 | Shift + A | `—` | (Inside Review panel) Approves all generated artifacts in one action (built-in shortcut). |
 
 ## Command-line flags
@@ -138,7 +144,7 @@ Pass startup flags when launching `agy` to configure the session or run non-inte
 
 | Flag | Default | Description |
 | --- | --- | --- |
-| **`--mode`** | `""` | Set the agent [execution mode](/docs/cli/modes) for this session: `accept-edits`, `auto` (`v1.3.5+` on macOS and Linux, `v1.4.4+` on Windows; requires the terminal sandbox; not available for business or enterprise accounts; if it isn’t available, the CLI runs in `default` mode and `auto` is hidden from Shift+Tab and `/config`), or `plan`. |
+| **`--mode`** | `""` | Set the agent [execution mode](/docs/cli/modes) for this session: `accept-edits`, `auto` (requires the terminal sandbox; not available for business or enterprise accounts; if it isn’t available, the CLI runs in `default` mode and `auto` is hidden from Shift+Tab and `/config`), or `plan`. |
 | **`--model`** | — | Select the model for the current CLI session (refer to `agy models`). |
 | **`--effort`** | — | Set the [reasoning effort](/docs/cli/commands/effort) for the current CLI session (`low` through `max`, depending on the model). |
 | **`--agent`** | — | Select the agent for the current CLI session (refer to `agy agents`). |
@@ -152,7 +158,7 @@ Pass startup flags when launching `agy` to configure the session or run non-inte
 | **`--json-schema`** | — | JSON schema string or path to a schema file to enforce structured output in print mode. |
 | **`--print-timeout`** | `0s` | Optional time limit for print mode (`0` waits until the turn completes). |
 | **`--disable-slash-commands`** | `false` | Disable slash command and skill expansion in print mode. |
-| **`--sandbox`** | `false` | Run in a terminal sandbox with OS containment restrictions enabled (in `v1.4.4+`, no effect if the sandbox isn’t available on your machine). |
+| **`--sandbox`** | `false` | Run in a terminal sandbox with OS containment restrictions enabled (no effect if the sandbox isn’t available on your machine). |
 | **`--settings`** | `""` | Override `settings.json` keys for this session only (never saved to disk). Pass an inline JSON object starting with `{` or a path to a JSON file. |
 | **`--dangerously-skip-permissions`** | `false` | Auto-approve all tool permission requests without prompting. |
 | **`--hub`** | `false` | Serve the [Antigravity Web UI](/docs/cli/hub/) on a local HTTP port instead of launching the terminal UI (`v1.6.0+`). |
@@ -171,7 +177,7 @@ Run `agy <subcommand>` commands directly from your shell:
 
 | Subcommand | Description |
 | --- | --- |
-| **`agy acp`** | Start the [Agent Client Protocol (ACP)](/docs/cli/acp) stdio server. |
+| **`agy acp`** | Start the [Agent Client Protocol (ACP)](/docs/ide/extensions/acp/) stdio server so ACP editors can run Antigravity CLI. |
 | **`agy agents`** (`agent`) | List available custom agents. |
 | **`agy agentview`** | Open the interactive CLI in [Agent View](/docs/cli/agent-view) (`v1.6.0+`). Supports `--needs-you`, `--remote-agent`, and an optional `[search]` query. |
 | **`agy changelog`** | Show [changelog and release notes](/docs/cli/commands/changelog). |
@@ -187,7 +193,7 @@ Run `agy <subcommand>` commands directly from your shell:
 | **`agy remote-control`** | Manage the [Remote Control](/docs/remote-control?tab=cli) background daemon (`start`, `status`, `stop`). |
 | **`agy server`** | Manage the [shared local CLI server](/docs/cli/agent-view#shared-local-cli-server) (`start`, `status`, `stop`, `restart`, `run`) (`v1.6.0+`). |
 | **`agy update`** | Update Antigravity CLI to the latest version. |
-| **`agy usage`** | Show your [model quota](/docs/cli/commands/usage) without starting the TUI (`v1.5.22+`). Add `--json` or `--output-format` (`text`, `json`, `stream-json`) for scripts. |
+| **`agy usage`** | Show your [model quota](/docs/cli/commands/usage) without starting the TUI. Add `--json` or `--output-format` (`text`, `json`, `stream-json`) for scripts. |
 
 ## Configuration keys (`settings.json`)
 
@@ -210,14 +216,14 @@ To get autocomplete and validation in editors such as VS Code, add `"$schema": "
 
 | Option Key Name | Value Type | System Default | Parameter Characteristics & Options |
 | --- | --- | --- | --- |
-| **`agentMode`** | string | `"auto"` where available (`v1.5.7+`), otherwise `""` (default mode) | Default startup [execution mode](/docs/cli/modes): `""` (standard `default` mode), `"accept-edits"` (auto-approve workspace file edits), `"auto"` (`v1.3.5+` on macOS and Linux, `v1.4.4+` on Windows; requires the terminal sandbox; auto-approves workspace edits, allows reading files outside the workspace without prompting in `v1.5.14+`, automatically approves safe edits in other VCS repositories and non-replacing additions on safe non-hidden, non-system paths while other outside-workspace writes still prompt, runs commands in the terminal sandbox by default, and automatically checks any command that needs to run outside the sandbox so safe, reversible commands run without prompting while irreversible actions still prompt; not available for business or enterprise accounts; if it isn’t available, the CLI runs in `default` mode and `auto` is hidden from Shift + Tab and `/config`), or `"plan"` (research and outline steps before writing code). Can be overridden per session with `--mode`. |
+| **`agentMode`** | string | `"auto"` where available, otherwise `""` (default mode) | Default startup [execution mode](/docs/cli/modes): `""` (standard `default` mode), `"accept-edits"` (auto-approve workspace file edits), `"auto"` (requires the terminal sandbox; auto-approves workspace edits, allows reading files outside the workspace without prompting, automatically approves safe edits in other VCS repositories and non-replacing additions on safe non-hidden, non-system paths while other outside-workspace writes still prompt, runs commands in the terminal sandbox by default, and automatically checks any command that needs to run outside the sandbox so safe, reversible commands run without prompting while irreversible actions still prompt; not available for business or enterprise accounts; if it isn’t available, the CLI runs in `default` mode and `auto` is hidden from Shift + Tab and `/config`), or `"plan"` (research and outline steps before writing code). Can be overridden per session with `--mode`. |
 | **`agentViewOnStart`** | boolean | `false` | Opens bare interactive sessions directly in [Agent View](/docs/cli/agent-view) on the next launch (`v1.6.0+`). Local sessions attach to or start the shared local CLI server unless `--no-server` is passed. Launches with `-c`, `-r`, `--conversation`, `--resume`, `-i`, or `--remote-control` stay in single-conversation view. |
 | **`sharedServer`** | string | `"off"` | Controls default attachment to the [shared local CLI server](/docs/cli/agent-view#shared-local-cli-server) for local interactive sessions (`v1.6.0+`): `"off"` (stay standalone unless `--server`, `agy agentview`, or `agentViewOnStart` is used), `"attach"` (attach when a server is already running; otherwise stay standalone), or `"auto-start"` (attach to a running server, or start one in the background when inactive). Takes effect on the next launch. |
-| **`colorScheme`** | string | `"terminal"` | Color theme: `"light"`, `"solarized light"`, `"colorblind-friendly light"`, `"dark"`, `"solarized dark"`, `"colorblind-friendly dark"`, `"tokyo night"`, `"terminal"` (inherits native shell colors), `"adaptive"` (`v1.5.23+`; switches between `lightColorScheme` and `darkColorScheme` when your terminal’s background changes between light and dark), or the name of a [custom color theme](/docs/themes?tab=cli) in `~/.gemini/antigravity-cli/themes/` (`v1.6.1+`). |
-| **`lightColorScheme`** | string | `"light"` | The scheme `"adaptive"` uses on a light terminal background (`v1.5.23+`): `"light"`, `"solarized light"`, `"colorblind-friendly light"`, `"terminal"`, or a custom light theme (`v1.6.1+`). Ignored by other color schemes. |
-| **`darkColorScheme`** | string | `"dark"` | The scheme `"adaptive"` uses on a dark terminal background (`v1.5.23+`): `"dark"`, `"solarized dark"`, `"colorblind-friendly dark"`, `"tokyo night"`, `"terminal"`, or a custom dark theme (`v1.6.1+`). Ignored by other color schemes. |
+| **`colorScheme`** | string | `"terminal"` | Color theme: `"light"`, `"solarized light"`, `"colorblind-friendly light"`, `"dark"`, `"solarized dark"`, `"colorblind-friendly dark"`, `"tokyo night"`, `"terminal"` (inherits native shell colors), `"adaptive"` (switches between `lightColorScheme` and `darkColorScheme` when your terminal’s background changes between light and dark), or the name of a [custom color theme](/docs/themes?tab=cli) in `~/.gemini/antigravity-cli/themes/` (`v1.6.1+`). |
+| **`lightColorScheme`** | string | `"light"` | The scheme `"adaptive"` uses on a light terminal background: `"light"`, `"solarized light"`, `"colorblind-friendly light"`, `"terminal"`, or a custom light theme (`v1.6.1+`). Ignored by other color schemes. |
+| **`darkColorScheme`** | string | `"dark"` | The scheme `"adaptive"` uses on a dark terminal background: `"dark"`, `"solarized dark"`, `"colorblind-friendly dark"`, `"tokyo night"`, `"terminal"`, or a custom dark theme (`v1.6.1+`). Ignored by other color schemes. |
 | **`altScreenMode`** | string | `"default"` | Screen buffer usage: `"default"` (renders the conversation inline and opens full-screen views in the alternate screen), `"always"` (runs the whole TUI in the alternate screen), or `"never"` (never uses the alternate screen; available only in `settings.json`). |
-| **`toolPermission`** | string | `"request-review"` | Global safety presets: `"request-review"` (prompts for write, bash, web, and MCP tools unless an allow rule covers them), `"proceed-in-sandbox"` (runs terminal commands without prompting when the sandbox is on and the command runs inside it; in `v1.4.4+`, behaves like `"request-review"` if the sandbox isn’t available), `"always-proceed"` (runs commands, web requests, and MCP tools without prompting unless an ask or deny rule matches), or `"strict"` (prompts before every tool action, including file reads, even if an allow rule matches). Deny rules apply in every mode. |
+| **`toolPermission`** | string | `"request-review"` | Global safety presets: `"request-review"` (prompts for write, bash, web, and MCP tools unless an allow rule covers them), `"proceed-in-sandbox"` (runs terminal commands without prompting when the sandbox is on and the command runs inside it; behaves like `"request-review"` if the sandbox isn’t available), `"always-proceed"` (runs commands, web requests, and MCP tools without prompting unless an ask or deny rule matches), or `"strict"` (prompts before every tool action, including file reads, even if an allow rule matches). Deny rules apply in every mode. |
 | **`artifactReviewPolicy`** | string | `"asks-for-review"` | Whether the agent waits for your review when it asks for feedback on an artifact, such as an implementation plan: `"asks-for-review"` (always waits), `"agent-decides"` (currently the same as `"asks-for-review"`), or `"always-proceed"` (never waits). Doesn’t affect file edits. |
 | **`notifications`** | boolean | `false` | Rings the terminal bell and shows a desktop notification when the agent needs your approval or an answer, or finishes its turn. |
 | **`showTips`** | boolean | `true` | Displays helpful usage tips while the agent is generating responses. |
@@ -225,8 +231,8 @@ To get autocomplete and validation in editors such as VS Code, add `"$schema": "
 | **`editor`** | string | `"auto"` | External editor for opening artifacts and files and for composing prompts (Ctrl + G): `"auto"` (uses `$EDITOR`, then falls back to `vim`, or to `edit` and `notepad` on Windows), `"vim"`, `"emacs"`, or any other editor command. |
 | **`editorMode`** | string | `"default"` | Prompt editing model: `"default"` (flat text editing) or `"vim"` (modal editing). Distinct from `editor`, which selects an external program. Refer to [Vim editor mode](/docs/cli/vim-editor-mode). |
 | **`vimInsertFirst`** | boolean | `false` | Starts Vim editing in Insert mode and makes a bare Enter submit. Requires `editorMode` set to `"vim"`. |
-| **`allowNonWorkspaceAccess`** | boolean | `false` | Lets the agent read and edit files outside your workspace folders, subject to `toolPermission`, `agentMode`, and your permission rules (in `auto` mode in `v1.5.14+`, reading outside-workspace files is already allowed by default, and safe edits in other VCS repositories as well as non-replacing additions on safe non-hidden, non-system paths are automatically approved; other outside-workspace writes still ask unless this setting is `true` or a `write_file` allow rule matches). |
-| **`enableTerminalSandbox`** | boolean | `false` | Restricts all local execution commands launched by agents to OS containment rings (in `v1.4.4+`, no effect if the sandbox isn’t available on your machine). |
+| **`allowNonWorkspaceAccess`** | boolean | `false` | Lets the agent read and edit files outside your workspace folders, subject to `toolPermission`, `agentMode`, and your permission rules (in `auto` mode, reading outside-workspace files is already allowed by default, and safe edits in other VCS repositories as well as non-replacing additions on safe non-hidden, non-system paths are automatically approved; other outside-workspace writes still ask unless this setting is `true` or a `write_file` allow rule matches). |
+| **`enableTerminalSandbox`** | boolean | `false` | Restricts all local execution commands launched by agents to OS containment rings (no effect if the sandbox isn’t available on your machine). |
 | **`useG1Credits`** | boolean | `false` | Uses your AI credits for model requests after your plan’s quota runs out. Not available for business accounts. |
 | **`verbosity`** | string | `"medium"` | Visual verbosity level: `"high"` (renders every tool call, command, and thought in full), `"medium"` (groups related tool calls and thoughts into summaries while keeping commands and responses visible), or `"low"` (renders only responses and collapses tool activity into a token usage summary). |
 | **`runningLightSpeed`** | string | `"medium"` | Visual running light progress animation speed: `"fast"`, `"medium"`, `"slow"`, or `"off"`. |

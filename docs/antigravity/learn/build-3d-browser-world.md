@@ -18,7 +18,7 @@ Availability and prerequisites
 | Requirement | Details |
 | --- | --- |
 | **Format** | Single starter prompt + live visual check |
-| **Antigravity surface** | [Antigravity App](/download) (`v2.30.0+` for the built-in browser; `v2.31.0+` for download prompts) or Antigravity CLI (`agy`) |
+| **Antigravity surface** | [Antigravity App](/download) or Antigravity CLI (`agy`) |
 | **Local tools** | Node.js `22+` (for `node --test`, plus `npx` for CLI `/browser`) and Python 3 (to serve static files). Internet access is required for the Three.js CDN module. |
 | **Browser backend** | Built-in browser on eligible App accounts (personal, Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, and Google Cloud pay-as-you-go). Local Google Chrome `v144+` with `chrome://inspect/#remote-debugging` turned on for CLI and free-tier or unmanaged Workspace accounts. |
 | **MCP or plugins** | None. No Blender, Unity, or external texture packs required. |
@@ -152,7 +152,7 @@ Export your island as a standard 3D model file you can open in other 3D apps:
 Add a top-right HUD button that downloads the island as a standard 3D model file (.glb) you can open in other 3D apps using Three.js's built-in GLTFExporter (three/addons/exporters/GLTFExporter.js), then verify in /browser that clicking it triggers a clean download with zero console errors.
 ```
 
-In the Antigravity App built-in browser (`v2.31.0+`), `blob:` file downloads pause once for approval. Click **Yes, allow this time** when prompted.
+In the Antigravity App built-in browser, `blob:` file downloads pause once for approval. Click **Yes, allow this time** when prompted.
 
 * * *
 

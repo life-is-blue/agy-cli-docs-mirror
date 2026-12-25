@@ -23,7 +23,7 @@ Use this table to compare Antigravity’s remote options:
 
 Check that both machines meet these requirements:
 
-*   **Local computer**: Antigravity App (`v2.33.0+` on macOS, Windows, or Linux) and OpenSSH (`ssh` or `ssh.exe` in `PATH`, or set `ANTIGRAVITY_SSH_BIN`).
+*   **Local computer**: Antigravity App (on macOS, Windows, or Linux) and OpenSSH (`ssh` or `ssh.exe` in `PATH`, or set `ANTIGRAVITY_SSH_BIN`).
 *   **Remote OS**: 64-bit Linux (`x86_64` or `arm64`) with `glibc` 2.26+ (such as Ubuntu 18.04+, Debian 10+, or RHEL 8+). macOS, Windows, and `musl` Linux (such as Alpine) aren’t supported.
 *   **SSH port forwarding**: `AllowTcpForwarding yes` (or `local`) in `sshd_config` on the host and any `ProxyJump` host.
 *   **Storage and network**: Outbound HTTPS access and a writable, executable `$HOME` directory (`~/.antigravity-hub-server/` for the server and `~/.gemini/` for agent data).

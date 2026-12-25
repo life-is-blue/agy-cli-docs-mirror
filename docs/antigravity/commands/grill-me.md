@@ -30,10 +30,6 @@ Select an answer, or type your own in **Other (write your answer)**, and then cl
 
 The message box stays available while a question is open, so you can type a follow-up and press Enter to queue it.
 
-Note
-
-In versions earlier than 2.26.0, each question replaces the message box, and **Cancel** is a button at the bottom of the card.
-
 ### Antigravity CLI
 
 Type the command in the interactive prompt:
@@ -69,7 +65,7 @@ To turn your answers into a plan you can review, stack [`/plan`](/docs/plan) and
 /plan /grill-me Add per-user rate limiting to the bookmarks API
 ```
 
-The agent interviews you one question at a time, then writes an [implementation plan](/docs/implementation-plan) based on your answers. The agent then waits for you to review and approve the plan before it changes any code, whatever your [artifact review policy](/docs/artifact-review) is. In the Antigravity App, click **Proceed** to approve it.
+The agent interviews you one question at a time, then writes an [implementation plan](/docs/implementation-plan) based on your answers. The agent then waits for you to review and approve the plan before it changes any code, whatever your [plan review policy](/docs/implementation-plan#plan-review-policy) is. In the Antigravity App, click **Proceed** to approve it.
 
 ## When to use `/grill-me`
 

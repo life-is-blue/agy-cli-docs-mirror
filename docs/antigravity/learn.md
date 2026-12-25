@@ -6,9 +6,9 @@ Effective work with AI agents starts with how you frame problems, share the righ
 
 | Your goal | Start here | What you get |
 | --- | --- | --- |
-| **Writing, research, and everyday knowledge work** | [Getting started with Knowledge Work](/docs/learn/knowledge-work) and [Knowledge Work guides](#knowledge-work-guides) | Day-1 workspace setup, Google Workspace connections, inline document review, safe team sharing, and step-by-step walkthroughs with sample files. |
+| **Writing, research, and everyday knowledge work** | [Getting started with Knowledge Work](/docs/learn/knowledge-work) and [Knowledge Work](#knowledge-work) | Day-1 workspace setup, Google Workspace connections, inline document review, safe team sharing, and step-by-step walkthroughs with sample files. |
 | **New to AI agents** | [AI foundations](#ai-foundations) in order | Core mental models for prompting, context hygiene, tools, and verification. |
-| **Matching features to a task** | [Choosing your workflow](#choosing-your-workflow) | Side-by-side guides for picking where to work, adding extensions, using multiple agents, working remotely, setting permissions, and setting up Knowledge Work. |
+| **Matching features to a task** | [Decision guides](#decision-guides) | Side-by-side guides for picking where to work, adding extensions, using multiple agents, working remotely, and setting permissions and automation. |
 | **Learn by building software** | [Build guides](#build-guides) | Playable 3D worlds and real-time browser games built from an empty folder with runnable prompts. |
 | **Scaling existing workflows** | [Context windows and tokens](/docs/learn/context-and-tokens) and [Verification and guardrails](/docs/learn/verification-and-guardrails) | Antigravity context commands (`/compact`, `/btw`), sandboxing, hooks, and review gates. |
 
@@ -54,59 +54,51 @@ Pair automated tests, live browser checks, permissions, hooks, and sandboxing to
 
 * * *
 
-## Choosing your workflow
+## Decision guides
 
-Pick the simplest setup for the task in front of you: where to work, how to extend Antigravity, when to use multiple agents, how to work remotely, what can run without asking, and how to set up the Knowledge Work workspace.
+Pick the simplest setup for the task in front of you: where to work, how to extend Antigravity, when to use multiple agents, how to work remotely, and what can run without asking.
 
 [
 
-Workflows
+Decision guide
 
-Choosing a surface
+Choose a surface
 
-Compare the desktop App, terminal CLI, code-editor extensions, and Python library (SDK), and see what carries over when you switch.
+Compare the desktop App, Mobile, Web, terminal CLI, code-editor extensions, and Python SDK, and see what carries over when you switch.
 
 ](/docs/learn/choosing-a-surface/)[
 
-Workflows
+Decision guide
 
-Extending Antigravity
+Choose how to extend
 
 Start with built-in tools, then add only what you need: skills, external connections (MCP), interactive panels, background helpers, or plugins.
 
 ](/docs/learn/extending-antigravity/)[
 
-Workflows
+Decision guide
 
-Choosing an agent pattern
+Choose an agent pattern
 
 Match your task to a single chat, Orchestrator (planner + fast model), /boost for one tough problem, /swarm for collaborating helpers, or /run-workflow for repeatable multi-step runs.
 
 ](/docs/learn/choosing-an-agent-pattern/)[
 
-Workflows
+Decision guide
 
-Working remotely
+Choose a remote workflow
 
-Choose between Connect over SSH, Remote Control, and Remote Agents based on where you type and where Antigravity works.
+Choose between Connect over SSH, Remote Control, Remote Agents, and CLI Browser web UI (--hub) based on where you type and where Antigravity works.
 
 ](/docs/learn/working-remotely/)[
 
-Workflows
+Decision guide
 
-Permissions and unattended runs
+Choose permissions and automation
 
 Set how much Antigravity can do without asking, and pick between in-chat timers (/schedule), background jobs (/automation), and one-shot terminal runs (agy -p).
 
-](/docs/learn/permissions-and-unattended-runs/)[
-
-Knowledge Work
-
-Getting started with Knowledge Work
-
-Set up the Knowledge Work layout, connect local folders and Google Workspace, review drafts with inline comments, and share work safely with teammates.
-
-](/docs/learn/knowledge-work/)
+](/docs/learn/permissions-and-unattended-runs/)
 
 * * *
 
@@ -162,11 +154,37 @@ Open build guide
 
 ](/docs/learn/build-3d-pop-out-poster-studio/)
 
+[
+
+![Cozy Main Street centered on an Ambient Dark backdrop under a frosted dark-glass Build a virtual street with your friends pill, showing three Golden Autumn twilight storefronts with drifting maple leaves and waving animal shopkeepers (Midnight Book Emporium with an owl, Sugarplum Bakehouse with a corgi, and Fireside Cat Cafe with a tabby cat) beneath a glowing crescent moon.](/assets/image/docs/learn/build-cozy-main-street-poster.webp)
+
+Build guide
+
+Build and host your own shareable main street
+
+Build and publish Cozy Main Street, a shared virtual neighborhood with Nano Banana storybook art, Cloud Firestore, and Google Sign-In, straight from Remote Agents to a live .cloud.run link.
+
+1 promptRemote AgentsWeb, App, Mobile & CLI
+
+Open build guide
+
+](/docs/learn/build-cozy-main-street/)
+
 * * *
 
-## Knowledge Work guides
+## Knowledge Work
 
-Practice everyday knowledge work workflows with downloadable or auto-generated sample files. Follow step-by-step guides built for writing, research, and team review in the Antigravity App.
+Set up the Knowledge Work layout in the Antigravity App and practice everyday writing, research, and team review workflows with step-by-step guides.
+
+[
+
+Day-1 setup
+
+Getting started with Knowledge Work
+
+Set up the Knowledge Work layout, connect local folders and Google Workspace, review drafts with inline comments, and share work safely with teammates.
+
+](/docs/learn/knowledge-work/)
 
 [
 

@@ -4,7 +4,7 @@ Learn how to migrate your legacy Antigravity workflows to modern, standard [Agen
 
 Changes to workflows
 
-Legacy Markdown workflows are deprecated. For step-by-step prompt instructions, move them to **[Agent skills](/docs/skills)** by running [`/migrate-workflows`](#using-migrate-workflows) in the Antigravity App 2.12.0 or later, or by following the [manual migration guide](#manual-migration-guide). For multi-agent orchestration, use [Dynamic Workflows](/docs/dynamic-workflows).
+Legacy Markdown workflows are deprecated. For step-by-step prompt instructions, move them to **[Agent skills](/docs/skills)** by running [`/migrate-workflows`](#using-migrate-workflows) in the Antigravity App, or by following the [manual migration guide](#manual-migration-guide). For multi-agent orchestration, use [Dynamic Workflows](/docs/dynamic-workflows).
 
 Tip
 
@@ -45,11 +45,11 @@ The Antigravity App provides an automated migration command that discovers your 
 
 ### Using `/migrate-workflows`
 
-The `/migrate-workflows` command is available only in the Antigravity App 2.12.0 and later, not in the Antigravity CLI or the Antigravity IDE. To migrate without the Antigravity App, follow the [manual migration guide](#manual-migration-guide).
+The `/migrate-workflows` command is available only in the Antigravity App, not in the Antigravity CLI or the Antigravity IDE. To migrate without the Antigravity App, follow the [manual migration guide](#manual-migration-guide).
 
 Complete the following steps to automatically migrate your workflows:
 
-1.  Open the Antigravity App 2.12.0 or later.
+1.  Open the Antigravity App.
 2.  Run the migration command:
     
     ```prompt

@@ -25,7 +25,7 @@ Describe what you want to build, and Antigravity handles the Google Cloud setup 
 
 Availability
 
-*   **Where it works**: Available in [Remote Agents](/docs/remote-agents) across the **Antigravity App** (`2.28.3+`, switch the runtime selector from **This Computer** to **Remote**), the **web** ([antigravity.google.com](https://antigravity.google.com)), [Antigravity Mobile](/docs/mobile/overview) (Android, iOS, and iPadOS), and **Antigravity CLI** (`agy --remote-agent`). Not available in local sessions.
+*   **Where it works**: Available in [Remote Agents](/docs/remote-agents) across the **Antigravity App** (switch the runtime selector from **This Computer** to **Remote**), the **web** ([antigravity.google.com](https://antigravity.google.com)), [Antigravity Mobile](/docs/mobile/overview) (Android, iOS, and iPadOS), and **Antigravity CLI** (`agy --remote-agent`). Not available in local sessions.
 *   **Eligible accounts**: Requires a personal Google Account on **Google AI Pro** or **Google AI Ultra** (not available on Free plans, Google AI Plus, or work or school accounts). Connect Google Cloud with the same personal Google Account signed in to Antigravity.
 *   **Starter Tier fallback**: No-cost **Google Cloud Starter Tier** availability depends on account and regional eligibility (see [Google Cloud Starter Tier eligibility](https://docs.cloud.google.com/docs/starter-tier#eligibility)). If your account isn’t eligible for Starter Tier, you can still deploy using your own standard Google Cloud project with billing enabled.
 
@@ -120,7 +120,7 @@ If your account isn’t eligible for Starter Tier—or when you need more than 1
 
 ### Managing live apps in the sidecar
 
-Where the **Apps** sidecar is enabled in the **Antigravity App** (`2.38.0+`, in a **Remote** conversation) and on [antigravity.google.com](https://antigravity.google.com), open **Apps** in the right side panel to manage deployments without running commands. On **Antigravity Mobile**, **Antigravity CLI**, or any session without the **Apps** sidecar, manage deployments through chat.
+Where the **Apps** sidecar is enabled in the **Antigravity App** (in a **Remote** conversation) and on [antigravity.google.com](https://antigravity.google.com), open **Apps** in the right side panel to manage deployments without running commands. On **Antigravity Mobile**, **Antigravity CLI**, or any session without the **Apps** sidecar, manage deployments through chat.
 
 ![The Apps sidecar showing a No-cost Starter Tier project with three deployed Cloud Run apps, Cloud Run and mapped .cloud.run URLs, a 3 of 10 no-cost apps quota bar, and an Upgrade button](/assets/image/docs/apps/apps-sidecar-live.png)
 

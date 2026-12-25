@@ -38,21 +38,20 @@ You can change your preset in three places:
 
 *   **For all projects**: Open **Settings** > **Permissions** > **Permission Preset** (**This Computer** if remote agents are available to you).
 *   **For a single project**: Override the global preset under **Settings** > **Projects**. Projects default to **Inherit Global** upon creation, which follows your global preset.
-*   **From the message box** (`v2.23.0+`): Choose a preset from the permissions picker. Picking a preset applies to the **active conversation** (or the next conversation started from the home screen) without changing your global or project default. To return the conversation to your configured default, select the preset marked **From settings**.
+*   **From the message box**: Choose a preset from the permissions picker. Picking a preset applies to the **active conversation** (or the next conversation started from the home screen) without changing your global or project default. To return the conversation to your configured default, select the preset marked **From settings**.
 
 Refer to **[Agent permissions](/docs/permissions)** for the full preset behavior, including file access, MCP tools, and web page reads.
 
-Preset consolidation and Auto availability
+Auto availability
 
-*   **`v2.39.0+` consolidation**: **Default** and **Request Review** are merged into **Request Review** (earlier versions labeled the sandboxed preset **Default**).
-*   **Auto availability**: Requires the sandbox (`v2.23.0+` macOS/Linux, `v2.26.0+` Windows; shown as **Auto (Preview)** in `v2.29.0` and earlier). Not available on business or enterprise accounts, including [Antigravity in Gemini Enterprise](/docs/enterprise).
+**Auto** requires the terminal sandbox. It is available on personal accounts, [Google Cloud pay-as-you-go](/docs/gemini-api), and organizations whose [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) **Permission preset** allows **Auto** or **Turbo**, and isn’t available on Google Cloud console–managed [Gemini Enterprise](/docs/enterprise) accounts.
 
 #### Unsandboxed commands
 
 Some commands cannot work inside the sandbox—for example, those needing network access or talking to system services. The agent can request to run such commands outside the sandbox, where they run on your host with full privileges:
 
 *   **Request Review**: Requests to run outside the sandbox always pause for your approval, unless the command is already covered by a `command` allow or deny rule. (On hosts without a terminal sandbox, every command requires approval.)
-*   **Auto** (`v2.23.0+` on macOS and Linux, `v2.26.0+` on Windows): Antigravity automatically checks commands that need to run outside the sandbox so safe, reversible commands run without prompting, while risky or irreversible commands still pause for your approval (unless covered by a `command` allow or deny rule).
+*   **Auto**: Antigravity automatically checks commands that need to run outside the sandbox so safe, reversible commands run without prompting, while risky or irreversible commands still pause for your approval (unless covered by a `command` allow or deny rule).
 
 To let a specific command run without prompting—inside or outside the sandbox—add a `command` allow rule:
 
@@ -153,13 +152,13 @@ The sandbox is built on native operating system primitives, so there are no virt
 
 | Key | Type and default | Description |
 | --- | --- | --- |
-| **`agentMode`** | `string` (`"auto"` where available in `v1.5.7+`, else `""`) | `"auto"` enables the sandbox automatically and auto-evaluates commands outside it so safe, reversible ones proceed while risky or irreversible ones ask ([Choose an execution mode](/docs/cli/modes)). |
+| **`agentMode`** | `string` (`"auto"` where available, else `""`) | `"auto"` enables the sandbox automatically and auto-evaluates commands outside it so safe, reversible ones proceed while risky or irreversible ones ask ([Choose an execution mode](/docs/cli/modes)). |
 | **`enableTerminalSandbox`** | `boolean` (`false`) | Runs agent commands inside the sandbox (`auto` mode turns this on automatically). |
 | **`toolPermission`** | `string` (`"request-review"`) | Outside `auto` mode, `"proceed-in-sandbox"` runs sandboxed commands automatically and asks before commands outside it ([Settings](/docs/settings)). |
 
 Note
 
-`auto` mode is available in `v1.3.5+` on **macOS and Linux** and `v1.4.4+` on **Windows** for personal accounts when the sandbox is available.
+`auto` mode is available on **macOS, Linux, and Windows** for personal accounts and [Google Cloud project pay-as-you-go](/docs/gemini-api) when the sandbox is available.
 
 #### CLI flags
 
@@ -180,7 +179,7 @@ The CLI supports the following sandbox and execution flags:
 
 #### If the sandbox isn’t available
 
-Starting in `v1.4.4`, the following applies if the sandbox isn’t available on your machine (for example, on Windows 10, earlier Windows 11 builds, or Linux hosts and some containers that block unprivileged user namespaces):
+The following applies if the sandbox isn’t available on your machine (for example, on Windows 10, earlier Windows 11 builds, or Linux hosts and some containers that block unprivileged user namespaces):
 
 *   `enableTerminalSandbox` and `--sandbox` have no effect.
 *   `proceed-in-sandbox` behaves like `request-review`.
@@ -199,7 +198,7 @@ The sandbox derives its access boundaries from your **[Permissions](/docs/permis
 
 The agent can also request to run a command outside the sandbox on its own—for example, to retry a command that failed due to sandbox restrictions. On Windows, this includes some package installs and commands that connect to servers running outside the sandbox. How Antigravity CLI handles these requests depends on your mode:
 
-*   **`auto` mode** (`v1.3.5+` on macOS and Linux, `v1.4.4+` on Windows): Antigravity CLI automatically evaluates commands that need to run outside the sandbox so safe, reversible commands run without prompting while irreversible commands still prompt for confirmation.
+*   **`auto` mode**: Antigravity CLI automatically evaluates commands that need to run outside the sandbox so safe, reversible commands run without prompting while irreversible commands still prompt for confirmation.
 *   **Modes other than `auto`**: These requests always require your approval unless the command matches a `command` allow rule (an `unsandboxed` allow rule for business and enterprise accounts).
 
 #### Example
@@ -260,7 +259,6 @@ For other accounts, these requests use the standard command prompt, and “alway
 Explore related documentation and guides:
 
 *   **[Verification and guardrails](/docs/learn/verification-and-guardrails)**: Pair OS-level sandboxing with permissions, tests, and diff review.
-*   **[Agent permissions](/docs/permissions)**: Configure allow, deny, and ask rules.
-*   **[Agent settings](/docs/agent-settings)**: Command execution policies and file access controls.
+*   **[Agent permissions](/docs/permissions)**: Configure allow, deny, and ask rules, command execution policies, and file access controls.
 *   **[Settings](/docs/settings)**: Global application and CLI preferences.
 *   **[Projects](/docs/projects)**: Multi-folder configuration and per-project settings.

@@ -45,7 +45,7 @@ A project owner or administrator completes these steps once in the [Google Cloud
 
 ### Sign in with your project
 
-Requires Antigravity App `v2.31.0+`, Antigravity CLI `v1.4.11+`, or a current [IDE extension](/docs/ide/extensions).
+Available in the Antigravity App, Antigravity CLI, and [IDE extensions](/docs/ide/extensions).
 
 ### Antigravity App
 
@@ -139,7 +139,7 @@ Requests sent in Agent Platform Express Mode target projectless endpoints and do
 
 Using a personal Google Account?
 
-Personal Google Accounts can also run Gemini models with a personal Gemini API key from Google AI Studio, billed at Gemini API pricing—either in the desktop [Antigravity App](/docs/models#bring-your-own-gemini-api-key) (`v2.38.0+`, for local conversations) or in [Antigravity CLI](/docs/install?tab=cli#using-a-gemini-api-key).
+Personal Google Accounts can also run Gemini models with a personal Gemini API key from Google AI Studio, billed at Gemini API pricing—either in the desktop [Antigravity App](/docs/models#bring-your-own-gemini-api-key) (for local conversations) or in [Antigravity CLI](/docs/install?tab=cli#using-a-gemini-api-key).
 
 ### Gemini API key (CLI & Python SDK)
 

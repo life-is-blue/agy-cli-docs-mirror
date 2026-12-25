@@ -72,7 +72,7 @@ Expand the step to see the following:
 
 Click an agent card to open that agent’s conversation in the side panel, where you can read its prompt, watch its tool calls, approve its pending requests, or send it a message. Workflow agents don’t appear in your main conversation list; you open them from their cards.
 
-![The Antigravity App with a workflow step on the left and, on the right, the conversation of the List modules in src/bookstore agent, showing its prompt and a pending Allow read access to this path? request](/assets/image/docs/dynamic-workflows/app-workflow-agent-panel-v3.png)
+![The Antigravity App with a workflow step on the left and, on the right, the conversation of the List modules in src/bookstore agent, showing its prompt and a pending Allow read access to this path? request](/assets/image/docs/dynamic-workflows/app-workflow-agent-panel-v4.png)
 
 When the workflow finishes, the main agent reads its results and replies in the conversation. To stop a workflow early, stop the conversation. Stopping the parent conversation also stops every running workflow agent.
 
@@ -222,7 +222,7 @@ Antigravity offers several ways to split work across agents:
 
 | Use | When you want |
 | --- | --- |
-| **[Orchestrator](/docs/models#orchestrator)** | A single conversation where a top-tier planner model (such as `Gemini Neon`, `Gemini Carbon`, `Gemini Argon`, or `Claude Opus 5.5`) plans and reviews while routing routine tool execution to a faster executor model (such as `Gemini Helium` or `Gemini Hydrogen`). |
+| **[Orchestrator](/docs/models#orchestrator)** | A single conversation where a top-tier planner model (such as `Gemini Neon`, `Gemini Carbon`, or `Claude Opus 5.5`) plans and reviews while routing routine tool execution to a faster executor model (such as `Gemini Helium` or `Gemini Hydrogen`). |
 | **[Subagents](/docs/subagents)** | To delegate one task, such as a research question or a build, while you keep working. |
 | **Dynamic Workflows (`/run-workflow`)** | Predictable, scripted control flow: the same check across a list of files or packages, staged steps in sequence, or a reviewer-and-fixer loop where agents return structured results to a script instead of talking to each other. |
 | **[`/swarm`](/docs/swarm)** | Peers collaborating on a shared message board to split a feature, bug bash, or investigation and coordinate directly (`@name`). |

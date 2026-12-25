@@ -76,7 +76,7 @@ Account and billing differences:
 
 If you have a personal Google Account, you can use your own Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) to bill local conversation model usage directly at Gemini Developer API pricing instead of using your Antigravity plan quota:
 
-*   **Antigravity App (desktop, `v2.38.0+`)**: Add your key in **Settings** > **Models** > **API Keys** and relaunch the app. Applies to local conversations and commit message generation only (Gemini models); cloud conversations and other features continue using your Antigravity plan. Refer to [Bring your own Gemini API key](/docs/models#bring-your-own-gemini-api-key) for setup steps and limitations.
+*   **Antigravity App (desktop)**: Add your key in **Settings** > **Models** > **API Keys** and relaunch the app. Applies to local conversations and commit message generation only (Gemini models); cloud conversations and other features continue using your Antigravity plan. Refer to [Bring your own Gemini API key](/docs/models#bring-your-own-gemini-api-key) for setup steps and limitations.
 *   **Antigravity CLI**: Configure `modelProvider: "gemini"` and `GEMINI_API_KEY`. Refer to [Using a Gemini API key](/docs/install?tab=cli#using-a-gemini-api-key).
 
 Personal Gemini API keys aren’t supported for Google Workspace, [Gemini Enterprise](/docs/business), or managed enterprise accounts.

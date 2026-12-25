@@ -84,7 +84,7 @@ Select your role to sign in or set up Antigravity for your organization:
 
 *   **Switch plans or projects**: Open **Settings > Account** in the Antigravity App and click **Manage** next to **Your plan**.
 *   **When credits run out**: Ask your Workspace administrator to add prepaid credits or turn on auto-reload.
-*   **Available models**: See [Supported models](#supported-models) below for included Gemini 4 models and administrator-managed third-party models.
+*   **Available models**: See [Supported models](#supported-models) below for included Gemini models and administrator-managed third-party models.
 
 #### Start building
 

@@ -10,7 +10,7 @@ Availability and prerequisites
 
 *   **`/plan`**: Available on **all plans** in the **Antigravity App**, **Antigravity CLI**, and **Antigravity IDE**. Antigravity drafts a reviewable [Implementation Plan](/docs/implementation-plan) artifact and waits for your approval before editing files.
 *   **`/browser`**: Built-in browser checks run in the **Antigravity App** on personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans (when **Browser access** is enabled by your administrator), and connected Google Cloud pay-as-you-go projects (refer to [Browser use](/docs/browser) for minimum App versions). In the **Antigravity CLI** and on free-tier or unmanaged Google Workspace accounts, `/browser` connects to local **Google Chrome `v144+`**. Turn on `chrome://inspect/#remote-debugging` first (and keep `npx` on your `PATH` in the CLI).
-*   **Model & quota profile**: Runs in a single thread (no parallel workers) on any model, including **Gemini 4 Hydrogen (`Medium`)** across all plans (Free, Google AI Plus, Google AI Pro, Google AI Ultra, and Gemini Enterprise) or **Orchestrator** on paid Google AI Pro, Google AI Ultra, and Gemini Enterprise plans.
+*   **Model & quota profile**: Runs in a single thread (no parallel workers) on any model, including **Gemini Helium** or **Gemini Hydrogen (`Medium`)** across all plans (Free, Google AI Plus, Google AI Pro, Google AI Ultra, and Gemini Enterprise) or **Orchestrator** on paid Google AI Pro, Google AI Ultra, and Gemini Enterprise plans.
 
 * * *
 
@@ -19,7 +19,7 @@ Availability and prerequisites
 | Requirement | Details |
 | --- | --- |
 | **Format** | Single `/plan` starter prompt + review + targeted `/browser` smoke check |
-| **Antigravity surface** | [Antigravity App](/download) (`v2.30.0+` for the built-in browser) or Antigravity CLI (`agy`) |
+| **Antigravity surface** | [Antigravity App](/download) or Antigravity CLI (`agy`) |
 | **Local tools** | Node.js `20.19+` (for built-in `http`, `node --test`, and Server-Sent Events, plus `npx` for CLI `/browser`). Zero external npm packages or API keys required. |
 | **Browser backend** | Built-in browser on eligible App accounts (personal, Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, and Google Cloud pay-as-you-go). Local Google Chrome `v144+` with `chrome://inspect/#remote-debugging` turned on for CLI and free-tier or unmanaged Workspace accounts. |
 | **MCP or plugins** | None. Everything works out of the box with no external services. |
@@ -74,7 +74,7 @@ To build and verify BounceOdds from scratch, do the following:
     
     **Antigravity CLI:**
     
-    Run `/artifact` (or press Ctrl + R) to open the [Artifact Picker](/docs/cli/artifacts) panel, inspect `implementation_plan.md` (adding inline comments if needed), and press y to approve. You can also reply directly in the prompt with any tweaks before code is written.
+    Run `/artifact` (or press Ctrl + R) to open the [Artifact Picker](/docs/artifacts?tab=cli) panel, inspect `implementation_plan.md` (adding inline comments if needed), and press y to approve. You can also reply directly in the prompt with any tweaks before code is written.
     
     ![The Antigravity CLI paused in plan mode on Gemini 4 Hydrogen medium with the Artifact Picker open showing 1 artifact awaiting review (new implementation\_plan.md with open, approve, and reject actions), an expanded inline preview of the Bouncing-Ball Prediction Market Implementation Plan covering Goal Description and a Mermaid flowchart linking physics.js, server.js, and bots.js (Momentum, Contrarian, Late Sniper) on 127.0.0.1, and the keyboard shortcut bar below](/assets/image/docs/learn/build-live-bouncing-ball-plan-cli.webp)
     

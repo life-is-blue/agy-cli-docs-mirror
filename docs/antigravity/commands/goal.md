@@ -15,7 +15,7 @@ The `/goal` command puts the agent in **goal mode** for the current request:
 *   **Runs until done or cancelled**: there’s no iteration cap. The goal ends only when the agent declares it complete or when you ask the agent to stop.
 *   **Waits for helpers**: goal mode doesn’t force the agent to continue while subagents or background tasks it depends on are still running, so delegated work finishes normally.
 
-Goal mode changes only the agent’s stopping behavior. It doesn’t change your [tool permissions](/docs/permissions) or [artifact review policies](/docs/artifact-review), so any approvals you’d normally be asked for still apply.
+Goal mode changes only the agent’s stopping behavior. It doesn’t change your [tool permissions](/docs/permissions) or [plan review policy](/docs/implementation-plan#plan-review-policy), so any approvals you’d normally be asked for still apply.
 
 ## Start a goal
 

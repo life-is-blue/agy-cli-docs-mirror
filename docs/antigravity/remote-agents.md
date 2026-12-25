@@ -55,7 +55,7 @@ If you also use [Remote Control](/docs/remote-control/) to connect to local mach
 
 ### Antigravity App
 
-Switch the runtime selector in the message box from **This Computer** to **Remote** to run a conversation in a cloud environment (requires Antigravity App `2.28.3` or later for personal accounts, or `2.40.0` or later for work accounts):
+Switch the runtime selector in the message box from **This Computer** to **Remote** to run a conversation in a cloud environment (requires Antigravity App `2.40.0` or later for work accounts):
 
 ![The Antigravity App composer showing the runtime switcher open with This Computer, Remote, and SSH Host options](/assets/image/docs/remote-agents/app-runtime-switcher.png)
 
@@ -94,7 +94,7 @@ For side-by-side comparisons of **Remote Agents** and **Remote Control** on mobi
 
 ### Antigravity CLI
 
-1.  Make sure you’re running Antigravity CLI `1.4.12` or later (`1.5.28` or later for work accounts; `agy update` installs the latest version).
+1.  Make sure you’re running an up-to-date Antigravity CLI (`1.5.28` or later for work accounts; `agy update` installs the latest version).
     
 2.  Sign in with a personal Google Account (any plan) or an [eligible work account](#availability) with **Hosted remote agents** enabled (check your signed-in account and plan at startup or with `/help`).
     
@@ -304,13 +304,11 @@ In a `--remote-agent` session, `/config` splits settings into two tabs (press Ta
 
 *   **TUI**: Your local CLI interface settings (hides **Agent Mode**, **Tool Permission**, **Artifact Review**, **Sandbox Mode**, and **Non-Workspace Access**, which are managed by your remote settings).
 *   **Remote Agent**:
-    *   **Agent Mode**: Choose `default`, `accept-edits`, or `plan` (available in CLI `1.5.14+`; you can also switch with Shift + Tab or `--mode`).
-    *   **Permission Preset**: `proceed-in-sandbox` (runs commands in the remote sandbox and asks before sensitive operations) or `always-proceed (turbo)` (runs all commands without restrictions) in CLI `1.5.24+`. Earlier CLI versions listed `default`, `request review`, and `always-proceed (turbo)`.
+    *   **Agent Mode**: Choose `default`, `accept-edits`, or `plan` (you can also switch with Shift + Tab or `--mode`).
+    *   **Permission Preset**: `proceed-in-sandbox` (runs commands in the remote sandbox and asks before sensitive operations) or `always-proceed (turbo)` (runs all commands without restrictions).
     *   **Plan Review Policy**: Controls whether the agent asks you to review documents such as implementation plans (`always ask` or `always proceed`).
 
-![The Antigravity CLI /config panel with the Remote Agent tab selected, showing Agent Mode, Permission Preset, and Plan Review Policy](/assets/image/docs/remote-agents/cli-config-remote-agent.png)
-
-_Screenshot shows the `/config` panel prior to CLI `1.5.24`, before **Permission Preset** was consolidated to `proceed-in-sandbox` and `always-proceed (turbo)`._
+![The Antigravity CLI /config panel with the Remote Agent tab selected and Permission Preset expanded to show proceed-in-sandbox and always-proceed (turbo)](/assets/image/docs/remote-agents/cli-config-remote-agent.png)
 
 Run `/permissions` in a `--remote-agent` session to manage your remote allow, deny, and ask rules.
 
@@ -339,7 +337,7 @@ If you run an unsupported slash command, the CLI reports that it isn’t availab
 
 | Symptom | Fix |
 | --- | --- |
-| **Remote Agents option missing or won’t start** | Verify your account, plan, and client version meet [availability requirements](#availability). For work accounts, confirm **Hosted remote agents** is enabled in [Gemini Admin Console](/docs/business/gemini-admin-console#remote-features) and pay-as-you-go is active. In CLI, run `/help`, then sign out (`/logout`) and back in to refresh permissions (CLI `1.5.4+` warns automatically). |
+| **Remote Agents option missing or won’t start** | Verify your account, plan, and client version meet [availability requirements](#availability). For work accounts, confirm **Hosted remote agents** is enabled in [Gemini Admin Console](/docs/business/gemini-admin-console#remote-features) and pay-as-you-go is active. In CLI, run `/help`, then sign out (`/logout`) and back in to refresh permissions (the CLI warns automatically). |
 | **`Project Not Found` warning (CLI)** | No project matches `--project`, so the CLI falls back to this machine’s default project. Run `/projects` to list valid names and IDs. |
 | **`is a local conversation` warning (CLI)** | The `--conversation` ID belongs to a local conversation. Launch `agy` without `--remote-agent` to resume it. |
 | **`@` suggests sending a message first (CLI)** | A remote environment starts with your first message. Send one message, then use `@` to reference cloud files. |

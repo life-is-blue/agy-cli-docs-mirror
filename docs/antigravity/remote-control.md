@@ -50,7 +50,7 @@ If you encounter issues connecting to your desktop instance, review the followin
 
 ### Control local hosts from Antigravity Mobile
 
-Once **Remote Control** is enabled on your desktop Antigravity App (`2.11.0+`; `2.40.0+` for work accounts), Googlebook (`2026.11.30+`), or CLI (`1.1.18+`; `1.5.28+` for work accounts) host, your paired workstation connects over encrypted WebRTC and appears right inside **Antigravity Mobile** alongside **Remote** (see [mobile eligibility](/docs/mobile/overview/#eligibility) for supported accounts and host versions).
+Once **Remote Control** is enabled on your desktop Antigravity App (`2.40.0+` for work accounts), Googlebook, or CLI (`1.5.28+` for work accounts) host, your paired workstation connects over encrypted WebRTC and appears right inside **Antigravity Mobile** alongside **Remote** (see [mobile eligibility](/docs/mobile/overview/#eligibility) for supported accounts and host versions).
 
 ![Devices switcher on iPhone in dark and light mode alongside Android Pixel toggling across All devices, Remote, and paired Remote Control computers](/assets/image/docs/mobile-remote-control-devices.jpg)
 

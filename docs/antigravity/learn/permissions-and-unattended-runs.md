@@ -36,9 +36,7 @@ If your computer doesn’t support the sandbox, both the App and CLI play it saf
 
 Pick a global preset in **Settings** > **Permissions** > **Permission preset**, override per project in **Settings** > **Projects**, or switch from the permissions menu in the message box. See [Permissions](/docs/permissions).
 
-![Local Permissions picker open above the Antigravity App message box showing Request Review checked alongside Default, Auto, and Turbo](/assets/image/docs/learn/permissions-picker-learn.png)
-
-_Shown prior to `v2.39.0`; newer releases merge the sandboxed **Default** preset into **Request Review**._
+![Permissions picker open above the Antigravity App message box showing Request Review checked alongside Auto and Turbo](/assets/image/docs/learn/permissions-picker-learn.png)
 
 ### Antigravity CLI
 
@@ -59,7 +57,7 @@ To check on a live chat from another device, use [Working remotely](/docs/learn/
 | **Regular chat** | While you chat | App, CLI, IDE extensions (code editors) | Pauses and asks | Everyday writing, coding, questions. |
 | **[`/goal`](/docs/commands/goal)** | Until Antigravity verifies the goal is done | App, CLI, IDE extensions | Pauses and asks | Bigger tasks with clear finish lines. |
 | **[`/schedule`](/docs/commands/schedule)** | One-time timer or repeating schedule while chat stays open | App, CLI, IDE extensions | Current chat rules | Same-day reminders and check-ins. |
-| **[`/automation`](/docs/commands/automation)** | Survives App restarts; fresh chat each run | App | Blocked automatically | Daily digests and weekly reports. |
+| **[`/automation`](/docs/commands/automation)** | Survives App restarts and runs in the cloud; fresh chat each run | App, Web | Blocked automatically | Daily digests and weekly reports. |
 | **[`agy -p`](/docs/cli/headless)** | One-shot terminal run (no interactive chat); runs once, exits | CLI | Blocked automatically | Scripts and automated checks. |
 
 Neither `/automation` nor `agy -p` stalls waiting for a click; anything unapproved is blocked automatically (`agy -p` logs blocked actions to error output and still exits cleanly with `0`, so scripts should check its output). Embedding Antigravity in Python? Use [Python SDK (developer library) policies](/docs/sdk/policies).
@@ -131,7 +129,7 @@ Running a sandboxed one-shot agy -p command that prints a machine-readable resul
 
 ## Keep unattended runs safe
 
-*   Keep the sandbox on so commands stay inside your project folder without unapproved internet access.
+*   Keep the sandbox on so commands stay inside your project folder without unapproved internet access, and review unfamiliar repositories in Restricted Mode with [Workspace trust](/docs/workspace-trust).
 *   Approve only the specific actions a task needs, and inspect a paused automation’s permissions before enabling it.
 *   Pass `--print-timeout` (plus a specific mode and model) in `agy -p` scripts, since there’s no default timeout.
 *   Sign in once interactively with `agy` before scripting, and check error output for blocked actions (`agy -p` still exits `0` when an action is blocked).
@@ -145,11 +143,11 @@ Running a sandboxed one-shot agy -p command that prints a machine-readable resul
 
 Next in Learn
 
-Getting started with Knowledge Work
+Build a playable 3D browser world
 
-Set up the Knowledge Work layout, connect local folders and Google Workspace, and review drafts safely.
+Apply prompting, swarms, and live browser checks in a hands-on build guide.
 
-](/docs/learn/knowledge-work/)[
+](/docs/learn/build-3d-browser-world/)[
 
 Reference
 

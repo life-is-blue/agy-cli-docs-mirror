@@ -8,7 +8,7 @@ For the full protocol specification, iframe bridge lifecycle, theming tokens, an
 
 Availability
 
-Interactive `ui://` MCP App views render in the **Antigravity App** (`v2.34.0+`) when the client advertises `capabilities.extensions["io.modelcontextprotocol/ui"]` during MCP `initialize`. On **Antigravity CLI**, **Antigravity IDE**, and other non-UI MCP clients, the same plugin connects to the MCP server and runs its tools as standard plain-text MCP tools without mounting `ui://` iframes. Always return clear plain-text `content` alongside `structuredContent` so non-UI clients work cleanly.
+Interactive `ui://` MCP App views render in the **Antigravity App** when the client advertises `capabilities.extensions["io.modelcontextprotocol/ui"]` during MCP `initialize`. On **Antigravity CLI**, **Antigravity IDE**, and other non-UI MCP clients, the same plugin connects to the MCP server and runs its tools as standard plain-text MCP tools without mounting `ui://` iframes. Always return clear plain-text `content` alongside `structuredContent` so non-UI clients work cleanly.
 
 MCP Apps in the Antigravity App: inspect an inline deployment card in chat, open the side panel release board to promote a canary rollout, switch to the full-page view from Plugins in the sidebar, and edit a custom file type in a file viewer tab.
 
@@ -138,5 +138,5 @@ Antigravity namespaces plugin servers as `<plugin-name>_<server-key>` and falls 
 *   **[`@modelcontextprotocol/ext-apps` API reference](https://apps.extensions.modelcontextprotocol.io/api/)**: Client and server SDK documentation.
 *   **[Model Context Protocol (MCP)](/docs/mcp)**: Connect and configure local `stdio` and remote Streamable HTTP MCP servers in Antigravity.
 *   **[Build plugins](/docs/build-plugins)**: Package `plugin.json`, `mcp_config.json`, and skills, and publish to the Marketplace.
-*   **[Side panel and Overview panel](/docs/side-panel)**: Work with side panel tabs and **Plugins** menus.
+*   **[App panels and split view](/docs/side-panel)**: Work with side panel tabs and **Plugins** menus.
 *   **[Generative UI (`/generative_ui`)](/docs/commands/generative-ui)**: Build one-off interactive HTML artifacts without an MCP server.

@@ -28,7 +28,7 @@ For the core reasoning model, Antigravity offers leading frontier models. Availa
 | ![](/assets/image/icons/models/gemini.png)[Gemini Carbon](/blog/gemini-4-carbon-in-google-antigravity) | ❌ | ✅† | ✅ | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini Helium](/blog/gemini-helium-in-google-antigravity) | ✅ | ✅ | ✅ | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity) | ✅ | ✅ | ✅ | ✅ |
-| [Orchestrator](/docs/models#orchestrator) | ❌ | ✅† | ✅ | ✅‡ |
+| ![](/assets/image/icons/models/orchestrator.svg)[Orchestrator](/docs/models#orchestrator) | ❌ | ✅† | ✅ | ✅‡ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini Argon](/blog/gemini-4-argon-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini 3.8 Flash](/blog/gemini-3-8-flash-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini 3.7 Flash](/blog/gemini-3-7-flash-in-google-antigravity) | ❌ | ❌ | ❌ | ✅ |
@@ -63,7 +63,7 @@ To learn more about reasoning model rate limits—including differences between 
 *   **Thinking levels**: `Low`, `Medium`, `High` (default), and `Extra`. In the [Antigravity CLI](/docs/cli/commands/effort), these are `low`, `medium`, `high`, and `xhigh` (for example, `--model gemini-helium-xhigh`).
 *   **Context window**: Up to 512K tokens.
 *   **Availability**: All plans, including Free, Google AI Plus, Google AI Pro (trials and paid plans), Google AI Ultra, [Gemini Team plans](/docs/teams), [Google Workspace pay-as-you-go](/docs/workspace), and [Gemini Enterprise](/docs/business/models#supported-models-in-gemini-enterprise).
-*   **Orchestrator**: **Gemini Helium** is the default executor model for [Orchestrator](#orchestrator) whenever it’s available on your plan, region, and client version—pairing a larger planner model (such as Gemini Neon, Gemini Carbon, Gemini Argon, or Claude Opus 5.5) with Gemini Helium for fast implementation (falling back to Gemini Hydrogen when Gemini Helium isn’t available).
+*   **Orchestrator**: **Gemini Helium** is the default executor model for [Orchestrator](#orchestrator) whenever it’s available on your plan, region, and client version—pairing a larger planner model (such as Gemini Neon, Gemini Carbon, Gemini Argon on Enterprise, or Claude Opus 5.5) with Gemini Helium for fast implementation (falling back to Gemini Hydrogen when Gemini Helium isn’t available).
 
 ## Orchestrator
 
@@ -76,7 +76,7 @@ In the **Antigravity App**, choose your default orchestrator and executor models
 | **Orchestrator Model** (planner) | Explores the codebase, writes the plan, and reviews progress | [**Gemini Neon**](#gemini-neon) (default), [**Gemini Carbon**](/blog/gemini-4-carbon-in-google-antigravity), [**Gemini Argon**](/blog/gemini-4-argon-in-google-antigravity) _(Gemini Enterprise via Google Cloud console or Gemini Platform API only)_, **Claude Opus 5.5** |
 | **Executor Model** | Searches, edits files, runs builds and tests | [**Gemini Helium**](#gemini-helium) (default), [**Gemini Hydrogen**](/blog/gemini-4-hydrogen-in-google-antigravity) _(fallback when Gemini Helium isn’t available)_, [**Gemini Neon**](#gemini-neon), **Claude Sonnet 5.5** |
 
-*   **Defaults and same-model behavior**: Models and thinking levels match your plan and admin catalog ([reasoning model table](#reasoning-model)), defaulting to the first enabled model at `High` effort (or highest enabled). Pairing **Gemini Neon** at different effort levels (for example, `High` planner, `Low` executor) hands off normally; setting both to the same effort (`v2.36.0+` App / `v1.5.17+` CLI) runs that model directly without a hand-off.
+*   **Defaults and same-model behavior**: Models and thinking levels match your plan and admin catalog ([reasoning model table](#reasoning-model)), defaulting to the first enabled model at `High` effort (or highest enabled). Pairing **Gemini Neon** at different effort levels (for example, `High` planner, `Low` executor) hands off normally; setting both to the same effort runs that model directly without a hand-off.
 *   **Antigravity CLI**: Run `/model` to select a **Planner**, an **Executor**, and their effort levels on the **Orchestrator** row.
 
 | Surface or plan | Orchestrator support |
@@ -120,11 +120,11 @@ On **Android**, **iOS**, and **iPadOS**, you can switch models and thinking leve
 
 ### Antigravity CLI
 
-Selecting Orchestrator in the Antigravity CLI: complete /model with Tab, highlight the Orchestrator row, use the Left and Right arrow keys on the Planner bar to choose Carbon, confirm with Enter, and check that /effort doesn't apply to it.
+Selecting Orchestrator in the Antigravity CLI: complete /model with Tab, highlight Orchestrator, choose Gemini Carbon as the Planner with Left and Right arrows, press Tab to review Gemini Helium and Gemini Hydrogen on the Executor row, confirm with Enter, and check that /effort doesn't apply to it.
 
 You can select Orchestrator in any of the following ways:
 
-*   **Interactive picker**: Run `/model`, highlight **Orchestrator**, use ← / → to change a role or effort level, press Tab to move between **Planner**, **Executor**, and their effort controls, and press Enter. Your choice persists across sessions (requires `v1.5.14+` on personal plans, or `v1.5.28+` on business and enterprise plans).
+*   **Interactive picker**: Run `/model`, highlight **Orchestrator**, use ← / → to change a role or effort level, press Tab to move between **Planner**, **Executor**, and their effort controls, and press Enter. Your choice persists across sessions (requires `v1.5.28+` on business and enterprise plans).
     
 *   **At startup**: Pass `gemini-pro-orchestrator` (or another Orchestrator identifier from `agy models`) when you launch the CLI or run it in [headless mode](/docs/cli/headless). In local sessions on supported builds, Orchestrator uses your saved `/model` planner and executor roles (or your plan’s defaults):
     
@@ -134,7 +134,7 @@ You can select Orchestrator in any of the following ways:
     ```
     
 
-Run `agy models` to list every model identifier available to your account. Because Orchestrator planner and executor effort levels are configured inside `/model`, standalone `--effort` and `/effort` don’t apply to it; running `/effort` while Orchestrator is selected reports that effort isn’t adjustable for it, for example `Effort isn't adjustable for Orchestrator (Carbon).`
+Run `agy models` to list every model identifier available to your account. Because Orchestrator planner and executor effort levels are configured inside `/model`, standalone `--effort` and `/effort` don’t apply to it; running `/effort` while Orchestrator is selected reports that effort isn’t adjustable for it, for example `Effort isn't adjustable for Orchestrator (Neon).`
 
 ### When to use Orchestrator
 
@@ -146,18 +146,18 @@ Orchestrator keeps a single agent in your conversation and hands off between pla
 
 ## Bring your own Gemini API key
 
-If you sign in with a personal Google Account in the desktop **Antigravity App** (`v2.38.0+`), you can add your own Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) to run Gemini models directly against the Gemini Developer API. Use this option when you want local conversation model usage billed directly to your Gemini API account instead of drawing from your Antigravity plan quota.
+If you sign in with a personal Google Account in the desktop **Antigravity App**, you can add your own Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) to run Gemini models directly against the Gemini Developer API. Use this option when you want local conversation model usage billed directly to your Gemini API account instead of drawing from your Antigravity plan quota.
 
 Availability
 
-Personal Gemini API keys in **Settings** > **Models** are available for **personal Google Accounts** in the desktop **Antigravity App** (`v2.38.0+`) only. They aren’t available for Google Workspace, [Gemini Enterprise](/docs/business), [Pay As You Go](/docs/gemini-api), or managed enterprise accounts. To use a Gemini API key in the terminal instead, refer to [Using a Gemini API key in Antigravity CLI](/docs/install?tab=cli#using-a-gemini-api-key).
+Personal Gemini API keys in **Settings** > **Models** are available for **personal Google Accounts** in the desktop **Antigravity App** only. They aren’t available for Google Workspace, [Gemini Enterprise](/docs/business), [Pay As You Go](/docs/gemini-api), or managed enterprise accounts. To use a Gemini API key in the terminal instead, refer to [Using a Gemini API key in Antigravity CLI](/docs/install?tab=cli#using-a-gemini-api-key).
 
 ### Configure a Gemini API key in Antigravity App
 
 To add a personal Gemini API key, do the following:
 
 1.  Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/apikey).
-2.  Sign in to the desktop **Antigravity App** (`v2.38.0+`) with your personal Google Account.
+2.  Sign in to the desktop **Antigravity App** with your personal Google Account.
 3.  Open **Settings** > **Models** and locate the **API Keys** section above **Model Quota**.
 4.  Paste your key into the **Gemini API Key** field, then press Enter or click outside the field to save it automatically. Press Esc to discard an unsaved draft.
 5.  Click **Relaunch** next to the **Inactive — Relaunch to apply** notice (or restart Antigravity App manually). After relaunching, the status changes to **Active**.
@@ -196,7 +196,7 @@ Your Gemini API key is stored locally on your computer. The full key is write-on
 | Area | Limitation |
 | --- | --- |
 | **Account eligibility** | **Personal Google Accounts only** (not Google Workspace, [Gemini Enterprise](/docs/business), [Pay As You Go](/docs/gemini-api), or enterprise-managed accounts). You must stay signed in to your Google Account. |
-| **Supported surfaces** | **Desktop Antigravity App (`v2.38.0+`) only**—unavailable on Web, Android, IDE extensions, or CLI-launched web sessions. For CLI, configure `modelProvider` and `GEMINI_API_KEY` ([CLI API key guide](/docs/install?tab=cli#using-a-gemini-api-key)). |
+| **Supported surfaces** | **Desktop Antigravity App only**—unavailable on Web, Android, IDE extensions, or CLI-launched web sessions. For CLI, configure `modelProvider` and `GEMINI_API_KEY` ([CLI API key guide](/docs/install?tab=cli#using-a-gemini-api-key)). |
 | **Models and sessions** | **Local Gemini models only**: third-party partner models (Claude, OpenAI) are unavailable locally while a key is active, and [Remote (cloud) agents](/docs/remote-agents) always use your Antigravity plan quota. |
 | **Switching and relaunch** | **No toggle or automatic fallback**: saving, replacing, or deleting a key requires relaunching Antigravity App. If your key hits a quota/rate limit or auth error, requests fail until you fix, replace, or delete it and relaunch. |
 | **Remote Control and scope** | Blocked over [Remote Control](/docs/remote-control). Keys are stored per OS user login (not per Google Account) and activate only when signed in with an eligible personal account. |

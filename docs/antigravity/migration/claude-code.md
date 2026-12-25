@@ -188,5 +188,6 @@ Because all migrated items live inside `~/.gemini/config/plugins/<plugin-name>/`
 *   **[Migrate from Codex](/docs/migration/codex)**: Bring over Codex `config.toml` MCP servers, skills, prompts, and `AGENTS.md`.
 *   **[Migrate from Cursor](/docs/migration/cursor)**: Convert Cursor `.mdc` rules and `mcp.json` configurations.
 *   **[Migrate from Gemini CLI](/docs/cli/gcli-migration)**: Import Gemini CLI extensions, skills, and MCP servers.
+*   **[Migrate from Jules](/docs/migration/jules)**: Export Jules setup scripts, memories, environment variables, and scheduled tasks into Antigravity.
 *   **[Plugins](/docs/plugins)**: Install, inspect, enable, disable, and validate Antigravity plugins.
 *   **[Agent skills](/docs/skills)**, **[MCP](/docs/mcp)**, and **[Rules](/docs/rules)**: Learn how Antigravity discovers and loads customizations.

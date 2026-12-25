@@ -10,11 +10,11 @@ Choose the access path that matches your account and billing setup:
 
 [Gemini Enterprise plans](/docs/enterprise)Deploy Gemini Enterprise with pooled quotas and unlimited seats—in the Gemini Admin Console or Google Cloud console.
 
-[Gemini API](/docs/gemini-api)Bill per token with $0 seat fees via the Gemini Platform API (Google Cloud) or a Gemini API key (Google AI Studio).
+[Pay as you go (Gemini API)](/docs/gemini-api)Bill per token with $0 seat fees using the Gemini Platform API (Google Cloud) or a Gemini API key (Google AI Studio).
 
 ## Compare business access options
 
-| Detail | [Gemini Team plans](/docs/teams) | [Google Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go) | [Gemini Enterprise plans](/docs/enterprise) | [Gemini API](/docs/gemini-api) |
+| Detail | [Gemini Team plans](/docs/teams) | [Google Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go) | [Gemini Enterprise plans](/docs/enterprise) | [Pay as you go (Gemini API)](/docs/gemini-api) |
 | --- | --- | --- | --- | --- |
 | **Seats & best for** | Up to **200 seats**  
 _(eligible direct-online teams, with or without Workspace; excludes resold and net-terms accounts)_ | **No seat fee, no seat caps**  

@@ -44,7 +44,7 @@ Side questions differ by surface:
 
 ### Antigravity App
 
-In the Antigravity App (`v2.32.0+`), each side question opens as a **Side Question** tab in the [side panel](/docs/side-panel).
+In the Antigravity App, each side question opens as a **Side Question** tab in the [side panel](/docs/side-panel).
 
 1.  In a conversation where you’ve already sent at least one message, type `/btw` followed by your question, and then press Enter:
     
@@ -66,11 +66,11 @@ To stop a running side question, click **Stop Side Question** in the tab header.
 
 Note
 
-In remote conversations and in Antigravity App versions earlier than `v2.32.0`, side questions can’t call tools. The answer opens in a floating **Side Question** panel above the composer instead of a tab.
+In remote conversations, side questions can’t call tools. The answer opens in a floating **Side Question** panel above the composer instead of a tab.
 
 ### Antigravity CLI
 
-In the Antigravity CLI (`v1.5.0+`), type `/btw` followed by your question in the prompt box. If you haven’t started a conversation yet, the CLI creates one:
+In the Antigravity CLI, type `/btw` followed by your question in the prompt box. If you haven’t started a conversation yet, the CLI creates one:
 
 ```text
 /btw Which port and timeouts does server.go configure? Read the file to check.
@@ -151,7 +151,7 @@ The CLI copies the full Markdown of the answer on screen, or of the most recent 
 
 *   **[Fork conversations](/docs/fork)**: branch a conversation into a full parallel session in the current folder, a new Git worktree, or the CLI.
 *   **[Context command (`/context`)](/docs/cli/commands/context)**: visualize how your main conversation consumes the model’s context window.
-*   **[Side panel and Overview panel](/docs/side-panel)**: open side questions and other tabs next to your conversation in the Antigravity App.
+*   **[App panels and split view](/docs/side-panel)**: open side questions and other tabs next to your conversation in the Antigravity App.
 *   **[Permissions](/docs/permissions)**: control which tool calls the agent, and any side question, can make without asking.
 *   **[Slash commands overview](/docs/slash-commands)**: browse all cross-surface slash commands in Google Antigravity.
 *   **[CLI reference](/docs/cli/reference)**: view all available CLI slash commands and keyboard shortcuts.

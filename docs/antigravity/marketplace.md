@@ -422,6 +422,16 @@ Connect to the official Blender Lab MCP server to inspect, create, and edit 3D s
 
 [Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/blender "Open Blender in the Antigravity App")
 
+### Boost
+
+Google
+
+Build with Google
+
+High-rigor Solve-Verify Loop (SVL) for complex engineering, scientific computing, data analysis, and document deliverables.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-official/plugins/boost "Open Boost in the Antigravity App")
+
 ### CAD and Simulation
 
 Google

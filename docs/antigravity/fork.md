@@ -12,8 +12,6 @@ Conversation forking in the App and `/fork` (alias `/branch`) in the CLI are ava
 
 In the Antigravity App, open the Fork Conversation menu on a completed turn, choose Fork in New Git Worktree to branch in an isolated working copy, send a follow-up prompt, and click the Forked from banner to compare both threads side by side.
 
-Conversation forking is available in the Antigravity App version 2.36.0 and later.
-
 ## Antigravity CLI
 
 In the Antigravity CLI, run /fork to branch the active session into a new conversation, try an alternative change, and run /resume with the original conversation ID to switch back.

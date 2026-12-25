@@ -2,7 +2,7 @@
 
 Available on: Antigravity App, Antigravity CLI
 
-Customize the colors, syntax highlighting, and visual style of Google Antigravity. Use theme plugins in Antigravity App to package color palettes and optional wallpapers, or import community terminal themes and author native JSON color schemes in Antigravity CLI.
+Customize the colors, syntax highlighting, and visual style of Google Antigravity. Run `/theme` in chat to scaffold theme plugins in Antigravity App (bundling color palettes and optional wallpapers), or use `/theme` in Antigravity CLI to switch schemes, import community terminal themes, and author native JSON color schemes.
 
 ## Antigravity App
 

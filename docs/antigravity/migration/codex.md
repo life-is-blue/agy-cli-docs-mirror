@@ -157,4 +157,5 @@ Once created, your migrated plugin works in both the **Antigravity App** and the
 *   **[Migrate from Claude Code](/docs/migration/claude-code)**: Import Claude Code MCP servers, skills, commands, subagents, `CLAUDE.md`, and plugins.
 *   **[Migrate from Cursor](/docs/migration/cursor)**: Convert Cursor `.mdc` rules and `mcp.json` configurations.
 *   **[Migrate from Gemini CLI](/docs/cli/gcli-migration)**: Import Gemini CLI extensions, skills, and MCP servers.
+*   **[Migrate from Jules](/docs/migration/jules)**: Export Jules setup scripts, memories, environment variables, and scheduled tasks into Antigravity.
 *   **[Plugins](/docs/plugins)**, **[Agent skills](/docs/skills)**, and **[MCP](/docs/mcp)**: Manage and extend your Antigravity setup.

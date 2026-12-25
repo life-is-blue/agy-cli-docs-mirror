@@ -181,7 +181,7 @@ Launching /run-workflow in the Antigravity CLI, approving the script, and pressi
 
 Stretch your quota
 
-Start in a single thread on a lighter model like **Gemini 4 Hydrogen**, keep `/swarm` to two or three helpers, ask `/run-workflow` to use lighter models for bulk checks, and shrink long chats with [`/compact`](/docs/commands/compact). Check usage in **Settings**, [`/usage`](/docs/cli/commands/usage), and [Plans](/docs/plans).
+Start in a single thread on a lighter model like **Gemini Helium** or **Gemini Hydrogen**, keep `/swarm` to two or three helpers, ask `/run-workflow` to use lighter models for bulk checks, and shrink long chats with [`/compact`](/docs/commands/compact). Check usage in **Settings**, [`/usage`](/docs/cli/commands/usage), and [Plans](/docs/plans).
 
 * * *
 

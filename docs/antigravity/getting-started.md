@@ -123,7 +123,7 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
 3.  Sign in and choose your workspace setup:
     
-    *   **Personal Google Accounts** (`v2.30.0+`): Sign in through your browser, select what best describes your work (**Software Engineering**, **Knowledge Work**, **Data & Analytics**, **Science**, **Design**, or **Other**—or click **Skip** for **Software Engineering**), and confirm **Terms & Data Use**.
+    *   **Personal Google Accounts**: Sign in through your browser, select what best describes your work (**Software Engineering**, **Knowledge Work**, **Data & Analytics**, **Science**, **Design**, or **Other**—or click **Skip** for **Software Engineering**), and confirm **Terms & Data Use**.
     *   **Business, Google Workspace, and Gemini Enterprise**: Click **Continue with Google** (or **Use enterprise SSO (Workforce Identity Federation)**) during [sign-in](/docs/install) and confirm your plan on **Select plan**, or choose **Use a Google Cloud project ID**. See [Google Workspace accounts](/docs/workspace).
 
 ![First-launch role selection screen in Antigravity App asking What best describes your work? with Knowledge Work selected and a Continue button](/assets/image/docs/onboarding-role-selection.png)
@@ -163,7 +163,7 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
 3.  Choose how you want to run sessions from mobile (or switch anytime):
     
     *   **Remote Agents (cloud)**: Runs in an isolated, Google-managed cloud environment that keeps progressing when you lock your phone or switch devices. Available on all personal Google Account plans (higher limits and expanded models on **Google AI Pro** and **Google AI Ultra**, with in-app **Manage subscription** upgrades) and on eligible Google Workspace accounts with **Hosted remote agents** enabled ([availability](/docs/remote-agents#availability)).
-    *   **Remote Control (connected machines)**: Pairs with **Antigravity App** `2.11.0+` (`2.40.0+` work), **Antigravity CLI** `1.1.18+` (`1.5.28+` work), or **Antigravity on Googlebook** `2026.11.30+` with [Remote Control](/docs/remote-control/?tab=mobile) enabled. Machines signed in to the same personal or admin-enabled Google Workspace account appear automatically (or pair from **All devices**, QR scanner, or **Settings** > **Connected machines** / **Connected Machines**), protected by device biometric or screen lock by default.
+    *   **Remote Control (connected machines)**: Pairs with **Antigravity App** (`2.40.0+` for work accounts), **Antigravity CLI** (`1.5.28+` for work accounts), or **Antigravity on Googlebook** with [Remote Control](/docs/remote-control/?tab=mobile) enabled. Machines signed in to the same personal or admin-enabled Google Workspace account appear automatically (or pair from **All devices**, QR scanner, or **Settings** > **Connected machines** / **Connected Machines**), protected by device biometric or screen lock by default.
 
 Note
 
@@ -386,7 +386,7 @@ Projects in Antigravity Web mount external **Resources** directly into your isol
     
     ![Antigravity Web Customizations Marketplace showing Featured Firebase alongside Google Workspace and Build with Google plugins](/assets/image/docs/getting-started-redesign/web-plugins-marketplace.webp)
     
-5.  Type your instruction in the message box, confirm your model (such as **Gemini 4 Neon**) and permissions preset, and press Enter.
+5.  Type your instruction in the message box, confirm your model (such as **Gemini Neon**) and permissions preset, and press Enter.
 
 ### Antigravity CLI
 
@@ -691,7 +691,7 @@ Models
 
 Choose a model
 
-Compare Gemini 4 models, reasoning levels, and plan availability.
+Compare Gemini models, reasoning levels, and plan availability.
 
 ](/docs/models/)
 
@@ -759,13 +759,13 @@ Set up the Antigravity agent in IntelliJ IDEA, PyCharm, WebStorm, GoLand, and Ri
 
 ](/docs/ide/extensions/jetbrains/)[
 
-Enterprise
+Business
 
-Enterprise governance
+Business and enterprise
 
-Configure Gemini Enterprise sign-in, IAM policies, and VPC Service Controls.
+Configure Gemini Team plans, Google Workspace, Gemini Enterprise sign-in, IAM policies, and VPC Service Controls.
 
-](/docs/enterprise/)
+](/docs/business/)
 
 ### Antigravity SDK
 
@@ -805,7 +805,7 @@ Look up exported classes, configuration types, tools, policies, hooks, triggers,
 
 ## Explore by use case
 
-Jump from setup into end-to-end engineering, research, and team workflows across Antigravity App, CLI, IDE, and SDK.
+Jump from setup into end-to-end engineering, research, and team workflows across Antigravity App, Mobile, Web, CLI, IDE, and SDK.
 
 [All 21 use cases→](/use-cases/)
 

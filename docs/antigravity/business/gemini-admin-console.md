@@ -29,7 +29,7 @@ Set the most permissive **Permission preset** developers can select:
 | **Auto** _(default)_ | On | Background safety checks for unsandboxed commands; outside-workspace file access requires approval. |
 | **Turbo** | Off | Terminal commands, outside-workspace file access, and allowed MCP and browser actions run automatically. |
 
-Developers in the Antigravity App (`v2.37.0+`) can choose the selected preset or a stricter one (wildcard allow rules are stripped below **Turbo**). Where a host has no sandbox, **Request Review** and **Auto** ask before every command. In Antigravity CLI, `auto` mode isn’t available on organization-managed accounts yet, so **Request Review** and **Auto** enforce sandboxed execution with prompts outside the sandbox and workspace.
+Developers in the Antigravity App can choose the selected preset or a stricter one (wildcard allow rules are stripped below **Turbo**). Where a host has no sandbox, **Request Review** and **Auto** ask before every command. In Antigravity CLI, `auto` mode isn’t available on organization-managed accounts yet, so **Request Review** and **Auto** enforce sandboxed execution with prompts outside the sandbox and workspace.
 
 ### Browser and MCP
 

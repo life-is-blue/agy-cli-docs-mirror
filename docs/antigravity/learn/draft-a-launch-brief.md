@@ -8,7 +8,7 @@ Brightleaf Q3 Launch Readiness Brief walkthrough: open the downloadable sample f
 
 Availability and prerequisites
 
-The **Knowledge Work** layout is available on personal Google Accounts in an up-to-date **Antigravity App** (`v2.30.0+`). Business and Gemini Enterprise accounts use the **Software Engineering** layout and run the exact same assistant, so every step below works there too. Need help setting up the layout first? Start with [Getting started with Knowledge Work](/docs/learn/knowledge-work/) or [Interface Layout](/docs/settings#interface-layout).
+The **Knowledge Work** layout is available on personal Google Accounts in the **Antigravity App**. Business and Gemini Enterprise accounts use the **Software Engineering** layout and run the exact same assistant, so every step below works there too. Need help setting up the layout first? Start with [Getting started with Knowledge Work](/docs/learn/knowledge-work/) or [Interface Layout](/docs/settings#interface-layout).
 
 Step 4 covers both a connected **Google Workspace** path (**Google Docs** and **Gmail** plugins) and a built-in export path that needs no plugins.
 
@@ -23,7 +23,7 @@ Step 4 covers both a connected **Google Workspace** path (**Google Docs** and **
 | **Antigravity surface** | [Antigravity App](/download) (latest version recommended) |
 | **Practice files** | [brightleaf-q3-packet.zip](/assets/docs/learn/brightleaf-q3-packet.zip) (45 KB, 4 fictional files for a sample launch review, nothing confidential) |
 | **Plugins** | Optional:  
-**Option A (Google Workspace)**: Add the [Google Docs](/docs/marketplace/?plugin=gdocs#browse-marketplace-plugins) and [Gmail](/docs/marketplace/?plugin=gmail#browse-marketplace-plugins) plugins from **Plugins** > **Marketplace** in the left sidebar (labeled **Customizations** in earlier 2.x releases).  
+**Option A (Google Workspace)**: Add the [Google Docs](/docs/marketplace/?plugin=gdocs#browse-marketplace-plugins) and [Gmail](/docs/marketplace/?plugin=gmail#browse-marketplace-plugins) plugins from **Plugins** > **Marketplace** in the left sidebar.  
 **Option B (No plugins)**: Use built-in PDF export in Step 4. |
 
 ## What you’ll make
@@ -209,7 +209,7 @@ Read the files in this folder and draft a one-page <document type, such as proje
 
 | Symptom | What is happening and how to fix it |
 | --- | --- |
-| The side-panel file tree says **Workspace** instead of **Folders**, or **Interface Layout** is missing in Settings | The **Knowledge Work** layout is available on personal Google Accounts (`v2.30.0+`). Business and Gemini Enterprise accounts use the **Software Engineering** layout. Every step in this walkthrough works the same way; use **Workspace** wherever this guide says **Folders**. |
+| The side-panel file tree says **Workspace** instead of **Folders**, or **Interface Layout** is missing in Settings | The **Knowledge Work** layout is available on personal Google Accounts. Business and Gemini Enterprise accounts use the **Software Engineering** layout. Every step in this walkthrough works the same way; use **Workspace** wherever this guide says **Folders**. |
 | Chat rejects a large ZIP archive or a batch of files | Chat attachments have size and file-count limits. Unzip the archive into a regular local folder (using a short path such as `Documents\ProjectName` on Windows to avoid filename-length limits) and connect it from the project menu at the bottom of the Home message box (**New Project** > **Add Folder**). |
 | Your new message sits under **Queued Messages** and Antigravity is not replying | Look above the message box for an open approval card waiting for your answer, then approve, decline, or skip it. If a prompt shows an unfamiliar technical name or asks to read a sensitive configuration or password file you did not expect, decline it and ask Antigravity to explain what it needs first. |
 | A Google Workspace plugin asks you to sign in again, or sign-in stalls | Each Google Workspace plugin connects separately from your main Antigravity sign-in. Open **Plugins** > **Installed** to check or reconnect the plugin, or switch straight to **Option B** (built-in PDF export) so your work is not blocked. |

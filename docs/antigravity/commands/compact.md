@@ -45,7 +45,7 @@ Only a leading `/compact` triggers compaction. If `/compact` appears after other
 
 ### Antigravity App
 
-In the Antigravity App (`v2.21.0+`), type `/compact` or `/compact <message>` in the composer and press Enter:
+In the Antigravity App, type `/compact` or `/compact <message>` in the composer and press Enter:
 
 ```text
 /compact
@@ -56,7 +56,7 @@ In the Antigravity App (`v2.21.0+`), type `/compact` or `/compact <message>` in 
 
 ### Antigravity CLI
 
-In the Antigravity CLI (`v1.2.15+`), type `/compact` or `/compact <message>` in the prompt box and press Enter:
+In the Antigravity CLI, type `/compact` or `/compact <message>` in the prompt box and press Enter:
 
 ```text
 /compact

@@ -1,5 +1,7 @@
 # Mobile workflows and UI
 
+Available on: Antigravity Mobile
+
 Antigravity Mobile adapts the desktop Antigravity agent dashboard into native **Android Material 3** and **iOS 26** interfaces—optimized for single-hand triage on phones and two-pane side-by-side review on unfolded Android foldables, Android tablets, iPhone Duo, and iPad.
 
 Use the tabs below to see how each core workflow behaves on mobile.
@@ -26,7 +28,7 @@ When you select **Remote** in the composer scope bar, your session executes insi
 
 #### Steer your local workstation from mobile
 
-When you enable [Remote Control](/docs/remote-control/?tab=mobile) in the desktop Antigravity App (`2.11.0+`; `2.40.0+` for work accounts), Googlebook (`2026.11.30+`), or CLI (`1.1.18+`; `1.5.28+` for work accounts), your paired computers appear alongside **Remote** in the **Devices** sheet:
+When you enable [Remote Control](/docs/remote-control/?tab=mobile) in the desktop Antigravity App (`2.40.0+` for work accounts), Googlebook, or CLI (`1.5.28+` for work accounts), your paired computers appear alongside **Remote** in the **Devices** sheet:
 
 *   **Encrypted WebRTC transport and live host states**: Immediately see whether each workstation is **Connected · Direct** (peer-to-peer on your local network), **Connected · Relayed**, **Available** (online on standby when more than two computers are active, connecting on demand), **Connecting…**, **Reconnecting…**, **Locked**, or **Offline**, filter your Home dashboard from the **All devices** picker beside the Antigravity mark (**All devices**, **Remote**, any paired computer, or **Connect a Computer…**, remembered per account), and get an inline notice if a conversation is also open in another app on the host.
 *   **Biometric and screen-lock security**: Remote Control sessions are protected by default by Android biometrics or device screen lock on Android and by Face ID, Touch ID (on iPhone Duo), or passcode on iOS and iPadOS. You can toggle **Require authentication** per Google Account under **Settings > Connected machines** (Android) or **Settings > Connected Machines** (iOS and iPadOS); turning it off requires a fresh biometric, passcode, or screen-lock check.
@@ -113,7 +115,7 @@ Both apps deliver the same core agent dashboard, cloud agents, biometric-secured
 
 | Symptom | What to do |
 | --- | --- |
-| **Paired computer shows Offline** | Confirm the desktop Antigravity App (`2.11.0+`; `2.40.0+` for work accounts), Googlebook (`2026.11.30+`), or CLI (`1.1.18+`; `1.5.28+` for work accounts) is awake, online, signed in with the same Google Account, and has Remote Control enabled (including in the [Gemini Admin Console](/docs/business/gemini-admin-console#remote-features) for work accounts). |
+| **Paired computer shows Offline** | Confirm the desktop Antigravity App (`2.40.0+` for work accounts), Googlebook, or CLI (`1.5.28+` for work accounts) is awake, online, signed in with the same Google Account, and has Remote Control enabled (including in the [Gemini Admin Console](/docs/business/gemini-admin-console#remote-features) for work accounts). |
 | **Paired computer shows Locked** | Tap the computer and authenticate with biometrics, Face ID, Touch ID, passcode, or device screen lock (controlled by **Require authentication** under **Settings > Connected machines** / **Connected Machines**). |
 | **Paired computer shows Available** | When more than two paired computers are online, standby hosts appear as **Available**—tap the host to connect on demand over WebRTC. |
 | **Plugin shows Needs reconnect** | Open **Settings > Manage plugins** (Android) or **Settings > Plugins** (iOS and iPadOS), select **Remote** or the paired computer, and reconnect via OAuth or credentials. |

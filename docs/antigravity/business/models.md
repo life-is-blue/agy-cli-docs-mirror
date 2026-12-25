@@ -19,7 +19,7 @@ The table below lists all **Gemini Enterprise** models and their CLI / API ident
 | ![](/assets/image/icons/models/gemini.png)[Gemini Carbon](/blog/gemini-4-carbon-in-google-antigravity) | `gemini-4-carbon` | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini Helium](/blog/gemini-helium-in-google-antigravity) | `gemini-helium` | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity) | `gemini-4-hydrogen` | ✅ |
-| [Orchestrator](/docs/models#orchestrator) | `gemini-pro-orchestrator` | ✅† |
+| ![](/assets/image/icons/models/orchestrator.svg)[Orchestrator](/docs/models#orchestrator) | `gemini-pro-orchestrator` | ✅† |
 | ![](/assets/image/icons/models/gemini.png)[Gemini Argon](/blog/gemini-4-argon-in-google-antigravity) | `gemini-4-argon` | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini 3.8 Flash](/blog/gemini-3-8-flash-in-google-antigravity) | `gemini-3.8-flash` | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini 3.7 Flash](/blog/gemini-3-7-flash-in-google-antigravity) | `gemini-3.7-flash` | ✅ |
@@ -53,7 +53,7 @@ agy --model claude-opus-5-5-medium
 agy --model claude-sonnet-5-5-medium
 ```
 
-Or specify a base model ID with `--effort` (or `/effort` mid-session, `agy v1.2.11+`) to set the reasoning level (`low`, `medium`, `high`, or `max` for Claude 5.5; `xhigh` is supported on Gemini Neon, Gemini Helium, and Gemini Hydrogen):
+Or specify a base model ID with `--effort` (or `/effort` mid-session) to set the reasoning level (`low`, `medium`, `high`, or `max` for Claude 5.5; `xhigh` is supported on Gemini Neon, Gemini Helium, and Gemini Hydrogen):
 
 ```bash
 agy --model claude-opus-5-5 --effort high

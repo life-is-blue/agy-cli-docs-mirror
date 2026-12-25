@@ -1,4 +1,4 @@
-# Agent side panel
+# Editor agent side panel
 
 Available on: IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE
 

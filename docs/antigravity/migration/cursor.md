@@ -151,5 +151,6 @@ If you want to use Antigravity without leaving Cursor, you can install the [Anti
 *   **[Migrate from Claude Code](/docs/migration/claude-code)**: Import Claude Code MCP servers, skills, commands, subagents, `CLAUDE.md`, and plugins.
 *   **[Migrate from Codex](/docs/migration/codex)**: Bring over Codex `config.toml` MCP servers, skills, prompts, and `AGENTS.md`.
 *   **[Migrate from Gemini CLI](/docs/cli/gcli-migration)**: Import Gemini CLI extensions, skills, and MCP servers.
+*   **[Migrate from Jules](/docs/migration/jules)**: Export Jules setup scripts, memories, environment variables, and scheduled tasks into Antigravity.
 *   **[Rules](/docs/rules)** and **[MCP](/docs/mcp)**: Configure workspace and global rules and MCP servers in Antigravity.
 *   **[VS Code and Cursor extension](/docs/ide/extensions/vscode)**: Run Antigravity directly inside VS Code-compatible editors.

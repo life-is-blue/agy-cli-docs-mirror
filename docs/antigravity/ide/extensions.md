@@ -6,6 +6,11 @@ Antigravity IDE extensions bring Google’s agentic development platform directl
 
 ## Supported IDEs and editors
 
+Antigravity integrates with editors in two ways:
+
+*   **Full-panel extensions (**[Visual Studio Code](/docs/ide/extensions/vscode), [Visual Studio](/docs/ide/extensions/visual-studio), and [Eclipse](/docs/ide/extensions/eclipse)**)**: Embed the Antigravity agent panel directly in your editor. Explore the [Editor agent side panel](/docs/ide/agent-side-panel/) and [Review changes in the editor](/docs/ide/review-changes-editor/) guides to get the most out of inline diffs and comments.
+*   **Agent Client Protocol (ACP) editors (**[JetBrains IDEs](/docs/ide/extensions/jetbrains), [Android Studio](/docs/ide/extensions/android-studio), [Zed](/docs/ide/extensions/zed), and [Xcode](/docs/ide/extensions/xcode)**)**: Run Antigravity inside your editor’s native agent panel through `agy acp`.
+
 ### Visual Studio Code
 
 Lightweight extension in the VS Code Marketplace for macOS, Linux, and Windows.
@@ -21,6 +26,12 @@ Official VSIX extension for Visual Studio 2026 and .NET solution architectures.
 [Install & Visual Studio Guide](/docs/ide/extensions/visual-studio/)
 
 ![Antigravity in Visual Studio 2026](/assets/image/blog/visual-studio-extension-marketplace.png?v=df21f46c)
+
+### Eclipse
+
+Agentic workflows, multi-step task execution, and diff reviews inside Eclipse on macOS, Linux, and Windows.
+
+[Install & Eclipse Guide](/docs/ide/extensions/eclipse/)
 
 ### JetBrains
 
@@ -54,17 +65,17 @@ Native agentic development inside Xcode for macOS, iOS, iPadOS, watchOS, and vis
 
 ![Antigravity in Xcode](/assets/image/blog/xcode-extension-marketplace.png?v=6b889a1b)
 
-### Eclipse
-
-Agentic workflows, multi-step task execution, and diff reviews inside Eclipse on macOS, Linux, and Windows.
-
-[Install & Eclipse Guide](/docs/ide/extensions/eclipse/)
-
 ### Other editors and tools (ACP)
 
 Antigravity also works in other editors that support the [Agent Client Protocol (ACP)](https://agentclientprotocol.com). Antigravity CLI includes an ACP server, `agy acp`, that these editors launch to run the agent in their own chat panel. Available features depend on the editor.
 
-[Other editors (ACP)](/docs/ide/extensions/acp)Connect VS Code, Zed, JetBrains IDEs, Android Studio, Xcode, and other ACP clients to Antigravity CLI.
+[Agent Client Protocol (ACP)](/docs/ide/extensions/acp)Connect JetBrains IDEs, Android Studio, Zed, Xcode, and other ACP clients to Antigravity CLI (agy acp).
+
+### Working in full-panel extensions
+
+[Editor agent side panel](/docs/ide/agent-side-panel/)Attach files, screenshots, and @terminal context, switch models, and steer agent runs from the editor side panel.
+
+[Review changes in the editor](/docs/ide/review-changes-editor/)Accept or reject inline diffs change by change and queue line comments directly from your editor.
 
 * * *
 

@@ -393,7 +393,7 @@ Hosted HTTPS MCP plugins can authenticate users across both local surfaces (Anti
 
 Note
 
-[Client ID Metadata Documents (CIMD)](/docs/build-mcp-servers#client-id-metadata-document-cimd) are supported on local surfaces (Antigravity App, Antigravity CLI, and Antigravity IDE 2.6.0 or later), but are not used by Remote Agents. For full OAuth discovery, PKCE, CIMD, and DCR details, see [OAuth for remote MCP servers](/docs/build-mcp-servers#oauth-for-remote-mcp-servers).
+[Client ID Metadata Documents (CIMD)](/docs/build-mcp-servers#client-id-metadata-document-cimd) are supported on local surfaces (Antigravity App, Antigravity CLI, and Antigravity IDE), but are not used by Remote Agents. For full OAuth discovery, PKCE, CIMD, and DCR details, see [OAuth for remote MCP servers](/docs/build-mcp-servers#oauth-for-remote-mcp-servers).
 
 Bundled MCP servers appear in the **MCP** tab on the plugin detail page:
 
@@ -516,7 +516,7 @@ Command hooks run with their working directory (`cwd`) set to `<plugin-root>`, r
 | `PreInvocation` | Before the model processes a user turn | _(none — flat handler array)_ | Return `{"injectSteps": [...]}` to attach dynamic context before model generation. |
 | `PostInvocation` | After the model finishes its response turn | _(none — flat handler array)_ | Return `{"injectSteps": [...], "terminationBehavior": "force_continue"}` for post-turn checks. |
 | `PreToolUse` | Before a tool executes | Tool name regex (`"run_command"`, `"edit_file|write_file"`, `"call_mcp_tool|mcp_.*"`) | Return `{"decision": "deny", "reason": "..."}` to block, `"ask"` / `"force_ask"` to prompt, or `"overwrite": {...}` to rewrite arguments. |
-| `PostToolUse` | After a tool completes | Tool name regex | Receives the tool call and any error. In Antigravity App `v2.38.0` and later and Antigravity CLI `v1.5.22` and later, it also receives the tool output (`result`). Return `{}`, or return `{"overwriteResult": "..."}` (App `v2.38.0+`, CLI `v1.5.21+`) to replace the output the agent sees. |
+| `PostToolUse` | After a tool completes | Tool name regex | Receives the tool call, tool output (`result`), and any error. Return `{}`, or return `{"overwriteResult": "..."}` to replace the output the agent sees. |
 | `Stop` | Before the agent loop finishes | _(none — flat handler array)_ | Return `{"decision": "continue", "reason": "..."}` to prevent completion and keep the agent running until checks pass, or `{}` to allow the stop. |
 
 ### Sidecars
@@ -531,8 +531,8 @@ If a bundled `sidecar.json` sets `agent_permissions` (`workspace_uris` or `acces
 
 In addition to the native Antigravity plugin format, Antigravity supports portable plugins that follow the open [Agent Plugins specification](https://agent-plugins.org/specification) (`agent-plugins.org`). Use this format when you want to distribute a single plugin package across multiple compatible AI coding tools while keeping Antigravity-specific settings isolated in the `com.google.antigravity` namespace.
 
-*   **Agent Plugins 1.0.0**: Supported in Antigravity App `v2.29.0` and later and Antigravity CLI `v1.5.9` and later.
-*   **Agent Plugins 1.1.0** (adds portable `hooks.json`, including `UserPromptSubmit`): Supported in Antigravity App `v2.39.0` and later.
+*   **Agent Plugins 1.0.0**: Supported in Antigravity App and Antigravity CLI.
+*   **Agent Plugins 1.1.0** (adds portable `hooks.json`, including `UserPromptSubmit`): Supported in Antigravity App.
 
 ### Specification `$schema` URLs
 

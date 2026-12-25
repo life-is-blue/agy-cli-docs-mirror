@@ -12,7 +12,7 @@ This guide walks through your first day: setting up the calmer **Knowledge Work*
 
 Make sure you are using the desktop **Antigravity App**. If you have not installed it yet, download it and sign in from [Get started](/docs/getting-started).
 
-On a personal Google Account with an up-to-date Antigravity App (`v2.30.0+`), turn on **Knowledge Work** during setup or anytime in Settings:
+On a personal Google Account in the Antigravity App, turn on **Knowledge Work** during setup or anytime in Settings:
 
 *   At first launch, Antigravity asks what best describes your work. Picking **Knowledge Work**, **Science**, **Design**, or **Other** opens the **Knowledge Work** layout automatically. Selecting **Knowledge Work** also adds three optional starter prompts above the Home message box (for Google Calendar, Google Drive, and Google Slides). Clicking one installs its matching app connection (called a **plugin** in Antigravity) if needed and fills in a ready-to-edit message without sending it.
 *   Already signed in? Open **Settings** at the bottom of the left sidebar (or press Cmd + , on macOS, Ctrl + , on Windows and Linux), choose **General** > **Interface Layout**, and select **Knowledge Work**. Open and new conversations update right away with no restart. You can also switch between light and dark themes under **Settings**
@@ -216,6 +216,14 @@ Draft a launch brief from messy files
 Turn a sample folder of notes and numbers into a polished executive brief using inline draft comments and a share-ready handoff.
 
 ](/docs/learn/draft-a-launch-brief/)[
+
+Knowledge Work guide
+
+Build an interactive quarterly review hub
+
+Connect Google Drive, Sheets, and Gmail plugins to build a clickable 4-tab review hub with /generative\_ui and save team rules with /learn.
+
+](/docs/learn/build-interactive-quarterly-review/)[
 
 Workflows
 

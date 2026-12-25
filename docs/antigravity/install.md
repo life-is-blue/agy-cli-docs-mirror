@@ -21,12 +21,12 @@ Select your surface below to authenticate your account, switch credentials, or c
 1.  Launch **Antigravity App**.
 2.  Click **Sign in** to open the browser authentication flow.
 3.  Complete the browser-based OAuth flow using your personal Google Account (Free, Pro, or Ultra plan).
-4.  Complete the redirect back to Antigravity App. On first launch (`v2.30.0+`), pick your work role (or click **Skip** for **Software Engineering**) and confirm **Terms & Data Use** to set your initial [interface layout](/docs/settings#interface-layout) and starter prompts ([Get started](/docs/getting-started)).
+4.  Complete the redirect back to Antigravity App. On first launch, pick your work role (or click **Skip** for **Software Engineering**) and confirm **Terms & Data Use** to set your initial [interface layout](/docs/settings#interface-layout) and starter prompts ([Get started](/docs/getting-started)).
 
 Work accounts and personal API keys
 
 *   **Google Workspace account**: Follow [user onboarding](/docs/workspace#sign-in-with-a-workspace-account) to sign in or request access, or [administrator setup](/docs/workspace#set-up-pay-as-you-go) to enable pay-as-you-go prepaid credits.
-*   **Bring your own Gemini API key** (`v2.38.0+`, personal accounts only): Add a personal key in **Settings** > **Models** > **API Keys** to bill local conversations to your Gemini Developer API account ([setup and limitations](/docs/models#bring-your-own-gemini-api-key)).
+*   **Bring your own Gemini API key** (personal accounts only): Add a personal key in **Settings** > **Models** > **API Keys** to bill local conversations to your Gemini Developer API account ([setup and limitations](/docs/models#bring-your-own-gemini-api-key)).
 
 #### Business, Google Workspace, and Gemini Enterprise account
 

@@ -1,4 +1,4 @@
-# Side panel and Overview panel
+# App panels and split view
 
 Available on: Antigravity App
 
@@ -8,7 +8,7 @@ In the Antigravity App, the side panel shows your work next to the conversation.
 
 Each conversation has an **Overview** panel at its top right. In this example, the agent planned and added an API endpoint, so the panel shows the launcher rows and the two artifacts that the agent created:
 
-![The Antigravity App with a conversation in which the agent planned and added a GET /v1/bookmarks/ endpoint. The Overview panel at the top right shows the Review, Files, Terminal, and Plugins rows, and an Artifacts section that lists Walkthrough and Implementation Plan](/assets/image/docs/side-panel/overview-panel.png)
+![The Antigravity App with a conversation in which the agent planned and added a GET /v1/bookmarks/ endpoint. The Overview panel at the top right shows the Review, Files, Terminal, Browser, and Plugins rows, and an Artifacts section that lists Walkthrough and Implementation Plan](/assets/image/docs/side-panel/overview-panel.png)
 
 To show or hide the panel, click **Toggle Overview Panel** at the top right of the conversation, or press Cmd+Option+O on macOS or Ctrl+Alt+O on Windows and Linux. The panel is open by default, and Antigravity remembers your choice for each conversation.
 
@@ -16,7 +16,7 @@ When there isn’t enough room next to the conversation, for example when the si
 
 Note
 
-In the **Knowledge Work** [interface layout](/docs/settings#interface-layout) (`v2.30.0+`), the **Overview** panel stays hidden until a conversation produces output, omits the **Review** and **Terminal** rows and **Customize Sections** menu, labels the **Files** sidebar tree **Folders**, and focuses on **Documents**, **Artifacts**, **Links**, **Uploads**, and **Background Tasks**.
+In the **Knowledge Work** [interface layout](/docs/settings#interface-layout), the **Overview** panel stays hidden until a conversation produces output, omits the **Review** and **Terminal** rows and **Customize Sections** menu, labels the **Files** sidebar tree **Folders**, and focuses on **Documents**, **Artifacts**, **Links**, **Uploads**, and **Background Tasks**.
 
 ### Rows at the top
 
@@ -65,7 +65,7 @@ Click **New Tab** (**+**) after the last tab, or press Cmd+T on macOS or Ctrl+T 
 *   **Review**, **Open File**, **Terminal**, and **Browser**: Open the Review tab, search for a file to open, start a terminal, or open a browser tab. **Open File** opens the **Files** category of the [command palette](/docs/search#find-files).
 *   The conversation’s Overview sections, such as **Artifacts**.
 
-![The side panel of the Antigravity App with Walkthrough and bookmarks.js tabs and the New Tab page open. The page shows the Search or enter a URL box, the Review, Open File, Terminal, and Browser items, and an Artifacts section with Walkthrough and Implementation Plan, next to the conversation on the left](/assets/image/docs/side-panel/side-panel-new-tab.png)
+![The side panel of the Antigravity App with the Implementation Plan tab and the New Tab page open. The page shows the Search or enter a URL box, the Review, Open File, Terminal, and Browser items, and an Artifacts section with Walkthrough and Implementation Plan, next to the conversation on the left](/assets/image/docs/side-panel/side-panel-new-tab.png)
 
 ### Manage tabs
 

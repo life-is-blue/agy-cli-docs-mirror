@@ -78,8 +78,8 @@ System > Environments hosts Remote Control pairing, cloud network secrets, envir
 
 | Page | Controls |
 | --- | --- |
-| **General** | **Knowledge Work** / **Software Engineering** [interface layouts](#interface-layout) (personal accounts), **Input Box** (**Queued messages**, **Send message** shortcut), and **Application** (**Prevent sleep**, **Keep in menu bar**, **Automatic check for updates**). |
-| **Appearance** | **Language** ([display language](#display-language)), **Conversation steps**, **Theme** (system, light, dark), **Contrast**, **Font**, **Font size**, built-in or [custom themes](/docs/themes?tab=app), and **Advanced Settings** ([context and quota indicator](#context-and-quota-indicator) under **Chat Layout**, **Screen reader mode** under **Accessibility**). |
+| **General** | **Knowledge Work** / **Software Engineering** [interface layouts](#interface-layout) (personal accounts), **Agent Behavior** (**Plan Review Policy**; see [Plan review policy](/docs/implementation-plan#plan-review-policy)), **Input Box** (**Queued messages**, **Send message** shortcut), and **Application** (**Prevent sleep**, **Keep in menu bar**, **Automatic check for updates**). |
+| **Appearance** | **Language** ([display language](#display-language)), **Conversation steps**, **Theme** (system, light, dark), **Contrast**, **Font**, **Font size**, built-in or [custom themes (`/theme`)](/docs/themes?tab=app), and **Advanced Settings** ([context and quota indicator](#context-and-quota-indicator) under **Chat Layout**, **Screen reader mode** under **Accessibility**). |
 | **Voice** | **Voice mode** voice, microphone, volume, and dictation preferences ([Voice mode](/docs/voice-mode)). |
 | **Keyboard Shortcuts** | View and customize app keyboard shortcuts. |
 | **Notifications** | **Enable notifications for agent**, **Enable sounds for agent**, and alert **Volume**. |
@@ -88,14 +88,14 @@ System > Environments hosts Remote Control pairing, cloud network secrets, envir
 
 | Page | Controls |
 | --- | --- |
-| **Models** _(split from **Models & Usage** in `v2.43.0+`)_ | Default **Orchestrator Model** / **Executor Model** thinking levels under **Orchestrator Settings** ([Choose a model](/docs/models#orchestrator)) and personal Gemini API key under **API Keys** (`v2.38.0+`, personal accounts; [BYOK guide](/docs/models#bring-your-own-gemini-api-key)). |
+| **Models** _(split from **Models & Usage** in `v2.43.0+`)_ | Default **Orchestrator Model** / **Executor Model** thinking levels under **Orchestrator Settings** ([Choose a model](/docs/models#orchestrator)) and personal Gemini API key under **API Keys** (personal accounts; [BYOK guide](/docs/models#bring-your-own-gemini-api-key)). |
 | **Usage** | Plan details, model quota, and AI credit overages ([Plans and quotas](/docs/plans)). |
-| **Permissions** | Global **Permission preset** (**Request Review** default in `v2.39.0+`, **Auto** `v2.23.0+` macOS/Linux & `v2.26.0+` Windows, or **Turbo**), **Tool permissions**, and **Network access rules** ([Agent permissions](/docs/permissions)). Override per conversation in the composer picker and select **From settings** to reset. |
-| **Browser** (`v2.30.0+`) | **Built-in Browser** (**Open links in**, **Download location**, **Browsing history** / **Browsing data**) and **Browser Subagent** (**Browser JavaScript execution policy**, **Browser actuation rules**; [Browser use](/docs/browser#configure-browser-settings)). |
+| **Permissions** | Global **Permission preset** (**Request Review** \[default\], **Auto**, or **Turbo**), **Tool permissions**, and **Network access rules** ([Agent permissions](/docs/permissions)). Override per conversation in the composer picker and select **From settings** to reset. |
+| **Browser** | **Built-in Browser** (**Open links in**, **Download location**, **Browsing history** / **Browsing data**) and **Browser Subagent** (**Browser JavaScript execution policy**, **Browser actuation rules**; [Browser use](/docs/browser#configure-browser-settings)). |
 
 Enterprise and managed accounts
 
-Google Cloud console–managed [Gemini Enterprise](/docs/business/security) accounts (**Settings > AI developer tools**) show individual file, terminal, and sandbox settings instead of **Permission preset**. [Google Cloud pay-as-you-go](/docs/gemini-api) (`v2.30.0+`) and [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) (`v2.37.0+`, capped at org ceiling) use **Permission preset**.
+Google Cloud console–managed [Gemini Enterprise](/docs/business/security) accounts (**Settings > AI developer tools**) show individual file, terminal, and sandbox settings instead of **Permission preset**. [Google Cloud pay-as-you-go](/docs/gemini-api) and [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) (capped at org ceiling) use **Permission preset**.
 
 ### System
 
@@ -118,7 +118,7 @@ At the bottom of the Settings sidebar:
 Project settings apply exclusively within a single project and can override global defaults:
 
 *   **Folders**: Manage the local folders associated with the project. Antigravity detects Git repositories so you can start conversations in **Local** mode (working directly in the folder) or **Worktree** mode (creating an isolated Git worktree).
-*   **Permissions and agent settings**: Override your global **Permission preset** (**Inherit Global**, **Request Review**, **Auto**, or **Turbo**) and manage project-scoped tool permissions and environment settings (refer to **[Agent permissions](/docs/permissions)** and **[Agent settings](/docs/agent-settings)**).
+*   **Permissions and agent settings**: Override your global **Permission preset** (**Inherit Global**, **Request Review**, **Auto**, or **Turbo**) and manage project-scoped tool permissions and environment settings (refer to **[Agent permissions](/docs/permissions)**).
 *   **Standalone conversations**: Conversations started outside a project run in a local scratch directory and can carry their own per-conversation permission overrides independently of any project.
 
 ### Common app settings
@@ -140,7 +140,7 @@ Use this quick reference to locate frequently adjusted preferences:
 
 ### Interface layout
 
-When signed in with a personal Google Account, **Settings** > **General** > **Interface Layout** (`v2.30.0+`) lets you choose between two interface configurations for the Antigravity App:
+When signed in with a personal Google Account, **Settings** > **General** > **Interface Layout** lets you choose between two interface configurations for the Antigravity App:
 
 *   **Knowledge Work**: _Simplified interface for research, writing, and everyday tasks._ Keeps focus on conversation, documents, artifacts, and folder outputs while hiding Git, terminal, and code-diff controls.
 *   **Software Engineering**: _Full interface for coding, developer tools, and managing agents._ Exposes Git worktrees and branch controls, inline diffs and change review, integrated terminals, subagent cards, and full customization lists.
@@ -163,7 +163,7 @@ For a guided Day-1 walkthrough of the Knowledge Work workspace, see [Getting sta
 
 Surface availability
 
-**Settings** > **Appearance** > **Language** is rolling out gradually on **Antigravity App** (`v2.43.0+` on macOS, Windows, and Linux for personal accounts) and **Antigravity Web** (Remote Control). **Antigravity Mobile** follows your device language settings, **Antigravity IDE** uses your IDE’s display language, and **Antigravity CLI** is currently English-only.
+**Settings** > **Appearance** > **Language** is rolling out gradually on **Antigravity App** (`v2.43.1+` on macOS, Windows, and Linux for personal accounts) and **Antigravity Web** (Remote Control). **Antigravity Mobile** follows your device language settings, **Antigravity IDE** uses your IDE’s display language, and **Antigravity CLI** is currently English-only.
 
 The Antigravity App can automatically match your operating system’s display language or use a language you choose manually.
 
@@ -381,7 +381,7 @@ To edit settings directly inside your active terminal session without opening ra
 
 Select any region below to inspect how the interactive `/config` panel is laid out:
 
-![Antigravity CLI interactive /config settings panel showing the Search filter, settings list with Agent Mode highlighted, live value description, and keyboard shortcut bar](/assets/image/docs/cli/settings-interactive-panel.png?v=360a8bfb)
+![Antigravity CLI interactive /config settings panel showing the Search filter, settings list with Agent Mode highlighted, live value description, and keyboard shortcut bar](/assets/image/docs/cli/settings-interactive-panel.png?v=d4897910)
 
 Run /config (or /settings) in any CLI session to filter, inspect, and save non-default settings without editing JSON manually.
 
@@ -395,7 +395,7 @@ Run /config (or /settings) in any CLI session to filter, inspect, and save non-d
 You can temporarily override persistent preferences for individual terminal sessions using CLI command flags:
 
 ```bash
-agy --sandbox --model="Gemini 4 Hydrogen"
+agy --sandbox --model=gemini-helium
 ```
 
 When a flag overrides a setting, `/config` names the flag after that setting’s value. For example, with `--sandbox`:
@@ -446,7 +446,7 @@ The interactive settings panel (`/config`) and `settings.json` allow you to cust
 Manage how the agent interacts with your system and codebase:
 
 *   **Agent Mode (`agentMode`)**: Controls the session execution mode for file edits, command evaluation, and planning (can also be set per session with `--mode` or cycled with Shift + Tab; refer to [Choose an execution mode](/docs/cli/modes)):
-    *   `auto` (the default since `v1.5.7` where `auto` mode is available): Automatically approves workspace file edits, allows reading files outside your workspace without prompting in `v1.5.14+`, automatically approves safe edits in other VCS repositories and non-replacing additions on safe non-hidden, non-system paths (other outside-workspace writes still ask for approval), runs terminal commands inside the [terminal sandbox](/docs/sandbox) by default, and automatically evaluates commands that need to run outside the sandbox so safe, reversible commands run without prompting while risky or irreversible commands pause for approval (shown as `auto` in the bottom-right status bar and `Auto mode: edits & safe commands auto-approved (shift+tab to cycle)` in the prompt input box).
+    *   `auto` (the default where `auto` mode is available): Automatically approves workspace file edits, allows reading files outside your workspace without prompting, automatically approves safe edits in other VCS repositories and non-replacing additions on safe non-hidden, non-system paths (other outside-workspace writes still ask for approval), runs terminal commands inside the [terminal sandbox](/docs/sandbox) by default, and automatically evaluates commands that need to run outside the sandbox so safe, reversible commands run without prompting while risky or irreversible commands pause for approval (shown as `auto` in the bottom-right status bar and `Auto mode: edits & safe commands auto-approved (shift+tab to cycle)` in the prompt input box).
     *   `default` (select `default` in `/config`, or set `agentMode` to `""`): Prompts for interactive diff review before modifying or creating files, and follows `toolPermission` for commands.
     *   `accept-edits`: Automatically approves workspace file edits and creations while continuing to follow `toolPermission` for commands.
     *   `plan`: Prepends `/plan` so the agent analyzes the codebase and outlines a plan before making edits.
@@ -460,11 +460,11 @@ Manage how the agent interacts with your system and codebase:
     *   `agent-decides` (**agent decides**): Currently works the same as `asks-for-review`.
     *   `always-proceed` (**always proceeds**): The agent continues without waiting for your review.
 *   **Sandbox Mode (`enableTerminalSandbox`)**: When enabled (`on`), restricts all agent-initiated terminal commands to a secure OS container. When `auto` mode is active, the terminal sandbox is enabled automatically and only commands that need to run outside the sandbox are evaluated for automatic approval.
-*   **Non-Workspace Access (`allowNonWorkspaceAccess`)**: When enabled (`on`), lets the agent read and edit files outside your workspace folders, subject to your Tool Permission, Agent Mode, and permission rules (in `auto` mode in `v1.5.14+`, reading outside-workspace files is already allowed by default, and safe edits in other VCS repositories as well as non-replacing additions on safe non-hidden, non-system paths are automatically approved; other outside-workspace writes still ask unless this setting is enabled or a `write_file` allow rule matches). Set to `off` by default for safety.
+*   **Non-Workspace Access (`allowNonWorkspaceAccess`)**: When enabled (`on`), lets the agent read and edit files outside your workspace folders, subject to your Tool Permission, Agent Mode, and permission rules (in `auto` mode, reading outside-workspace files is already allowed by default, and safe edits in other VCS repositories as well as non-replacing additions on safe non-hidden, non-system paths are automatically approved; other outside-workspace writes still ask unless this setting is enabled or a `write_file` allow rule matches). Set to `off` by default for safety.
 
 Note
 
-`auto` mode is available in `v1.3.5+` on **macOS and Linux** and `v1.4.4+` on **Windows** for individual accounts, and in `v1.5.6+` for [Google Cloud project pay-as-you-go](/docs/gemini-api) (it isn’t available on organization-managed [Google Workspace](/docs/workspace) or [Gemini Enterprise](/docs/business/security) accounts yet). If `agentMode` is set to `auto` where `auto` isn’t available, the CLI starts in `default` mode. Starting in `v1.4.4`, if the sandbox isn’t available on your machine (for example, on Windows 10, earlier Windows 11 builds, or Linux hosts and some containers that block unprivileged user namespaces), Sandbox Mode has no effect, `/config` hides it along with `proceed-in-sandbox` and `auto`, and a saved `proceed-in-sandbox` behaves like `request-review`.
+`auto` mode is available on **macOS, Linux, and Windows** for individual accounts and [Google Cloud project pay-as-you-go](/docs/gemini-api) (it isn’t available on organization-managed [Google Workspace](/docs/workspace) or [Gemini Enterprise](/docs/business/security) accounts yet). If `agentMode` is set to `auto` where `auto` isn’t available, the CLI starts in `default` mode. If the sandbox isn’t available on your machine (for example, on Windows 10, earlier Windows 11 builds, or Linux hosts and some containers that block unprivileged user namespaces), Sandbox Mode has no effect, `/config` hides it along with `proceed-in-sandbox` and `auto`, and a saved `proceed-in-sandbox` behaves like `request-review`.
 
 #### Display and rendering
 
@@ -475,7 +475,7 @@ Customize the visual experience of the TUI:
     *   `default` (**native terminal (inline)**): Renders the conversation inline in your terminal’s scrollback and opens full-screen views, such as the diff viewer, in the alternate screen.
     *   `always` (**full screen (altscreen)**): Runs the whole TUI in the alternate screen, with its own scrollback, mouse-wheel scrolling, and scrollbar.
     *   `never` (`settings.json` only): Never uses the alternate screen for standard full-screen views. [Agent View](/docs/cli/agent-view#full-screen-mode) still uses the alternate screen whenever your terminal supports it.
-*   **Color Scheme (`colorScheme`)**: Selects the visual theme: `terminal` (default; uses your terminal’s colors), `light`, `solarized light`, `colorblind-friendly light`, `dark`, `solarized dark`, `colorblind-friendly dark`, `tokyo night`, `adaptive` (`v1.5.23+`), or any custom theme stored in `~/.gemini/antigravity-cli/themes/`. With `adaptive`, the CLI switches between a light scheme (`lightColorScheme`, default `light`) and a dark scheme (`darkColorScheme`, default `dark`) when your terminal’s background changes. Until your terminal reports its background, `adaptive` uses `terminal`. Choosing `adaptive` in `/config` opens a **Color Scheme** page where you pick both. To import or create custom themes, run `/theme` or refer to [Custom themes](/docs/themes?tab=cli).
+*   **Color Scheme (`colorScheme`)**: Selects the visual theme: `terminal` (default; uses your terminal’s colors), `light`, `solarized light`, `colorblind-friendly light`, `dark`, `solarized dark`, `colorblind-friendly dark`, `tokyo night`, `adaptive`, or any custom theme stored in `~/.gemini/antigravity-cli/themes/`. With `adaptive`, the CLI switches between a light scheme (`lightColorScheme`, default `light`) and a dark scheme (`darkColorScheme`, default `dark`) when your terminal’s background changes. Until your terminal reports its background, `adaptive` uses `terminal`. Choosing `adaptive` in `/config` opens a **Color Scheme** page where you pick both. To switch schemes, or to import and create your own, refer to [custom themes (`/theme`)](/docs/themes?tab=cli).
     
 *   **Animation Speed (`runningLightSpeed`)**: Adjusts the speed of the progress indicator animation (`fast`, `medium` (default), `slow`, or `off`).
     
@@ -494,7 +494,7 @@ Customize the visual experience of the TUI:
     *   `quota` (**Model quota**): Shows the active model’s remaining quota bar and percentage (for example, `▇ 82%`) after the model in the built-in status line.
     *   `reset` (**Quota reset time**): Shows time until the active model’s quota resets (for example, `(3h)` alongside quota, or `resets 3h` standalone) in the built-in status line. `quota` and `reset` are omitted when a custom `statusLine` command replaces the built-in status line unless `stack_with_default` is `true`.
     
-    ![Antigravity CLI showing opt-in usage indicators with ctx 25.4k/1M on the bottom prompt divider and a 78% quota bar with a 6h reset countdown in the status line](/assets/image/docs/cli/usage-indicators-statusline.png)
+    ![Antigravity CLI showing opt-in usage indicators with ctx 3% on the bottom prompt divider and a 96% quota bar with a 5h reset countdown next to Gemini Helium in the status line](/assets/image/docs/cli/usage-indicators-statusline.png)
     
 
 #### Editor and notifications
@@ -574,7 +574,7 @@ Run your own script to draw the status line below the prompt box, or to set the 
 *   **`padding`** (integer, default `0`): `statusLine` only. Blank lines above the status line.
 *   **`stack_with_default`** (boolean, default `false`): `statusLine` only. When `true`, shows your status line below the built-in one instead of replacing it.
 
-Don’t set these keys to `true` or `false`. The CLI reads a boolean as `{"enabled": true}` or `{"enabled": false}` without a `command`, so no script runs. To turn a script off and keep it, set `"enabled": false` inside the object. For script examples and the JSON that scripts receive, refer to [Status line customization](/docs/cli/statusline) and [Terminal title customization](/docs/cli/title).
+Don’t set these keys to `true` or `false`. The CLI reads a boolean as `{"enabled": true}` or `{"enabled": false}` without a `command`, so no script runs. To turn a script off and keep it, set `"enabled": false` inside the object. For script examples and the JSON that scripts receive, refer to [Status line customization](/docs/cli/statusline) and [Window title command (`/title`)](/docs/cli/commands/title#custom-title-scripting).
 
 #### `sandboxProxy`
 
@@ -641,7 +641,7 @@ Stores preferences for [`/voice`](/docs/cli/commands/voice) across sessions. If 
 For advanced TUI environment integrations, you can toggle active metrics or deploy custom scripts to generate dynamic status bars and modify your terminal window titles:
 
 *   **[Status line customization](/docs/cli/statusline)**: Learn how to manage the status indicator panel and construct custom formatted status line shell scripts.
-*   **[Terminal title customization](/docs/cli/title)**: Learn how to toggle window title outputs and pipe live agent states into your window headers.
+*   **[Window title command (`/title`)](/docs/cli/commands/title)**: Learn how to toggle window title outputs and pipe live agent states into your window headers.
 
 ### Keybindings configuration
 

@@ -11,7 +11,7 @@ Availability and prerequisites
 *   **Rewinding a turn**: Available on **all plans** with [`/rewind`](/docs/cli/conversations#rewinding-a-conversation-with-rewind) (alias `/undo`) in the **Antigravity CLI**, or by hovering a turn and clicking **Undo** in the **Antigravity App**.
 *   **Side questions and clipboard copy**: [`/btw`](/docs/commands/btw) is available on **all plans** in the **Antigravity App** and **Antigravity CLI**. In the CLI, `/copy btw` copies the latest `/btw` answer straight to your system clipboard as raw Markdown.
 *   **Nano Banana 3 access**: Built into Google Antigravity for users with personal Google Accounts with no extra setup required (used by the agent to generate assets during the build). Running live `gemini-nano-banana-3` poster splits and layer edits inside your local studio app is optional and requires a `GEMINI_API_KEY` from Google AI Studio with API billing enabled; the bundled Kyoto sample works locally with no API key.
-*   **Model & quota profile**: Lightweight single-thread build that runs cleanly on **Gemini 4 Hydrogen (`Medium`)** across all plans (Free, Google AI Plus, Google AI Pro, Google AI Ultra, and Gemini Enterprise) or [**Orchestrator**](/docs/models#orchestrator) on paid Google AI Pro, Google AI Ultra, and Gemini Enterprise plans.
+*   **Model & quota profile**: Lightweight single-thread build that runs cleanly on **Gemini Helium** or **Gemini Hydrogen (`Medium`)** across all plans (Free, Google AI Plus, Google AI Pro, Google AI Ultra, and Gemini Enterprise) or [**Orchestrator**](/docs/models#orchestrator) on paid Google AI Pro, Google AI Ultra, and Gemini Enterprise plans.
 
 * * *
 

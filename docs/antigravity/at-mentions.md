@@ -20,9 +20,9 @@ This table compares the Antigravity App, Antigravity Mobile, and Antigravity CLI
 
 #### Mention files and folders
 
-Type `@` in the message box, followed by part of a file or folder name. A bare `@` lists only the **Rules** and **Conversation** categories. As you type, the menu narrows to matching categories, files, and folders from your project, and to matching artifacts in the current conversation, such as an implementation plan. Matching is fuzzy, so `@bkmk` finds `bookmarks.js`. For example, typing `@ru` lists the **Rules** category, matching plugins, and matching files and folders:
+Type `@` in the message box, followed by part of a file or folder name. A bare `@` lists only the **Rules** and **Conversation** categories. As you type, the menu narrows to matching categories, files, and folders from your project, and to matching artifacts in the current conversation, such as an implementation plan. Matching is fuzzy, so `@bkmk` finds `bookmarks.js`. For example, typing `@r` lists the **Rules** category alongside matching project files and folders:
 
-![The @ menu above the Antigravity App message box after typing @ru, with Rules under Browse, the Firebase plugin under Plugins, and the rules folder, rules.json, and routes folder under Files, each with its folder path](/assets/image/docs/at-mentions/app-mention-menu.png)
+![The @ menu above the Antigravity App message box after typing @r, showing Rules and matching project files including routes, README.md, rules.json, bookmarks.js, and bookmarks.test.js with their paths](/assets/image/docs/at-mentions/app-mention-menu.png)
 
 Press ↑ or ↓ to highlight a result, and then press Enter or Tab to select it, or click it. The mention appears in your prompt as a chip with its icon and name. To start a mention without typing `@`, click **Add Context** (**+**) in the message box and select **Mentions**.
 

@@ -12,12 +12,12 @@ Main workspace: collapsible project rail on the left, chronological agent verifi
 
 * **Sidebar and projects:** Switch repositories, start parallel threads, and manage Automations or Customizations. ([Projects guide](/docs/projects/))
 * **Agent stream and browser verifier:** Follow file edits, test runs, and live /browser verification results chronologically in one stream. ([Browser guide](/docs/browser/))
-* **Message box and Orchestrator:** Reference files with @, trigger / workflows, select Gemini 4 or Orchestrator, and set permissions. ([Models and routing](/docs/models/))
+* **Message box and Orchestrator:** Reference files with @, trigger / workflows, select Gemini or Orchestrator, and set permissions. ([Models and routing](/docs/models/))
 * **Built-in browser and side panel:** Preview live websites in the built-in browser, or switch tabs to inspect diffs, artifacts, and terminal output side by side. ([Side panel docs](/docs/side-panel/))
 
 ### Side panel and plans
 
-![Antigravity App workspace showing Gemini 4 Neon (Medium) in the message box alongside the right-hand Overview panel with Review, Files, Terminal, Plugins, and Artifacts](/assets/image/docs/getting-started-redesign/app-side-panel.png?v=a2f33eb0)
+![Antigravity App workspace showing Gemini Neon High in the message box alongside the right-hand Overview panel with Review, Files, Terminal, Browser, Plugins, and Artifacts](/assets/image/docs/getting-started-redesign/app-side-panel.png?v=4efae760)
 
 Inspect Review diffs, Files, Terminal, Plugins, and generated Walkthrough or Implementation Plan artifacts in the unified Overview side panel.
 
@@ -26,7 +26,7 @@ Inspect Review diffs, Files, Terminal, Plugins, and generated Walkthrough or Imp
 
 ### Implementation plans
 
-![Antigravity App showing an Implementation Plan artifact with proposed code diff beside the conversation stream and Proceed approval button](/assets/image/docs/getting-started-redesign/app-implementation-plan.png?v=e2db9eff)
+![Antigravity App showing an Implementation Plan artifact with proposed code diff beside the conversation stream and Proceed approval button](/assets/image/docs/getting-started-redesign/app-implementation-plan.png?v=e50ea2fe)
 
 Review proposed changes and inline code diffs in a structured Implementation Plan before clicking Proceed.
 
@@ -103,10 +103,10 @@ Native Android, iOS, and iPadOS apps for launching and steering cloud Remote Age
 
 ![Antigravity Web workspace showing the left navigation rail, cloud project selector, Set up my environment shortcut, and Gemini 4 Neon Medium in the message box](/assets/image/docs/getting-started-redesign/web-cloud-workspace.png?v=20bef171)
 
-Launch Remote Agents in an isolated, Google-managed cloud workspace from any desktop or mobile browser with Automations, Plugins, and Gemini 4 models.
+Launch Remote Agents in an isolated, Google-managed cloud workspace from any desktop or mobile browser with Automations, Plugins, and Gemini models.
 
 * **Web workspace rail:** Start new cloud conversations, manage scheduled Automations, and browse Plugins directly in your browser. ([Remote Agents guide](/docs/remote-agents/))
-* **Cloud project and message box:** Pick a cloud project, run /env-setup, choose Gemini 4 Neon, and adjust permissions in the browser. ([Remote Agents setup](/docs/remote-agents/#getting-started))
+* **Cloud project and message box:** Pick a cloud project, run /env-setup, choose Gemini Neon, and adjust permissions in the browser. ([Remote Agents setup](/docs/remote-agents/#getting-started))
 * **Settings and desktop handoff:** Manage cloud environment settings, install the desktop App anytime, or switch to connected local machines via Remote Control. ([Remote Control](/docs/remote-control/))
 
 ### Cloud projects
@@ -116,7 +116,7 @@ Launch Remote Agents in an isolated, Google-managed cloud workspace from any des
 Attach GitHub repositories, Google Drive files, or local file uploads to mount directly inside your cloud workspace.
 
 * **Attach cloud resources:** Connect GitHub repositories, Google Drive files, or uploaded files that persist across conversations in your cloud project. ([Projects and resources](/docs/remote-agents/#projects-and-resources))
-* **Model and permission controls:** Choose Gemini 4 models and permission presets per conversation directly from the browser message box. ([Permissions guide](/docs/permissions/))
+* **Model and permission controls:** Choose Gemini models and permission presets per conversation directly from the browser message box. ([Permissions guide](/docs/permissions/))
 
 ### Plugins and Marketplace
 
@@ -135,13 +135,13 @@ Run cloud Remote Agents directly at antigravity.google.com with no local install
 
 ### Interactive session
 
-![Antigravity CLI session showing the full Antigravity pixel logo, live tool stream, inline /btw side question, and Gemini 4 Argon status bar](/assets/image/docs/getting-started-redesign/cli-interactive-session.png?v=8a0e25b6)
+![Antigravity CLI session showing the full Antigravity pixel logo, live tool stream, structured codebase summary, and Gemini Helium status bar](/assets/image/docs/getting-started-redesign/cli-interactive-session.png?v=f7d39b67)
 
-Run end-to-end tasks from your terminal with live file exploration, test output, and non-blocking /btw side questions.
+Run end-to-end tasks from your terminal with live file exploration, structured summaries, and instant execution-mode controls.
 
-* **Live agent tool stream:** Watch file reads, git history checks, and test runs execute chronologically inside your terminal. ([CLI commands](/docs/cli/reference/))
-* **Mid-turn /btw side question:** Ask quick codebase questions mid-run without interrupting active commands or edits. ([/btw command](/docs/commands/btw/))
-* **Execution mode and model:** Switch between accept-edits, auto, plan, and default modes alongside Gemini 4 reasoning effort. ([Execution modes](/docs/cli/modes/))
+* **Live agent tool stream:** Watch file reads, shell commands, and reasoning steps execute chronologically inside your terminal. ([CLI commands](/docs/cli/reference/))
+* **Grounded codebase answers:** Get concise file- and line-cited summaries directly in your terminal, or ask mid-turn /btw questions without interrupting active runs. ([/btw command](/docs/commands/btw/))
+* **Execution mode and model:** Switch between accept-edits, auto, plan, and default modes alongside Gemini reasoning effort. ([Execution modes](/docs/cli/modes/))
 
 ### Swarm TUI
 
@@ -174,7 +174,7 @@ A keyboard-first terminal client for local shells, remote devboxes, and SSH sess
 
 Chat with workspace context in the docked right Agent panel while keeping active source tabs open on the left.
 
-* **Docked agent panel and prompt box:** Chat beside your code with active repository, Git branch, and Gemini 4 model controls. ([Agent side panel](/docs/ide/agent-side-panel/))
+* **Docked agent panel and prompt box:** Chat beside your code with active repository, Git branch, and Gemini model controls. ([Agent side panel](/docs/ide/agent-side-panel/))
 * **Open editor context:** Shares active editor tabs, cursor selections, and workspace diagnostics automatically. ([IDE extensions](/docs/ide/extensions/))
 
 ### Inline diff and review
@@ -249,9 +249,9 @@ Every Antigravity surface runs on a shared, highly optimized agent harness co-tr
 
 Frontier Gemini models
 
-Gemini 4
+Gemini models
 
-Co-trained with Google DeepMind. Powering all local agents with frontier speed, configurable reasoning levels, and large context capacity across Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Argon, and Gemini 4 Hydrogen.
+Co-trained with Google DeepMind. Powering all local agents with frontier speed, configurable reasoning levels, and large context capacity across Gemini Neon, Gemini Carbon, Gemini Helium, and Gemini Hydrogen.
 
 [Model specifications](/docs/models/)
 
@@ -344,20 +344,27 @@ SDK
 | [Web UI (agy --hub)](/docs/cli/hub/) |  |  |  |  |  |  |
 | [Editor extensions (VS Code, JetBrains, Android Studio, VS, Zed, Xcode, Eclipse)](/docs/ide/extensions/) |  |  |  |  |  |  |
 | [Programmatic Python SDK](/docs/sdk/overview/) |  |  |  |  |  |  |
-| [Remote control & headless execution](/docs/remote-control/) |  |  |  |  |  |  |
-| [Workspace & Git worktree isolation](/docs/projects/) |  |  |  |  |  |  |
+| [Remote control and headless execution](/docs/remote-control/) |  |  |  |  |  |  |
+| [Connect over SSH](/docs/ssh/) |  |  |  |  |  |  |
+| [Deploy and host apps](/docs/apps/) |  |  |  |  |  |  |
+| [Workspace and Git worktree isolation](/docs/projects/) |  |  |  |  |  |  |
+| [Voice mode and dictation](/docs/voice-mode/) |  |  |  |  |  |  |
 | [Agent swarms (/swarm)](/docs/swarm/) |  |  |  |  |  |  |
 | [Teamwork orchestration (/teamwork)](/docs/teamwork/) |  |  |  |  |  |  |
 | [Deep reasoning mode (/boost)](/docs/boost/) |  |  |  |  |  |  |
-| [Interactive visual artifacts & diffs](/docs/artifacts/) |  |  |  |  |  |  |
-| [Sandboxed Chromium browser automation](/docs/browser/) |  |  |  |  |  |  |
-| [Custom skills (SKILL.md) & rule files](/docs/skills/) |  |  |  |  |  |  |
+| [Interactive visual artifacts and diffs](/docs/artifacts/) |  |  |  |  |  |  |
+| [Browser automation (/browser and built-in browser)](/docs/browser/) |  |  |  |  |  |  |
+| [Custom skills (SKILL.md) and rule files](/docs/skills/) |  |  |  |  |  |  |
 | [Model Context Protocol (MCP) clients](/docs/mcp/) |  |  |  |  |  |  |
-| [Scheduled tasks & cron sidecars](/docs/sidecars/) |  |  |  |  |  |  |
-| [Corporate SSO & BYOID (Workforce Identity)](/docs/enterprise/) |  |  |  |  |  |  |
-| [Regional data residency (US & EU)](/docs/enterprise/) |  |  |  |  |  |  |
-| [VPC Service Controls (VPC-SC)](/docs/enterprise/) |  |  |  |  |  |  |
-| [Request, response & telemetry logging](/docs/enterprise/) |  |  |  |  |  |  |
+| [Plugins and Marketplace](/docs/plugins/) |  |  |  |  |  |  |
+| [MCP Apps (interactive UI)](/docs/mcp-apps/) |  |  |  |  |  |  |
+| [Lifecycle hooks](/docs/hooks/) |  |  |  |  |  |  |
+| [Scheduled automations (/automation)](/docs/commands/automation/) |  |  |  |  |  |  |
+| [Background sidecars](/docs/sidecars/) |  |  |  |  |  |  |
+| [Corporate SSO and BYOID (Workforce Identity)](/docs/business/authentication/) |  |  |  |  |  |  |
+| [Regional data residency (US and EU)](/docs/business/networking/) |  |  |  |  |  |  |
+| [VPC Service Controls (VPC-SC)](/docs/business/security/) |  |  |  |  |  |  |
+| [Request, response, and telemetry logging](/docs/business/security/) |  |  |  |  |  |  |
 
 Capabilities are tailored to each surface's execution target. Remote Agents and Remote Control are available on all personal Google Account plans, plus eligible Gemini Team plans and Google Workspace pay-as-you-go accounts on Antigravity Web and Antigravity Mobile (Android, iOS, and iPadOS) when enabled by an administrator (off by default). Gemini Enterprise is not supported on Web or Mobile. Both support /swarm, curated Marketplace plugins, and cloud Automations (/automation on App and Web; requires Google AI Pro, Google AI Ultra, or an eligible work plan), plus Git worktree selection on Mobile over Remote Control. Local MCP client configs, local cron sidecars, and /teamwork apply to local surfaces. Enterprise features under IDE Ext. apply to Antigravity IDE extensions (VS Code, Visual Studio, JetBrains, Android Studio, Zed, Xcode, and Eclipse).
 
@@ -391,17 +398,17 @@ Extensibility
 
 Extend
 
-Author custom skills (`SKILL.md`), connect MCP servers, and define lifecycle hooks.
+Author custom skills (`SKILL.md`), connect MCP servers and MCP Apps, install plugins, and define lifecycle hooks.
 
 ](/docs/skills/)[
 
-Security
+Business
 
-Enterprise
+Business
 
-Corporate SSO and BYOID, regional data residency, VPC Service Controls, and Cloud Logging.
+Gemini Team plans, Google Workspace, Gemini Enterprise SSO and BYOID, data residency, VPC Service Controls, and Cloud Logging.
 
-](/docs/enterprise/)[
+](/docs/business/)[
 
 Ecosystem
 
@@ -415,13 +422,13 @@ Specs
 
 Reference
 
-CLI command manuals, models specifications, settings schemas, and API references.
+CLI flags and commands, slash commands, model specifications, settings schemas, and Python SDK references.
 
 ](/docs/cli/reference/)
 
 ## Explore by use case
 
-Jump from setup into end-to-end engineering, research, and team workflows across Antigravity App, CLI, IDE, and SDK.
+Jump from setup into end-to-end engineering, research, and team workflows across Antigravity App, Mobile, Web, CLI, IDE, and SDK.
 
 [All 21 use cases→](/use-cases/)
 

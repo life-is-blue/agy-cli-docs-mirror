@@ -47,14 +47,14 @@ Keep the following in mind when you search:
 *   Only the word that you’re still typing matches the beginning of longer words, so `pagin` finds conversations about pagination. Other words must match whole words.
 *   If you type more than one word, every word must appear in the same part of the conversation: all in the title, all in the project name, all in the folder name, all in your prompts, or all in the agent’s responses. The words can be in any order and don’t need to be next to each other, but a conversation doesn’t match if, for example, one word appears only in your prompt and another only in the agent’s response. In long conversations, the words also need to appear within roughly the same few messages.
 *   Results are sorted by relevance. Conversations that contain your words as an exact phrase come first. Matches in titles and in project or folder names count more than matches in your prompts or the agent’s responses, and recently updated conversations rank higher.
-*   Archived conversations don’t appear in the recent conversations list, but they do appear in search results, ranked lower. In version 2.26.0 and later, archived results are marked with an archive icon.
+*   Archived conversations don’t appear in the recent conversations list, but they do appear in search results, ranked lower, and are marked with an archive icon.
 *   The conversation that’s open in the current view doesn’t appear in the recent conversations list, but it can appear in search results.
 
 Select a result to open that conversation.
 
 #### Sort and filter conversations
 
-In version 2.26.0 and later, you can sort and filter the list. Click the filter icon at the right of the search box, and then choose one of these options:
+You can sort and filter the list. Click the filter icon at the right of the search box, and then choose one of these options:
 
 | Option | What it does |
 | --- | --- |
@@ -133,7 +133,7 @@ Ask the agent directly in the prompt box to search for symbols, strings, or patt
 
 Note
 
-The `/codesearch` slash command (and its aliases `/cs` and `/search`) was removed in Antigravity CLI `v1.5.28`. For older CLI versions, refer to [Code search command (`/codesearch`)](/docs/cli/commands/codesearch).
+The `/codesearch` slash command (and its aliases `/cs` and `/search`) was removed in Antigravity CLI `v1.5.28`. Ask the agent directly to search your workspace instead.
 
 ## Next steps
 
@@ -141,5 +141,4 @@ Explore related documentation:
 
 *   [Projects](/docs/projects): Organize folders, settings, and conversations into projects.
 *   [Resume command (`/resume`)](/docs/cli/commands/resume): Browse, rename, delete, and import conversations in the Antigravity CLI.
-*   [Code search command (`/codesearch`)](/docs/cli/commands/codesearch): Reference for the removed `/codesearch` command in older Antigravity CLI versions.
 *   [Settings](/docs/settings): Configure the Antigravity App and the Antigravity CLI.

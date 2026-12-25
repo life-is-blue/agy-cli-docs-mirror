@@ -2,7 +2,18 @@
 
 Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web
 
-The Antigravity App, Antigravity Mobile, and Antigravity CLI run on the same agent harness, so core capabilities carry across surfaces. This page starts with shared features across surfaces, then covers features specific to the [Antigravity App](#antigravity-app-features), [Antigravity Mobile](#antigravity-mobile-features), and [Antigravity CLI](#antigravity-cli-features).
+The Antigravity App, Antigravity Mobile, Antigravity Web, Antigravity CLI, and IDE extensions run on the same agent harness, so core capabilities carry across surfaces. Use the map below to jump directly to a capability area, or browse shared features and surface-specific guides for [Antigravity App](#antigravity-app-features), [Antigravity Mobile](#antigravity-mobile-features), [Antigravity CLI](#antigravity-cli-features), and [IDE extensions and Antigravity IDE](#ide-extensions-and-antigravity-ide-features).
+
+| Section | What you can do | Key guides |
+| --- | --- | --- |
+| **Work with agents** | Organize multi-folder workspaces, branch threads, attach context, speak to the agent, inspect notebooks, navigate panels and search, and automate browsers. | [Projects](/docs/projects), [Fork conversations](/docs/fork), [Mentions and quoting](/docs/at-mentions), [Voice mode](/docs/voice-mode), [App panels and split view](/docs/side-panel), [Search and command palette](/docs/search), [Browser](/docs/browser) |
+| **Work remotely** | Drive your workstation from anywhere, open a remote Linux host over OpenSSH, or run autonomous cloud sessions. | [Remote Control](/docs/remote-control), [Connect over SSH](/docs/ssh), [Remote Agents](/docs/remote-agents) |
+| **Extend** | Customize agent behavior with primitives that can also bundle into plugins, connect external MCP tools and interactive UI panels, browse Marketplace bundles, check config lookup precedence, or build your own plugins and MCP servers. | [Skills](/docs/skills), [Subagents](/docs/subagents), [Rules](/docs/rules), [Lifecycle hooks](/docs/hooks), [Sidecars](/docs/sidecars), [MCP servers](/docs/mcp), [MCP Apps](/docs/mcp-apps), [Marketplace](/docs/marketplace), [Plugins](/docs/plugins), [Config paths and precedence](/docs/customization-discovery), [Build plugins](/docs/build-plugins), [Build MCP servers](/docs/build-mcp-servers) |
+| **Security and settings** | Control allow/ask/deny rules, OS terminal sandboxing, Restricted Mode for unfamiliar repos, per-surface preferences, and custom themes. | [Permissions](/docs/permissions), [Terminal sandbox](/docs/sandbox), [Workspace trust](/docs/workspace-trust), [Settings](/docs/settings), [Custom themes (`/theme`)](/docs/themes) |
+| **Review and deploy** | Inspect diffs, review implementation plans and walkthroughs, and publish live full-stack web apps on Cloud Run. | [Review changes](/docs/review-changes), [Artifacts](/docs/artifacts), [Deploy and host apps](/docs/apps) |
+| **Mobile, CLI, and editors** | Surface-tailored workflows for native mobile apps, terminal power users (`agy --hub`, Agent View, headless mode), and code editors. | [Antigravity Mobile workflows](/docs/mobile/workflows), [Browser web UI (`--hub`)](/docs/cli/hub), [Agent View](/docs/cli/agent-view), [Headless mode](/docs/cli/headless), [Editor agent side panel](/docs/ide/agent-side-panel) |
+
+For multi-agent, structured workflow, and customization commands—including [`/plan`](/docs/plan), [`/grill-me`](/docs/commands/grill-me), [`/goal`](/docs/commands/goal), [`/swarm`](/docs/swarm), [`/teamwork`](/docs/teamwork), [`/boost`](/docs/boost), [`/automation`](/docs/commands/automation), [`/theme`](/docs/themes), and [`/run-workflow`](/docs/dynamic-workflows)—see **[Slash commands](/docs/slash-commands)** in the Commands tab.
 
 ## Shared features across surfaces
 
@@ -33,13 +44,19 @@ Agents work in **projects**, which define the folders an agent can access and th
 
 [Learn more about projects](/docs/projects).
 
+### Fork conversations
+
+Branch an existing conversation at the latest response or an earlier turn in the Antigravity App or Antigravity CLI (`/fork`) to explore an alternative implementation without modifying your original thread.
+
+[Learn more about forking conversations](/docs/fork).
+
 ### Secure by default
 
 By default, agents ask before sensitive actions and limit their file access to your project’s folders. The details differ by surface:
 
 ### Antigravity App
 
-*   **Interactive approvals**: By default, commands run inside the isolated [Terminal sandbox](/docs/sandbox) without prompting, and agents request your explicit permission before running terminal commands outside it. Under the **Auto** preset, commands outside the sandbox are evaluated automatically so safe, reversible commands proceed while risky or irreversible actions ask for your approval. With the [previous permission settings](/docs/agent-settings#previous-permission-settings), agents ask before running any terminal command.
+*   **Interactive approvals**: By default, commands run inside the isolated [Terminal sandbox](/docs/sandbox) without prompting, and agents request your explicit permission before running terminal commands outside it. Under the **Auto** preset, commands outside the sandbox are evaluated automatically so safe, reversible commands proceed while risky or irreversible actions ask for your approval. With the [previous permission settings](/docs/permissions#previous-permission-settings), agents ask before running any terminal command.
     
 *   **Bounded access**: By default, your agent can only read and write within the provided folders of a project. If you broaden your permission settings (for example, by choosing the **Turbo** preset), the agent has read and write access over your full machine.
     
@@ -52,9 +69,9 @@ By default, agents ask before sensitive actions and limit their file access to y
 
 ### Antigravity CLI
 
-*   **Interactive approvals**: The default `request-review` permission asks before the agent writes files, runs shell commands, or uses web tools, unless one of your allow rules matches. In [`auto` mode](/docs/cli/modes), the CLI approves workspace file edits, allows reading files outside your workspace (`v1.5.14+`), runs shell commands inside the [terminal sandbox](/docs/sandbox), and evaluates commands outside the sandbox so only risky or irreversible actions ask for your approval.
+*   **Interactive approvals**: The default `request-review` permission asks before the agent writes files, runs shell commands, or uses web tools, unless one of your allow rules matches. In [`auto` mode](/docs/cli/modes), the CLI approves workspace file edits, allows reading files outside your workspace, runs shell commands inside the [terminal sandbox](/docs/sandbox), and evaluates commands outside the sandbox so only risky or irreversible actions ask for your approval.
 *   **Terminal sandbox**: The [terminal sandbox](/docs/sandbox) is off by default. Turn it on with `enableTerminalSandbox` in `settings.json` or the `--sandbox` flag. `auto` mode turns it on automatically.
-*   **Files outside your workspace**: In `auto` mode (`v1.5.14+`), the agent can read files outside your workspace folders without prompting (subject to your `ask` and `deny` rules, protected configuration files, and organization policies), and asks before creating or editing files outside your workspace. In other modes, the agent asks before reading or editing files outside your workspace unless you turn on `allowNonWorkspaceAccess`.
+*   **Files outside your workspace**: In `auto` mode, the agent can read files outside your workspace folders without prompting (subject to your `ask` and `deny` rules, protected configuration files, and organization policies), and asks before creating or editing files outside your workspace. In other modes, the agent asks before reading or editing files outside your workspace unless you turn on `allowNonWorkspaceAccess`.
 
 [Learn more about permissions](/docs/permissions), [the terminal sandbox](/docs/sandbox), and [workspace trust](/docs/workspace-trust).
 
@@ -116,9 +133,15 @@ Let the `browser` subagent open pages, click through flows, inspect console and 
 
 [Learn more about browser use](/docs/browser).
 
-### Slash commands
+### Artifacts and review
 
-Type `/` in the App’s message box or the CLI’s prompt box to run commands such as [`/plan`](/docs/plan), [`/grill-me`](/docs/commands/grill-me), [`/goal`](/docs/commands/goal), [`/boost`](/docs/boost), [`/schedule`](/docs/commands/schedule), [`/swarm`](/docs/swarm), and [`/teamwork`](/docs/teamwork). Some commands are available on only one surface, and `/boost` and `/teamwork` require a paid plan.
+Agents generate structured deliverables—such as [implementation plans](/docs/implementation-plan), [walkthroughs](/docs/walkthrough), [visual screenshots](/docs/screenshots), code diffs, and interactive widgets—so you can review and steer work at milestones instead of watching every tool call.
+
+[Learn more about artifacts](/docs/artifacts) and [reviewing changes](/docs/review-changes).
+
+### Slash commands and multi-agent workflows
+
+Type `/` in the App’s message box, Antigravity Mobile, or the CLI’s prompt box to launch structured and multi-agent workflows, including [`/plan`](/docs/plan), [`/grill-me`](/docs/commands/grill-me), [`/goal`](/docs/commands/goal), [`/swarm`](/docs/swarm), [`/teamwork`](/docs/teamwork), [`/boost`](/docs/boost), [`/run-workflow`](/docs/dynamic-workflows), [`/automation`](/docs/commands/automation), and [`/schedule`](/docs/commands/schedule). Some commands apply to specific surfaces, and `/boost` and `/teamwork` require a paid plan.
 
 [Browse all slash commands](/docs/slash-commands).
 
@@ -225,14 +248,17 @@ Build, deploy, and host live full-stack web apps on Google Cloud Run directly fr
 
 [Learn more about deploying and hosting apps](/docs/apps).
 
-### Skills, rules, and MCP servers
+### Skills, rules, themes, and MCP servers
 
-Extend what the agent knows and can do. These customizations work in both the App and the CLI:
+Extend what the agent knows, how it looks, and which external tools it can call:
 
 *   **[Skills](/docs/skills)**: Give the agent folders of instructions, each with a `SKILL.md` file, that it follows when working on specific tasks.
 *   **[Rules](/docs/rules)**: Set persistent instructions, coding standards, and architectural constraints that apply to every conversation.
-*   **[MCP servers](/docs/mcp)**: Connect the agent to local developer tools, databases, and remote APIs through the Model Context Protocol.
+*   **[Config paths and precedence](/docs/customization-discovery)**: Check where Antigravity discovers rules, skills, subagents, hooks, plugins, and MCP servers, and which scope wins.
+*   **[Custom themes](/docs/themes)**: Package custom color palettes and wallpapers as theme plugins in Antigravity App, or import and author JSON color schemes in Antigravity CLI with `/theme`.
+*   **[MCP servers](/docs/mcp)**: Connect the agent to local developer tools, databases, and remote APIs through the Model Context Protocol, or [build custom MCP servers](/docs/build-mcp-servers).
 *   **[MCP Apps](/docs/mcp-apps)**: Extend MCP tools with interactive HTML views in the Antigravity App while running the same tools as plain-text MCP tools in the Antigravity CLI.
+*   **[Sidecars](/docs/sidecars)**: Run persistent background scripts and event-driven helpers alongside the Antigravity App.
 
 ### JSON hooks
 
@@ -257,7 +283,7 @@ Open **Settings > Manage plugins** (Android) or **Settings > Plugins** (iOS and 
 *   **Plugin manager**: Run `/plugin` to open the plugin manager, and press Tab to switch between the **Installed** and **Discover** tabs.
 *   **From your shell**: Run `agy plugin install <plugin-name>` to install a plugin, and use `agy plugin list`, `enable`, `disable`, and `uninstall` to manage your plugins.
 
-[Learn more about plugins](/docs/plugins) and [the Marketplace](/docs/marketplace).
+[Learn more about plugins](/docs/plugins), [the Marketplace](/docs/marketplace), and [building plugins](/docs/build-plugins).
 
 ## Antigravity App features
 
@@ -265,7 +291,7 @@ These features are specific to the Antigravity App.
 
 ### Knowledge Work and interface layouts
 
-With a personal Google Account, switch between the **Knowledge Work** layout (focused on conversation, documents, artifacts, and folder outputs) and the **Software Engineering** layout (with Git worktrees, change review, terminals, and subagent cards) in **Settings** > **General** > **Interface Layout** (`v2.30.0+`). Both interface layouts share the same agent, models, permissions, skills, MCP servers, and plugins.
+With a personal Google Account, switch between the **Knowledge Work** layout (focused on conversation, documents, artifacts, and folder outputs) and the **Software Engineering** layout (with Git worktrees, change review, terminals, and subagent cards) in **Settings** > **General** > **Interface Layout**. Both interface layouts share the same agent, models, permissions, skills, MCP servers, and plugins.
 
 Follow [Getting started with Knowledge Work](/docs/learn/knowledge-work) for a Day-1 walkthrough, or see [Interface layout settings](/docs/settings#interface-layout) for the full panel comparison.
 
@@ -275,7 +301,7 @@ Start quick, one-off conversations outside of any project. These sessions run in
 
 ### Connect over SSH
 
-Open a remote 64-bit Linux machine in a dedicated **`(SSH: <host>)`** window over OpenSSH (`v2.33.0+`):
+Open a remote 64-bit Linux machine in a dedicated **`(SSH: <host>)`** window over OpenSSH:
 
 *   **Automatic setup**: Click **Create New Project** (**+**) next to **Projects** and select **SSH Host…**, or run **Connect to SSH Host…** from the command palette. Antigravity installs its remote server automatically using your `~/.ssh/config`, keys, and `ProxyJump` hosts.
 *   **Remote execution**: Projects, Git worktrees, agents, terminals, the [terminal sandbox](/docs/sandbox), and `~/.gemini/` customizations run on the host.
@@ -298,11 +324,11 @@ Organize active work across projects and move quickly through long conversations
 *   **Conversation-only revert**: When reverting to an earlier turn, choose to revert only the conversation history while keeping your workspace file edits intact.
 *   **Prompt deep links**: Open the app with a pre-filled prompt using `antigravity://open?prompt=<text>`.
 
-### Side panel and Overview panel
+### App panels and split view
 
 Open artifacts, files, diffs, terminals, subagent conversations, and web pages as tabs in the side panel, next to your conversation. The **Overview** panel at the top right of each conversation lists the changes, artifacts, subagents, pull requests, and links that the conversation produced, so you can open any of them in one click. Maximize the side panel to work full-width with a floating composer pill at the bottom, or use **Split view** (**Split Right** or **Split Down**) to work in two conversations side by side.
 
-[Learn more about the side panel and the Overview panel](/docs/side-panel).
+[Learn more about App panels and split view](/docs/side-panel).
 
 ### MCP Apps
 
@@ -322,7 +348,7 @@ Talk with the agent out loud, and hear it answer in real time. With voice mode i
 
 ### Automations
 
-Automations (previously called scheduled tasks) let you plan ahead with your projects by sending messages to your agents on a schedule, even while you’re away. Open them from **Automations** in the left sidebar:
+[Automations (`/automation`)](/docs/commands/automation) let you plan ahead with your projects by sending messages to your agents on a recurring schedule in the Antigravity App and Antigravity Web, even while you’re away. Open them from **Automations** in the left sidebar:
 
 *   **Repeatable**: Set up time-based triggers to start conversations periodically.
 *   **Model tier**: Each automation runs on the model tier you choose: Flash Lite, Flash (the default), or Pro.
@@ -338,10 +364,10 @@ Use the built-in browser to check your running app or read documentation in the 
 ![The Antigravity App with a conversation on the left, where the agent summarizes the Gemini 4 Argon announcement and links to it, and the built-in browser in the side panel on the right showing that blog post on antigravity.google with its hero image](/assets/image/docs/browser/built-in-browser.png)
 
 *   **Open pages and links**: Click any link in chat to open it in the built-in browser, or click **+** > **Browser** in the side panel (include `http://` for local HTTP servers such as `http://localhost:3000`).
-*   **Navigate, capture, and manage cookies**: Use **Back**, **Forward**, **Reload**, **Downloads**, **Add screenshot to conversation**, or **Open in external browser** in the toolbar. Right-click images to **Save Image**, or click the address-bar security icon to inspect certificates and clear site cookies (`v2.30.0+`).
-*   **Separate sign-in profile**: Cookies and sign-ins are stored per Antigravity account, separate from Chrome. Configure defaults and actuation rules in **Settings** > **Browser** (`v2.30.0+`).
+*   **Navigate, capture, and manage cookies**: Use **Back**, **Forward**, **Reload**, **Downloads**, **Add screenshot to conversation**, or **Open in external browser** in the toolbar. Right-click images to **Save Image**, or click the address-bar security icon to inspect certificates and clear site cookies.
+*   **Separate sign-in profile**: Cookies and sign-ins are stored per Antigravity account, separate from Chrome. Configure defaults and actuation rules in **Settings** > **Browser**.
 
-| Action (`v2.30.0+`) | macOS | Windows and Linux |
+| Action | macOS | Windows and Linux |
 | --- | --- | --- |
 | Open link in background tab | Cmd + click (or middle-click) | Ctrl + click (or middle-click) |
 | Open link in foreground tab | Cmd + Shift + click | Ctrl + Shift + click |
@@ -423,12 +449,14 @@ Watch `browser` subagents run live inside mobile (with interactive **Take contro
 
 These features are specific to the Antigravity CLI.
 
-### Terminal UI and commands
+### Terminal UI, workflows, and commands
 
 Run `agy` to work with the agent in an interactive terminal UI. Besides the shared slash commands, the CLI has commands for managing your session, such as `/resume`, `/rewind`, `/model`, `/context`, `/tasks`, and `/usage`.
 
+*   **Workflow guides**: Follow [CLI best practices](/docs/cli/best-practices), [prompting and interaction](/docs/cli/prompting), [managing conversations](/docs/cli/conversations), and [reviewing artifacts in the CLI](/docs/artifacts?tab=cli).
 *   **Keyboard shortcuts**: Customize shortcuts with `/keybindings`, or edit prompts with modal Vim keybindings in [Vim editor mode](/docs/cli/vim-editor-mode).
 *   **Execution modes**: [Choose an execution mode](/docs/cli/modes) to control whether the CLI pauses to ask before it modifies files or runs commands.
+*   **Editor integration (`agy acp`)**: Connect JetBrains IDEs, Android Studio, Zed, Xcode, and other editors to Antigravity CLI with the [Agent Client Protocol (ACP)](/docs/ide/extensions/acp/).
 
 [Browse all CLI commands](/docs/cli/reference).
 
@@ -452,11 +480,11 @@ Run the CLI non-interactively to script agent tasks, integrate with CI pipelines
 
 [Learn more about headless mode](/docs/cli/headless).
 
-### Web UI (`agy --hub`)
+### Browser web UI (`agy --hub`)
 
 Serve Antigravity’s visual browser workspace directly from the CLI on a local HTTP port (`http://localhost:4400` by default; override with `--hub-port`, `v1.6.0+`). Use `agy --hub` on headless Linux machines, WSL, containers, or alongside any editor—or tunnel over `ssh -L` for direct browser access with no cloud relay.
 
-[Learn more about Web UI (`--hub`)](/docs/cli/hub/).
+[Learn more about Browser web UI (`--hub`)](/docs/cli/hub/).
 
 ### Customize with `settings.json`
 
@@ -471,6 +499,15 @@ Configure the CLI in `~/.gemini/antigravity-cli/settings.json`. For example, in 
 }
 ```
 
-You can also pipe live agent metadata (JSON that contains the current working directory, active model, token usage, state, and more) into your own shell scripts to generate a custom [status line](/docs/cli/statusline) or [terminal window title](/docs/cli/title).
+You can also pipe live agent metadata (JSON that contains the current working directory, active model, token usage, state, and more) into your own shell scripts to generate a custom [status line](/docs/cli/statusline) or [terminal window title](/docs/cli/commands/title#custom-title-scripting).
 
 [Learn more about CLI settings](/docs/settings?tab=cli).
+
+## IDE extensions and Antigravity IDE features
+
+**IDE extensions** embed Antigravity inside your existing editor (full agent panel in VS Code, Visual Studio, and Eclipse; native editor integration through [Agent Client Protocol (ACP)](/docs/ide/extensions/acp/) in JetBrains IDEs, Android Studio, Zed, and Xcode), whereas the standalone **Antigravity IDE** is an individual desktop editor that bundles the VS Code extension alongside built-in Tab completion.
+
+*   **[Editor agent side panel](/docs/ide/agent-side-panel/)**: Chat beside your code, attach selections and `@terminal` output, and steer agent turns in VS Code, Visual Studio, Eclipse, and Antigravity IDE.
+*   **[Review changes in the editor](/docs/ide/review-changes-editor/)**: Accept or reject inline edits change by change and add line comments directly in the editor gutter.
+*   **[Tab completion](/docs/ide/tab/)**: Inline Supercomplete and Tab-to-Jump navigation in the standalone Antigravity IDE.
+*   **[IDE extensions setup](/docs/ide/extensions/)**: Install Antigravity in your editor and configure individual or enterprise sign-in.

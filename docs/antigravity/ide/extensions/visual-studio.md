@@ -83,8 +83,8 @@ In the **Antigravity** tool window, you can track the parent agent and any child
 
 In the **Antigravity Settings** tool window, you can control how much the agent does on its own:
 
-*   **[Terminal command auto execution](/docs/agent-settings#terminal-command-auto-execution)**: Choose **Request Review** to approve each command, or **Always Proceed** to let the agent run commands without asking.
-*   **[Non-workspace file access](/docs/agent-settings#agent-non-workspace-file-access)**: Allow or block the agent from reading and editing files outside your workspace.
+*   **[Terminal command auto execution](/docs/permissions#terminal-command-auto-execution)**: Choose **Request Review** to approve each command, or **Always Proceed** to let the agent run commands without asking.
+*   **[Non-workspace file access](/docs/permissions#agent-non-workspace-file-access)**: Allow or block the agent from reading and editing files outside your workspace.
 
 * * *
 

@@ -21,11 +21,14 @@ Start near the top and move down only when a simpler option isn’t enough.
 | **[Background helpers (sidecars)](/docs/sidecars)** | Custom background code running beside the App (off until enabled). | Watching events or custom schedules. |
 | **[Plugins](/docs/plugins)** | One shareable package bundling customizations together. | Reuse or share a setup. |
 
-Three companions also work alongside the stack:
+Four companions also work alongside the stack:
 
 *   **[Rules](/docs/rules)** set always-on habits, like tone or naming ([Prompting and instructions](/docs/learn/prompting)).
 *   **[Hooks](/docs/hooks)** run automatic checks before or after an action so guardrails always fire ([Verification and guardrails](/docs/learn/verification-and-guardrails)).
 *   **[Custom agents](/docs/subagents)** are specialist roles with their own instructions and allowed tools ([Choosing an agent pattern](/docs/learn/choosing-an-agent-pattern)).
+*   **[Custom themes](/docs/themes)** package custom UI color palettes and wallpapers for Antigravity App or terminal color schemes for Antigravity CLI.
+
+When you want to author your own server or shareable bundle from scratch, see [Build MCP servers](/docs/build-mcp-servers) and [Build plugins](/docs/build-plugins).
 
 * * *
 

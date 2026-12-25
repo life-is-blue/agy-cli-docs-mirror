@@ -62,7 +62,7 @@
         "slug": "antigravity/search"
       },
       {
-        "label": "Side panel and Overview panel",
+        "label": "App panels and split view",
         "slug": "antigravity/side-panel"
       },
       {
@@ -84,14 +84,6 @@
       {
         "label": "Settings",
         "slug": "antigravity/settings"
-      },
-      {
-        "label": "Agent settings",
-        "slug": "antigravity/agent-settings"
-      },
-      {
-        "label": "Artifact review",
-        "slug": "antigravity/artifact-review"
       },
       {
         "label": "Customization discovery",
@@ -234,7 +226,7 @@
         "slug": "antigravity/artifacts"
       },
       {
-        "label": "Plan",
+        "label": "Implementation plan",
         "slug": "antigravity/implementation-plan"
       },
       {
@@ -278,12 +270,8 @@
     "collapsed": true,
     "items": [
       {
-        "label": "CLI settings and tips",
+        "label": "CLI setup and quick tips",
         "slug": "antigravity/cli/using"
-      },
-      {
-        "label": "Migration",
-        "slug": "antigravity/cli/gcli-migration"
       },
       {
         "label": "Prompting and interaction",
@@ -296,14 +284,6 @@
       {
         "label": "Web UI (--hub)",
         "slug": "antigravity/cli/hub"
-      },
-      {
-        "label": "ACP server (agy acp)",
-        "slug": "antigravity/cli/acp"
-      },
-      {
-        "label": "Reviewing artifacts",
-        "slug": "antigravity/cli/artifacts"
       },
       {
         "label": "Managing conversations",
@@ -330,20 +310,12 @@
         "slug": "antigravity/cli/statusline"
       },
       {
-        "label": "Terminal title customization",
-        "slug": "antigravity/cli/title"
-      },
-      {
         "label": "Agents command (/agents)",
         "slug": "antigravity/cli/commands/agents"
       },
       {
         "label": "Changelog command (/changelog)",
         "slug": "antigravity/cli/commands/changelog"
-      },
-      {
-        "label": "Code search command (/codesearch)",
-        "slug": "antigravity/cli/commands/codesearch"
       },
       {
         "label": "Context command (/context)",
@@ -458,6 +430,10 @@
       {
         "label": "Build a 3D pop-out poster studio",
         "slug": "antigravity/learn/build-3d-pop-out-poster-studio"
+      },
+      {
+        "label": "Build and host your own shareable main street",
+        "slug": "antigravity/learn/build-cozy-main-street"
       },
       {
         "label": "Draft a launch brief from messy files",
@@ -592,28 +568,12 @@
         "slug": "antigravity/ide/tab"
       },
       {
-        "label": "Side panel",
+        "label": "Editor agent side panel",
         "slug": "antigravity/ide/agent-side-panel"
       },
       {
         "label": "Review changes in the editor",
         "slug": "antigravity/ide/review-changes-editor"
-      },
-      {
-        "label": "Browser recordings",
-        "slug": "antigravity/ide/browser-recordings"
-      },
-      {
-        "label": "Overview",
-        "slug": "antigravity/ide/browser"
-      },
-      {
-        "label": "Allowlist and denylist",
-        "slug": "antigravity/ide/allowlist-denylist"
-      },
-      {
-        "label": "Chrome profile",
-        "slug": "antigravity/ide/separate-chrome-profile"
       },
       {
         "label": "Workflows",
@@ -638,6 +598,10 @@
         "slug": "antigravity/migration/cursor"
       },
       {
+        "label": "Migrate from Gemini CLI",
+        "slug": "antigravity/cli/gcli-migration"
+      },
+      {
         "label": "Migrate from Jules",
         "slug": "antigravity/migration/jules"
       },
@@ -658,10 +622,6 @@
       {
         "label": "Business overview",
         "slug": "antigravity/business"
-      },
-      {
-        "label": "Gemini API",
-        "slug": "antigravity/gemini-api"
       },
       {
         "label": "Google Workspace accounts",
@@ -708,6 +668,10 @@
       {
         "label": "Plans",
         "slug": "antigravity/plans"
+      },
+      {
+        "label": "Gemini API",
+        "slug": "antigravity/gemini-api"
       }
     ]
   },

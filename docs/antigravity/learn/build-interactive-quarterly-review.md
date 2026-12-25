@@ -9,9 +9,9 @@ Interactive Quarterly Review Hub walkthrough: see how a spreadsheet, update docs
 Availability and prerequisites
 
 *   **Interactive widgets (`/generative_ui`)**: Available in the **Antigravity App** only. The Antigravity CLI does not render interactive widgets, though you can ask it to save the same self-contained HTML file and open it in a browser.
-*   **Recommended App version**: **Antigravity App `v2.39.0+`** (covers the [Knowledge Work layout](/docs/settings#interface-layout) on personal Google Accounts, `@drive` mentions from `v2.31.0+` consumer or `v2.32.0+` business, trusted Google Workspace plugins from `v2.38.0+`, and the **Request Review** permission preset from `v2.39.0+`). The workflow also works in the **Software Engineering** layout.
-*   **Google Workspace plugins**: Install **Google Drive**, **Google Sheets**, and **Gmail** from **Plugins > Marketplace** (labeled **Customizations** in earlier 2.x layouts). If you want to try the guide before connecting live work files, the starter prompt generates a realistic fictional Q4 2026 sample packet locally.
-*   **Model & quota profile**: Runs cleanly on **Gemini 4 Hydrogen (`Medium`)** across all plans (Free, Google AI Plus, Google AI Pro, Google AI Ultra, and Gemini Enterprise), or **Gemini 4 Neon (`Medium`)** and [**Orchestrator**](/docs/models#orchestrator) on eligible plans.
+*   **Interface layout**: Built for the [Knowledge Work layout](/docs/settings#interface-layout) on personal Google Accounts, and works in the **Software Engineering** layout too.
+*   **Google Workspace plugins**: Install **Google Drive**, **Google Sheets**, and **Gmail** from **Plugins > Marketplace**. If you want to try the guide before connecting live work files, the starter prompt generates a realistic fictional Q4 2026 sample packet locally.
+*   **Model & quota profile**: Runs cleanly on **Gemini Helium** or **Gemini Hydrogen (`Medium`)** across all plans (Free, Google AI Plus, Google AI Pro, Google AI Ultra, and Gemini Enterprise), or **Gemini Neon** and [**Orchestrator**](/docs/models#orchestrator) on eligible plans.
 
 * * *
 
@@ -20,7 +20,7 @@ Availability and prerequisites
 | Requirement | Details |
 | --- | --- |
 | **Format** | Single starter prompt + `/learn` formatting rule + unsent Gmail pre-read draft |
-| **Antigravity surface** | [Antigravity App](/download) (`v2.39.0+` recommended). CLI users can generate a standalone HTML file instead of a side-panel widget. |
+| **Antigravity surface** | [Antigravity App](/download). CLI users can generate a standalone HTML file instead of a side-panel widget. |
 | **Local tools** | None. No terminal commands, local database, or external charting library required. |
 | **MCP or plugins** | Official **Google Drive**, **Google Sheets**, and **Gmail** plugins (one-click install from **Plugins > Marketplace**), or let the starter prompt generate realistic sample files automatically. |
 

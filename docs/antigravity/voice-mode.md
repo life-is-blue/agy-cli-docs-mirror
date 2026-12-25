@@ -16,8 +16,6 @@ Voice mode in the Antigravity App: ask for a fix out loud, let the agent work, a
 
 Voice mode in the Antigravity CLI: start it with /voice live, ask for a fix out loud, and hear the result. The video has sound.
 
-Voice mode is available in the Antigravity CLI version 1.5.0 and later.
-
 ## Overview
 
 Voice mode turns a conversation into a spoken, two-way conversation with the agent. While you talk, the agent does the work in the conversation, so you can read along:
@@ -69,7 +67,7 @@ To start voice mode, do the following:
 
 1.  With the message box empty, click **Start Voice mode**. It’s the round button with sound bars next to the dictation microphone, and it appears only while the message box is empty. When the agent is idle, it appears in place of **Send**. While the agent is working, it appears next to the button that stops the agent.
     
-    ![The message box in the Antigravity App with an empty prompt, the Gemini 4 Argon Medium model and Default permission pickers, the dictation microphone, and the round Start Voice mode button with its tooltip](/assets/image/docs/voice-mode/voice-mode-start-button.png)
+    ![The message box in the Antigravity App with an empty prompt, the Gemini Neon High model and Request Review permission pickers, and the round Start Voice mode button with its tooltip](/assets/image/docs/voice-mode/voice-mode-start-button.png)
     
 2.  If the Antigravity App asks for access to your microphone, allow it.
     
@@ -323,7 +321,7 @@ If voice mode doesn’t work as expected, try the following solutions:
 
 If voice mode doesn’t work as expected, try the following solutions:
 
-*   **“Live mode isn’t available in this session.”**: make sure that you’re using the Antigravity CLI version 1.5.0 or later. Voice mode might also not be available for your account yet.
+*   **“Live mode isn’t available in this session.”**: update to the latest Antigravity CLI (`agy update`). Voice mode might also not be available for your account yet.
 *   **“This is an SSH session, so live mode needs your workstation’s mic and speaker.”**: run `agy mic-serve` on your own computer, and start the CLI with `ANTIGRAVITY_MIC` set. For details, see [Voice dictation in the CLI](/docs/cli/commands/voice).
 
 ## Next steps

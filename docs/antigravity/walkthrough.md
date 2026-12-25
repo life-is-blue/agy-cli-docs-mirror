@@ -21,7 +21,7 @@ The layout and headings aren’t fixed. The agent adapts the structure to fit th
 
 *   **After task completion**: The agent creates `walkthrough.md` once it finishes implementing and verifying a task. When you plan with [`/plan`](/docs/plan), generating a walkthrough after verification is part of the workflow; you can also ask the agent to write one after any multi-step task.
 *   **During follow-up work**: When you request related follow-up edits or extra checks in the same conversation, the agent updates the existing `walkthrough.md` instead of creating a second walkthrough file.
-*   **Where to open it**: Click the **Walkthrough** card in your conversation or select **Walkthrough** under **Artifacts** in the [Overview panel](/docs/side-panel#the-overview-panel) to open it in a side panel tab. In the Antigravity CLI, run [`/artifact`](/docs/cli/artifacts) (or press Ctrl + R) to open `walkthrough.md` in the terminal artifact viewer.
+*   **Where to open it**: Click the **Walkthrough** card in your conversation or select **Walkthrough** under **Artifacts** in the [Overview panel](/docs/side-panel#the-overview-panel) to open it in a side panel tab. In the Antigravity CLI, run [`/artifact`](/docs/artifacts?tab=cli) (or press Ctrl + R) to open `walkthrough.md` in the terminal artifact viewer.
 
 ## Screenshots and recordings
 
