@@ -36,7 +36,7 @@ Every MCP App comes from a [plugin](/docs/plugins) or MCP server that you instal
 | --- | --- | --- |
 | **Inline in chat** | `_meta.ui.resourceUri` | Replaces the collapsed MCP tool step card directly in the conversation stream. Auto-resizes up to `800 px` (`150 px` fallback). Tools with `aux_pane` or `global` entrypoints do not render inline. |
 | **Side panel**  
-`aux_pane` | `aux_pane` entrypoint | Opens beside the conversation when the agent finishes calling the tool, from **Open in side pane**, or from **Overview** > **Plugins**, the side panel **`+`** menu, or **More actions** (`⋯`) > **Plugins**. One tab per `(server, tool)`. Manual launches pass `{}`; repeat agent calls update the open tab in place. |
+`aux_pane` | `aux_pane` entrypoint | Opens beside the conversation when the agent finishes calling the tool, from **Open in side pane**, or from **Overview** > **Plugins**, the side panel **`+`** menu, or **More actions** (`⋯`) > **Plugins**. One tab per `(server, tool)` by default, or one shared tab per `ui://` resource with `tabKey: "resourceUri"`. Manual launches pass `{}`; repeat agent calls update the open tab in place. |
 | **Full page**  
 `global` | `global` entrypoint | Opens full-width outside any conversation from **Plugins** in the left sidebar. Manual launch passes `{}`. Conversation-only capabilities (`message`, `updateModelContext`) are omitted. |
 | **File viewer**  
@@ -62,7 +62,7 @@ To build an MCP App by hand, do the following:
 
 ## Antigravity extensions
 
-During MCP `initialize`, the Antigravity App advertises `com.google.antigravity/ui` (`{"entrypoints": ["aux_pane", "global", "file"]}`) alongside `io.modelcontextprotocol/ui`.
+During MCP `initialize`, the Antigravity App advertises `com.google.antigravity/ui` (`{"entrypoints": ["aux_pane", "global", "file"], "tabKeys": ["resourceUri"]}`) alongside `io.modelcontextprotocol/ui`.
 
 ### Entrypoints
 
@@ -97,7 +97,8 @@ Add `_meta["com.google.antigravity/ui"].entrypoints` on a tool that also declare
 
 | Type | Extra fields | Host behavior |
 | --- | --- | --- |
-| `aux_pane` | `title` (optional `string`) | Auto-opens beside the active conversation when called by the agent; manual menu launches pass `{}`. Does not render inline. One tab per `(server, tool)`. |
+| `aux_pane` | `title` (optional `string`)  
+`tabKey` (optional `"resourceUri"`) | Auto-opens beside the active conversation when called by the agent; manual menu launches pass `{}`. Does not render inline. Opens one tab per `(server, tool)` by default; set `"tabKey": "resourceUri"` so multiple tools pointing to the same `ui://` resource share and update one tab in place. |
 | `global` | `title` (optional `string`) | Opens full-width from **Plugins** in the left sidebar with `{}`. Does not render inline. |
 | `file` | `title` (optional `string`)  
 `extensions` (**required** `string[]`) | Always hidden from the model regardless of `visibility`. Extensions are normalized to lowercase with a leading dot. First enabled server claiming an extension wins. |

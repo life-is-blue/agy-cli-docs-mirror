@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T04:57:03Z",
+  "generated_at": "2026-12-26T04:55:06Z",
   "tool": "scripts/fetch_agy_docs.py",
   "strict_fetch": false,
   "is_degraded": false,
@@ -15,10 +15,10 @@
   "sidebar_file": "docs/starlight_sidebar.json",
   "summary_file": "docs/SUMMARY.md",
   "stats": {
-    "total_pages": 157,
-    "successful_pages": 157,
+    "total_pages": 156,
+    "successful_pages": 156,
     "failed_pages": 0,
-    "removed_files": 10,
+    "removed_files": 1,
     "invariants_passed": true
   },
   "failed": [],
@@ -46,9 +46,9 @@
       "slug": "artifacts",
       "label": "Artifacts",
       "url": "https://antigravity.google/docs/artifacts.md",
-      "sha256": "a95da58fb965641803e0690378a9d6c04d3239069a18c6934bb5926e38a6e139",
-      "bytes": 8311,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "36952b82fbea84795468fa19401ed9683207dfdc1dfb6feca74ae03a943128e6",
+      "bytes": 8319,
+      "fetched_at": "2026-12-26T04:54:50Z",
       "sidebar_label": "Artifacts"
     },
     "antigravity/at-mentions.md": {
@@ -144,9 +144,9 @@
       "slug": "business",
       "label": "Business overview",
       "url": "https://antigravity.google/docs/business.md",
-      "sha256": "b9903fe8822fa09cdca55f5ac069685dd4299754029e15ed0134e109cba4c24a",
-      "bytes": 7382,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "785c5778e46f9e6bcd1b1c6b8853e06023f74d645e558572875cd0d4e58cae4d",
+      "bytes": 8203,
+      "fetched_at": "2026-12-26T04:54:50Z",
       "sidebar_label": "Business overview"
     },
     "antigravity/business/authentication.md": {
@@ -158,9 +158,9 @@
       "slug": "business/authentication",
       "label": "Enterprise authentication",
       "url": "https://antigravity.google/docs/business/authentication.md",
-      "sha256": "582dc2be7b5f75901c8dce90efa54fabdaa10181b058d9b5536e90692d71a19b",
-      "bytes": 9705,
-      "fetched_at": "2026-12-23T05:04:39Z",
+      "sha256": "526af8f3146860893b583ff997132d1901d217ab3d0012f71e043c91482bc855",
+      "bytes": 9903,
+      "fetched_at": "2026-12-26T04:54:50Z",
       "sidebar_label": "Enterprise authentication"
     },
     "antigravity/business/gemini-admin-console.md": {
@@ -340,9 +340,9 @@
       "slug": "cli/commands/credits",
       "label": "AI credits command (/credits)",
       "url": "https://antigravity.google/docs/cli/commands/credits.md",
-      "sha256": "f4f3fffe5253b079fb4cf67bd9ba039614ad43b385d11fdfed4dd4e323899fe0",
-      "bytes": 1380,
-      "fetched_at": "2026-11-12T06:07:41Z",
+      "sha256": "e748afa356bee616fc640fa39829537f2870b04d9ad3792568579a482eb04f0c",
+      "bytes": 2693,
+      "fetched_at": "2026-12-26T04:54:50Z",
       "sidebar_label": "AI credits command (/credits)"
     },
     "antigravity/cli/commands/diff.md": {
@@ -470,20 +470,6 @@
       "bytes": 17699,
       "fetched_at": "2026-12-25T04:56:46Z",
       "sidebar_label": "Managing conversations"
-    },
-    "antigravity/cli/credits.md": {
-      "source": "antigravity",
-      "section": "Antigravity CLI",
-      "category_path": [
-        "Antigravity CLI"
-      ],
-      "slug": "cli/credits",
-      "label": "CLI AI credits",
-      "url": "https://antigravity.google/docs/cli/credits.md",
-      "sha256": "2fc83269e1a485a31e58c73e1769f65345d61ce33b0ed6d2b5861dbc892aa8b6",
-      "bytes": 2016,
-      "fetched_at": "2026-11-04T05:12:24Z",
-      "sidebar_label": "CLI AI credits"
     },
     "antigravity/cli/gcli-migration.md": {
       "source": "antigravity",
@@ -898,12 +884,12 @@
         "Plans"
       ],
       "slug": "gemini-api",
-      "label": "Gemini API",
+      "label": "Pay as you go (Gemini API)",
       "url": "https://antigravity.google/docs/gemini-api.md",
-      "sha256": "ccbd9bfcf0d520ac0ff9065456e9701fddfc522e52de82a0e6655e515248ffcc",
-      "bytes": 10593,
-      "fetched_at": "2026-12-25T04:56:46Z",
-      "sidebar_label": "Gemini API"
+      "sha256": "733e0cee5fa7918eccee3fea20a42286eeb3ad6004e93207031705b1bf932f1a",
+      "bytes": 14084,
+      "fetched_at": "2026-12-26T04:54:50Z",
+      "sidebar_label": "Pay as you go (Gemini API)"
     },
     "antigravity/getting-started.md": {
       "source": "antigravity",
@@ -1124,9 +1110,9 @@
       "slug": "implementation-plan",
       "label": "Implementation plan",
       "url": "https://antigravity.google/docs/implementation-plan.md",
-      "sha256": "82d28736d8c59c5ec56ba2c06da1b097a4d8eb42a6af340ca8f2b81147df14f6",
-      "bytes": 4700,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "55d7c0405f2c47453651e184ee0687460837c4e2305467b07bcc84b43c7ccc28",
+      "bytes": 4651,
+      "fetched_at": "2026-12-26T04:54:50Z",
       "sidebar_label": "Implementation plan"
     },
     "antigravity/install.md": {
@@ -1418,9 +1404,9 @@
       "slug": "mcp-apps",
       "label": "MCP Apps",
       "url": "https://antigravity.google/docs/mcp-apps.md",
-      "sha256": "2ce416f85125455b6da9b107b17a3c484e41408399ffca369efad8eef62ba0cb",
-      "bytes": 11581,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "7ad6fc03aa10fa3cae16ff298cd60f470612c5ddedb19e890a7bb624a0b8fb02",
+      "bytes": 11865,
+      "fetched_at": "2026-12-26T04:54:50Z",
       "sidebar_label": "MCP Apps"
     },
     "antigravity/mcp.md": {
@@ -1558,9 +1544,9 @@
       "slug": "models",
       "label": "Choose a model",
       "url": "https://antigravity.google/docs/models.md",
-      "sha256": "5bffb5d60102e854ed371799318416c4ead56217e125e8b5cc891aa6d8440333",
-      "bytes": 24357,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "f2ac2a542efb85aa553878461e3e2daf7b9b09843dc4c1c2df1f5c803e251891",
+      "bytes": 24446,
+      "fetched_at": "2026-12-26T04:54:50Z",
       "sidebar_label": "Choose a model"
     },
     "antigravity/overview.md": {
@@ -1570,9 +1556,9 @@
       "slug": "overview",
       "label": "Overview",
       "url": "https://antigravity.google/docs/overview.md",
-      "sha256": "d8c9502eec2c594ea8a6d0a3756ccd55cb2347d759e1effe57828595997dd4ca",
-      "bytes": 28248,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "31962390d56df1d7cd75cc5757d5e460d15bec0a27c33b8d2d1f0a6bd00b0220",
+      "bytes": 27746,
+      "fetched_at": "2026-12-26T04:54:50Z",
       "sidebar_label": "Overview"
     },
     "antigravity/permissions.md": {
@@ -1610,12 +1596,12 @@
         "Plans"
       ],
       "slug": "plans",
-      "label": "Plans",
+      "label": "Plans and AI credits",
       "url": "https://antigravity.google/docs/plans.md",
-      "sha256": "3bc9c4c1418657a3c91e2340e5b8cad37f19a2f9acb1f0a040a5557337960642",
-      "bytes": 10383,
-      "fetched_at": "2026-12-25T04:56:46Z",
-      "sidebar_label": "Plans"
+      "sha256": "9f49362c02e2b787cad39327b2889756f0517af8bac4194ce6b82a2aec960436",
+      "bytes": 11745,
+      "fetched_at": "2026-12-26T04:54:50Z",
+      "sidebar_label": "Plans and AI credits"
     },
     "antigravity/plugins.md": {
       "source": "antigravity",
@@ -2214,9 +2200,9 @@
       "slug": "workspace",
       "label": "Google Workspace accounts",
       "url": "https://antigravity.google/docs/workspace.md",
-      "sha256": "ba7531d97367a0372faaa4dfa49542349a1fa2ef6124e5baf5ab3db170e036dc",
-      "bytes": 16464,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "6b05f5333438128bf8eb468739f701091e7b36d94d678e9bc03b8621ccee38e4",
+      "bytes": 16513,
+      "fetched_at": "2026-12-26T04:54:50Z",
       "sidebar_label": "Google Workspace accounts"
     }
   }

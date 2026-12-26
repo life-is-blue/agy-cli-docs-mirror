@@ -302,10 +302,6 @@
         "slug": "antigravity/cli/vim-editor-mode"
       },
       {
-        "label": "CLI AI credits",
-        "slug": "antigravity/cli/credits"
-      },
-      {
         "label": "Status line customization",
         "slug": "antigravity/cli/statusline"
       },
@@ -666,11 +662,11 @@
     "collapsed": true,
     "items": [
       {
-        "label": "Plans",
+        "label": "Plans and AI credits",
         "slug": "antigravity/plans"
       },
       {
-        "label": "Gemini API",
+        "label": "Pay as you go (Gemini API)",
         "slug": "antigravity/gemini-api"
       }
     ]

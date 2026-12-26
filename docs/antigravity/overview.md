@@ -1,6 +1,6 @@
 # Choose your Antigravity
 
-Antigravity delivers native agentic assistance across purpose-built product surfaces, with dynamic reasoning controls, multi-agent orchestration, and enterprise-grade security. Evolved from the Agent Manager into a standalone desktop command center (Antigravity App), native Android, iOS, and iPadOS apps ([Antigravity Mobile](/docs/mobile/overview/)), and web app ([Antigravity Web](https://antigravity.google.com)) alongside terminal, editor, and programmatic SDK interfaces, Antigravity supports both synchronous interactive pair-programming and asynchronous cloud or background agent workflows independent of a single IDE. Select any surface below to explore live interface previews, core workflows, and quickstart paths:
+Run Gemini-powered coding agents across the **Antigravity App** (desktop), [Antigravity Mobile](/docs/mobile/overview/), [Antigravity Web](https://antigravity.google.com), Antigravity CLI, IDE extensions, and Python SDK. Ready to build? Jump straight to [Get started](/docs/getting-started/) or [Authenticate](/docs/install/), or preview each surface below.
 
 ## Antigravity App
 
@@ -245,7 +245,7 @@ A programmatic Python SDK for building, customizing, and deploying autonomous AI
 
 ## Core agent capabilities
 
-Every Antigravity surface runs on a shared, highly optimized agent harness co-trained with Gemini models, combining synchronous turn-by-turn code editing and tool execution with asynchronous background subagents, scheduled cron sidecars, and automated verification loops:
+Every surface shares the same agent harness co-trained with Gemini models, supporting interactive coding, background subagents, and automated verification:
 
 Frontier Gemini models
 
@@ -289,7 +289,7 @@ Curated bundles of skills, MCP servers, and extensions engineered with product t
 
 ## Frontier models and dynamic reasoning
 
-Antigravity leverages Google DeepMind’s frontier Gemini models with dynamic reasoning controls. Adjust reasoning effort per conversation turn or delegate long-running tasks to autonomous [agent swarms](/docs/swarm):
+Antigravity uses Google DeepMind’s frontier Gemini models with dynamic reasoning controls. Adjust reasoning effort per turn or delegate long-running work to autonomous [agent swarms](/docs/swarm/):
 
 ### Interactive model and thinking level selector
 

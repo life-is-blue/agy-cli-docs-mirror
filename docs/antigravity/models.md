@@ -150,7 +150,7 @@ If you sign in with a personal Google Account in the desktop **Antigravity App**
 
 Availability
 
-Personal Gemini API keys in **Settings** > **Models** are available for **personal Google Accounts** in the desktop **Antigravity App** only. They aren’t available for Google Workspace, [Gemini Enterprise](/docs/business), [Pay As You Go](/docs/gemini-api), or managed enterprise accounts. To use a Gemini API key in the terminal instead, refer to [Using a Gemini API key in Antigravity CLI](/docs/install?tab=cli#using-a-gemini-api-key).
+Personal Gemini API keys in **Settings** > **Models** are available for **personal Google Accounts** in the desktop **Antigravity App** only. They aren’t available for Google Workspace, [Gemini Enterprise](/docs/business), [Google Cloud project pay-as-you-go](/docs/gemini-api#gemini-platform-api-google-cloud), or managed enterprise accounts. To use a Gemini API key in the terminal instead, refer to [Using a Gemini API key in Antigravity CLI](/docs/install?tab=cli#using-a-gemini-api-key).
 
 ### Configure a Gemini API key in Antigravity App
 
@@ -158,7 +158,7 @@ To add a personal Gemini API key, do the following:
 
 1.  Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/apikey).
 2.  Sign in to the desktop **Antigravity App** with your personal Google Account.
-3.  Open **Settings** > **Models** and locate the **API Keys** section above **Model Quota**.
+3.  Open **Settings** > **Models** and scroll to the **API Keys** section.
 4.  Paste your key into the **Gemini API Key** field, then press Enter or click outside the field to save it automatically. Press Esc to discard an unsaved draft.
 5.  Click **Relaunch** next to the **Inactive — Relaunch to apply** notice (or restart Antigravity App manually). After relaunching, the status changes to **Active**.
 
@@ -195,7 +195,7 @@ Your Gemini API key is stored locally on your computer. The full key is write-on
 
 | Area | Limitation |
 | --- | --- |
-| **Account eligibility** | **Personal Google Accounts only** (not Google Workspace, [Gemini Enterprise](/docs/business), [Pay As You Go](/docs/gemini-api), or enterprise-managed accounts). You must stay signed in to your Google Account. |
+| **Account eligibility** | **Personal Google Accounts only** (not Google Workspace, [Gemini Enterprise](/docs/business), [Google Cloud project pay-as-you-go](/docs/gemini-api#gemini-platform-api-google-cloud), or enterprise-managed accounts). You must stay signed in to your Google Account. |
 | **Supported surfaces** | **Desktop Antigravity App only**—unavailable on Web, Android, IDE extensions, or CLI-launched web sessions. For CLI, configure `modelProvider` and `GEMINI_API_KEY` ([CLI API key guide](/docs/install?tab=cli#using-a-gemini-api-key)). |
 | **Models and sessions** | **Local Gemini models only**: third-party partner models (Claude, OpenAI) are unavailable locally while a key is active, and [Remote (cloud) agents](/docs/remote-agents) always use your Antigravity plan quota. |
 | **Switching and relaunch** | **No toggle or automatic fallback**: saving, replacing, or deleting a key requires relaunching Antigravity App. If your key hits a quota/rate limit or auth error, requests fail until you fix, replace, or delete it and relaunch. |

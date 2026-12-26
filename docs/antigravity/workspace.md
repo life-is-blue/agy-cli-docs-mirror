@@ -124,7 +124,7 @@ Complete these steps as a Workspace super administrator:
     
     *   **Terms**: Usage is governed by the [Antigravity Terms of Service](/terms) (company data is not used to train AI models by default); prepaid credit purchases are governed by the [Supplemental Paid Credit Terms](https://cloud.google.com/terms/supplemental-paid-credit).
     *   **Billing entity**: Charges come from the [Google Cloud contracting entity](https://cloud.google.com/terms/google-entity) for your billing country, which in some countries differs from your Google Workspace billing entity.
-    *   **Existing Cloud Billing accounts**: You can’t link an existing Cloud Billing account here—to bill a Google Cloud project instead, see [Gemini API](/docs/gemini-api).
+    *   **Existing Cloud Billing accounts**: You can’t link an existing Cloud Billing account here—to bill a Google Cloud project instead, see [Pay as you go (Gemini API)](/docs/gemini-api#gemini-platform-api-google-cloud).
 4.  **Set up auto-reload (optional)**
     
     Turn on **auto reload** and set a **monthly maximum** so credits replenish automatically within your budget.

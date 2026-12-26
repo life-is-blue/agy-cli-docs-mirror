@@ -1,70 +1,46 @@
 # Antigravity for business and enterprise
 
-Deploy Google Antigravity across your team or organization, supporting the **Antigravity App**, **Antigravity CLI (`agy`)**, **[IDE extensions](/docs/ide/extensions)**, and **[Python SDK](/docs/sdk/overview)** with centralized administrator controls.
+Deploy Google Antigravity across your team or organization on the **Antigravity App**, **Antigravity CLI (`agy`)**, **[IDE extensions](/docs/ide/extensions)**, and **[Python SDK](/docs/sdk/overview)** with centralized administrator controls and privacy protections.
 
-Choose the access path that matches your account and billing setup:
+## Which option fits my team?
 
-[Gemini Team plans](/docs/teams)Deploy Gemini Team Standard or Team Premium (up to 200 seats) for any team in the Gemini Admin Console with zero Google Cloud setup.
+*   **Small-to-midsize team (up to 200 seats, predictable monthly bill, no Google Cloud setup)**: Choose **[Gemini Team plans](/docs/teams)** (**Team Standard** or **Team Premium**; see [Plans and pricing](/pricing?tab=business)).
+*   **Existing Google Workspace org wanting $0 seat fees and zero Google Cloud setup**: Choose **[Google Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go)** with shared prepaid credits in the Gemini Admin Console.
+*   **Large org, resold/invoiced billing, pooled quotas, or HIPAA, DRZ, VPC-SC, and BYOID**: Choose **[Gemini Enterprise plans](/docs/enterprise)** (seat licenses or $0-seat pay-as-you-go; see [Plans and pricing](/pricing?tab=business)).
+*   **Developers, CI/CD pipelines, or direct per-token billing without organization seats**: Choose **[Pay as you go (Gemini API)](/docs/gemini-api)** ($0 seat fees via Google Cloud or Google AI Studio; see [API pricing](/pricing?tab=api)).
 
-[Google Workspace accounts](/docs/workspace)Set up Workspace pay-as-you-go prepaid credits ($0/seat, no Google Cloud project required) or compare Workspace-compatible options.
+[Gemini Team plans](/docs/teams)Per-seat quotas (Team Standard or Team Premium, up to 200 seats) in the Gemini Admin Console with zero Google Cloud setup.
 
-[Gemini Enterprise plans](/docs/enterprise)Deploy Gemini Enterprise with pooled quotas and unlimited seats—in the Gemini Admin Console or Google Cloud console.
+[Google Workspace accounts](/docs/workspace)Workspace pay-as-you-go prepaid credits ($0 seat fee, no seat caps, no Google Cloud project) and Workspace compatibility.
 
-[Pay as you go (Gemini API)](/docs/gemini-api)Bill per token with $0 seat fees using the Gemini Platform API (Google Cloud) or a Gemini API key (Google AI Studio).
+[Gemini Enterprise plans](/docs/enterprise)Unlimited seats, pooled 7-day quotas or pay-as-you-go, and full Google Cloud security and compliance governance.
+
+[Pay as you go (Gemini API)](/docs/gemini-api)Per-token billing with $0 seat fees through the Gemini Platform API (Google Cloud) or a Gemini API key (Google AI Studio).
 
 ## Compare business access options
 
 | Detail | [Gemini Team plans](/docs/teams) | [Google Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go) | [Gemini Enterprise plans](/docs/enterprise) | [Pay as you go (Gemini API)](/docs/gemini-api) |
 | --- | --- | --- | --- | --- |
-| **Seats & best for** | Up to **200 seats**  
-_(eligible direct-online teams, with or without Workspace; excludes resold and net-terms accounts)_ | **No seat fee, no seat caps**  
-_(existing Google Workspace orgs)_ | **Unlimited seats**  
-_(large organizations)_ | **No seat fee**  
-_(developers, CI/CD, CLI & SDK)_ |
-| **Admin console** | [Gemini Admin Console](/docs/business/gemini-admin-console) | [Gemini Admin Console](/docs/business/gemini-admin-console) | [Gemini Admin Console](/docs/business/gemini-admin-console) _(no GCP setup)_  
-or Google Cloud console _(BYOID, DRZ, VPC-SC, Audit Logs, HIPAA)_ | Google Cloud console (`Gemini Platform API`)  
-or Google AI Studio (`Gemini API`) |
-| **Included usage** | Per-user 5-hour and weekly quota shared with Gemini agent (**Team Standard**, or **Team Premium** with 5x more usage; see [Plans and pricing](/pricing?tab=business)) | Consumption-only | Pooled 7-day quota per Standard/Plus seat; consumption-only for Pay-as-you-go | Consumption-only |
-| **Billing & terms** | Per-seat subscription  
-[Antigravity Terms](/terms) _(company data not used for training by default)_ | Shared **prepaid credits** (optional auto-reload)  
-[Antigravity Terms](/terms) _(company data not used for training by default)_ | Seat licenses + optional pay-as-you-go overages  
-[Google Cloud Terms](https://cloud.google.com/terms) | Per-token Cloud Billing ([Google Cloud Terms](https://cloud.google.com/terms)) or Google AI Studio |
-| **Models** | • **Gemini Neon**  
-• **Gemini Carbon**  
-• **Gemini Helium**  
-• **Gemini Hydrogen**  
-• **[Orchestrator](/docs/models#orchestrator)**  
-• **Claude Sonnet 5.5 (thinking)**  
-• **Claude Opus 5.5 (thinking)**  
-_(Claude via pay-as-you-go prepaid credits; see [FAQ](/docs/faq#how-can-i-access-third-party-models-with-a-work-account))_ | • **Gemini Neon**  
-• **Gemini Carbon**  
-• **Gemini Helium**  
-• **Gemini Hydrogen**  
-• **[Orchestrator](/docs/models#orchestrator)**  
-• **Claude Sonnet 5.5 (thinking)**  
-• **Claude Opus 5.5 (thinking)**  
-_(Claude managed via **Allowed models**)_ | • **Gemini Neon**  
-• **Gemini Carbon**  
-• **Gemini Helium**  
-• **Gemini Hydrogen**  
-• **[Orchestrator](/docs/models#orchestrator)**  
-• **Claude Sonnet 5.5 (thinking)**  
-• **Claude Opus 5.5 (thinking)**  
-_(Claude via Google Cloud console [opt-in](/docs/business/models))_ | • **Gemini** & partner models enabled on your Google Cloud project or API key  
-• **[Orchestrator](/docs/models#orchestrator)** |
+| **Seats and eligibility** | Up to **200 seats** _(eligible direct-online teams, with or without Workspace; excludes resold and net-terms billing)_ | **No seat fee, no seat caps** _(paid direct-online card-paying Workspace Business/Enterprise orgs)_ | **Unlimited seats** _(including resold and invoiced accounts)_ | **No seat fee** _(developers, CI/CD, CLI and SDK)_ |
+| **Billing and usage** | Per-seat subscription (**Team Standard**, or **Team Premium** with 5x usage); per-user 5-hour and weekly quota ([see pricing](/pricing?tab=business)) | **$0 seat fee**; consumption-only via shared **prepaid credits** _(optional auto-reload)_ | Per-seat licenses _(pooled 7-day quota + optional overages)_ or **$0-seat pay-as-you-go** ([see pricing](/pricing?tab=business)) | **$0 seat fee**; per-token Cloud Billing or Google AI Studio ([see pricing](/pricing?tab=api)) |
+| **Admin console** | [Gemini Admin Console](/docs/business/gemini-admin-console) _(no Google Cloud setup)_ | [Gemini Admin Console](/docs/business/gemini-admin-console) _(no Google Cloud setup)_ | [Gemini Admin Console](/docs/business/gemini-admin-console) _(no GCP setup)_ or **Google Cloud console** _(BYOID, DRZ, VPC-SC, Audit Logs, HIPAA)_ | Google Cloud console (`Gemini Platform API`) or Google AI Studio (`Gemini API`) |
+| **Models** | Gemini Neon, Carbon, Helium, Hydrogen, and [Orchestrator](/docs/models#orchestrator); Claude Sonnet 5.5 and Opus 5.5 via prepaid credits ([FAQ](/docs/faq#how-can-i-access-third-party-models-with-a-work-account)) | Gemini Neon, Carbon, Helium, Hydrogen, and [Orchestrator](/docs/models#orchestrator); Claude Sonnet 5.5 and Opus 5.5 via **Allowed models** | Gemini Neon, Carbon, Helium, Hydrogen, [Orchestrator](/docs/models#orchestrator), plus **Gemini Argon** and **Gemini 3.8 Flash** _(Cloud console; not on Team or Workspace)_; Claude 5.5 via [opt-in](/docs/business/models) | **Google Cloud:** Gemini _(including Gemini Argon)_, Orchestrator, and Model Garden Claude  
+**AI Studio key:** Gemini models only |
+| **Terms and data use** | [Antigravity Terms](/terms) _(company data not used for training by default)_ | [Antigravity Terms](/terms) _(company data not used for training by default)_ | [Google Cloud Terms](https://cloud.google.com/terms) _(not used for training)_ | **Google Cloud:** [Google Cloud Terms](https://cloud.google.com/terms) _(not used for training)_  
+**AI Studio:** [Gemini API Additional Terms](https://ai.google.dev/gemini-api/terms) |
 
 No Google Cloud project required for most teams
 
 **[Gemini Team plans](/docs/teams)** and **[Google Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go)** run in the Gemini Admin Console under the [Antigravity Terms of Service](/terms) with no Google Cloud setup (see [Plans and pricing](/pricing?tab=business)). **Gemini Enterprise** and **Google Cloud projects** add Google Cloud billing, identity, data residency, and governance under the [Google Cloud Terms of Service](https://cloud.google.com/terms). Workspace prepaid credits don’t cover Google AI Studio.
 
-## How business plans relate to the rest of Antigravity
+## Supported surfaces and shared workflows
 
-Business and enterprise accounts use the same core workflows documented across the main docs, with organization-level policies layered on top:
+Business and enterprise accounts use the same core workflows documented across the main docs, with organization policies layered on top:
 
-*   **Same core agent features**: Use [Projects](/docs/projects), Git worktrees, [Mentions](/docs/at-mentions), [Artifacts](/docs/artifacts), [Skills](/docs/skills), [Rules](/docs/rules), [Custom subagents](/docs/subagents), [Plugins](/docs/plugins), and multi-agent commands ([`/plan`](/docs/plan), [`/boost`](/docs/boost), [`/teamwork`](/docs/teamwork), [`/swarm`](/docs/swarm)).
-*   **Supported surfaces**: Works in the **[Antigravity App](/docs/overview)**, **[CLI](/docs/cli/using)** (interactive and [headless `agy -p`](/docs/cli/headless)), **[IDE extensions](/docs/ide/extensions)**, and **[Python SDK](/docs/sdk/overview)**. Eligible Gemini Team plans and Workspace pay-as-you-go also support **[Remote Control](/docs/remote-control)** and **[Remote Agents](/docs/remote-agents#availability)** when enabled by an administrator (off by default).
-*   **Administrator policies**: Control [MCP allowlists](/docs/mcp), [`/browser` access](/docs/browser), [file and terminal sandboxing](/docs/permissions), and [model availability](/docs/business/models) via the **[Gemini Admin Console](/docs/business/gemini-admin-console)** or Google Cloud console.
-*   **Terms and data privacy**: Prompts and responses aren’t used to train AI models. Usage is governed by the [Antigravity Terms of Service](/terms) (Gemini Team plans and Workspace) or [Google Cloud Terms of Service](https://cloud.google.com/terms) (Enterprise and Gemini Platform API).
+*   **Supported clients**: Works in the **[Antigravity App](/docs/overview)**, **[Antigravity CLI (`agy`)](/docs/cli/using)** (interactive and [headless `agy -p`](/docs/cli/headless)), **[IDE extensions](/docs/ide/extensions)** (VS Code, Visual Studio, Eclipse, JetBrains IDEs, Android Studio, Zed, and Xcode), and **[Python SDK](/docs/sdk/overview)**.
+*   **Web and Mobile ([Remote Control](/docs/remote-control) and [Remote Agents](/docs/remote-agents#availability))**: Available on eligible **Gemini Team plans** and **Google Workspace pay-as-you-go** when enabled by an administrator _(off by default; see [remote feature requirements](/docs/business/gemini-admin-console#remote-features))_. **Antigravity Web** and **Antigravity Mobile** aren’t supported on **Gemini Enterprise** accounts.
+*   **Not supported on work accounts**: Standalone **Antigravity IDE** is for personal Google Accounts only.
+*   **Same core agent features**: Use [Projects](/docs/projects), Git worktrees, [Mentions](/docs/at-mentions), [Artifacts](/docs/artifacts), [Skills](/docs/skills), [Rules](/docs/rules), [Subagents](/docs/subagents), [Plugins](/docs/plugins), and multi-agent commands ([`/plan`](/docs/plan), [`/boost`](/docs/boost), [`/teamwork`](/docs/teamwork), [`/swarm`](/docs/swarm))—governed by administrator [MCP allowlists](/docs/mcp), [`/browser`](/docs/browser), [sandboxing](/docs/permissions), and [model policies](/docs/business/models).
 
 ## Administration, security, and reference
 

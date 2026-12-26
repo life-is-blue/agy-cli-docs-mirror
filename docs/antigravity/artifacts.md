@@ -8,7 +8,7 @@ As agents become more autonomous and execute complex tasks over longer periods, 
 
 ## Reviewing artifacts across surfaces
 
-Artifacts are primarily generated during the agent’s **Planning mode** and are accessible across the Antigravity App, Antigravity Mobile, and Antigravity CLI.
+Artifacts are primarily generated when you plan work with [`/plan`](/docs/plan), and are accessible across the Antigravity App, Antigravity Mobile, and Antigravity CLI.
 
 ### Antigravity App
 

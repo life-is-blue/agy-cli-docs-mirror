@@ -1,55 +1,71 @@
-# Plans
+# Plans and AI credits
 
-Google Antigravity is available to individual accounts under [terms](/terms) derived from Google’s Terms of Service. For organizations, the [Antigravity Terms of Service](/terms) govern **[Gemini Team plans](/docs/teams)** (up to 200 seats, available to eligible direct-online teams with or without Google Workspace; resold accounts and net-terms billing are not yet available) and **[Workspace pay-as-you-go](/docs/workspace#set-up-pay-as-you-go)** with prepaid credits. Google doesn’t use your company data to train AI models on these plans. The [Google Cloud Terms of Service](https://cloud.google.com/terms) govern Antigravity when you use a [Google Cloud project](/docs/gemini-api) or [Gemini Enterprise](/docs/enterprise). To learn more, refer to [Antigravity for business and enterprise](/docs/business).
+Google Antigravity offers personal Google Account plans with rate limits and model availability determined by your [Google AI](https://one.google.com/about/google-ai-plans/) subscription. View local pricing on **[Plans and pricing](/pricing)** and compare per-tier models on **[Choose a model](/docs/models)**.
 
-The plans on this page apply to personal Google Accounts. Google Workspace subscriptions don’t include Antigravity usage or higher individual rate limits; Workspace organizations can subscribe to **Gemini Team plans** (Team Standard or Team Premium), enable pay-as-you-go with prepaid credits in the Gemini Admin Console, or deploy Gemini Enterprise. Refer to [Google Workspace accounts](/docs/workspace) for your options.
+Using a work, team, or organization account?
 
-Rate limits and model availability differ based on your [Google AI](https://one.google.com/about/google-ai-plans/) plan. Refer to [Models](/docs/models) for a breakdown of model availability.
+The plans on this page apply to personal Google Accounts only—standard Google Workspace subscriptions don’t include Antigravity usage or higher individual rate limits. For company accounts, compare **[Business overview](/docs/business)**, **[Gemini Team plans](/docs/teams)** (Team Standard or Team Premium, up to 200 seats), **[Google Workspace accounts](/docs/workspace)** (pay-as-you-go with prepaid credits), and **[Gemini Enterprise plans](/docs/enterprise)**.
 
-## Baseline quota
+## Personal plans and baseline quota
 
-All plans receive the following baseline features:
+| Plan | Quota refresh | Included models | AI credit overages |
+| --- | --- | --- | --- |
+| **Free and Google AI Plus** | Weekly rate limit | Gemini Helium and Gemini Hydrogen | Not available |
+| **Google AI Pro trial** _(standard free and promotional trials)_ | Lower trial entitlement _(subject to available capacity)_ | Subset of Gemini models _(including Gemini Helium and Gemini Hydrogen)_; trials bundled with eligible premium devices receive paid Pro entitlements | Paid plans only |
+| **Paid Google AI Pro** _(and eligible premium-device trials)_ | Every 5 hours _(up to a higher weekly limit)_ | Frontier Gemini models—Gemini Neon, Gemini Carbon, Gemini Helium, and Gemini Hydrogen (including [Orchestrator](/docs/models#orchestrator))—within your shared Gemini quota, plus paid-tier third-party models ([Models](/docs/models)) | Supported |
+| **Google AI Ultra** | Every 5 hours _(highest 5-hour and weekly limits)_ | Full access to frontier Gemini models (including [Orchestrator](/docs/models#orchestrator)) and third-party partner models | Supported |
 
-*   Use of Gemini models, including Gemini Helium and Gemini Hydrogen, as the core agent model
-*   Unlimited Tab completions
-*   Access to core product surfaces, including the desktop App, CLI, IDE extensions, Antigravity Web, and [Antigravity Mobile](/docs/mobile/overview/) (**Remote Control** and **Remote Agents (Cloud)** work on every personal plan, and where available, eligible personal accounts can check **Plan** and **Usage** or tap **Upgrade** and **Manage subscription** directly in the Android and iOS apps)
+All personal plans include these baseline capabilities:
 
-**Google AI Ultra** subscribers receive the following benefits:
+*   **Core agent models**: Gemini Helium and Gemini Hydrogen as the core agent models
+*   **All personal surfaces**: Desktop **Antigravity App**, **Antigravity CLI (`agy`)**, **[IDE extensions](/docs/ide/extensions)**, **Antigravity Web**, and **[Antigravity Mobile](/docs/mobile/overview/)** (**Remote Control** and **Remote Agents** work on every personal plan; eligible personal accounts can also view **Plan** and **Usage** or tap **Upgrade** and **Manage subscription** in the Android and iOS apps)
+*   **Agent workflows**: Parallel background agents, subagents, browser use, scheduled tasks, and unlimited Tab completions in the standalone Antigravity IDE
 
-*   The highest, most generous quota, refreshed every five hours
-*   The highest weekly rate limits
-*   Full access to frontier Gemini models and third-party partner models
+Switching from a Google AI Pro trial to a paid plan
 
-**Paid Google AI Pro** subscribers (and trials bundled with eligible premium devices) receive the following benefits:
+Trial and promotional benefits and usage limits may differ from paid subscriptions under the [Google One Terms of Service](https://one.google.com/terms-of-service). To get **Paid Google AI Pro** quotas and full model availability right away, [submit a request](https://one.google.com/support) to cancel your trial and switch to a paid plan (see [How do I upgrade to a paid Google AI plan?](/docs/faq#how-do-i-upgrade-to-a-paid-google-ai-plan)).
 
-*   A high, generous quota, refreshed every five hours until the weekly limit is reached
-*   A higher weekly rate limit
-*   Access to frontier Gemini models—including Gemini Neon, Gemini Carbon, Gemini Helium, and Gemini Hydrogen—within your shared Gemini quota, plus paid-tier third-party models (refer to [Models](/docs/models) for availability)
+Baseline rate limits are primarily determined by available capacity and exist to prevent abuse. Limits correlate with the amount of work the agent performs per prompt—straightforward tasks leave room for more prompts, while complex multi-step tasks consume more quota. Usage limits are subject to modification to manage system capacity and maintain service stability.
 
-**Google AI Pro trial** subscribers (standard free and promotional trials) receive different entitlements from paid Google AI Pro plans:
+## AI credits and overages
 
-*   A lower quota entitlement and a more limited set of models (including Gemini Helium and Gemini Hydrogen) than paid Google AI Pro subscriptions, subject to available capacity
-*   Trial and promotional benefits and usage limits may differ from paid subscriptions under the [Google One Terms of Service](https://one.google.com/terms-of-service)
-*   To get paid Google AI Pro quotas and full model availability right away, [submit a request](https://one.google.com/support) to cancel your trial and switch to a paid plan (see [How do I upgrade to a paid Google AI plan?](/docs/faq#how-do-i-upgrade-to-a-paid-google-ai-plan))
+Personal **Paid Google AI Pro** and **Google AI Ultra** accounts can use [purchased AI credits](https://one.google.com/ai/credits) (or one-time promotional credits) for additional usage after exhausting baseline quota. AI credits are shared across your personal surfaces and consumed at standard Gemini Enterprise consumption pricing.
 
-**Free and Google AI Plus** users (not on Google AI Pro or Ultra plans) receive the following benefits:
+Antigravity always uses your baseline model quota first. When overages are turned on and a model’s baseline quota runs out, Antigravity draws from your AI credits automatically and switches back to baseline quota as soon as it refreshes. When overages are turned off, requests wait until baseline quota refreshes.
 
-*   A meaningful quota, refreshed weekly
-*   A weekly rate limit
-*   Access to Gemini Helium and Gemini Hydrogen
+Personal Google AI Pro and Ultra accounts only
 
-The baseline rate limits are primarily determined by available capacity and exist to prevent abuse. Under the hood, the rate limits correlate with the amount of work done by the agent, which can differ from prompt to prompt. As a result, you receive more prompts when your tasks are straightforward and the agent can complete the work quickly, while more complex tasks consume more quota.
+Google One AI credits don’t apply to Google Workspace, Gemini Team plans, Gemini Enterprise, or Gemini API key sessions. Organization accounts use administrator-managed prepaid credits in the **[Gemini Admin Console](/docs/business/gemini-admin-console)** or **Google Cloud Billing** (see [Business overview](/docs/business)).
 
-Usage limits for this service are subject to modification. These adjustments may be necessary to manage system capacity and maintain service stability.
+### Antigravity App
 
-## Overages
+Applies to **Antigravity App (desktop)**, **Antigravity Web**, and the **VS Code, Visual Studio, and Eclipse extensions**:
 
-Users on Google AI Pro or Ultra plans can use [purchased AI credits](https://one.google.com/ai/credits) (or any one-time promotional credits) for additional overage usage above the baseline quota. AI credits are consumed at standard Gemini Enterprise consumption pricing.
+1.  Open **Settings** > **Usage**.
+2.  Under **Model Credits**, turn **Enable AI credit overages** on or off.
+3.  While turned on, view your **Available AI credits** balance and use **See Activity** or **Get More AI Credits** from the same card.
 
-Once you exhaust the baseline quota for a particular model, credit usage is controlled by the **Enable AI credit overages** switch under **Settings** > **Usage** _(labeled **Models & Usage** or **Models** in earlier releases)_ in the Antigravity App (or the **Use AI Credits** setting in `/config` in the Antigravity CLI):
+_Antigravity Mobile shares the same account credit pool; toggle overages on or off from Antigravity App, Web, or CLI._
 
-*   **On**: Antigravity uses your AI credits once you’re out of model quota. It always uses your model quota first, and switches back to it once it refreshes.
-*   **Off**: Antigravity doesn’t use AI credits. Wait until the baseline quota refreshes before using this model further.
+### Antigravity CLI
+
+These settings, commands, and status line indicators apply to **Antigravity CLI (`agy`)** only:
+
+*   **Interactive toggle**: Run `/config` (or `/settings`) in the CLI and set **Use AI Credits** to **on** or **off**. Standalone CLI sessions automatically inherit `Enable AI credit overages` if you already turned it on in the desktop App.
+    
+*   **Configuration file (`settings.json`)**: Add `useG1Credits` to `~/.gemini/antigravity-cli/settings.json` _(also forwarded to ACP editor sessions)_:
+    
+    ```json
+    {
+      "useG1Credits": true
+    }
+    ```
+    
+*   **Check balance and top up**: Run **[`/credits`](/docs/cli/commands/credits)** to open the **Model AI Credits** panel (**Remaining AI Credits**, **Get More AI Credits**, and **See Activity**), or run **[`/usage`](/docs/cli/commands/usage)** to see quota and **Model Credits** together.
+    
+*   **Status line indicator**: When `useG1Credits` is on and your balance is above `0`, the right side of the CLI status line shows `AI Credits: <N>`, switching to a bold warning (`AI: <N> (/credits to add more)`) when your balance drops below `1000`.
+    
+*   **Inline quota prompt**: If you hit a quota limit with AI credits available while `useG1Credits` is off, select **Use AI credits** directly from the limit prompt to turn overages on.
 
 ## Check your usage and quota
 
@@ -57,34 +73,35 @@ Monitor your remaining model quota, reset countdowns, and AI credit balance from
 
 | Surface | How to check usage |
 | --- | --- |
-| **Antigravity App (Desktop)** | Open **Settings** > **Usage** _(labeled **Models & Usage** or **Models** in earlier releases)_ to view per-model-group quota cards, reset timers, and AI credits. For quick checks inside a chat, open **Model selector** > **View Usage**, or turn on the opt-in **[Context and quota indicator](/docs/settings#context-and-quota-indicator)** (**Settings** > **Appearance** > **Advanced Settings** > **Chat Layout**). |
+| **Antigravity App (Desktop)** | Open **Settings** > **Usage** to view per-model-group quota cards, reset timers, and AI credits. For quick checks inside a chat, open **Model selector** > **View Usage**, or turn on the opt-in **[Context and quota indicator](/docs/settings#context-and-quota-indicator)** (**Settings** > **Appearance** > **Advanced Settings** > **Chat Layout**). |
 | **Antigravity Web** | Open **Settings** > **Usage** or **Model selector** > **View Usage** to view model quota _(the composer context and quota ring isn’t available in cloud sessions)_. |
-| **VS Code, Visual Studio, and Eclipse extensions** | Open **Model selector** > **View Usage** in the chat panel, open **Antigravity Settings** > **Usage** _(labeled **Models & Usage** or **Models** in earlier releases)_, or enable the opt-in **[Context and quota indicator](/docs/settings#context-and-quota-indicator)** in Antigravity **Settings** > **Appearance** > **Advanced Settings** > **Chat Layout**. For VS Code shortcuts, refer to [Check quota and usage](/docs/ide/extensions/vscode#check-quota-and-usage). |
+| **VS Code, Visual Studio, and Eclipse extensions** | Open **Model selector** > **View Usage** in the chat panel, open **Antigravity Settings** > **Usage**, or enable the opt-in **[Context and quota indicator](/docs/settings#context-and-quota-indicator)** in Antigravity **Settings** > **Appearance** > **Advanced Settings** > **Chat Layout**. For VS Code shortcuts, refer to [Check quota and usage](/docs/ide/extensions/vscode#check-quota-and-usage). |
 | **JetBrains IDEs, Android Studio, Zed, and Xcode (ACP)** | Run `/usage` in the editor’s chat panel to view session token usage and remaining model quota without sending a prompt (refer to [Model quotas (`/usage`)](/docs/cli/commands/usage#using-usage-in-acp-editors)). |
 | **Antigravity CLI** | Run [`/usage`](/docs/cli/commands/usage) (alias `/quota`) in an interactive session, run `agy usage` (`--json`) from your shell, check AI credits with [`/credits`](/docs/cli/commands/credits), or enable live **Model quota** and **Quota reset time** indicators under **Usage Indicators** in `/config` ([Status line](/docs/cli/statusline#built-in-usage-indicators)). |
 | **Antigravity Mobile (Android and iOS)** | Open **Settings** > **Usage** for per-model-group remaining quota and reset timers, and view your active plan on the **Plan** card in **Settings** _(for eligible personal accounts)_. |
 
-Note
-
-Account and billing differences:
+Account and billing differences
 
 *   **Gemini Enterprise and Google Cloud accounts**: Per-model quota bars are hidden by default on accounts governed by Google Cloud Terms of Service, and the composer indicator shows context window usage only (**Context window indicator**). Administrators monitor Gemini Enterprise usage in the **[Gemini Admin Console](/docs/business/gemini-admin-console)** (**Usage & spend**) or [Google Cloud Billing](https://console.cloud.google.com/billing), and monitor Google Cloud project pay-as-you-go usage in Cloud Billing.
-*   **Gemini Team plans and Google Workspace pay-as-you-go**: Team members can check their per-user 5-hour and weekly Gemini quota in **Settings** > **Usage** _(or **Models & Usage** / **Models**)_, **Model selector** > **View Usage**, or CLI [`/usage`](/docs/cli/commands/usage); Workspace pay-as-you-go displays pay-as-you-go status cards instead of personal quota bars. Administrators track organization usage and prepaid credits under **Usage & spend** in the Gemini Admin Console.
+*   **Gemini Team plans and Google Workspace pay-as-you-go**: Team members can check their per-user 5-hour and weekly Gemini quota in **Settings** > **Usage**, **Model selector** > **View Usage**, or CLI [`/usage`](/docs/cli/commands/usage); Workspace pay-as-you-go displays pay-as-you-go status cards instead of personal quota bars. Administrators track organization usage and prepaid credits under **Usage & spend** in the Gemini Admin Console.
 *   **Personal Gemini API key**: Quota meters and `agy usage` don’t apply to local API-key conversations in the desktop App or CLI API-key sessions. Monitor key spend and rate limits in [Google AI Studio](https://aistudio.google.com/usage).
 
-## Bring your own Gemini API key
+## Pay as you go, API keys, and business options
 
-If you have a personal Google Account, you can use your own Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) to bill local conversation model usage directly at Gemini Developer API pricing instead of using your Antigravity plan quota:
+Want to bill per token without a subscription, bring your own Gemini API key, or deploy Antigravity across a company? Choose the guide that fits your setup:
 
-*   **Antigravity App (desktop)**: Add your key in **Settings** > **Models** > **API Keys** and relaunch the app. Applies to local conversations and commit message generation only (Gemini models); cloud conversations and other features continue using your Antigravity plan. Refer to [Bring your own Gemini API key](/docs/models#bring-your-own-gemini-api-key) for setup steps and limitations.
-*   **Antigravity CLI**: Configure `modelProvider: "gemini"` and `GEMINI_API_KEY`. Refer to [Using a Gemini API key](/docs/install?tab=cli#using-a-gemini-api-key).
+[Pay as you go (Gemini API)](/docs/gemini-api)Pay per token with $0 seat fees using a Google AI Studio Gemini API key or a Google Cloud project.
 
-Personal Gemini API keys aren’t supported for Google Workspace, [Gemini Enterprise](/docs/business), or managed enterprise accounts.
+[Business and enterprise plans](/docs/business)Compare Gemini Team plans, Google Workspace pay-as-you-go, and Gemini Enterprise.
 
-## Other
+[Bring your own Gemini API key (App)](/docs/models#bring-your-own-gemini-api-key)Configure a personal Google AI Studio key in Settings > Models > API Keys and review local routing limits.
 
-Individual Google AI plans do not support the following options:
+[Plans and pricing](/pricing)Compare current local pricing across Individual, Business, and API key tabs.
 
-*   Bring-your-own-key (BYOK) for enterprise or Google Workspace accounts, third-party model providers, or cloud conversations _(to pay per token with an API key or Google Cloud project in the CLI or Python SDK, refer to [Pay as you go and API keys](/docs/gemini-api))_
-*   Bring-your-own-endpoint in the Antigravity App (custom Gemini-compatible endpoints are supported in [Antigravity CLI](/docs/install?tab=cli#point-the-cli-to-a-custom-endpoint) only)
-*   Organizational tiers through a custom contract _(for business and enterprise options, refer to [Antigravity for business and enterprise](/docs/business))_
+Personal Gemini API keys aren’t supported for Google Workspace, Gemini Enterprise, or managed enterprise accounts, and don’t cover third-party model providers or cloud conversations; custom Gemini-compatible endpoints (`GOOGLE_GEMINI_BASE_URL`) are supported in [Antigravity CLI](/docs/install?tab=cli#point-the-cli-to-a-custom-endpoint) only.
+
+## Terms of service
+
+*   **Personal Google Accounts**: Governed by the [Antigravity Terms of Service](/terms) (derived from Google’s Terms of Service); Google AI Pro and Ultra subscriptions and trials are also governed by the [Google One Terms of Service](https://one.google.com/terms-of-service).
+*   **Gemini Team plans and Workspace pay-as-you-go**: Governed by the [Antigravity Terms of Service](/terms) (up to 200 seats on [Gemini Team plans](/docs/teams) for eligible direct-online teams with or without Google Workspace; resold accounts and net-terms billing aren’t yet available). Google doesn’t use your company data to train AI models on these plans by default.
+*   **Gemini Enterprise and Google Cloud projects**: Governed by the [Google Cloud Terms of Service](https://cloud.google.com/terms).

@@ -137,14 +137,14 @@ For remote servers, containers, and headless workflows, authenticate with Google
 
 For CI/CD pipelines, scripts, and SDK applications without browser sign-in:
 
-*   **Agent Platform API key ([Python SDK](/docs/sdk/overview))**: Create a key using [Get a Google Cloud API key](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/api-keys?usertype=expressmode) (Workspace accounts: choose **I’m an existing Google Cloud user with a billing account**) and pass `vertex=True` with `api_key`:
+*   **Google Cloud API key for the Gemini Platform API ([Python SDK](/docs/sdk/overview))**: Create a key using [Get a Google Cloud API key](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/api-keys?usertype=expressmode) (Workspace accounts: choose **I’m an existing Google Cloud user with a billing account** to create a project-bound key) and pass `vertex=True` with `api_key`:
     
     ```python
     from google.antigravity import Agent, LocalAgentConfig
     
     config = LocalAgentConfig(
         vertex=True,
-        api_key="YOUR_AGENT_PLATFORM_API_KEY",
+        api_key="YOUR_GOOGLE_CLOUD_API_KEY",
     )
     ```
     
@@ -156,7 +156,7 @@ For CI/CD pipelines, scripts, and SDK applications without browser sign-in:
     ```
     
 
-See [Pay As You Go and API keys](/docs/gemini-api#option-2-create-and-use-an-api-key) and [Authenticate](/docs/install?tab=cli#using-a-gemini-api-key) for full details.
+For full setup details, see [Gemini Platform API (Google Cloud)](/docs/gemini-api/?tab=sdk#gemini-platform-api-google-cloud) (Google Cloud API keys), [Gemini API (Google AI Studio)](/docs/gemini-api#gemini-api-google-ai-studio) (Gemini API keys), and [Authenticate](/docs/install?tab=cli#using-a-gemini-api-key).
 
 ## Next steps
 

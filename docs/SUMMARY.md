@@ -74,7 +74,6 @@
   - [Agent View](antigravity/cli/agent-view.md)
   - [Choose an execution mode](antigravity/cli/modes.md)
   - [Vim editor mode](antigravity/cli/vim-editor-mode.md)
-  - [CLI AI credits](antigravity/cli/credits.md)
   - [Status line customization](antigravity/cli/statusline.md)
   - [Agents command (/agents)](antigravity/cli/commands/agents.md)
   - [Changelog command (/changelog)](antigravity/cli/commands/changelog.md)
@@ -162,8 +161,8 @@
   - [Networking and endpoints](antigravity/business/networking.md)
   - [Business troubleshooting](antigravity/business/troubleshooting.md)
 - Plans
-  - [Plans](antigravity/plans.md)
-  - [Gemini API](antigravity/gemini-api.md)
+  - [Plans and AI credits](antigravity/plans.md)
+  - [Pay as you go (Gemini API)](antigravity/gemini-api.md)
 - FAQ
   - [FAQ](antigravity/faq.md)
 - Troubleshooting
