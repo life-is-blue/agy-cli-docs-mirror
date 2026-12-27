@@ -154,7 +154,7 @@
   - [Google Workspace accounts](antigravity/workspace.md)
   - [Gemini Team plans](antigravity/teams.md)
   - [Gemini Enterprise plans](antigravity/enterprise.md)
-  - [Gemini admin console](antigravity/business/gemini-admin-console.md)
+  - [Gemini Admin Console](antigravity/business/gemini-admin-console.md)
   - [Enterprise authentication](antigravity/business/authentication.md)
   - [Google Cloud console](antigravity/business/security.md)
   - [Models and hybrid execution](antigravity/business/models.md)

@@ -51,6 +51,10 @@ Each member of a swarm is in one of these states:
 
 If a member runs out of quota, it pauses instead of retrying: you see the quota error once, and the member stays paused until there’s a new post on the board, its model is switched, or you message it. It doesn’t restart on its own when your quota refreshes.
 
+Managing quota during swarm runs
+
+Because each worker runs its own agent loop, keep worker counts proportional to genuinely independent files or tracks, and ask the coordinator to assign a faster, lighter model (such as **Gemini Helium** or **Gemini Hydrogen**) to routine search or implementation workers while reserving heavier models for the coordinator or `@verifier`. Check remaining quota and reset timers in **Settings** > **Usage** (App) or [`/usage`](/docs/cli/commands/usage) (CLI) before launching a large swarm; if a member pauses on a quota limit, ask the coordinator to switch it to another available model or message the coordinator after your quota refreshes (see [Plans and AI credits](/docs/plans#manage-quota-during-multi-agent-and-autonomous-runs)).
+
 * * *
 
 ## Start a swarm

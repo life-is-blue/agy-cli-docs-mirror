@@ -10,12 +10,12 @@ Find a past conversation, a file, or a command without leaving the keyboard. In 
 
 The command palette searches your past conversations, project files, projects, and app commands. Each of these categories has its own keyboard shortcut:
 
-| Category | macOS | Windows and Linux |
-| --- | --- | --- |
-| **Conversations** | Cmd + K | Ctrl + K |
-| **Files** | Cmd + P | Ctrl + P |
-| **Projects** | Cmd + Shift + K | Ctrl + Shift + K |
-| **Commands** | Cmd + Shift + P | Ctrl + Shift + P |
+| Category | Shortcut |
+| --- | --- |
+| **Conversations** | Cmd + K (macOS) / Ctrl + K (Windows and Linux) |
+| **Files** | Cmd + P (macOS) / Ctrl + P (Windows and Linux) |
+| **Projects** | Cmd + Shift + K (macOS) / Ctrl + Shift + K (Windows and Linux) |
+| **Commands** | Cmd + Shift + P (macOS) / Ctrl + Shift + P (Windows and Linux) |
 
 You can also open the **Conversations** category by clicking **Search Conversations** (the magnifying glass icon) next to the back and forward buttons at the top left of the window.
 

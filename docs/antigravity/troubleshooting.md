@@ -90,7 +90,7 @@ The browser doesn’t open when you click sign in, the App stays on the sign-in 
 *   **If the App says your account can’t sign in,** check the account requirements for your account type:
     *   Personal Google Account: [Why can’t I sign in with my personal Google Account?](/docs/faq#why-cant-i-sign-in-with-my-personal-google-account)
     *   Google Workspace account: [Can I use Antigravity with my Google Workspace account?](/docs/faq#can-i-use-antigravity-with-my-google-workspace-account)
-    *   Gemini Enterprise: sign in with **Use Business Account**, and see [Common sign-in and license issues](/docs/business/troubleshooting#common-sign-in-and-license-issues).
+    *   Gemini Enterprise: sign in with **Continue with Google** using your work account (or **Use enterprise SSO (Workforce Identity Federation)** for external identity providers), and see [Enterprise authentication](/docs/business/authentication) and [Common sign-in and license issues](/docs/business/troubleshooting#common-sign-in-and-license-issues).
 *   **If sign-in still fails,** select the **Having trouble signing in?** link on the sign-in screen and send a report with your logs.
 
 * * *

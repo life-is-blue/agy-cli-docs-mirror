@@ -81,7 +81,7 @@ Use this guide to resolve common sign-in, plan selection, billing, IAM, policy, 
 *   **Cause**: Initial security policy default.
 *   **Resolution**:
     *   **Google Cloud console (Gemini Enterprise)**: Under **Gemini Enterprise > Settings > AI developer tools**, **Outside of file access policy** defaults to `Deny` on first setup—switch it to `Always ask` to let developers approve external file access.
-    *   **Gemini Admin Console (Gemini Team plans and Workspace)**: Under **Developer tools > Antigravity > Security**, **Permission preset** defaults to **Auto** (outside-workspace file access requires approval); developers can approve prompts or admins can adjust the preset (see [Gemini admin console](/docs/business/gemini-admin-console)).
+    *   **Gemini Admin Console (Gemini Team plans and Workspace)**: Under **Developer tools > Antigravity > Security**, **Permission preset** defaults to **Auto** (outside-workspace file access requires approval); developers can approve prompts or admins can adjust the preset (see [Gemini Admin Console](/docs/business/gemini-admin-console)).
 
 ****MCP tools, the built-in browser, or `/browser` aren’t available**:**
 
@@ -120,7 +120,7 @@ Include any error message (and trace ID, if shown) along with the log file from 
 
 ## Related pages
 
-[Gemini admin console](/docs/business/gemini-admin-console)Configure permission presets, browser and MCP controls, and prepaid credits.
+[Gemini Admin Console](/docs/business/gemini-admin-console)Configure permission presets, browser and MCP controls, and prepaid credits.
 
 [Gemini Enterprise plans](/docs/enterprise)Review billing prerequisites, IAM roles, and AI developer tools setup.
 

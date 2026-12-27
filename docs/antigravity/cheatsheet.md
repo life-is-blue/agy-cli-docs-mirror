@@ -14,32 +14,32 @@ To view or customize shortcuts for your operating system, open **Settings** (Cmd
 
 Start with these six everyday shortcuts:
 
-| Action | macOS | Windows and Linux |
-| --- | --- | --- |
-| Search conversations | Cmd + K | Ctrl + K |
-| Search files | Cmd + P | Ctrl + P |
-| Focus the message box | Cmd + L / Cmd + I | Ctrl + L / Ctrl + I |
-| Open model selector | Cmd + / | Ctrl + / |
-| New conversation | Cmd + N | Ctrl + N |
-| Cancel active response | Ctrl + C | Ctrl + D |
+| Action | Shortcut |
+| --- | --- |
+| Search conversations | Cmd + K (macOS) / Ctrl + K (Windows and Linux) |
+| Search files | Cmd + P (macOS) / Ctrl + P (Windows and Linux) |
+| Focus the message box | Cmd + L / Cmd + I (macOS) / Ctrl + L / Ctrl + I (Windows and Linux) |
+| Open model selector | Cmd + / (macOS) / Ctrl + / (Windows and Linux) |
+| New conversation | Cmd + N (macOS) / Ctrl + N (Windows and Linux) |
+| Cancel active response | Ctrl + C (macOS) / Ctrl + D (Windows and Linux) |
 
 ### Search and navigation
 
 The first four shortcuts open the command palette with the **Conversations**, **Files**, **Commands**, or **Projects** category selected:
 
-| Action | macOS | Windows and Linux |
-| --- | --- | --- |
-| Search conversations | Cmd + K | Ctrl + K |
-| Search files | Cmd + P | Ctrl + P |
-| Search commands | Cmd + Shift + P | Ctrl + Shift + P |
-| Search projects | Cmd + Shift + K | Ctrl + Shift + K |
-| Search across workspace code | Cmd + Shift + F | Ctrl + Shift + F |
-| Find in conversation or file | Cmd + F | Ctrl + F |
-| Go back | Cmd + \[ | Ctrl + \[ |
-| Go forward | Cmd + \] | Ctrl + \] |
-| Open **Settings** | Cmd + , | Ctrl + , |
-| Search **Settings** | Cmd + Option + , | Ctrl + Alt + , |
-| Open **Shortcuts** | Cmd + Option + / | Ctrl + Shift + / |
+| Action | Shortcut |
+| --- | --- |
+| Search conversations | Cmd + K (macOS) / Ctrl + K (Windows and Linux) |
+| Search files | Cmd + P (macOS) / Ctrl + P (Windows and Linux) |
+| Search commands | Cmd + Shift + P (macOS) / Ctrl + Shift + P (Windows and Linux) |
+| Search projects | Cmd + Shift + K (macOS) / Ctrl + Shift + K (Windows and Linux) |
+| Search across workspace code | Cmd + Shift + F (macOS) / Ctrl + Shift + F (Windows and Linux) |
+| Find in conversation or file | Cmd + F (macOS) / Ctrl + F (Windows and Linux) |
+| Go back | Cmd + [ (macOS) / Ctrl + [ (Windows and Linux) |
+| Go forward | Cmd + ] (macOS) / Ctrl + ] (Windows and Linux) |
+| Open **Settings** | Cmd + , (macOS) / Ctrl + , (Windows and Linux) |
+| Search **Settings** | Cmd + Option + , (macOS) / Ctrl + Alt + , (Windows and Linux) |
+| Open **Shortcuts** | Cmd + Option + / (macOS) / Ctrl + Shift + / (Windows and Linux) |
 
 Inside **Settings**, pressing Cmd + F (Ctrl + F on Windows and Linux) focuses the Settings search box and selects any existing query. **Automations** has no default shortcut, but you can assign one in **Settings** > **Shortcuts**.
 
@@ -47,17 +47,17 @@ Inside **Settings**, pressing Cmd + F (Ctrl + F on Windows and Linux) focuses th
 
 Use these shortcuts to start, navigate, split, pin, and archive conversations:
 
-| Action | macOS | Windows and Linux |
-| --- | --- | --- |
-| New conversation | Cmd + N | Ctrl + N |
-| Previous conversation | Option + ↑ | Alt + ↑ |
-| Next conversation | Option + ↓ | Alt + ↓ |
-| Jump to previous turn | Cmd + Option + \[ (or \[) | Ctrl + Alt + \[ (or \[) |
-| Jump to next turn | Cmd + Option + \] (or \]) | Ctrl + Alt + \] (or \]) |
-| Split right | Cmd + D | Ctrl + D |
-| Split down | Cmd + Shift + D | Ctrl + Shift + D |
-| Pin or unpin conversation | Cmd + Option + P | Alt + Shift + P |
-| Archive conversation | Cmd + Option + A | Ctrl + Alt + A |
+| Action | Shortcut |
+| --- | --- |
+| New conversation | Cmd + N (macOS) / Ctrl + N (Windows and Linux) |
+| Previous conversation | Option + ↑ (macOS) / Alt + ↑ (Windows and Linux) |
+| Next conversation | Option + ↓ (macOS) / Alt + ↓ (Windows and Linux) |
+| Jump to previous turn | Cmd + Option + [ / [ (macOS) / Ctrl + Alt + [ / [ (Windows and Linux) |
+| Jump to next turn | Cmd + Option + ] / ] (macOS) / Ctrl + Alt + ] / ] (Windows and Linux) |
+| Split right | Cmd + D (macOS) / Ctrl + D (Windows and Linux) |
+| Split down | Cmd + Shift + D (macOS) / Ctrl + Shift + D (Windows and Linux) |
+| Pin or unpin conversation | Cmd + Option + P (macOS) / Alt + Shift + P (Windows and Linux) |
+| Archive conversation | Cmd + Option + A (macOS) / Ctrl + Alt + A (Windows and Linux) |
 
 Previous and next follow the order of conversations in the sidebar. Plain \[ and \] jump between turns when focus is outside a text input. The split shortcuts open a second conversation next to or below the current one.
 
@@ -65,20 +65,20 @@ Previous and next follow the order of conversations in the sidebar. Plain \[ and
 
 In the message box, type `@` to [mention context](/docs/at-mentions), such as a file or a [rule](/docs/rules), and type `/` to run a [slash command](/docs/slash-commands) or [skill](/docs/skills).
 
-| Action | macOS | Windows and Linux |
-| --- | --- | --- |
-| Focus the message box | Cmd + L / Cmd + I | Ctrl + L / Ctrl + I |
-| Send your message | Enter | Enter |
-| Start a new line | Shift + Enter | Shift + Enter |
-| Cancel active response | Ctrl + C | Ctrl + D |
-| Accept waiting agent step | Option + Enter | Alt + Enter |
-| Reject waiting agent step | Option + Shift + Backspace | Alt + Shift + Backspace |
-| Open model selector | Cmd + / | Ctrl + / |
-| Open project selector | Cmd + ; | Ctrl + ; |
-| Open environment selector | Cmd + . | Ctrl + . |
-| Start or stop voice input | Ctrl + M | Ctrl + M |
-| Mute or unmute voice mic | Option + M | Alt + M |
-| Mute or unmute voice speaker | Option + Shift + M | Alt + Shift + M |
+| Action | Shortcut |
+| --- | --- |
+| Focus the message box | Cmd + L / Cmd + I (macOS) / Ctrl + L / Ctrl + I (Windows and Linux) |
+| Send your message | Enter |
+| Start a new line | Shift + Enter |
+| Cancel active response | Ctrl + C (macOS) / Ctrl + D (Windows and Linux) |
+| Accept waiting agent step | Option + Enter (macOS) / Alt + Enter (Windows and Linux) |
+| Reject waiting agent step | Option + Shift + Backspace (macOS) / Alt + Shift + Backspace (Windows and Linux) |
+| Open model selector | Cmd + / (macOS) / Ctrl + / (Windows and Linux) |
+| Open project selector | Cmd + ; (macOS) / Ctrl + ; (Windows and Linux) |
+| Open environment selector | Cmd + . (macOS) / Ctrl + . (Windows and Linux) |
+| Start or stop voice input | Ctrl + M |
+| Mute or unmute voice mic | Option + M (macOS) / Alt + M (Windows and Linux) |
+| Mute or unmute voice speaker | Option + Shift + M (macOS) / Alt + Shift + M (Windows and Linux) |
 
 You can also click **Cancel** (the red square) in an empty message box to stop the agent while it is working, or run [`/btw`](/docs/commands/btw) to ask a read-only side question without interrupting the active turn. When you have text selected in an agent response, an artifact, a file, or a diff, Cmd + L (Ctrl + L) quotes that selection instead of only focusing the input. On some plans, voice input records only while you hold Ctrl + M.
 
@@ -86,11 +86,11 @@ You can also click **Cancel** (the red square) in an empty message box to stop t
 
 Use these shortcuts to quote, comment on, or ask a side question about text you select:
 
-| Action | macOS | Windows and Linux |
-| --- | --- | --- |
-| Quote selected text | Cmd + L / Cmd + I | Ctrl + L / Ctrl + I |
-| Comment on selected text | c / Cmd + Option + M | c / Ctrl + Alt + M |
-| Ask a side question about selection | Cmd + E | Ctrl + E |
+| Action | Shortcut |
+| --- | --- |
+| Quote selected text | Cmd + L / Cmd + I (macOS) / Ctrl + L / Ctrl + I (Windows and Linux) |
+| Comment on selected text | c / Cmd + Option + M (macOS) / c / Ctrl + Alt + M (Windows and Linux) |
+| Ask a side question about selection | Cmd + E (macOS) / Ctrl + E (Windows and Linux) |
 
 To quote text, select it in an agent response, an artifact, a file, or a diff, and press the shortcut. To comment, select text in an artifact, a file, or a diff, and press c or select **Comment** next to the selection.
 
@@ -98,21 +98,21 @@ To quote text, select it in an agent response, an artifact, a file, or a diff, a
 
 Use these shortcuts to control the sidebar, [side panel](/docs/side-panel), terminal, and zoom level:
 
-| Action | macOS | Windows and Linux |
-| --- | --- | --- |
-| Show or hide sidebar | Cmd + B | Ctrl + B |
-| Show or hide side panel | Cmd + Shift + B | Ctrl + Shift + B |
-| Maximize or restore side panel | Cmd + Shift + M | Ctrl + Shift + M |
-| New side panel tab | Cmd + T | Ctrl + T |
-| Reopen last closed tab | Cmd + Shift + T | Ctrl + Shift + T |
-| Next side panel tab | Ctrl + Tab | Ctrl + Tab |
-| Previous side panel tab | Ctrl + Shift + Tab | Ctrl + Shift + Tab |
-| Close current side panel tab | Cmd + W | Ctrl + W |
-| Show or hide terminal | Cmd + J / Ctrl + \` | Ctrl + J / Ctrl + \` |
-| Show or hide **Overview** | Cmd + Option + O | Ctrl + Alt + O |
-| Zoom in | Cmd + \= | Ctrl + \= |
-| Zoom out | Cmd + \- | Ctrl + \- |
-| Reset zoom | Cmd + 0 | Ctrl + 0 |
+| Action | Shortcut |
+| --- | --- |
+| Show or hide sidebar | Cmd + B (macOS) / Ctrl + B (Windows and Linux) |
+| Show or hide side panel | Cmd + Shift + B (macOS) / Ctrl + Shift + B (Windows and Linux) |
+| Maximize or restore side panel | Cmd + Shift + M (macOS) / Ctrl + Shift + M (Windows and Linux) |
+| New side panel tab | Cmd + T (macOS) / Ctrl + T (Windows and Linux) |
+| Reopen last closed tab | Cmd + Shift + T (macOS) / Ctrl + Shift + T (Windows and Linux) |
+| Next side panel tab | Ctrl + Tab |
+| Previous side panel tab | Ctrl + Shift + Tab |
+| Close current side panel tab | Cmd + W (macOS) / Ctrl + W (Windows and Linux) |
+| Show or hide terminal | Cmd + J / Ctrl + ` (macOS) / Ctrl + J / Ctrl + ` (Windows and Linux) |
+| Show or hide **Overview** | Cmd + Option + O (macOS) / Ctrl + Alt + O (Windows and Linux) |
+| Zoom in | Cmd + = (macOS) / Ctrl + = (Windows and Linux) |
+| Zoom out | Cmd + - (macOS) / Ctrl + - (Windows and Linux) |
+| Reset zoom | Cmd + 0 (macOS) / Ctrl + 0 (Windows and Linux) |
 
 The terminal opens as a tab in the side panel. **Overview** is the panel at the top right of a conversation that links to views such as [**Review**](/docs/review-changes), **Files**, and **Terminal**.
 
@@ -122,12 +122,12 @@ Note
 
 **Using Antigravity on the web**: Installing as a standalone desktop PWA uses the same shortcuts above. In a regular browser tab, browser-reserved keys switch to these alternates:
 
-| Action | macOS (browser tab) | Windows and Linux (browser tab) |
-| --- | --- | --- |
-| Focus, quote, or mention | Cmd + I | Ctrl + I |
-| New conversation | Cmd + Shift + O / L | Ctrl + Shift + O / L |
-| Show or hide side panel | Cmd + Option + B | Ctrl + Alt + B |
-| Next or previous side panel tab | Cmd + Shift + . / , | Ctrl + Shift + . / , |
+| Action | Shortcut |
+| --- | --- |
+| Focus, quote, or mention | Cmd + I (macOS) / Ctrl + I (Windows and Linux) |
+| New conversation | Cmd + Shift + O / L (macOS) / Ctrl + Shift + O / L (Windows and Linux) |
+| Show or hide side panel | Cmd + Option + B (macOS) / Ctrl + Alt + B (Windows and Linux) |
+| Next or previous side panel tab | Cmd + Shift + . / , (macOS) / Ctrl + Shift + . / , (Windows and Linux) |
 
 Browser tab management (new, reopen, or close tab), maximize side panel, back/forward navigation, and zoom stay handled by your browser.
 

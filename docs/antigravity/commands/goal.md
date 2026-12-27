@@ -72,6 +72,7 @@ Goal mode is only as good as the completion criteria you give it. The following 
 *   **Scope the work**: list the packages, services, or files in scope so the agent doesn’t stop early or expand indefinitely.
 *   **Plan first for big changes**: run [`/plan`](/docs/plan) or [`/grill-me`](/docs/commands/grill-me) before `/goal` to align on the approach, then hand the approved plan to goal mode for execution.
 *   **Pair with a timer**: for recurring check-ins during a long goal, use [`/schedule`](/docs/commands/schedule) to have the agent report progress on an interval.
+*   **Manage quota on long runs**: because `/goal` has no iteration cap, open-ended objectives can consume quota quickly. Combine clear scope and verifiable stop conditions with [`/plan`](/docs/plan), choose [Orchestrator](/docs/models#orchestrator) or a faster model (**Gemini Helium** or **Gemini Hydrogen**) when every step doesn’t need maximum reasoning depth, and check remaining quota and reset timers in **Settings** > **Usage** or CLI [`/usage`](/docs/cli/commands/usage) (see [Plans and AI credits](/docs/plans#manage-quota-during-multi-agent-and-autonomous-runs)).
 
 ## Next steps
 

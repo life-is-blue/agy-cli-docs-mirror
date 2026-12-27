@@ -2,31 +2,24 @@
 
 Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed), Antigravity IDE
 
-Antigravity uses a unified fine-grained permission engine to evaluate sensitive tool operations across Deny, Ask, and Allow access lists. If you are using Antigravity with Gemini Enterprise, see [Admin controls and security](/docs/business/security#autonomous-tool-permissions-and-human-in-the-loop-controls).
+Antigravity evaluates sensitive tool operations across **Deny**, **Ask**, and **Allow** lists (evaluated in strict precedence: **Deny > Ask > Allow**), layered on top of your chosen permission mode. If you use Antigravity with Gemini Enterprise, see [Admin controls and security](/docs/business/security#autonomous-tool-permissions-and-human-in-the-loop-controls).
 
 Remote Agents
 
 Remote Agents use separate global permission settings (**Settings** > **Permissions** > **Remote**, or `/config` > **Remote Agent** in the CLI), default to **Always proceed (Turbo)**, and don’t support the **Auto** permission preset yet. [Learn more](/docs/remote-agents#permissions-and-settings).
 
-## Antigravity App
+## Defaults by surface
 
-### Updated permission settings
+*   **Antigravity App**: Defaults to **Request Review** (**Settings** > **Permissions**). Choose from **Request Review**, **Auto**, or **Turbo** presets.
+*   **Antigravity Mobile**: Remote Control sessions inherit your paired computer’s preset; Remote Agents conversations default to **Turbo**.
+*   **Antigravity CLI** _(and ACP-based IDEs)_: Starts in **`auto`** mode on personal accounts and [Google Cloud pay-as-you-go](/docs/gemini-api) when the [Terminal sandbox](/docs/sandbox) is available, and falls back to **`request review` (`default` mode)** on hosts without a sandbox or on organization-managed [Google Workspace](/docs/workspace) and [Gemini Enterprise](/docs/business/security) accounts. Also supports **`accept-edits`** (CLI and ACP IDEs only) and **`always-proceed` (Turbo)**.
+*   **Separate rule stores**: **Antigravity App** (**Settings** > **Permissions**) and **Antigravity CLI** (`~/.gemini/antigravity-cli/settings.json`) store rules separately and use different input formats. Select your surface below for exact modes and copy-paste recipes.
 
-Antigravity uses a robust, unified permission engine to secure your environment while enabling autonomous workflows. Every sensitive operation the agent performs is represented as a **permission resource** formatted as `action(target)`.
-
-Permissions are evaluated across three distinct access lists:
-
-*   **Deny**: The action is blocked immediately.
-*   **Ask**: The agent pauses and prompts for your explicit approval before proceeding.
-*   **Allow**: The action is allowed without prompting.
-
-Note
-
-**Precedence rule**: Conflicting rules are strictly evaluated in priority order: **Deny > Ask > Allow**. For example, if you configure `command(*)` in Ask and `command(git)` in Allow, the Ask rule takes precedence and prompts before every command.
+### Antigravity App
 
 #### Permission presets
 
-The **permission preset** controls how agent actions are approved. Your configured allow, deny, and ask rules are layered on top of the preset and always take precedence:
+The **permission preset** controls how agent actions are approved in the desktop App. Your configured **Deny**, **Ask**, and **Allow** rules are layered on top of the preset and always take precedence (**Deny > Ask > Allow**):
 
 | Preset | [Terminal sandbox](/docs/sandbox) | Terminal Commands | File Access | MCP & Web |
 | --- | --- | --- | --- | --- |
@@ -45,6 +38,30 @@ Preset availability
 
 *   **Auto availability**: Requires the [Terminal sandbox](/docs/sandbox)—available for personal accounts, [Google Cloud pay-as-you-go](/docs/gemini-api), and organizations whose [Gemini Admin Console](/docs/workspace#configure-antigravity-settings) **Permission preset** allows **Auto** or **Turbo**.
 *   **Gemini Enterprise**: Google Cloud console–managed accounts ([Admin controls](/docs/business/security)) configure individual file, terminal, and sandbox settings instead of bundled presets (no **Auto**).
+
+#### Common permission rules (settings UI)
+
+Rather than switching from **Auto** to **Turbo** to stop repeated MCP or build-tool prompts, allowlist specific trusted servers and commands. Rules saved in **Settings** > **Permissions** apply only to the Antigravity App (they do not edit `~/.gemini/antigravity-cli/settings.json`).
+
+In the App UI, you do **not** paste JSON or the `action(...)` wrapper. Open **Settings** > **Permissions**, open the matching sub-page (**Tool permissions** > **File access rules**, **Terminal commands**, or **MCP tools**; or **Network access rules** > **Read URLs**), click **Add**, select **Allow**, **Ask**, or **Deny**, and paste **only the target value inside the parentheses**—one rule per entry:
+
+| Settings > Permissions section | Access | Value to paste |
+| --- | --- | --- |
+| **Tool permissions** > **MCP tools** | Allow | `github/*` |
+| **Tool permissions** > **MCP tools** | Allow | `linear/list_issues` |
+| **Tool permissions** > **MCP tools** | Allow | `linter/*` |
+| **Tool permissions** > **MCP tools** | Ask | `sql/execute_mutation` |
+| **Tool permissions** > **Terminal commands** | Allow | `git` |
+| **Tool permissions** > **Terminal commands** | Allow | `regex:npm run (build|lint|test)` |
+| **Tool permissions** > **Terminal commands** | Deny | `rm -rf` |
+| **Tool permissions** > **Terminal commands** | Deny | `sudo` |
+| **Tool permissions** > **File access rules** (**File reads**) | Deny | `/home/user/.aws` |
+| **Tool permissions** > **File access rules** (**File writes**) | Deny | `/home/user/.ssh` |
+| **Network access rules** > **Read URLs** | Allow | `google.com` |
+
+Allow rules vs. `PreToolUse` hooks
+
+Allow rules in **Settings** > **Permissions** approve matching tool calls without prompting. By contrast, returning `"decision": "allow"` from a `PreToolUse` hook passes the tool call through to remaining hooks and normal permission checks (return `"auto_approve"` from a hook if you want it to skip the default prompt, or add an Allow rule directly). See [Hooks](/docs/hooks/) for the full `PreToolUse` decision contract.
 
 #### Change your permission preset
 
@@ -71,6 +88,16 @@ You can also choose a preset from the permissions picker in the message box:
 Picking a preset from the message box applies to the **active conversation** (or the next conversation started from the home screen) without changing your global or project default. The picker marks your configured default with **From settings** and switches its header to **This Conversation** while overridden. To return the conversation to your configured default, select the preset marked **From settings**.
 
 #### Supported actions and matching rules
+
+Every sensitive operation the agent performs is represented internally as a **permission resource** formatted as `action(target)`, evaluated across three access lists:
+
+*   **Deny**: The action is blocked immediately.
+*   **Ask**: The agent pauses and prompts for your explicit approval before proceeding.
+*   **Allow**: The action is allowed without prompting.
+
+Note
+
+**Precedence rule**: Conflicting rules are strictly evaluated in priority order: **Deny > Ask > Allow**. For example, if you configure `command(*)` in Ask and `command(git)` in Allow, the Ask rule takes precedence and prompts before every command.
 
 The following table lists the supported permission actions, their target formats, and their default behavior:
 
@@ -171,6 +198,8 @@ Explicit rules always take precedence over defaults. An Ask rule such as `comman
 
 #### Configuration examples
 
+The examples below use the canonical `action(target)` syntax to show how rules are evaluated internally. When adding a rule in **Settings** > **Permissions** in the App UI, open the corresponding section (**File reads**, **File writes**, **Terminal commands**, **MCP tools**, or **Read URLs**), select **Allow**, **Deny**, or **Ask**, and paste only the value inside the parentheses (for example, `git` or `linter/*`—not `command(git)` or `mcp(linter/*)`).
+
 The following examples show rules for the **Allow list**, which defines actions that run without prompting:
 
 ```text
@@ -201,13 +230,13 @@ execute_url(aws.amazon.com)        # Prompt before opening AWS pages
 mcp(sql/execute_mutation)          # Prompt modifying SQL queries
 ```
 
-### Previous permission settings
+**Previous permission settings (earlier versions):**
 
 Note
 
-Business and enterprise accounts managed through **Settings > AI developer tools** in the Google Cloud console show these individual file, terminal, and sandbox controls instead of a bundled **Permission preset**.
+Business and enterprise accounts managed through **Settings > AI developer tools** in the Google Cloud console—and earlier Antigravity versions—show these individual file, terminal, and sandbox controls instead of a bundled **Permission preset**.
 
-#### Terminal command auto execution
+##### Terminal command auto execution
 
 This setting controls how the agent executes generated shell commands:
 
@@ -215,153 +244,30 @@ This setting controls how the agent executes generated shell commands:
 *   **Proceed in Sandbox**: Commands run without prompting inside the [Terminal sandbox](/docs/sandbox); commands that need to run outside it still require review.
 *   **Always Proceed**: The agent executes commands without prompting (except those explicitly added to your Deny list).
 
-#### Agent non-workspace file access
+##### Agent non-workspace file access
 
 This setting controls whether the agent can view and edit files outside your active project folders:
 
 *   By default, the agent can only access the folders inside your project and the application’s local app data directory `~/.gemini/antigravity/` (which contains artifacts, knowledge items, and more).
 *   Enforcing this boundary protects your sensitive local data. Enable non-workspace access with caution.
 
-#### Terminal sandbox mode
+##### Terminal sandbox mode
 
 This setting restricts agent terminal commands to an isolated OS-level sandbox:
 
 *   When enabled, shell commands execute inside the sandbox without access to sensitive system paths or unauthorized networks.
 *   Configure this setting globally in application preferences or override it per project. Refer to **[Terminal sandbox](/docs/sandbox)** for details.
 
-#### Permission resources and access lists
+##### Legacy access lists and `unsandboxed` rules
 
-Antigravity uses a robust, unified permission engine to secure your environment while enabling autonomous workflows. Every sensitive operation the agent performs is represented as a **permission resource** formatted as `action(target)`.
+Previous permission settings use the same `action(target)` rule syntax, **Deny > Ask > Allow** precedence, implicit rules, exact-match rules, and interactive prompt scope editing documented under [Supported actions and matching rules](#supported-actions-and-matching-rules), with two differences:
 
-Permissions are evaluated across three distinct access lists:
+*   **Additional `unsandboxed` action**: Supports `unsandboxed(prefix)`, `unsandboxed(regex:pattern)`, and `unsandboxed(*)` (for example, `unsandboxed(git push)`) to execute matched commands outside container isolation when terminal sandboxing is enabled.
+*   **Default terminal behavior**: Unconfigured terminal commands (`command` and `unsandboxed`) default to **Ask** unless **Terminal command auto execution** is set to **Proceed in Sandbox** or **Always Proceed**.
 
-*   **Deny**: The action is blocked immediately.
-*   **Ask**: The agent pauses and prompts for your explicit approval before proceeding.
-*   **Allow**: The action is allowed without prompting.
+### Antigravity Mobile
 
-Note
-
-**Precedence rule**: Conflicting rules are strictly evaluated in priority order: **Deny > Ask > Allow**. For example, if you configure `command(*)` in Ask and `command(git)` in Allow, the Ask rule takes precedence and prompts before every command.
-
-#### Supported actions and matching rules
-
-The following table lists the supported permission actions in the previous permission settings, their target formats, and their default behavior:
-
-| Action | Target Format | Default Fallback |
-| --- | --- | --- |
-| `read_file` | `read_file(/path)`, `read_file(dir)`, or `read_file(*)` | **Ask** (Allowed in workspace) |
-| `write_file` | `write_file(/path)` or `write_file(*)` | **Ask** (Allowed in workspace) |
-| `read_url` | `read_url(domain)` or `read_url(*)` | **Ask** |
-| `execute_url` | `execute_url(domain)` or `execute_url(*)` | **Ask** |
-| `download_url` | `download_url(domain)` or `download_url(*)` | **Ask** |
-| `command` | `command(prefix)`, `command(regex:pattern)`, or `command(*)` | **Ask** |
-| `unsandboxed` | `unsandboxed(prefix)`, `unsandboxed(regex:pattern)`, or `unsandboxed(*)` | **Ask** |
-| `mcp` | `mcp(server/tool)`, `mcp(server/*)`, or `mcp(*)` | **Ask** |
-
-Each action matches its target as follows:
-
-*   **`read_file`**: Matches absolute paths or paths relative to project workspace roots (when the [terminal sandbox](/docs/sandbox) is enabled, use absolute paths or `*` in `allow` and `deny` rules). Grants recursive read access to all contained files and folders. Using `read_file(*)` matches all files on the system.
-*   **`write_file`**: Same as `read_file`. Implicitly grants `read_file` for the exact same target path.
-*   **`read_url`**: Matches hostnames and subdomains (for example, `google.com` covers `mail.google.com`). Ignores URL path segments. Using `read_url(*)` matches any domain.
-*   **`execute_url`**: Covers the [browser subagent](/docs/browser) opening or redirecting to a page on a domain. Matches hostnames and regular subdomains and ignores URL path segments, while isolating `localhost` by `:port` (for example, `localhost:3000` is separate from `localhost:8080`) and requiring explicit rules for sensitive Google subdomains (such as `mail.google.com`, `docs.google.com`, `drive.google.com`, and `console.cloud.google.com`). A `read_url` grant doesn’t cover it.
-*   **`download_url`**: Covers the built-in browser agent in the Antigravity App downloading files from a domain (configurable under **Browser Actuation Rules**, with interactive download prompts). Uses the same domain, `localhost:port`, and sensitive Google subdomain matching rules as `execute_url` (`data:` and `blob:` downloads always ask once, and executable or active-markup file types are blocked). Refer to [Browser use permissions and safety guardrails](/docs/browser#permissions-and-safety-guardrails).
-*   **`command`**: Matches by exact word or token prefix literally by default on POSIX shells. To match by regular expression, start the target with the `regex:` prefix (each whitespace-separated token is evaluated as an anchored regular expression `^(?:pattern)$`, for example, `command(regex:npm run (build.*))`).
-*   **`unsandboxed`**: Matches command prefixes word-by-word literally by default on POSIX shells (or with `regex:`). Commands matching this grant execute outside container isolation when terminal sandboxing is enabled.
-*   **`mcp`**: Matches exact MCP tools or all tools on a specified server (applies equally to local and remote MCP servers). Using `mcp(*)` matches any tool.
-
-Note
-
-**Global wildcard syntax (`*`)**: Across all supported action types (such as `read_file(*)`, `command(*)`, and `mcp(*)`), passing the global wildcard `*` matches all targets within that entire action namespace.
-
-##### When commands require an exact match
-
-Certain shell constructs can hide arbitrary command execution behind an otherwise benign prefix, such as command or process substitution (`$(...)`, backticks, `<(...)`), arithmetic contexts (`$((...))`), brace expansion (`{a,b}`), non-literal command names, network or file descriptor redirections, developer-tool flags that execute subcommands (such as `git -c core.pager=<cmd>` or `tar --to-command`), and commands on POSIX shells that set or export execution-hijacking environment variables (such as `PATH`, `HOME`, `LD_*`, `DYLD_*`, `BASH_ENV`, `GIT_CONFIG*`, `GIT_SSH_COMMAND`, `GIT_EXTERNAL_DIFF`, `NODE_OPTIONS`, `PYTHONPATH`, or `LESSOPEN`) directly or through wrappers such as `env`. All commands executed in Windows shells (`PowerShell`, `pwsh`, and Command Prompt) also require an exact match, because their quoting and statement-chaining rules differ from POSIX shells. When Antigravity detects any of these, it disables prefix matching for the entire command line: the command runs without prompting only if a rule matches the full line **character-for-character** (or across the full raw line for `regex:` rules, such as `command(regex:git( .*)?)`), and otherwise falls back to **Ask**.
-
-Standard shell composition still prefix-matches normally: pipelines, `&&`/`||`/`;` chains, quoted literals, benign environment variable assignments, plain `$VAR` arguments, simple file redirects, and transparent wrappers (`timeout`, `nohup`, `nice`, `env`, whose inner command is evaluated on its own unless it sets an execution-hijacking variable). For example, with `command(git)` in your Allow list, `git status && git log` runs without prompting, while `git log $(whoami)` or `GIT_SSH_COMMAND=/tmp/script.sh git fetch` prompts for approval.
-
-##### Understanding read\_url and execute\_url across the platform
-
-Antigravity checks `read_url` and `execute_url` in three areas:
-
-1.  **Web page reading**: When the agent fetches web page Markdown for research, it checks your `read_url` grants.
-2.  **Browser subagent**: When the browser subagent opens a page or triggers a file download, it checks your `execute_url` and `download_url` grants for that domain, not `read_url` (and every file upload requires one-time approval, even in **Turbo**). For details, refer to [Browser use](/docs/browser#permissions-and-safety-guardrails) and [Allowlist and denylist](/docs/browser#allowlist-and-denylist).
-3.  **Terminal sandboxing**: In sandbox mode, any domain granted under `read_url` is compiled directly into the container’s outbound network allowlist (`AllowedDomains`), permitting commands like `curl` or `npm` to connect to authorized hosts.
-
-##### Cross-platform command and path matching
-
-Antigravity ensures your permission rules work consistently whether you’re developing on macOS, Linux, or Windows. On macOS and Linux, paths use standard forward slashes (`/`). On Windows, Antigravity automatically normalizes paths prior to rule evaluation by stripping drive letters (for example, `C:`) and converting all backslashes (`\`) to forward slashes (`/`).
-
-#### Implicit permission rules
-
-Antigravity applies the following implicit permission rules:
-
-*   **Write implies read**: Allowing `write_file` on a path automatically grants `read_file` on that path.
-*   **Deny read implies deny write**: Denying `read_file` on a path immediately blocks `write_file` on that path.
-
-#### Interactive permission prompts
-
-When the agent encounters an operation requiring approval (**Ask** mode), an interactive card appears in your editor. Before clicking **Allow** for file, URL, or MCP permissions, you can directly edit the target string in the prompt card to expand the granted scope (for example, broadening a single file request like `/project/file.txt` to the parent directory `/project`). Antigravity validates that your edited target safely covers the operation and applies the expanded grant for the remainder of the turn, preventing repeated prompts for related operations. _(Note: Scope editing isn’t supported for terminal commands)._
-
-#### Terminal sandboxing (preview)
-
-Permission grants also apply to commands when the sandbox is enabled:
-
-*   Paths granted under `read_file` dynamically populate the sandbox’s read-only filesystem allowlist.
-*   Paths granted under `write_file` dynamically populate the sandbox’s read-write filesystem allowlist.
-*   Domains granted under `read_url` define outbound network access policies.
-
-Note
-
-Refer to **[Terminal sandbox](/docs/sandbox)** for architecture, preset configurations, and security details.
-
-#### Default system behaviors and guardrails
-
-When an action isn’t explicitly listed in your Allow, Deny, or Ask lists, Antigravity falls back to secure system defaults:
-
-1.  **Commands default to Ask**: Unconfigured terminal commands (`command` and `unsandboxed`) require manual approval unless configured to run without prompting in your settings.
-2.  **Workspace files**: Reading and writing files inside your active project directory is allowed without prompting, while non-workspace files require approval.
-3.  **Web browsing defaults to Ask**: Actions for `read_url` and `execute_url` default to **Ask**. Before the agent reads or opens a web page, it pauses and prompts for your explicit approval unless an allow rule is configured.
-4.  **MCP tools default to Ask**: Unconfigured MCP tool calls prompt for approval.
-
-Note
-
-Explicit rules always take precedence over defaults.
-
-#### Configuration examples
-
-The following examples show rules for the **Allow list**, which defines actions that run without prompting:
-
-```text
-command(git)                             # Standard git commands
-command(regex:npm run (build|lint|test)) # Allow safe npm scripts using regex
-unsandboxed(git push)                    # Allow git push outside sandbox
-read_file(/var/log/app)                  # Read external log paths
-write_file(/tmp/build-output)            # Write to external build directory
-read_url(google.com)                     # Fetch Google subdomains
-mcp(linter/*)                            # Run linter MCP tools
-```
-
-The following examples show rules for the **Deny list**, which defines actions that are permanently blocked:
-
-```text
-command(rm -rf)                    # Block destructive deletions
-command(regex:curl .*)             # Block unvetted curl downloads
-command(sudo)                      # Block sudo privileges
-read_file(/home/user/.aws)         # Block AWS credentials
-write_file(/home/user/.ssh)        # Safeguard SSH keys
-```
-
-The following examples show rules for the **Ask list**, which defines actions that pause for manual confirmation:
-
-```text
-command(*)                         # Prompt all commands
-execute_url(aws.amazon.com)        # Prompt before opening AWS pages
-mcp(sql/execute_mutation)          # Prompt modifying SQL queries
-```
-
-## Antigravity Mobile
-
-### Interactive approvals on Android and iOS
+#### Interactive approvals on Android and iOS
 
 Antigravity Mobile enforces the same permission boundaries as Remote Agents or your paired Remote Control workstation, surfacing pending decisions as native approval cards and **Needs you** push notifications:
 
@@ -374,9 +280,58 @@ Antigravity Mobile enforces the same permission boundaries as Remote Agents or y
 
 See [Mobile workflows and UI](/docs/mobile/workflows/) for more on mobile approvals and notification channels.
 
-## Antigravity CLI
+### Antigravity CLI
 
-### CLI fine-grained permissions
+#### Execution modes and the terminal sandbox
+
+Your fine-grained `allow`, `ask`, and `deny` rules in `~/.gemini/antigravity-cli/settings.json` always take precedence (**Deny > Ask > Allow**) and also apply to ACP-based IDE integrations (JetBrains IDEs, Android Studio, Zed, and custom [`agy acp`](/docs/ide/extensions/acp) clients). For operations not covered by an explicit rule, Antigravity CLI evaluates your active [execution mode](/docs/cli/modes) (`--mode` or `agentMode` in `settings.json`) and `toolPermission` policy:
+
+| Mode or setting | Behavior |
+| --- | --- |
+| **`auto` mode** (`--mode=auto`) | Default on personal accounts and [Google Cloud pay-as-you-go](/docs/gemini-api) when the [Terminal sandbox](/docs/sandbox) is available. Auto-approves workspace edits, outside-workspace reads, safe edits in other VCS repos, and non-replacing additions on safe, non-hidden, non-system paths. Overwriting non-VCS files, touching hidden/protected paths (`.git`, `hooks.json`, `mcp_config.json`), accessing other projects’ conversations, or triggering org review policies still asks. Runs commands in the sandbox and auto-evaluates commands outside it (status bar shows `auto`; prompt reads `Auto mode: edits & safe commands auto-approved (shift+tab to cycle)`). |
+| **`accept-edits` mode** (`--mode=accept-edits`) | CLI and ACP IDEs only. Auto-approves workspace file edits and creations; evaluates shell commands against `toolPermission` and fine-grained rules. |
+| **`default` mode** (`agentMode: ""` or `request review` in `/config`) | Default on hosts without a terminal sandbox and on organization-managed [Google Workspace](/docs/workspace) or [Gemini Enterprise](/docs/business/security) accounts. Prompts for interactive diff review before editing/creating files; evaluates shell commands against `toolPermission` (`request-review` by default). |
+| **`toolPermission` overrides** | `strict` and `always-proceed` (`--dangerously-skip-permissions`, equivalent to **Turbo**) override `auto` mode. Outside `auto`, `proceed-in-sandbox` runs sandboxed commands without prompting and asks outside the sandbox (behaves like `request-review` when no sandbox is available; see [Terminal sandbox](/docs/sandbox)). |
+
+Refer to **[Choose an execution mode](/docs/cli/modes)** for details on switching modes with Shift + Tab, `--mode`, or `/config`.
+
+When `auto` mode is the CLI default
+
+The CLI starts in `auto` mode by default when the terminal sandbox is available on **macOS, Linux, and Windows** for personal accounts and [Google Cloud project pay-as-you-go](/docs/gemini-api). On hosts without a sandbox—or on organization-managed [Google Workspace](/docs/workspace) and [Gemini Enterprise](/docs/business/security) accounts, where `auto` mode isn’t available yet—the CLI starts in `default` mode (`request-review`) instead.
+
+#### Common `settings.json` recipes
+
+Rather than switching to `--dangerously-skip-permissions` to stop repeated MCP or build-tool prompts, allowlist specific trusted servers and commands in `~/.gemini/antigravity-cli/settings.json` (or manage them interactively with [`/permissions`](/docs/cli/commands/permissions)). These rules apply only to Antigravity CLI and ACP-based IDEs—they do not affect the desktop Antigravity App:
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "mcp(github/*)",
+      "mcp(linear/list_issues)",
+      "mcp(linter/*)",
+      "command(git)",
+      "command(regex:npm run (build|lint|test))",
+      "read_url(google.com)"
+    ],
+    "ask": [
+      "mcp(sql/execute_mutation)"
+    ],
+    "deny": [
+      "command(rm -rf)",
+      "command(sudo)",
+      "read_file(/home/user/.aws)",
+      "write_file(/home/user/.ssh)"
+    ]
+  }
+}
+```
+
+`permissions.allow` vs. `PreToolUse` hooks
+
+Rules in `permissions.allow` approve matching tool calls without prompting. By contrast, returning `"decision": "allow"` from a `PreToolUse` hook passes the tool call through to remaining hooks and normal permission checks (return `"auto_approve"` from a hook if you want it to skip the default prompt, or add a `permissions.allow` rule directly). See [Hooks](/docs/hooks/) for the full `PreToolUse` decision contract.
+
+#### CLI fine-grained permissions
 
 To secure your workstation while enabling autonomous workflows, Antigravity CLI integrates a robust **fine-grained permissions engine**. These rules also apply to ACP-based IDE integrations (JetBrains IDEs, Android Studio, Zed, and custom [`agy acp`](/docs/ide/extensions/acp) clients). Every sensitive operation the agent performs is represented as a **permission resource** formatted as `action(target)`.
 
@@ -390,7 +345,7 @@ Note
 
 **Precedence rule**: Conflicting rules are strictly evaluated in priority order: **Deny > Ask > Allow**. For example, if you configure `command(*)` in your `ask` list and `command(git)` in your `allow` list, the `ask` rule takes precedence and prompts before every command.
 
-### Supported CLI actions and matching rules
+#### Supported CLI actions and matching rules
 
 Fine-grained permissions follow a standard schema pattern:
 
@@ -420,22 +375,22 @@ The matching algorithm for each action is as follows:
 *   **`unsandboxed`**: Business and enterprise accounts only. Other accounts ignore `unsandboxed` rules and show a warning; use `command` instead. Matches command prefixes word-by-word literally by default on POSIX shells (or with `regex:`). Commands matching this grant execute outside container isolation when terminal sandboxing is enabled.
 *   **`mcp`**: Matches exact MCP tools or all tools on a specified server (applies to local and remote MCP servers). `mcp(*)` matches any tool.
 
-#### CLI global wildcard syntax
+##### CLI global wildcard syntax
 
 Across all supported action types, passing the global wildcard `*` (such as `read_file(*)`, `command(*)`, and `mcp(*)`) matches all targets within that entire action namespace.
 
-#### CLI implicit permission rules
+##### CLI implicit permission rules
 
 Antigravity CLI applies the following implicit permission rules:
 
 *   **Write implies read**: Allowing `write_file` on a path automatically grants `read_file` on that path.
 *   **Deny read implies deny write**: Denying `read_file` on a path immediately blocks `write_file` on that path.
 
-#### CLI cross-platform path normalization
+##### CLI cross-platform path normalization
 
 Antigravity ensures your permission rules work consistently whether you’re developing on macOS, Linux, or Windows. On macOS and Linux, paths use standard forward slashes (`/`). On Windows, Antigravity automatically normalizes paths prior to rule evaluation by stripping drive letters (for example, `C:`) and converting all backslashes (`\`) to forward slashes (`/`).
 
-#### CLI cross-platform command matching
+##### CLI cross-platform command matching
 
 On POSIX shells, prefix allow rules require a full-line exact match whenever a command sets or exports execution-hijacking environment variables (such as `PATH`, `HOME`, `LD_*`, `DYLD_*`, `BASH_ENV`, `GIT_CONFIG*`, `GIT_SSH_COMMAND`, `GIT_EXTERNAL_DIFF`, `NODE_OPTIONS`, `PYTHONPATH`, or `LESSOPEN`) directly or through wrappers such as `env`, while benign variable assignments continue to prefix-match normally.
 
@@ -443,7 +398,7 @@ On Windows shells (`PowerShell`, `pwsh`, and Command Prompt), all commands requi
 
 * * *
 
-### Default CLI system behaviors and guardrails
+#### Default CLI system behaviors and guardrails
 
 When an action isn’t explicitly listed in your `allow`, `deny`, or `ask` lists, the system falls back to secure system defaults:
 
@@ -452,59 +407,11 @@ When an action isn’t explicitly listed in your `allow`, `deny`, or `ask` lists
 3.  **Web browsing defaults to Ask**: Actions for `read_url` and `execute_url` default to **Ask**. Before the agent reads or opens a web page, it pauses and prompts for your approval unless an allow rule is configured.
 4.  **Other unconfigured actions default to Ask**: Unconfigured `mcp` tools, non-workspace file writes (and non-workspace file reads outside `auto` mode), and commands outside `auto` mode default to **Ask**, subject to your active execution mode and `toolPermission` setting.
 
-### Execution modes and the terminal sandbox
-
-Your fine-grained `allow`, `ask`, and `deny` rules always take precedence (`Deny > Ask > Allow`). For operations not covered by an explicit rule, Antigravity CLI evaluates your active [execution mode](/docs/cli/modes) (`--mode` or `agentMode` in `settings.json`) and `toolPermission` policy:
-
-| Mode or setting | Behavior |
-| --- | --- |
-| **`auto` mode** (`--mode=auto`, default where available) | Auto-approves workspace edits, outside-workspace reads, safe edits in other VCS repos, and non-replacing additions on safe, non-hidden, non-system paths. Overwriting non-VCS files, touching hidden/protected paths (`.git`, `hooks.json`, `mcp_config.json`), accessing other projects’ conversations, or triggering org review policies still asks. Runs commands in the [Terminal sandbox](/docs/sandbox) and auto-evaluates commands outside it (status bar shows `auto`; prompt reads `Auto mode: edits & safe commands auto-approved (shift+tab to cycle)`). |
-| **`accept-edits` mode** (`--mode=accept-edits`) | Auto-approves workspace file edits and creations; evaluates shell commands against `toolPermission` and fine-grained rules. |
-| **`default` mode** (`agentMode: ""` or `default` in `/config`) | Prompts for interactive diff review before editing/creating files; evaluates shell commands against `toolPermission` (`request-review` by default). |
-| **`toolPermission` overrides** | `strict` and `always-proceed` (`--dangerously-skip-permissions`) override `auto` mode. Outside `auto`, `proceed-in-sandbox` runs sandboxed commands without prompting and asks outside the sandbox (behaves like `request-review` when no sandbox is available; see [Terminal sandbox](/docs/sandbox)). |
-
-Refer to **[Choose an execution mode](/docs/cli/modes)** for details on switching modes with Shift + Tab, `--mode`, or `/config`.
-
-Note
-
-By default, the CLI starts in `auto` mode where `auto` mode is available, and in `default` mode (`request-review`) otherwise, unless you choose another mode. `auto` mode is available when the terminal sandbox is available on **macOS, Linux, and Windows** for individual accounts and [Google Cloud project pay-as-you-go](/docs/gemini-api) (it isn’t available on organization-managed [Google Workspace](/docs/workspace) or [Gemini Enterprise](/docs/business/security) accounts yet).
-
-* * *
-
-### Interactive CLI permission prompts
+#### Interactive CLI permission prompts
 
 When the agent encounters an operation requiring approval (**Ask** mode), an interactive prompt card appears in your TUI.
 
 Before confirming **Allow** for file, URL, or MCP permissions, you can directly edit the target string in the prompt card to expand the granted scope (for example, broadening a single file request like `/project/file.txt` to the parent directory `/project`). The CLI validates that your edited target safely covers the operation and applies the expanded grant for the remainder of the turn, preventing repeated prompts for related operations. _(Note: Scope editing isn’t supported for terminal commands)._
-
-* * *
-
-### CLI configuration examples
-
-Add these rules to your `~/.gemini/antigravity-cli/settings.json` file:
-
-```json
-{
-    "permissions": {
-        "allow": [
-            "command(git)",
-            "command(regex:npm run (build|lint|test))",
-            "read_file(/var/log/app)",
-            "write_file(/tmp/build-output)",
-            "read_url(google.com)",
-            "mcp(linter/*)"
-        ],
-        "deny": [
-            "command(rm -rf)",
-            "command(regex:curl .*)",
-            "command(sudo)",
-            "read_file(/home/user/.aws)",
-            "write_file(/home/user/.ssh)"
-        ],
-        "ask": ["command(*)", "execute_url(aws.amazon.com)", "mcp(sql/execute_mutation)"]
-    }
-}
-```
 
 ## Related resources
 

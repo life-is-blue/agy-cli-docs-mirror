@@ -86,6 +86,10 @@ You can inspect and cancel schedules from either surface:
 
 `/schedule` runs work while you’re still working in the current conversation. For unattended, recurring jobs that should keep running when no conversation is open, use [`/automation`](/docs/commands/automation) to have the agent set up a background automation. For a side-by-side comparison, refer to [`/automation` compared with `/schedule`](/docs/commands/automation#automation-compared-with-schedule).
 
+Stepping away during a scheduled run?
+
+Because `/schedule` wakes your current conversation, the session and your computer must stay running—turn on **Prevent sleep** under **Settings** > **General** in the Antigravity App if you step away, and verify that needed actions are covered by your [permission rules](/docs/permissions) so the run doesn’t pause waiting for approval. For recurring jobs that survive restarts or run while your laptop is offline, use [`/automation`](/docs/commands/automation#before-running-an-automation-unattended) (local or cloud [Remote Agents](/docs/remote-agents#automations-and-swarm)).
+
 ## Next steps
 
 Explore related documentation:

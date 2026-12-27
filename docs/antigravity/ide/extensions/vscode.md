@@ -110,14 +110,14 @@ The `/usage` slash command applies to Antigravity CLI and ACP editors only, not 
 
 When the agent edits files, its changes appear as inline diffs in the editor:
 
-| Action | Menu or button | macOS | Windows and Linux |
-| --- | --- | --- | --- |
-| Accept focused change | **Accept** CodeLens or **Antigravity: Accept Focused Change** | Option + Enter | Alt + Enter |
-| Reject focused change | **Reject** CodeLens or **Antigravity: Reject Focused Change** | Option + Shift + Enter | Alt + Shift + Enter |
-| Resolve current file | **Accept Changes in Current File** / **Reject Changes in Current File** in the editor title bar or context menu | — | — |
-| Resolve all pending files | **Accept Changes in All Files** / **Reject Changes in All Files** | — | — |
-| Undo a review decision | Undo an individual or file-level **Accept** or **Reject** | Cmd + Z | Ctrl + Z |
-| Redo a review decision | Redo an undone **Accept** or **Reject** | Cmd + Shift + Z | Ctrl + Y / Ctrl + Shift + Z |
+| Action | Menu or button | Shortcut |
+| --- | --- | --- |
+| Accept focused change | **Accept** CodeLens or **Antigravity: Accept Focused Change** | Option + Enter (macOS) / Alt + Enter (Windows and Linux) |
+| Reject focused change | **Reject** CodeLens or **Antigravity: Reject Focused Change** | Option + Shift + Enter (macOS) / Alt + Shift + Enter (Windows and Linux) |
+| Resolve current file | **Accept Changes in Current File** / **Reject Changes in Current File** in the editor title bar or context menu | — |
+| Resolve all pending files | **Accept Changes in All Files** / **Reject Changes in All Files** | — |
+| Undo a review decision | Undo an individual or file-level **Accept** or **Reject** | Cmd + Z (macOS) / Ctrl + Z (Windows and Linux) |
+| Redo a review decision | Redo an undone **Accept** or **Reject** | Cmd + Shift + Z (macOS) / Ctrl + Y / Ctrl + Shift + Z (Windows and Linux) |
 
 To review changes in a side-by-side diff tab instead, turn off `antigravity.enableInlineDiff`. The diff tab’s title bar then shows **Accept Changes in Current File** and **Reject Changes in Current File** buttons.
 
@@ -136,14 +136,14 @@ Choose between two built-in keybinding schemes in Antigravity **Settings** > **S
 
 When you choose **Antigravity Style**, these shortcuts replace the defaults:
 
-| Action | macOS | Windows and Linux |
-| --- | --- | --- |
-| Focus chat or attach code | Cmd + I | Ctrl + I |
-| Start a new conversation | Cmd + Shift + O | Ctrl + Shift + O |
-| Pick a conversation in chat | Cmd + K | Ctrl + K |
-| Open Antigravity Settings | Cmd + , | Ctrl + , |
-| Previous or next conversation in history | Cmd + \[ / Cmd + \] | Ctrl + \[ / Ctrl + \] |
-| Open VS Code Settings (rebound) | Cmd + Option + , | Ctrl + Alt + , |
+| Action | Shortcut |
+| --- | --- |
+| Focus chat or attach code | Cmd + I (macOS) / Ctrl + I (Windows and Linux) |
+| Start a new conversation | Cmd + Shift + O (macOS) / Ctrl + Shift + O (Windows and Linux) |
+| Pick a conversation in chat | Cmd + K (macOS) / Ctrl + K (Windows and Linux) |
+| Open Antigravity Settings | Cmd + , (macOS) / Ctrl + , (Windows and Linux) |
+| Previous or next conversation in history | Cmd + [ / Cmd + ] (macOS) / Ctrl + [ / Ctrl + ] (Windows and Linux) |
+| Open VS Code Settings (rebound) | Cmd + Option + , (macOS) / Ctrl + Alt + , (Windows and Linux) |
 
 Note
 
@@ -153,22 +153,22 @@ Note
 
 The table below lists shortcuts for the default **VS Code Default** scheme:
 
-| Action | macOS | Windows and Linux |
-| --- | --- | --- |
-| Toggle chat focus, or add the editor selection or active file to chat | Cmd + L | Ctrl + L |
-| Add terminal selection or output to chat (terminal focused) | Cmd + L | Ctrl + L (selection) / Ctrl + Alt + L |
-| Start a new conversation | Cmd + Shift + L | Ctrl + Shift + L |
-| Search or pick a conversation | Cmd + Shift + A | Ctrl + Shift + A |
-| Open Antigravity Settings | Cmd + Shift + , | Ctrl + Shift + , |
-| Toggle model selector (panel focused) | Cmd + / | Ctrl + / |
-| Select previous or next conversation (panel focused) | Option + ↑ / Option + ↓ | Alt + ↑ / Alt + ↓ |
-| Find in conversation (panel focused) | Cmd + F | Ctrl + F |
-| Comment on selected code for Antigravity | Cmd + Option + M | Ctrl + Alt + M |
-| Accept the focused inline diff change or side-by-side diff | Option + Enter | Alt + Enter |
-| Reject the focused inline diff change or side-by-side diff | Option + Shift + Enter | Alt + Shift + Enter |
-| Undo an inline diff decision | Cmd + Z | Ctrl + Z |
-| Redo an inline diff decision | Cmd + Shift + Z | Ctrl + Y / Ctrl + Shift + Z |
-| Cancel or stop generation (panel focused) | Esc | Esc |
+| Action | Shortcut |
+| --- | --- |
+| Toggle chat focus, or add the editor selection or active file to chat | Cmd + L (macOS) / Ctrl + L (Windows and Linux) |
+| Add terminal selection or output to chat (terminal focused) | Cmd + L (macOS) / Ctrl + L (selection) / Ctrl + Alt + L (Windows and Linux) |
+| Start a new conversation | Cmd + Shift + L (macOS) / Ctrl + Shift + L (Windows and Linux) |
+| Search or pick a conversation | Cmd + Shift + A (macOS) / Ctrl + Shift + A (Windows and Linux) |
+| Open Antigravity Settings | Cmd + Shift + , (macOS) / Ctrl + Shift + , (Windows and Linux) |
+| Toggle model selector (panel focused) | Cmd + / (macOS) / Ctrl + / (Windows and Linux) |
+| Select previous or next conversation (panel focused) | Option + ↑ / Option + ↓ (macOS) / Alt + ↑ / Alt + ↓ (Windows and Linux) |
+| Find in conversation (panel focused) | Cmd + F (macOS) / Ctrl + F (Windows and Linux) |
+| Comment on selected code for Antigravity | Cmd + Option + M (macOS) / Ctrl + Alt + M (Windows and Linux) |
+| Accept the focused inline diff change or side-by-side diff | Option + Enter (macOS) / Alt + Enter (Windows and Linux) |
+| Reject the focused inline diff change or side-by-side diff | Option + Shift + Enter (macOS) / Alt + Shift + Enter (Windows and Linux) |
+| Undo an inline diff decision | Cmd + Z (macOS) / Ctrl + Z (Windows and Linux) |
+| Redo an inline diff decision | Cmd + Shift + Z (macOS) / Ctrl + Y / Ctrl + Shift + Z (Windows and Linux) |
+| Cancel or stop generation (panel focused) | Esc |
 
 To change a shortcut, open **Preferences: Open Keyboard Shortcuts** and search for its command ID:
 

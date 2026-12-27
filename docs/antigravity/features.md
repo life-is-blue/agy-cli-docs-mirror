@@ -367,14 +367,14 @@ Use the built-in browser to check your running app or read documentation in the 
 *   **Navigate, capture, and manage cookies**: Use **Back**, **Forward**, **Reload**, **Downloads**, **Add screenshot to conversation**, or **Open in external browser** in the toolbar. Right-click images to **Save Image**, or click the address-bar security icon to inspect certificates and clear site cookies.
 *   **Separate sign-in profile**: Cookies and sign-ins are stored per Antigravity account, separate from Chrome. Configure defaults and actuation rules in **Settings** > **Browser**.
 
-| Action | macOS | Windows and Linux |
-| --- | --- | --- |
-| Open link in background tab | Cmd + click (or middle-click) | Ctrl + click (or middle-click) |
-| Open link in foreground tab | Cmd + Shift + click | Ctrl + Shift + click |
-| Open link in external browser | Shift + click | Shift + click |
-| New blank browser tab | Cmd + T | Ctrl + T |
-| Find in page | Cmd + F | Ctrl + F |
-| Comment / Quote selected text | C / Cmd + L | C / Ctrl + L |
+| Action | Shortcut |
+| --- | --- |
+| Open link in background tab | Cmd + click (or middle-click) (macOS) / Ctrl + click (or middle-click) (Windows and Linux) |
+| Open link in foreground tab | Cmd + Shift + click (macOS) / Ctrl + Shift + click (Windows and Linux) |
+| Open link in external browser | Shift + click |
+| New blank browser tab | Cmd + T (macOS) / Ctrl + T (Windows and Linux) |
+| Find in page | Cmd + F (macOS) / Ctrl + F (Windows and Linux) |
+| Comment / Quote selected text | C / Cmd + L (macOS) / C / Ctrl + L (Windows and Linux) |
 
 On personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans (when **Browser access** is enabled by an administrator), and connected Google Cloud pay-as-you-go projects, the agent can also drive the built-in browser directly across single or parallel tabs—ask in plain language or run [`/browser`](/docs/commands/browser). Free-tier or unmanaged Google Workspace accounts (without Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, or a connected Google Cloud project) don’t include the built-in browser and connect [`/browser`](/docs/commands/browser) to local Google Chrome instead. [Learn more about browser use](/docs/browser).
 

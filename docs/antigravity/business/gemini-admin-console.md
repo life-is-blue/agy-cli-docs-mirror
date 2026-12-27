@@ -1,4 +1,4 @@
-# Gemini admin console
+# Gemini Admin Console
 
 The **[Gemini Admin Console (`gemini.admin.google.com`)](https://gemini.admin.google.com)** is the shared administration surface for management of Antigravity across Gemini Team plans, Google Workspace pay-as-you-go, and certain Gemini Enterprise plans not managed in the Google Cloud console. Note it can also be used to manage day-to-day administration of Gemini for business. For Workspace account-level tasks (adding users, groups, Workspace admin roles, and enabling Google Cloud Platform or Additional Google services), continue using the [Google Admin console (`admin.google.com`)](https://admin.google.com) (see the [Gemini Team administrator guide](https://docs.cloud.google.com/gemini-enterprise/client/team/admin) and [About the Gemini Admin Console](https://knowledge.workspace.google.com/admin/generative-ai/gemini-for-business/about-the-gemini-admin-console)).
 

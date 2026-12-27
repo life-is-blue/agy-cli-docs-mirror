@@ -1,6 +1,10 @@
 # FAQ
 
-## Why can’t I sign in with my personal Google Account?
+Answers to common questions about [sign-in and accounts](#sign-in-and-accounts), [plans and quotas](#plans-and-quotas), [business and Google Workspace](#business-and-google-workspace), [geographical availability](#geographical-availability), [privacy and usage policies](#privacy-and-usage-policies), [features and compatibility](#features-and-compatibility), and [support](#support).
+
+## Sign-in and accounts
+
+### Why can’t I sign in with my personal Google Account?
 
 Personal Google Accounts (such as `@gmail.com` addresses) can use Google Antigravity on any individual plan, including the free tier _(business plans such as Gemini Team plans and Google Workspace pay-as-you-go require a work account)_. If sign-in fails, check the following:
 
@@ -8,7 +12,30 @@ Personal Google Accounts (such as `@gmail.com` addresses) can use Google Antigra
 *   **Age**: Antigravity is unavailable to users under 18. Refer to [Why is my age unverified?](#why-is-my-age-unverified) if you believe this to be in error.
 *   **Account type**: Work or school accounts managed by an organization, such as Google Workspace accounts, aren’t personal Google Accounts. Refer to [Can I use Antigravity with my Google Workspace account?](#can-i-use-antigravity-with-my-google-workspace-account)
 
-## Can I use Antigravity with my Google Workspace account?
+### Why is my age unverified?
+
+Currently, Antigravity is unavailable to users under 18. If you meet the minimum age requirement, you can [verify your age](https://myaccount.google.com/age-verification) to continue using Antigravity.
+
+### How do I sign in with a Google Cloud project?
+
+To pay per token with your own Google Cloud project, follow [Pay As You Go](/docs/gemini-api). To sign in with a Gemini Enterprise license, follow [Gemini Enterprise plans](/docs/enterprise).
+
+## Plans and quotas
+
+### What are the model rate limits?
+
+Refer to the [Plans](/docs/plans) documentation for more details.
+
+### How do I upgrade to a paid Google AI plan?
+
+Paid **Google AI Pro** and **Google AI Ultra** subscriptions are for personal `@gmail.com` consumer accounts only (not Google Workspace or enterprise accounts—for work accounts, see [Business plans and pricing](/pricing?tab=business)). They include higher quota entitlements and additional frontier models that may not be included in free trials (refer to [Plans](/docs/plans) for details). To upgrade:
+
+*   **Free or Google AI Plus users**: Subscribe to a paid **Google AI Pro** or **Google AI Ultra** plan on [Google One](https://one.google.com/ai).
+*   **Google AI Pro trial users**: [Submit a request to cancel your trial](https://one.google.com/support) and switch to a paid **Google AI Pro** plan, or upgrade directly to a paid **Google AI Ultra** plan on [Google One](https://one.google.com/ai). For memberships through third-party partners, Pixel Pass, or Google Fi, [learn how to manage third-party subscriptions](https://support.google.com/googleone/answer/15801606).
+
+## Business and Google Workspace
+
+### Can I use Antigravity with my Google Workspace account?
 
 Yes. Google Workspace subscriptions don’t include Antigravity usage, higher rate limits, or AI credits—even if your organization subscribes to a Workspace plan with Gemini features. Instead, Workspace organizations can get Antigravity in two ways without needing a Google Cloud project:
 
@@ -17,11 +44,7 @@ Yes. Google Workspace subscriptions don’t include Antigravity usage, higher ra
 
 Organizations that need more than 200 seats, regional data residency (`us` or `eu`), API keys, or pooled per-seat quotas can also connect a [Google Cloud project](/docs/gemini-api) or deploy [Gemini Enterprise](/docs/enterprise). For setup and sign-in steps, refer to [Google Workspace accounts](/docs/workspace).
 
-## Where can I find additional information for Google Workspace users?
-
-For Workspace-specific FAQs, including eligibility, administrator setup, and plan management, visit the [Google Workspace Help Center](https://knowledge.workspace.google.com/admin/generative-ai/gemini-for-business/set-up-antigravity).
-
-## Why can’t I sign in with my enterprise account?
+### Why can’t I sign in with my enterprise account?
 
 If you use Antigravity through a Gemini Enterprise subscription, your organization’s administrator must give your account access before you can sign in. If sign-in fails, check the following:
 
@@ -32,7 +55,7 @@ If you use Antigravity through a Gemini Enterprise subscription, your organizati
 
 If your organization uses Google Workspace without Gemini Enterprise, refer to [Google Workspace accounts](/docs/workspace) instead. For Gemini Enterprise setup steps and more troubleshooting, refer to [Enterprise troubleshooting](/docs/business/troubleshooting#common-sign-in-and-license-issues).
 
-## How do I access third-party models with a work account?
+### How do I access third-party models with a work account?
 
 For **work and business accounts** (Google Workspace, Gemini Team plans, Gemini Enterprise, and Google Cloud), third-party partner models such as Claude aren’t included in the free tier or in **Gemini Team plan** base quotas. Your organization must be on a **plan with pay-as-you-go enabled**:
 
@@ -45,11 +68,13 @@ Personal Google Accounts & eligibility
 *   **Personal Google Accounts (Google One)**: **Google AI Pro** and **Google AI Ultra** subscriptions follow separate consumer model availability—see [Plans](/docs/plans) and [Models](/docs/models).
 *   **Workspace eligibility**: Direct-online Google Workspace customers can enable pay-as-you-go self-serve. Invoiced, resold, Education, and Nonprofit organizations should contact their Google sales representative or reseller.
 
-## Why is my age unverified?
+### Where can I find additional information for Google Workspace users?
 
-Currently, Antigravity is unavailable to users under 18. If you meet the minimum age requirement, you can [verify your age](https://myaccount.google.com/age-verification) to continue using Antigravity.
+For Workspace-specific FAQs, including eligibility, administrator setup, and plan management, visit the [Google Workspace Help Center](https://knowledge.workspace.google.com/admin/generative-ai/gemini-for-business/set-up-antigravity).
 
-## What is Google Antigravity’s geographical availability?
+## Geographical availability
+
+### What is Google Antigravity’s geographical availability?
 
 Google Antigravity is available in the following countries and territories. If you’re not in one of these countries or territories, you can’t use Google Antigravity at this time:
 
@@ -306,7 +331,7 @@ Google Antigravity on desktop (macOS, Windows, Linux, and Googlebook), the web, 
 *   Vanuatu
 *   Wallis and Futuna
 
-## Why am I ineligible for a Google One AI plan?
+### Why am I ineligible for a Google One AI plan?
 
 The following regions do not currently have access to Google One AI plans:
 
@@ -342,34 +367,13 @@ The following regions do not currently have access to Google One AI plans:
 *   U.S. Virgin Islands
 *   Wallis and Futuna
 
-## What is Google Antigravity’s stance on data collection?
+## Privacy and usage policies
+
+### What is Google Antigravity’s stance on data collection?
 
 Refer to the [Terms of Service](/terms). You can opt out of data collection at any point from the **Settings** panel.
 
-## How do I sign in with a Google Cloud project?
-
-To pay per token with your own Google Cloud project, follow [Pay As You Go](/docs/gemini-api). To sign in with a Gemini Enterprise license, follow [Gemini Enterprise plans](/docs/enterprise).
-
-## How do I get support?
-
-Follow the Google Antigravity community channels on [X](https://x.com/antigravity), [YouTube](https://www.youtube.com/@GoogleAntigravity), and [LinkedIn](https://www.linkedin.com/showcase/google-antigravity/), or browse guides and troubleshooting in the [documentation](/docs/overview).
-
-## How do I submit a legal notice or regulatory inquiry?
-
-To submit a legal notice, regulatory inquiry, or report content under applicable local laws, use Google’s [Legal Troubleshooter](https://support.google.com/legal/troubleshooter/1114905?hl=en#ts=1115658).
-
-## What are the model rate limits?
-
-Refer to the [Plans](/docs/plans) documentation for more details.
-
-## How do I upgrade to a paid Google AI plan?
-
-Paid **Google AI Pro** and **Google AI Ultra** subscriptions are for personal `@gmail.com` consumer accounts only (not Google Workspace or enterprise accounts—for work accounts, see [Business plans and pricing](/pricing?tab=business)). They include higher quota entitlements and additional frontier models that may not be included in free trials (refer to [Plans](/docs/plans) for details). To upgrade:
-
-*   **Free or Google AI Plus users**: Subscribe to a paid **Google AI Pro** or **Google AI Ultra** plan on [Google One](https://one.google.com/ai).
-*   **Google AI Pro trial users**: [Submit a request to cancel your trial](https://one.google.com/support) and switch to a paid **Google AI Pro** plan, or upgrade directly to a paid **Google AI Ultra** plan on [Google One](https://one.google.com/ai). For memberships through third-party partners, Pixel Pass, or Google Fi, [learn how to manage third-party subscriptions](https://support.google.com/googleone/answer/15801606).
-
-## Can I use third-party software (such as Hermes, OpenClaw, OpenCode, or Claude Code) with my Antigravity account?
+### Can I use third-party software (such as Hermes, OpenClaw, OpenCode, or Claude Code) with my Antigravity account?
 
 A **Google AI Ultra** plan can be used independently of your Antigravity login for Gemini inference in participating third-party apps (such as Hermes, OpenClaw, OpenCode, and others) when signing in with Google. To learn how, refer to [using Google AI Ultra plans in participating apps](https://aistudio.google.com/docs/google-ai-plan-in-other-apps). If you don’t have a Google AI Ultra plan, you can subscribe on [Google One](https://one.google.com/ai), or connect directly to Gemini models using a [Gemini API key](https://aistudio.google.com/apikey) from Google AI Studio or the Gemini Platform API.
 
@@ -379,11 +383,13 @@ Running the unmodified Antigravity harness through its supported interfaces is p
 
 Violations may result in suspension of your Antigravity access with an appeal path for re-enablement, and have no impact on your broader Google account.
 
-## Can I use Antigravity CLI headless mode from another harness or share accounts?
+### Can I use Antigravity CLI headless mode from another harness or share accounts?
 
 Yes, running the unmodified Antigravity CLI in [headless mode](/docs/cli/headless) (`agy -p`)—including calling it as a tool or subagent from another harness—is permitted under our [Terms of Service](/terms). However, repurposing the Antigravity harness as a raw model proxy for an external agent loop or sharing, pooling, or reselling individual entitlements across multiple users is not permitted.
 
-## What programming languages and frameworks does Google Antigravity support?
+## Features and compatibility
+
+### What programming languages and frameworks does Google Antigravity support?
 
 Google Antigravity supports any public text-based programming language or framework across the Antigravity App, Antigravity CLI, Antigravity IDE, and [Antigravity IDE extensions](/docs/ide/extensions). Supported languages and frameworks include:
 
@@ -411,14 +417,24 @@ Google Antigravity supports any public text-based programming language or framew
 *   TypeScript
 *   Visual Basic / VB.NET
 
-## Which devices and accounts work with Antigravity Mobile?
+### Which devices and accounts work with Antigravity Mobile?
 
 [Antigravity Mobile](/docs/mobile/overview/) runs on **Android 14+** (phones, foldables, and tablets via Google Play) and **iOS 26 / iPadOS 26+** (iPhone, iPhone Duo, and iPad via the Apple App Store), and supports **personal Google Accounts** on all plans as well as eligible admin-enabled **[Google Workspace](/docs/workspace)** accounts on Android, iOS, and iPadOS (**Gemini Enterprise** is not supported). It is available across [supported Antigravity countries and territories](#mobile-regional-availability) outside the EEA (including the EU), the UK, and Switzerland; in those regions, Google Antigravity remains supported on desktop (macOS, Windows, Linux, and Googlebook), the web, the IDE, and the CLI. For full device, plan, and host version details, see [Supported devices, OS versions, and plans](/docs/mobile/overview/#eligibility).
 
-## Does Google Antigravity currently support worktrees?
+### Does Google Antigravity currently support worktrees?
 
 Yes, you can use Git worktrees in the Antigravity App and create or pick worktrees on paired Remote Control hosts from Antigravity Mobile.
 
-## What happens when my computer goes to sleep?
+### What happens when my computer goes to sleep?
 
 If an agent is running, Antigravity prevents your computer from sleeping.
+
+## Support
+
+### How do I get support?
+
+Follow the Google Antigravity community channels on [X](https://x.com/antigravity), [YouTube](https://www.youtube.com/@GoogleAntigravity), and [LinkedIn](https://www.linkedin.com/showcase/google-antigravity/), or browse guides and troubleshooting in the [documentation](/docs/overview).
+
+### How do I submit a legal notice or regulatory inquiry?
+
+To submit a legal notice, regulatory inquiry, or report content under applicable local laws, use Google’s [Legal Troubleshooter](https://support.google.com/legal/troubleshooter/1114905?hl=en#ts=1115658).

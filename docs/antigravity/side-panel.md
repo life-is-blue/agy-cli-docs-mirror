@@ -91,18 +91,18 @@ Each pane has its own **Toggle Overview Panel** button. In narrow panes, the too
 
 ## Keyboard shortcuts
 
-| Action | macOS | Windows and Linux |
-| --- | --- | --- |
-| Show or hide the Overview panel | Cmd+Option+O | Ctrl+Alt+O |
-| Show or hide the side panel | Cmd+Shift+B | Ctrl+Shift+B |
-| Open a new tab | Cmd+T | Ctrl+T |
-| Find and open a file | Cmd+P | Ctrl+P |
-| Close the current tab | Cmd+W | Ctrl+W |
-| Reopen the last closed tab | Cmd+Shift+T | Ctrl+Shift+T |
-| Next or previous tab | Ctrl+Tab or Ctrl+Shift+Tab | Ctrl+Tab or Ctrl+Shift+Tab |
-| Maximize or restore the side panel | Cmd+Shift+M | Ctrl+Shift+M |
-| Split Right | Cmd+D | Ctrl+D |
-| Split Down | Cmd+Shift+D | Ctrl+Shift+D |
+| Action | Shortcut |
+| --- | --- |
+| Show or hide the Overview panel | Cmd + Option + O (macOS) / Ctrl + Alt + O (Windows and Linux) |
+| Show or hide the side panel | Cmd + Shift + B (macOS) / Ctrl + Shift + B (Windows and Linux) |
+| Open a new tab | Cmd + T (macOS) / Ctrl + T (Windows and Linux) |
+| Find and open a file | Cmd + P (macOS) / Ctrl + P (Windows and Linux) |
+| Close the current tab | Cmd + W (macOS) / Ctrl + W (Windows and Linux) |
+| Reopen the last closed tab | Cmd + Shift + T (macOS) / Ctrl + Shift + T (Windows and Linux) |
+| Next or previous tab | Ctrl+Tab or Ctrl+Shift+Tab |
+| Maximize or restore the side panel | Cmd + Shift + M (macOS) / Ctrl + Shift + M (Windows and Linux) |
+| Split Right | Cmd + D (macOS) / Ctrl + D (Windows and Linux) |
+| Split Down | Cmd + Shift + D (macOS) / Ctrl + Shift + D (Windows and Linux) |
 
 To see all shortcuts, go to **Settings** > **Shortcuts**.
 

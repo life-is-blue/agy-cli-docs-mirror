@@ -476,15 +476,15 @@ Navigate to any codebase directory in your terminal and start a session:
 
 #### Navigation shortcuts
 
-| Action | macOS | Windows / Linux | Description |
-| --- | --- | --- | --- |
-| **Conversation picker** | Cmd + K | Ctrl + K | Search past conversations by title or full text and switch to one |
-| **File search** | Cmd + P | Ctrl + P | Search files in the current project by name and open one |
-| **Commands** | Cmd + Shift + P | Ctrl + Shift + P | Search and run app commands |
-| **Find** | Cmd + F | Ctrl + F | Find text in the current conversation or open file |
-| **Focus input** | Cmd + L | Ctrl + L | Jump cursor focus directly into the message box |
-| **New conversation** | Cmd + N | Ctrl + N | Start a fresh autonomous agent session |
-| **Previous or next conversation** | Option + ↑ / ↓ | Alt + ↑ / ↓ | Move to the previous or next conversation in the sidebar |
+| Action | Shortcut | Description |
+| --- | --- | --- |
+| **Conversation picker** | Cmd + K (macOS) / Ctrl + K (Windows and Linux) | Search past conversations by title or full text and switch to one |
+| **File search** | Cmd + P (macOS) / Ctrl + P (Windows and Linux) | Search files in the current project by name and open one |
+| **Commands** | Cmd + Shift + P (macOS) / Ctrl + Shift + P (Windows and Linux) | Search and run app commands |
+| **Find** | Cmd + F (macOS) / Ctrl + F (Windows and Linux) | Find text in the current conversation or open file |
+| **Focus input** | Cmd + L (macOS) / Ctrl + L (Windows and Linux) | Jump cursor focus directly into the message box |
+| **New conversation** | Cmd + N (macOS) / Ctrl + N (Windows and Linux) | Start a fresh autonomous agent session |
+| **Previous or next conversation** | Option + ↑ / ↓ (macOS) / Alt + ↑ / ↓ (Windows and Linux) | Move to the previous or next conversation in the sidebar |
 
 For more about searching conversations, files, and commands, see [Search and command palette](/docs/search).
 

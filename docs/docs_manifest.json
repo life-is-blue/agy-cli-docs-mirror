@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T04:55:06Z",
+  "generated_at": "2026-12-27T04:43:03Z",
   "tool": "scripts/fetch_agy_docs.py",
   "strict_fetch": false,
   "is_degraded": false,
@@ -18,7 +18,7 @@
     "total_pages": 156,
     "successful_pages": 156,
     "failed_pages": 0,
-    "removed_files": 1,
+    "removed_files": 0,
     "invariants_passed": true
   },
   "failed": [],
@@ -170,12 +170,12 @@
         "Business"
       ],
       "slug": "business/gemini-admin-console",
-      "label": "Gemini admin console",
+      "label": "Gemini Admin Console",
       "url": "https://antigravity.google/docs/business/gemini-admin-console.md",
-      "sha256": "9efdfd6fae291b87270dcf10ebad8769fb3c242fdd21fc8e5b779e333a6ab480",
+      "sha256": "251dd5c4f23bfaab3f37bec5c5413c70cba7394cdc9d1072127e66520ead2e13",
       "bytes": 10571,
-      "fetched_at": "2026-12-25T04:56:46Z",
-      "sidebar_label": "Gemini admin console"
+      "fetched_at": "2026-12-27T04:42:46Z",
+      "sidebar_label": "Gemini Admin Console"
     },
     "antigravity/business/models.md": {
       "source": "antigravity",
@@ -228,9 +228,9 @@
       "slug": "business/troubleshooting",
       "label": "Business troubleshooting",
       "url": "https://antigravity.google/docs/business/troubleshooting.md",
-      "sha256": "c19f7c6ac4106179c63b4de12db30c0905da185236f24746dce3047bd30b1c42",
+      "sha256": "f3f84539bd75af5fef4e99afc8c85bd074493a6cf9f851cdeaa94593f20fea3f",
       "bytes": 13426,
-      "fetched_at": "2026-12-24T05:11:46Z",
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Business troubleshooting"
     },
     "antigravity/changelog.md": {
@@ -256,9 +256,9 @@
       "slug": "cheatsheet",
       "label": "Commands and keyboard shortcuts cheat sheet",
       "url": "https://antigravity.google/docs/cheatsheet.md",
-      "sha256": "3d851db13fe6a41334fbf3081f4753f629bbebc608563a6086ea7940ff4bbfbd",
-      "bytes": 24169,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "365a2245ea07050915d0f784ee54f41b5d2fd79f7cf6517239cfd9092d6448c9",
+      "bytes": 25365,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Commands and keyboard shortcuts cheat sheet"
     },
     "antigravity/cli/agent-view.md": {
@@ -270,9 +270,9 @@
       "slug": "cli/agent-view",
       "label": "Agent View",
       "url": "https://antigravity.google/docs/cli/agent-view.md",
-      "sha256": "b1e676cc1c12172966cb45b6f91e912c54e80e5468c84943cde1e6e52a702d1b",
-      "bytes": 38380,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "8395e982bcb93f7540c92c4c87d2ef9875fb07b976c8ca3300040c796bf7ab27",
+      "bytes": 38465,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Agent View"
     },
     "antigravity/cli/best-practices.md": {
@@ -494,9 +494,9 @@
       "slug": "cli/headless",
       "label": "Headless mode",
       "url": "https://antigravity.google/docs/cli/headless.md",
-      "sha256": "db5b893f7d754825d42991b808e24b1a2eb53115940be85ec6ed6a62fd9193a7",
-      "bytes": 29770,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "adf52b74b88e05fe730642d1782b16494b63c123eaeb4c55cae71d3bd996cebb",
+      "bytes": 30070,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Headless mode"
     },
     "antigravity/cli/hub.md": {
@@ -606,9 +606,9 @@
       "slug": "cli/vim-editor-mode",
       "label": "Vim editor mode",
       "url": "https://antigravity.google/docs/cli/vim-editor-mode.md",
-      "sha256": "0b9f03fbc325a9e6058599593f5dd0a952b45033110d649ec687e90962cc1072",
-      "bytes": 11829,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "a7c0811be463316b428b4f7bc109d731c0d9b3952c0b7404396af4728fd98dfa",
+      "bytes": 11799,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Vim editor mode"
     },
     "antigravity/commands/agy-customizations.md": {
@@ -648,9 +648,9 @@
       "slug": "commands/automation",
       "label": "Automation command (/automation)",
       "url": "https://antigravity.google/docs/commands/automation.md",
-      "sha256": "28b2c686cdc24829b92880b07cc117494096248b4a3331dfb0bc4d2c86324a70",
-      "bytes": 8515,
-      "fetched_at": "2026-12-21T04:25:36Z",
+      "sha256": "c19b48b6e7933c58323214d67446dab19ea268c82f356a193ce82b11604e8a27",
+      "bytes": 10049,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Automation command (/automation)"
     },
     "antigravity/commands/browser.md": {
@@ -718,9 +718,9 @@
       "slug": "commands/goal",
       "label": "Goal command (/goal)",
       "url": "https://antigravity.google/docs/commands/goal.md",
-      "sha256": "561868c60a0ceb381ca3fc3b034831b531488bf19385a64b059d96492f952f95",
-      "bytes": 5254,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "8bed0a719fa2570f8aa13863038b81bc271103de902fb18db941ae63d9820450",
+      "bytes": 5831,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Goal command (/goal)"
     },
     "antigravity/commands/grill-me.md": {
@@ -774,9 +774,9 @@
       "slug": "commands/schedule",
       "label": "Schedule command (/schedule)",
       "url": "https://antigravity.google/docs/commands/schedule.md",
-      "sha256": "63409a08a19ac8411df47ad4e9a3a93c6f5f79025e33d490609edd9ff6232a04",
-      "bytes": 5427,
-      "fetched_at": "2026-12-06T06:15:15Z",
+      "sha256": "488e77bca49d33b1fee9debac2725cfc29caab57eaea5056321d816927f95c9c",
+      "bytes": 6050,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Schedule command (/schedule)"
     },
     "antigravity/customization-discovery.md": {
@@ -830,9 +830,9 @@
       "slug": "faq",
       "label": "FAQ",
       "url": "https://antigravity.google/docs/faq.md",
-      "sha256": "5ea0663ef679023d1dfa3bab5d875f41e9559cf61fe948c7956a512ca8340d43",
-      "bytes": 20099,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "9d497e2d14dff32d9b6dbc42e149e263353d6e747b6f46bb661ef3f781270b17",
+      "bytes": 20689,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "FAQ"
     },
     "antigravity/features.md": {
@@ -844,9 +844,9 @@
       "slug": "features",
       "label": "Feature overview",
       "url": "https://antigravity.google/docs/features.md",
-      "sha256": "78638cf86ba7de993462e1c43c00f61f5fa7e44084a90d2f671c1a970022e278",
-      "bytes": 43699,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "a06e409247ade281b99d28cc67bb367e8ef24c35effedf7a004e0b3675acf33d",
+      "bytes": 43800,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Feature overview"
     },
     "antigravity/firebase-studio-migration.md": {
@@ -900,9 +900,9 @@
       "slug": "getting-started",
       "label": "Get started",
       "url": "https://antigravity.google/docs/getting-started.md",
-      "sha256": "856ebf3bd349d327f81228b1c87f284f1447cc5c68d3277d022a9aae6b79d555",
-      "bytes": 43710,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "7aab3b5cf64f36ad2b5679eed6e910f8d91950a03632c330d009712a61471768",
+      "bytes": 43885,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Get started"
     },
     "antigravity/hooks.md": {
@@ -914,9 +914,9 @@
       "slug": "hooks",
       "label": "Hooks",
       "url": "https://antigravity.google/docs/hooks.md",
-      "sha256": "94432a3b386269309cd37eee11e5bf19a8fcd857c5952f0f51d818a207e1d7ad",
-      "bytes": 25964,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "661b4f6df2ec4650e5fb8f6aaf31129a65411afb9e8138d825104062123e354e",
+      "bytes": 26637,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Hooks"
     },
     "antigravity/ide/agent-side-panel.md": {
@@ -1026,9 +1026,9 @@
       "slug": "ide/extensions/vscode",
       "label": "Visual Studio Code",
       "url": "https://antigravity.google/docs/ide/extensions/vscode.md",
-      "sha256": "afe08f3de5100cdbe76e31bcfd9406fec0eadfe9371897c471f049197c7cd100",
-      "bytes": 20102,
-      "fetched_at": "2026-12-23T05:04:39Z",
+      "sha256": "1f847f8a37ff3de74d728181abcf8cb5693392256a3679b56a2ab4423ecc00bb",
+      "bytes": 20655,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Visual Studio Code"
     },
     "antigravity/ide/extensions/xcode.md": {
@@ -1320,9 +1320,9 @@
       "slug": "learn/knowledge-work",
       "label": "Getting started with Knowledge Work",
       "url": "https://antigravity.google/docs/learn/knowledge-work.md",
-      "sha256": "49337aa8ef285d0e116175b1bf8a1d3657f4096e99b3e0f60f0a603a429cf18c",
-      "bytes": 20070,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "75520a90cec015bbb318303fe5479fba0f4126172b132bdf535bd60f389162b6",
+      "bytes": 20589,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Getting started with Knowledge Work"
     },
     "antigravity/learn/permissions-and-unattended-runs.md": {
@@ -1432,9 +1432,9 @@
       "slug": "migration/claude-code",
       "label": "Migrate from Claude Code",
       "url": "https://antigravity.google/docs/migration/claude-code.md",
-      "sha256": "f681b50ccaf345226840457b8488d452d33bc8c6851da7cfa87398b0234641b4",
-      "bytes": 14586,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "22c557ec50c1db8233a84d8688998e88534e917f3e975c9e5828ae3635c05b1a",
+      "bytes": 15498,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Migrate from Claude Code"
     },
     "antigravity/migration/codex.md": {
@@ -1570,9 +1570,9 @@
       "slug": "permissions",
       "label": "Permissions",
       "url": "https://antigravity.google/docs/permissions.md",
-      "sha256": "38d208d2dcb4fd9d105b4fc2a18bd0d0b51fa1617c756d0f89a4d5bdacb7ab50",
-      "bytes": 43290,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "f1792ac43180cfa608607eb73151b3666d3021cc824d987c1743866895fb75aa",
+      "bytes": 37704,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Permissions"
     },
     "antigravity/plan.md": {
@@ -1598,9 +1598,9 @@
       "slug": "plans",
       "label": "Plans and AI credits",
       "url": "https://antigravity.google/docs/plans.md",
-      "sha256": "9f49362c02e2b787cad39327b2889756f0517af8bac4194ce6b82a2aec960436",
-      "bytes": 11745,
-      "fetched_at": "2026-12-26T04:54:50Z",
+      "sha256": "e35a494541400d7cb6cd87429acffbc6d64a1529cfbb6403f3c3606c6c159940",
+      "bytes": 13260,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Plans and AI credits"
     },
     "antigravity/plugins.md": {
@@ -1654,9 +1654,9 @@
       "slug": "remote-control",
       "label": "Remote Control",
       "url": "https://antigravity.google/docs/remote-control.md",
-      "sha256": "0bd531b8f5a49dc38f30b3fbd0441e551edcc809968210a112facde6120b4162",
-      "bytes": 18511,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "3a404ea8ab8e4db93d13f58f40da3c859a6389b74293adfd993af6f089f6c244",
+      "bytes": 18311,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Remote Control"
     },
     "antigravity/review-changes.md": {
@@ -1976,9 +1976,9 @@
       "slug": "search",
       "label": "Search and command palette",
       "url": "https://antigravity.google/docs/search.md",
-      "sha256": "3d09015d577f698f050c22ce079acc507ca8c35872292e33a122ace520b9d685",
-      "bytes": 9981,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "224052cdaadcd1e1581f6af506c9d0b7f6526262e647542c32245555be403e48",
+      "bytes": 10070,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Search and command palette"
     },
     "antigravity/settings.md": {
@@ -1990,9 +1990,9 @@
       "slug": "settings",
       "label": "Settings",
       "url": "https://antigravity.google/docs/settings.md",
-      "sha256": "73f668577f739e0d6358df9167cb65be5c614d80804e6ef4f18c39ec353f0d85",
-      "bytes": 67500,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "33f294ea3764d8ff162ca16479907c188c18168da740cb940be03e0943a12493",
+      "bytes": 67670,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Settings"
     },
     "antigravity/side-panel.md": {
@@ -2004,9 +2004,9 @@
       "slug": "side-panel",
       "label": "App panels and split view",
       "url": "https://antigravity.google/docs/side-panel.md",
-      "sha256": "cd74241fa217f26de54d7bd2546fe2af1d43ac4eec6d28d7f2b3f094794873e5",
-      "bytes": 9937,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "cbd13c7ab72094b1234ee19a2590202e01d4c716757638eddb01b44ba78fd4c0",
+      "bytes": 10193,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "App panels and split view"
     },
     "antigravity/sidecars.md": {
@@ -2032,9 +2032,9 @@
       "slug": "skills",
       "label": "Agent skills",
       "url": "https://antigravity.google/docs/skills.md",
-      "sha256": "de7ac47267680032308deafeef10b18e98f661ac5dab3118ac2e8a4359860788",
-      "bytes": 16048,
-      "fetched_at": "2026-12-22T05:50:25Z",
+      "sha256": "bf378c8a00b90e4e91ff8ede07f6ad7ea7fd2f0ba4ea5ed9370eadafc516dc68",
+      "bytes": 16041,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Agent skills"
     },
     "antigravity/slash-commands.md": {
@@ -2074,9 +2074,9 @@
       "slug": "subagents",
       "label": "Custom subagents",
       "url": "https://antigravity.google/docs/subagents.md",
-      "sha256": "9a1dc58540480690476e55110c0b08c830ec69aefb0a9a91fd70240e63522085",
-      "bytes": 21267,
-      "fetched_at": "2026-12-24T05:11:46Z",
+      "sha256": "a6f4a9423123a691618402fce42222d19838f6dddcdb30de00c4ff3634a1a268",
+      "bytes": 21181,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Custom subagents"
     },
     "antigravity/swarm.md": {
@@ -2088,9 +2088,9 @@
       "slug": "swarm",
       "label": "Swarm (/swarm)",
       "url": "https://antigravity.google/docs/swarm.md",
-      "sha256": "40d7e05d6e37c4778e3c4d530f1031d8cff20c8efaba72249961eb060a2d2106",
-      "bytes": 19841,
-      "fetched_at": "2026-12-22T05:50:25Z",
+      "sha256": "a54fca4ac8169aa82a52518e8e2d742ecf99566a99be05587a47013431f30386",
+      "bytes": 20612,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Swarm (/swarm)"
     },
     "antigravity/teams.md": {
@@ -2144,9 +2144,9 @@
       "slug": "troubleshooting",
       "label": "App troubleshooting",
       "url": "https://antigravity.google/docs/troubleshooting.md",
-      "sha256": "508b6ae3af51d7d37e7d6fc6b85acd5217298fee124518f6cd8e314a5790f630",
-      "bytes": 7745,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "70c6f27b68f6880314bcb7ef02f9bff70b8931f8b246d6e1be5ff356cbf219ed",
+      "bytes": 7924,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "App troubleshooting"
     },
     "antigravity/voice-mode.md": {
@@ -2158,9 +2158,9 @@
       "slug": "voice-mode",
       "label": "Voice mode",
       "url": "https://antigravity.google/docs/voice-mode.md",
-      "sha256": "35ef6211a3b535fc8d14b5234d4b3cdca3a9fdc73f5ac6333c1fa89d1dd05258",
-      "bytes": 24011,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "0848a27e56fb20957aa3f5ffe732ddca47c8769ced7b0ee51db7ee592c4c12fd",
+      "bytes": 24079,
+      "fetched_at": "2026-12-27T04:42:46Z",
       "sidebar_label": "Voice mode"
     },
     "antigravity/walkthrough.md": {

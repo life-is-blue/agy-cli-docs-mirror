@@ -2,13 +2,7 @@
 
 Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web
 
-Antigravity Remote Control allows you to securely connect to and drive your Antigravity desktop sessions and CLI instances running across your machines from the native **Antigravity Mobile** apps (Android, iOS, and iPadOS) or from any web browser.
-
-As AI agents take on larger-scope tasks—such as full-subsystem refactorings, extensive test suite runs, and complex dependency migrations—operations can run for extended periods. Remote Control untethers you from your physical desk while preserving your entire local development environment.
-
-Availability and organization controls
-
-Remote Control is available on personal Google Accounts, and on eligible **[Gemini Team plans](/docs/teams)** and **[Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility)** accounts when enabled by your administrator (off by default) in the [Gemini Admin Console](/docs/business/gemini-admin-console#remote-features) (**Developer tools > Antigravity > Remote Control**), including on [Antigravity Mobile](/docs/mobile/overview/#eligibility) for Android, iOS, and iPadOS (work accounts require Antigravity App `2.40.0+` or Antigravity CLI `1.5.28+` on the host). When disabled by organization policy, reverse tunnels are blocked and remote handoff options appear disabled in the app and on `antigravity.google.com`. It isn’t available on **Gemini Enterprise** accounts.
+Steer your local **Antigravity App** and **Antigravity CLI** sessions from **Antigravity Mobile** (Android, iOS, and iPadOS) or any web browser while keeping your local workspace and toolchains intact. Available on personal Google Accounts and admin-enabled work accounts ([check eligibility](#availability-and-organization-controls)).
 
 ## Antigravity App
 
@@ -240,6 +234,12 @@ Review the following solutions for common headless daemon issues:
 *   **Two similar entries in the Antigravity Remote Control dashboard**: One is the editor, and one is this daemon. They’re separate on purpose; rename whichever one you want to distinguish.
 
 * * *
+
+## Availability and organization controls
+
+Note
+
+Remote Control is available on personal Google Accounts, and on eligible **[Gemini Team plans](/docs/teams)** and **[Google Workspace pay-as-you-go](/docs/workspace#pay-as-you-go-eligibility)** accounts when enabled by your administrator (off by default) in the [Gemini Admin Console](/docs/business/gemini-admin-console#remote-features) (**Developer tools > Antigravity > Remote Control**), including on [Antigravity Mobile](/docs/mobile/overview/#eligibility) for Android, iOS, and iPadOS (work accounts require Antigravity App `2.40.0+` or Antigravity CLI `1.5.28+` on the host). When disabled by organization policy, reverse tunnels are blocked and remote handoff options appear disabled in the app and on `antigravity.google.com`. It isn’t available on **Gemini Enterprise** accounts.
 
 ## Next steps
 

@@ -41,6 +41,14 @@ The fastest way to migrate is directly inside the **Antigravity App**, with no t
     *   If no MCP server declares `variables`, the plugin loads automatically and its skills, rules, agents, and MCP servers are ready on your next turn.
     *   If any server declares `${VAR}` placeholders in its `variables` list, the plugin starts **disabled**. Open the plugin page, fill in the requested values, and toggle the plugin on.
 
+After migrating: review plugins and advanced settings
+
+Running `/migrate-agent-settings` imports your global MCP servers, skills, slash commands, custom subagents, and `~/.claude/CLAUDE.md`, but it doesn’t import installed `~/.claude/plugins/` bundles or hooks and permissions from `~/.claude/settings.json`. After migration finishes:
+
+*   Open **Plugins** > **Installed** in the Antigravity App to confirm the new migrated plugin is enabled and fill in any required MCP variables.
+*   If you had Claude Code plugins installed under `~/.claude/plugins/`, import them with [`agy plugin import claude`](#import-plugins-via-cli-optional) (or install equivalent official integrations from **Plugins** > **Marketplace**).
+*   Review [What does not migrate automatically](#what-does-not-migrate-automatically) for workspace `.claude/` files, lifecycle hooks, and permission rules that require manual configuration.
+
 * * *
 
 ## What migrates automatically

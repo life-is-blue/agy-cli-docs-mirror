@@ -6,6 +6,10 @@ Google Antigravity is built for more than writing code. In the desktop **Antigra
 
 This guide walks through your first day: setting up the calmer **Knowledge Work** workspace, bringing in your files and apps, reviewing drafts like a document, and sharing finished work safely with your team. Want to see how the desktop App compares with other surfaces? See [Choosing a surface](/docs/learn/choosing-a-surface).
 
+Enable Knowledge Work layout in one step
+
+In the desktop **Antigravity App** (personal Google Accounts), open **Settings** > **General** > **Interface Layout** (shortcut: Cmd + , on macOS, Ctrl + , on Windows and Linux) and select **Knowledge Work**—changes apply immediately with no restart. _(Business and [Gemini Enterprise](/docs/business) accounts always use the **Software Engineering** layout, so **Interface Layout** isn’t shown in Settings, though every workflow in this guide still works the same way.)_
+
 * * *
 
 ## Set up the Knowledge Work workspace

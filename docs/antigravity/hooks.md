@@ -336,6 +336,12 @@ Fires before a tool is executed.
 | `overwrite` | object | **Optional.** Replacement arguments merged (shallow top-level merge) into `toolCall.args` before execution. When arguments are modified, a notice naming the changed keys is prepended to the tool result. |
 | `permissionOverrides` | array of strings | **Optional.** A list of resource strings (for example, `["read_file(/path)", "command(args)"]`) to override default tool permissions. |
 
+`"allow"` in `PreToolUse` is a pass-through, not auto-approval
+
+Returning `{"decision": "allow"}` (or omitting `decision`) does **not** approve the tool call without prompting—it passes evaluation on to the next hook and your normal permission policy. To approve a tool call without prompting when the default policy would otherwise ask (while still honoring explicit user rules), return `{"decision": "auto_approve"}`.
+
+This differs from `permissions.allow` in `settings.json` (and the **Allow list** in **Settings** > **Permissions**), where allow rules approve matching actions without prompting. See [Permissions](/docs/permissions/) for rule syntax and precedence.
+
 **Example**:
 
 *   **Input (stdin)**:

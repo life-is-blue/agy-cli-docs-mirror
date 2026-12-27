@@ -58,7 +58,9 @@ Define agent metadata, capability limits, and execution policies using YAML fron
 | `mcpServers` | `object[]` | `[]` | Custom Model Context Protocol servers configured for this subagent. |
 | `skills`, `plugins`, `rules`, `agents`, `hooks` | `string[]` | `[]` | Paths to customizations this agent depends on. Relative paths (for example, `skills/my-helper-skill`) resolve from the directory containing the agent `.md` file; paths starting with `//` resolve from the repository root (or the workspace folder if it isn’t in a repository), and paths starting with `/` are absolute paths. |
 
-> **Known issue (tool validation)**: Specifying an unmapped or misspelled tool name in the `tools` list may cause the subagent process to hang during execution. Double-check exact tool names (such as `read_file` or `run_command`) when configuring custom subagents. Enhanced schema validation and a fix for this behavior are planned for an upcoming update.
+Known issue (tool validation)
+
+Specifying an unmapped or misspelled tool name in the `tools` list can cause the subagent process to stop responding during execution. Double-check exact tool names (such as `read_file` or `run_command`) when configuring custom subagents.
 
 #### System prompt and Markdown body
 

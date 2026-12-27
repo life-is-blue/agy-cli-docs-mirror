@@ -267,14 +267,14 @@ If you haven’t chosen a voice or volume in the CLI, it uses the ones that you 
 
 ### Antigravity App
 
-| Action | macOS | Windows and Linux |
-| --- | --- | --- |
-| Mute or unmute your microphone in voice mode | Option + M | Alt + M |
-| Mute or unmute the agent’s voice in voice mode | Shift + Option + M | Alt + Shift + M |
-| Hear the previous or next voice in the voice dialog | ← or → | ← or → |
-| Use the voice that’s playing in the voice dialog | Enter | Enter |
-| Move the dock, with its orb selected | Option + ↑ / ↓ / ← / → | Alt + ↑ / ↓ / ← / → |
-| Open Settings | Cmd + , | Ctrl + , |
+| Action | Shortcut |
+| --- | --- |
+| Mute or unmute your microphone in voice mode | Option + M (macOS) / Alt + M (Windows and Linux) |
+| Mute or unmute the agent’s voice in voice mode | Shift + Option + M (macOS) / Alt + Shift + M (Windows and Linux) |
+| Hear the previous or next voice in the voice dialog | ← or → |
+| Use the voice that’s playing in the voice dialog | Enter |
+| Move the dock, with its orb selected | Option + ↑ / ↓ / ← / → (macOS) / Alt + ↑ / ↓ / ← / → (Windows and Linux) |
+| Open Settings | Cmd + , (macOS) / Ctrl + , (Windows and Linux) |
 
 In **Settings** > **Shortcuts**, the mute shortcuts are listed as **Mute Voice Mic** and **Mute Voice Speaker** under **Conversation**.
 

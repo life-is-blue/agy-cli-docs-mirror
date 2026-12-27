@@ -72,6 +72,15 @@ To start using the automation, open the **Automations** tab, where it’s listed
 
 For the `sidecar.json` fields an automation uses, including `arguments` and `agent_permissions`, refer to [Automations](/docs/sidecars#automations).
 
+## Before running an automation unattended
+
+Before relying on a scheduled automation overnight or while away from your desk, verify four things:
+
+*   **Turn the automation on**: Automations created with `/automation` start under **Paused** in the **Automations** tab. Open **Automations**, review the schedule and prompt, and toggle it on—then select **Run Now** once to confirm it finishes as expected.
+*   **Record required permissions with a test run**: Unattended automation runs automatically deny any tool, file, URL, or MCP action that would normally ask for approval. Run the guided test pass (or configure scoped `agent_permissions` in `sidecar.json`) so required actions aren’t blocked while you’re away.
+*   **Keep your computer awake for local automations**: Local automations run on your computer inside the Antigravity App. Turn on **Prevent sleep** (and **Keep in menu bar** if you close app windows) under **Settings** > **General** > **Application** (see [Common app settings](/docs/settings#common-app-settings)).
+*   **Choose local vs. cloud execution intentionally**: Local automations need your computer powered on and connected, and `/automation`\-created tasks start a fresh conversation on each run unless you switch **Runs in** to **Same conversation each run**. If a recurring job needs to run while your laptop is closed or offline, create a cloud automation on Antigravity Web using [Remote Agents](/docs/remote-agents#automations-and-swarm) (each cloud run starts a fresh, stateless conversation).
+
 ## Example prompts
 
 The following prompts show common ways to use `/automation`:
