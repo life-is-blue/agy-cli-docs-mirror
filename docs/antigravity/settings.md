@@ -4,6 +4,8 @@ Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web, IDE ext
 
 Configure preferences, execution boundaries, command permissions, and tool telemetry across Antigravity surfaces. Choose your surface below: **Antigravity App** covers the desktop app (macOS, Windows, and Linux), while **Antigravity Mobile** covers the native Android and iOS / iPadOS apps.
 
+ 
+
 ## Antigravity App
 
 ### Accessing settings

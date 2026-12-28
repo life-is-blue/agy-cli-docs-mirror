@@ -12,7 +12,7 @@ Availability
 
 Custom theme plugins require **Antigravity App** `v2.42.0+` (local desktop app; not yet supported in Antigravity Web).
 
-![An active coding conversation in Antigravity App styled with the Kyoto Midnight Rain custom theme plugin, showing glowing amber lanterns and sakura blossoms framing the chat column, custom syntax highlighting in the TypeScript code block, warm amber accents, and Gemini 4 Neon in the composer](/assets/image/docs/themes/themes-app-active-chat.png)
+![An active coding conversation in Antigravity App styled with the Kyoto Midnight Rain custom theme plugin, showing glowing amber lanterns and sakura blossoms framing the chat column, custom syntax highlighting in the TypeScript code block, warm amber accents, and Gemini 4 Neon in the composer](/assets/image/docs/themes/themes-app-active-chat.webp)
 
 ### Create with `/theme`
 
@@ -22,11 +22,11 @@ After the agent writes or updates the plugin files, Antigravity refreshes the pl
 
 1.  Click the plugin link the agent returns in chat (or open the plugin under **Plugins > Installed**) and click **Apply** on the theme card under **Themes**:
     
-    ![The Ocean Dusk theme plugin detail page in Antigravity App showing the Themes section, Open Appearance button, color swatch preview, and Apply button](/assets/image/docs/themes/themes-app-plugin-card.png)
+    ![The Ocean Dusk theme plugin detail page in Antigravity App showing the Themes section, Open Appearance button, color swatch preview, and Apply button](/assets/image/docs/themes/themes-app-plugin-card.webp)
     
 2.  Switch presets or revert to `Default` anytime under **Settings > Appearance > Preset**:
     
-    ![Settings > Appearance in Antigravity App with the Dark Theme Preset menu open, showing built-in presets alongside the enabled Ocean Dusk plugin theme](/assets/image/docs/themes/themes-app-settings-preset.png)
+    ![Settings > Appearance in Antigravity App with the Dark Theme Preset menu open, showing built-in presets alongside the enabled Ocean Dusk plugin theme](/assets/image/docs/themes/themes-app-settings-preset.webp)
     
 
 ### Example prompts
@@ -71,7 +71,7 @@ Paired light and dark theme with 16-bit animated SVG wallpapers:
 /theme Create a paired Light and Dark theme plugin inspired by a 16-bit floating greenhouse ("Daylight" and "Starlight") with CSS-animated SVG wallpapers for Home and Chat (drifting clouds by day, fireflies by night, honoring prefers-reduced-motion), crisp syntax highlighting, and WCAG AA contrast.
 ```
 
-![Antigravity App Home view styled with the Floating Greenhouse Light theme generated from the example prompt, showing a 16-bit pixel-art greenhouse and drifting clouds fading into a soft sage background behind the frosted greeting pill](/assets/image/docs/themes/themes-app-greenhouse.png)
+![Antigravity App Home view styled with the Floating Greenhouse Light theme generated from the example prompt, showing a 16-bit pixel-art greenhouse and drifting clouds fading into a soft sage background behind the frosted greeting pill](/assets/image/docs/themes/themes-app-greenhouse.webp)
 
 ### Edit or share theme plugins
 

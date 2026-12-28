@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T04:43:03Z",
+  "generated_at": "2026-12-28T05:07:51Z",
   "tool": "scripts/fetch_agy_docs.py",
   "strict_fetch": false,
   "is_degraded": false,
@@ -32,9 +32,9 @@
       "slug": "apps",
       "label": "Deploy and host apps",
       "url": "https://antigravity.google/docs/apps.md",
-      "sha256": "d821ec76beb31e9f9b30ed6f871f4cbebbbe57ca08020e296f1659ee69cf8abe",
-      "bytes": 18802,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "e868736255933caecb3ac27d74c1929290639d7549364805ba480f0e4bc28c32",
+      "bytes": 18692,
+      "fetched_at": "2026-12-28T05:07:35Z",
       "sidebar_label": "Deploy and host apps"
     },
     "antigravity/artifacts.md": {
@@ -550,9 +550,9 @@
       "slug": "cli/reference",
       "label": "CLI commands",
       "url": "https://antigravity.google/docs/cli/reference.md",
-      "sha256": "6b3c697d2aa7160b16eab5600ca7eb2e406aad6421aa550aeb2c1f0448b684ec",
-      "bytes": 33032,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "d7419bec9fa2f6ae3ba19dde2b5bc5ab673c0d09515c62fd919ab43ed3cd437a",
+      "bytes": 34254,
+      "fetched_at": "2026-12-28T05:07:35Z",
       "sidebar_label": "CLI commands"
     },
     "antigravity/cli/statusline.md": {
@@ -844,9 +844,9 @@
       "slug": "features",
       "label": "Feature overview",
       "url": "https://antigravity.google/docs/features.md",
-      "sha256": "a06e409247ade281b99d28cc67bb367e8ef24c35effedf7a004e0b3675acf33d",
-      "bytes": 43800,
-      "fetched_at": "2026-12-27T04:42:46Z",
+      "sha256": "de4dd0d9b6403df0206dbfb5c6ea9dc4b7a300556132147f9fcb0bd2f9a2d15b",
+      "bytes": 18638,
+      "fetched_at": "2026-12-28T05:07:35Z",
       "sidebar_label": "Feature overview"
     },
     "antigravity/firebase-studio-migration.md": {
@@ -914,9 +914,9 @@
       "slug": "hooks",
       "label": "Hooks",
       "url": "https://antigravity.google/docs/hooks.md",
-      "sha256": "661b4f6df2ec4650e5fb8f6aaf31129a65411afb9e8138d825104062123e354e",
-      "bytes": 26637,
-      "fetched_at": "2026-12-27T04:42:46Z",
+      "sha256": "12baccedf43d8eb1a4b055de19f34920ebb1f9c824e6ca70f0cc5a7ebe323f7e",
+      "bytes": 27234,
+      "fetched_at": "2026-12-28T05:07:35Z",
       "sidebar_label": "Hooks"
     },
     "antigravity/ide/agent-side-panel.md": {
@@ -1418,9 +1418,9 @@
       "slug": "mcp",
       "label": "MCP",
       "url": "https://antigravity.google/docs/mcp.md",
-      "sha256": "b119e4069aa7c9881e4b1031d8ed7c4d15675bb2ecdd16863cb2c71612c443b7",
-      "bytes": 24887,
-      "fetched_at": "2026-12-19T04:13:43Z",
+      "sha256": "6a6cb55202856084894923185b55296a0099775f49c63bd390cf5429ce005623",
+      "bytes": 22456,
+      "fetched_at": "2026-12-28T05:07:35Z",
       "sidebar_label": "MCP"
     },
     "antigravity/migration/claude-code.md": {
@@ -1682,9 +1682,9 @@
       "slug": "rules",
       "label": "Rules",
       "url": "https://antigravity.google/docs/rules.md",
-      "sha256": "be625cba264f6f86bcf14ea9fbc31dc33f8205b3a8ecbedf6db1f1169b0e0341",
-      "bytes": 12480,
-      "fetched_at": "2026-12-19T04:13:43Z",
+      "sha256": "863b05237b6647bda91b74034670eec523bebba094123b4333ddcd00a30fa517",
+      "bytes": 12395,
+      "fetched_at": "2026-12-28T05:07:35Z",
       "sidebar_label": "Rules"
     },
     "antigravity/sandbox.md": {
@@ -1990,9 +1990,9 @@
       "slug": "settings",
       "label": "Settings",
       "url": "https://antigravity.google/docs/settings.md",
-      "sha256": "33f294ea3764d8ff162ca16479907c188c18168da740cb940be03e0943a12493",
-      "bytes": 67670,
-      "fetched_at": "2026-12-27T04:42:46Z",
+      "sha256": "0541daae8e39920ba6cd24d0986f721223e671131ab9146ba7a618376de71ff8",
+      "bytes": 67673,
+      "fetched_at": "2026-12-28T05:07:35Z",
       "sidebar_label": "Settings"
     },
     "antigravity/side-panel.md": {
@@ -2032,9 +2032,9 @@
       "slug": "skills",
       "label": "Agent skills",
       "url": "https://antigravity.google/docs/skills.md",
-      "sha256": "bf378c8a00b90e4e91ff8ede07f6ad7ea7fd2f0ba4ea5ed9370eadafc516dc68",
-      "bytes": 16041,
-      "fetched_at": "2026-12-27T04:42:46Z",
+      "sha256": "717761b0b9f4f00bc468de60c1082e34aca0e9a37500ba7873eba1a1b0220ed4",
+      "bytes": 13961,
+      "fetched_at": "2026-12-28T05:07:35Z",
       "sidebar_label": "Agent skills"
     },
     "antigravity/slash-commands.md": {
@@ -2074,9 +2074,9 @@
       "slug": "subagents",
       "label": "Custom subagents",
       "url": "https://antigravity.google/docs/subagents.md",
-      "sha256": "a6f4a9423123a691618402fce42222d19838f6dddcdb30de00c4ff3634a1a268",
-      "bytes": 21181,
-      "fetched_at": "2026-12-27T04:42:46Z",
+      "sha256": "f683da1748f56f85ab6506ef430a8e12f353818d23c297d5b734887523a902e2",
+      "bytes": 16275,
+      "fetched_at": "2026-12-28T05:07:35Z",
       "sidebar_label": "Custom subagents"
     },
     "antigravity/swarm.md": {
@@ -2130,9 +2130,9 @@
       "slug": "themes",
       "label": "Custom themes",
       "url": "https://antigravity.google/docs/themes.md",
-      "sha256": "cc2287d95db3a3f3c7df412b4a10fcc9280b752f7e1196fea87a37805662b403",
-      "bytes": 20443,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "c37d04baf7300fff9f59397707753fbcc2cf74f553bebf2213445e7ec47f9ba9",
+      "bytes": 20447,
+      "fetched_at": "2026-12-28T05:07:35Z",
       "sidebar_label": "Custom themes"
     },
     "antigravity/troubleshooting.md": {

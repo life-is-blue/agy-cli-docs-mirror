@@ -2,7 +2,7 @@
 
 Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web
 
-Turn a prompt into a live, shareable web app—with its own HTTPS link, saved data, and Google Sign-In—without configuring servers or opening the Google Cloud console. **Antigravity Apps** publishes web apps, sites, and APIs directly from [Remote Agents](/docs/remote-agents), with up to **10 no-cost live apps** and no credit card required for eligible personal accounts on Google AI Pro or Google AI Ultra.
+Turn a prompt into a live web app with HTTPS, saved data, and Google Sign-In—no server setup required. **Antigravity Apps** deploys web apps, sites, and APIs from [Remote Agents](/docs/remote-agents) with up to **10 no-cost live apps** (no credit card) on eligible Google AI Pro and Ultra accounts.
 
 ## Booking portal
 
