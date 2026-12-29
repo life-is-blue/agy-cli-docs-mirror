@@ -6585,6 +6585,65 @@ Introduces the initial release of the Google Antigravity extension for Visual St
 
 ---
 
+### [v1.6.2](/docs/ide/extensions/jetbrains "View JetBrains extension docs")
+
+Latest
+
+December 22, 2026
+
+### Parallel tool execution, multimodal file reading, non-interactive subagents, and session, permission, and authentication fixes.
+
+Introduces parallel tool execution, multimodal file reading, non-interactive subagent execution, and broad reliability fixes across session authentication, tool calls, and permission handling.
+
+**Improvements:**
+
+*   Prompt Cache Stability: Improved prompt cache stability and tool listing consistency across reloads and server reconnects.
+*   Subagent Interactivity: Updated subagents and background workers to run non-interactively by default, preventing them from stalling on user prompts.
+*   Auto Mode Responsiveness: Improved Auto mode speed when existing permission rules already determine whether a tool call is allowed.
+*   Workflow Script Budgeting: Updated the built-in workflow skill to document token usage, agent count, and execution time budget caps.
+*   Conversation Listing Speed: Improved conversation listing speed and memory usage across sessions with multiple open conversations.
+*   File Reading Efficiency: Updated file reading to omit line-number prefixes by default, reducing token overhead during agent sessions.
+*   Multimodal File Reading: Expanded file reading capabilities to support spreadsheets, documents, audio, and video files across supported platforms.
+*   Session Startup Speed: Improved session startup speed when loading installed plugins.
+*   Expanded Media Capacity: Increased the inline media payload limit for Gemini chat requests on personal accounts to 64 MiB.
+*   Command Safety Review: Improved Auto mode reliability to reduce unnecessary command approval prompts during temporary service issues.
+*   Context Compaction Guidance: Improved context compaction in skill-enabled sessions by preserving read skill instructions across context resets.
+*   Parallel Tool Execution: Improved agent execution speed by running up to 16 parallel-safe tool calls at once per turn.
+*   Clearer Error Messages: Improved error messages when an organization policy blocks a model or when a model requires a paid billing account.
+
+**Fixes:**
+
+*   Server Process Reliability: Fixed an issue where background server worker processes could exit unexpectedly shortly after startup.
+*   Working Directory Tracking: Fixed an issue where resumed sessions continued running commands in the previous workspace directory.
+*   Authentication Token Refresh: Fixed an issue where sessions using Application Default Credentials failed after the initial access token expired.
+*   Slash Command Formatting: Fixed an issue where slash commands typed within a message were duplicated at the end of the prompt.
+*   Credit Settings Integration: Fixed an issue where the setting to apply AI credits was ignored during editor sessions.
+*   Session Stream Reliability: Fixed an issue where editor sessions could stop responding when the conversation stream closed without an explicit error.
+*   Tool Call Notifications: Fixed an issue where tool call details could display outdated information during sessions.
+*   Browser Sign-In Reliability: Fixed an issue where browser sign-in could fail to complete, show a blank page, or be refused in remote environments.
+*   Subagent Interaction Timeouts: Fixed an issue where background subagents and worker tasks waited indefinitely on unanswered prompts instead of timing out.
+*   Workspace Fork Cleanup: Fixed an issue where failed or canceled subagent workspace creation could leave behind partially created workspaces.
+*   Rule Directory Discovery: Fixed an issue where custom-agent rule directories dropped sibling Markdown files when a file shared the directory name.
+*   Vertex AI Reliability: Fixed an issue where Vertex AI model requests could fail when processing certain file types.
+*   Permission Check Performance: Fixed an issue where permission checks could stall when saved grants included unresponsive network drives or mapped shares.
+*   Plugin Resolution: Fixed an issue where blocked plugins could shadow allowed copies with the same name.
+*   Workflow Resource Cleanup: Fixed an issue where automated scripts could skip resource cleanup steps after reaching token or execution limits.
+*   Single Sign-On Authentication: Fixed an issue where enterprise single sign-on could fail with an error when using full provider URLs.
+*   Model Context Protocol Stability: Fixed an issue where remote streaming server connections could stop responding during refreshes or session shutdown.
+*   Authentication Session Persistence: Fixed an issue where temporary system keyring read errors could unexpectedly sign out browser sign-in sessions.
+*   OAuth Token Refresh: Fixed an issue where concurrent authentication token refreshes on macOS could sign out active sessions.
+*   Symlinked Skill Access: Fixed an issue where accessing symlinked skills or rules could fail with a permission error.
+*   Queued Message Settings: Fixed an issue where queued follow-up messages could ignore updated model configuration settings.
+*   Rule Deduplication: Fixed an issue where global rules files could be loaded twice when symlinked to existing workspace rules.
+*   Windows Process Launches: Fixed an issue where background process execution could briefly display console windows on Windows.
+*   Tool Timeout Handling: Fixed an issue where sessions could freeze when calling tools while an MCP server was reconnecting.
+*   MCP Elicitation Handling: Fixed an issue where approved tool elicitation requests could fail unexpectedly.
+*   Windows Directory Junctions: Fixed an issue on Windows where customizations linked through directory junctions were silently skipped.
+*   Tool Availability: Fixed an issue where global tools could become unavailable when many global skills were installed.
+*   Turn Cancellation Reliability: Fixed an issue where canceled turns continued setting up customizations and servers, causing immediate follow-up requests to fail.
+
+---
+
 Model launch·December 18, 2026
 
 ### Gemini Helium
@@ -6626,8 +6685,6 @@ Gemini 4 Carbon is our strongest model for long-horizon software engineering, kn
 ---
 
 ### [v1.5.0](/docs/ide/extensions/jetbrains "View JetBrains extension docs")
-
-Latest
 
 November 10, 2026
 
@@ -6861,6 +6918,65 @@ Introduces the Google Antigravity Agent Client Protocol (ACP) server (`antigravi
 
 ---
 
+### [v1.6.2](/docs/ide/extensions/zed "View Zed extension docs")
+
+Latest
+
+December 22, 2026
+
+### Parallel tool execution, multimodal file reading, non-interactive subagents, and session, permission, and authentication fixes.
+
+Introduces parallel tool execution, multimodal file reading, non-interactive subagent execution, and broad reliability fixes across session authentication, tool calls, and permission handling.
+
+**Improvements:**
+
+*   Prompt Cache Stability: Improved prompt cache stability and tool listing consistency across reloads and server reconnects.
+*   Subagent Interactivity: Updated subagents and background workers to run non-interactively by default, preventing them from stalling on user prompts.
+*   Auto Mode Responsiveness: Improved Auto mode speed when existing permission rules already determine whether a tool call is allowed.
+*   Workflow Script Budgeting: Updated the built-in workflow skill to document token usage, agent count, and execution time budget caps.
+*   Conversation Listing Speed: Improved conversation listing speed and memory usage across sessions with multiple open conversations.
+*   File Reading Efficiency: Updated file reading to omit line-number prefixes by default, reducing token overhead during agent sessions.
+*   Multimodal File Reading: Expanded file reading capabilities to support spreadsheets, documents, audio, and video files across supported platforms.
+*   Session Startup Speed: Improved session startup speed when loading installed plugins.
+*   Expanded Media Capacity: Increased the inline media payload limit for Gemini chat requests on personal accounts to 64 MiB.
+*   Command Safety Review: Improved Auto mode reliability to reduce unnecessary command approval prompts during temporary service issues.
+*   Context Compaction Guidance: Improved context compaction in skill-enabled sessions by preserving read skill instructions across context resets.
+*   Parallel Tool Execution: Improved agent execution speed by running up to 16 parallel-safe tool calls at once per turn.
+*   Clearer Error Messages: Improved error messages when an organization policy blocks a model or when a model requires a paid billing account.
+
+**Fixes:**
+
+*   Server Process Reliability: Fixed an issue where background server worker processes could exit unexpectedly shortly after startup.
+*   Working Directory Tracking: Fixed an issue where resumed sessions continued running commands in the previous workspace directory.
+*   Authentication Token Refresh: Fixed an issue where sessions using Application Default Credentials failed after the initial access token expired.
+*   Slash Command Formatting: Fixed an issue where slash commands typed within a message were duplicated at the end of the prompt.
+*   Credit Settings Integration: Fixed an issue where the setting to apply AI credits was ignored during editor sessions.
+*   Session Stream Reliability: Fixed an issue where editor sessions could stop responding when the conversation stream closed without an explicit error.
+*   Tool Call Notifications: Fixed an issue where tool call details could display outdated information during sessions.
+*   Browser Sign-In Reliability: Fixed an issue where browser sign-in could fail to complete, show a blank page, or be refused in remote environments.
+*   Subagent Interaction Timeouts: Fixed an issue where background subagents and worker tasks waited indefinitely on unanswered prompts instead of timing out.
+*   Workspace Fork Cleanup: Fixed an issue where failed or canceled subagent workspace creation could leave behind partially created workspaces.
+*   Rule Directory Discovery: Fixed an issue where custom-agent rule directories dropped sibling Markdown files when a file shared the directory name.
+*   Vertex AI Reliability: Fixed an issue where Vertex AI model requests could fail when processing certain file types.
+*   Permission Check Performance: Fixed an issue where permission checks could stall when saved grants included unresponsive network drives or mapped shares.
+*   Plugin Resolution: Fixed an issue where blocked plugins could shadow allowed copies with the same name.
+*   Workflow Resource Cleanup: Fixed an issue where automated scripts could skip resource cleanup steps after reaching token or execution limits.
+*   Single Sign-On Authentication: Fixed an issue where enterprise single sign-on could fail with an error when using full provider URLs.
+*   Model Context Protocol Stability: Fixed an issue where remote streaming server connections could stop responding during refreshes or session shutdown.
+*   Authentication Session Persistence: Fixed an issue where temporary system keyring read errors could unexpectedly sign out browser sign-in sessions.
+*   OAuth Token Refresh: Fixed an issue where concurrent authentication token refreshes on macOS could sign out active sessions.
+*   Symlinked Skill Access: Fixed an issue where accessing symlinked skills or rules could fail with a permission error.
+*   Queued Message Settings: Fixed an issue where queued follow-up messages could ignore updated model configuration settings.
+*   Rule Deduplication: Fixed an issue where global rules files could be loaded twice when symlinked to existing workspace rules.
+*   Windows Process Launches: Fixed an issue where background process execution could briefly display console windows on Windows.
+*   Tool Timeout Handling: Fixed an issue where sessions could freeze when calling tools while an MCP server was reconnecting.
+*   MCP Elicitation Handling: Fixed an issue where approved tool elicitation requests could fail unexpectedly.
+*   Windows Directory Junctions: Fixed an issue on Windows where customizations linked through directory junctions were silently skipped.
+*   Tool Availability: Fixed an issue where global tools could become unavailable when many global skills were installed.
+*   Turn Cancellation Reliability: Fixed an issue where canceled turns continued setting up customizations and servers, causing immediate follow-up requests to fail.
+
+---
+
 Model launch·December 18, 2026
 
 ### Gemini Helium
@@ -6902,8 +7018,6 @@ Gemini 4 Carbon is our strongest model for long-horizon software engineering, kn
 ---
 
 ### [v1.5.0](/docs/ide/extensions/zed "View Zed extension docs")
-
-Latest
 
 November 10, 2026
 
@@ -7137,6 +7251,65 @@ Introduces the Google Antigravity Agent Client Protocol (ACP) server (`antigravi
 
 ---
 
+### [v1.6.2](/docs/ide/extensions/xcode "View Xcode extension docs")
+
+Latest
+
+December 22, 2026
+
+### Parallel tool execution, multimodal file reading, non-interactive subagents, and session, permission, and authentication fixes.
+
+Introduces parallel tool execution, multimodal file reading, non-interactive subagent execution, and broad reliability fixes across session authentication, tool calls, and permission handling.
+
+**Improvements:**
+
+*   Prompt Cache Stability: Improved prompt cache stability and tool listing consistency across reloads and server reconnects.
+*   Subagent Interactivity: Updated subagents and background workers to run non-interactively by default, preventing them from stalling on user prompts.
+*   Auto Mode Responsiveness: Improved Auto mode speed when existing permission rules already determine whether a tool call is allowed.
+*   Workflow Script Budgeting: Updated the built-in workflow skill to document token usage, agent count, and execution time budget caps.
+*   Conversation Listing Speed: Improved conversation listing speed and memory usage across sessions with multiple open conversations.
+*   File Reading Efficiency: Updated file reading to omit line-number prefixes by default, reducing token overhead during agent sessions.
+*   Multimodal File Reading: Expanded file reading capabilities to support spreadsheets, documents, audio, and video files across supported platforms.
+*   Session Startup Speed: Improved session startup speed when loading installed plugins.
+*   Expanded Media Capacity: Increased the inline media payload limit for Gemini chat requests on personal accounts to 64 MiB.
+*   Command Safety Review: Improved Auto mode reliability to reduce unnecessary command approval prompts during temporary service issues.
+*   Context Compaction Guidance: Improved context compaction in skill-enabled sessions by preserving read skill instructions across context resets.
+*   Parallel Tool Execution: Improved agent execution speed by running up to 16 parallel-safe tool calls at once per turn.
+*   Clearer Error Messages: Improved error messages when an organization policy blocks a model or when a model requires a paid billing account.
+
+**Fixes:**
+
+*   Server Process Reliability: Fixed an issue where background server worker processes could exit unexpectedly shortly after startup.
+*   Working Directory Tracking: Fixed an issue where resumed sessions continued running commands in the previous workspace directory.
+*   Authentication Token Refresh: Fixed an issue where sessions using Application Default Credentials failed after the initial access token expired.
+*   Slash Command Formatting: Fixed an issue where slash commands typed within a message were duplicated at the end of the prompt.
+*   Credit Settings Integration: Fixed an issue where the setting to apply AI credits was ignored during editor sessions.
+*   Session Stream Reliability: Fixed an issue where editor sessions could stop responding when the conversation stream closed without an explicit error.
+*   Tool Call Notifications: Fixed an issue where tool call details could display outdated information during sessions.
+*   Browser Sign-In Reliability: Fixed an issue where browser sign-in could fail to complete, show a blank page, or be refused in remote environments.
+*   Subagent Interaction Timeouts: Fixed an issue where background subagents and worker tasks waited indefinitely on unanswered prompts instead of timing out.
+*   Workspace Fork Cleanup: Fixed an issue where failed or canceled subagent workspace creation could leave behind partially created workspaces.
+*   Rule Directory Discovery: Fixed an issue where custom-agent rule directories dropped sibling Markdown files when a file shared the directory name.
+*   Vertex AI Reliability: Fixed an issue where Vertex AI model requests could fail when processing certain file types.
+*   Permission Check Performance: Fixed an issue where permission checks could stall when saved grants included unresponsive network drives or mapped shares.
+*   Plugin Resolution: Fixed an issue where blocked plugins could shadow allowed copies with the same name.
+*   Workflow Resource Cleanup: Fixed an issue where automated scripts could skip resource cleanup steps after reaching token or execution limits.
+*   Single Sign-On Authentication: Fixed an issue where enterprise single sign-on could fail with an error when using full provider URLs.
+*   Model Context Protocol Stability: Fixed an issue where remote streaming server connections could stop responding during refreshes or session shutdown.
+*   Authentication Session Persistence: Fixed an issue where temporary system keyring read errors could unexpectedly sign out browser sign-in sessions.
+*   OAuth Token Refresh: Fixed an issue where concurrent authentication token refreshes on macOS could sign out active sessions.
+*   Symlinked Skill Access: Fixed an issue where accessing symlinked skills or rules could fail with a permission error.
+*   Queued Message Settings: Fixed an issue where queued follow-up messages could ignore updated model configuration settings.
+*   Rule Deduplication: Fixed an issue where global rules files could be loaded twice when symlinked to existing workspace rules.
+*   Windows Process Launches: Fixed an issue where background process execution could briefly display console windows on Windows.
+*   Tool Timeout Handling: Fixed an issue where sessions could freeze when calling tools while an MCP server was reconnecting.
+*   MCP Elicitation Handling: Fixed an issue where approved tool elicitation requests could fail unexpectedly.
+*   Windows Directory Junctions: Fixed an issue on Windows where customizations linked through directory junctions were silently skipped.
+*   Tool Availability: Fixed an issue where global tools could become unavailable when many global skills were installed.
+*   Turn Cancellation Reliability: Fixed an issue where canceled turns continued setting up customizations and servers, causing immediate follow-up requests to fail.
+
+---
+
 Model launch·December 18, 2026
 
 ### Gemini Helium
@@ -7178,8 +7351,6 @@ Gemini 4 Carbon is our strongest model for long-horizon software engineering, kn
 ---
 
 ### [v1.5.0](/docs/ide/extensions/xcode "View Xcode extension docs")
-
-Latest
 
 November 10, 2026
 

@@ -6,17 +6,17 @@ Turn a prompt into a live web app with HTTPS, saved data, and Google Sign-In—n
 
 ## Booking portal
 
-![Kiln and Clay ceramics studio booking app showing a studio hero photo, category and day filters, two Tuesday class cards with live open-spot counts, and a Sign in with Google button](/assets/image/docs/apps/apps-example-booking.jpg)
+![Linden Rehearsal music studio room booking app showing a daily four-room hourly schedule grid color-coded in spruce, cobalt, ochre, and vermilion with privacy-safe Booked slots (no customer names shown while signed out), inline date, size, and gear filters, hatched maintenance blocks, a selected two-hour Room B slot, a reservation panel with an editorial Room B studio photo, a checked Zildjian cymbal add-on totaling $96, a Reserve Room B button, and a Sign in with Google button in the header](/assets/image/docs/apps/apps-example-booking.webp)
 
-_Example app built in Remote Agents from the booking portal prompt in [Example prompts](#example-prompts)._
+_Built and refined in Remote Agents from the booking prompt in [Example prompts](#example-prompts)._
 
 ## Browser game
 
-_Example game built in Remote Agents from the orbital slingshot prompt in [Example prompts](#example-prompts)._
+_Built in Remote Agents from the orbital slingshot prompt in [Example prompts](#example-prompts)._
 
 Instead of stopping at a static preview, you can publish multi-user apps that stay online and save changes across visits:
 
-*   **Small-business tools**: A class or appointment booking portal with an owner schedule view, a quote and invoice builder, or an order and inventory tracker.
+*   **Small-business tools**: A room, class, or appointment booking portal with an owner schedule view, a quote and invoice builder, or an order and inventory tracker.
 *   **Team and community hubs**: A customer feedback and roadmap board with upvotes, a volunteer shift sign-up sheet, or a neighborhood guide with an interactive map.
 *   **Shared apps for friends and family**: A group trip planner with a shared itinerary and split expenses, an event RSVP site, or a family recipe box.
 *   **Sites, APIs, and interactive fun**: A personal portfolio, a REST API in Node.js, Python, or Go, or an animated browser game with a shared leaderboard.
@@ -28,8 +28,6 @@ Availability
 *   **Where it works**: Available in [Remote Agents](/docs/remote-agents) across the **Antigravity App** (switch the runtime selector from **This Computer** to **Remote**), the **web** ([antigravity.google.com](https://antigravity.google.com)), [Antigravity Mobile](/docs/mobile/overview) (Android, iOS, and iPadOS), and **Antigravity CLI** (`agy --remote-agent`). Not available in local sessions.
 *   **Eligible accounts**: Requires a personal Google Account on **Google AI Pro** or **Google AI Ultra** (not available on Free plans, Google AI Plus, or work or school accounts). Connect Google Cloud with the same personal Google Account signed in to Antigravity.
 *   **Starter Tier fallback**: No-cost **Google Cloud Starter Tier** availability depends on account and regional eligibility (see [Google Cloud Starter Tier eligibility](https://docs.cloud.google.com/docs/starter-tier#eligibility)). If your account isn’t eligible for Starter Tier, you can still deploy using your own standard Google Cloud project with billing enabled.
-
-* * *
 
 ## Getting started
 
@@ -55,8 +53,6 @@ Deploying an app you built locally?
 
 Push your local app to a GitHub repository (or upload the files as a **Resource** in a Remote Agents project in the Antigravity App or on the web) before deploying from Remote Agents.
 
-* * *
-
 ## Example prompts
 
 Pick a category and start from a standalone prompt in a new conversation. Click **Open in App** (then switch **This Computer** to **Remote** before sending), or open the dropdown arrow and choose **Web app** (on mobile, tap **Open in Web** directly) to launch straight into a [Remote Agents](/docs/remote-agents) session in your browser. Because `.cloud.run` subdomains are globally unique, Antigravity asks you to pick an available name before mapping one.
@@ -66,7 +62,22 @@ Pick a category and start from a standalone prompt in a new conversation. Click 
 **Small-business booking portal**: Public schedule, Google Sign-In, saved bookings, and an owner view (previewed in the **Booking portal** tab).
 
 ```prompt
-Build a class booking web app for a neighborhood ceramics studio with a weekly schedule, category filters, and live open-spot counts, and seed sample classes. Let visitors browse without signing in, sign in with Google to reserve or cancel spots, and give my Google Account as the studio owner a schedule view to manage bookings and class capacity, saving data in Cloud Firestore. Deploy it live to Google Cloud Run and suggest a custom .cloud.run domain to map.
+Build a room booking web app for an independent music rehearsal studio with a daily room-and-hour schedule grid, size and gear filters, and live slot availability, seeded with four realistic rooms and sample bookings.
+
+Visual style:
+- Crisp editorial studio app on a warm alabaster canvas (#F7F6F2) with elevated white hairline-bordered panels, a clean sans-serif font, tabular numerals, and tight 4-6px corners.
+- Color-code each room column with a distinct mixing-console accent stripe and softly tinted booked blocks (deep spruce, signal cobalt, warm ochre, and studio vermilion), alongside warm-stone hatched maintenance blocks.
+- Generate cohesive natural-light editorial photography for each room to display at the top of the reservation panel.
+- Keep the layout compact and flat—no hero banner, summary stat cards, or gradients.
+
+Layout:
+- Open straight into a single-row navigation bar (four-bar geometric logo mark, plain text links, and a single Sign in with Google button) and a compact date stepper with inline filters.
+- Use a two-column split with the room timetable on the left and a selected-slot reservation panel on the right showing the room photo, duration, optional backline add-ons, itemized total, and a primary Reserve button—all visible above the fold.
+
+Auth, data, and deployment:
+- Let visitors browse availability without signing in, showing only "Booked" and the time range for other customers' slots (no names, emails, or add-ons), and prompt them to sign in with Google when reserving or canceling their own slots.
+- Give my Google Account as the studio owner a schedule view with full customer names (seeded with ordinary names) and booking details to manage reservations and block out maintenance hours, backed by Cloud Firestore with scoped security rules.
+- Deploy it live to Google Cloud Run and suggest a custom .cloud.run domain to map.
 ```
 
 **Quote and invoice builder**: No sign-in or database required—the fastest way to publish a first app.
@@ -91,13 +102,23 @@ Build a collaborative group trip planner where I can create a trip and invite fr
 
 ### Just for fun
 
-**Animated orbital slingshot game**: Play right away with a public leaderboard, or sign in with Google to save your best score per level (previewed in the **Browser game** tab).
+**Orbital slingshot game**: Play right away with a public leaderboard, or sign in with Google to save your best score per chart (previewed in the **Browser game** tab).
 
 ```prompt
-Build an animated orbital slingshot puzzle game on HTML5 Canvas where players drag to aim and launch a probe around glowing planets, gravity wells, and drifting asteroids into a target beacon across six handcrafted levels, with a curved trajectory preview, particle trails, and star ratings. Let visitors play right away and view the public leaderboard without signing in, and sign in with Google to save their own best score per level (display name and score only, no email addresses) in Cloud Firestore. Deploy it live to Google Cloud Run and suggest a custom .cloud.run domain to map.
-```
+Build a 3D-shaded orbital slingshot puzzle game on HTML5 WebGL2 (with a Canvas 2D overlay and fallback) called Driftline across six handcrafted, verified-solvable charts.
 
-* * *
+Visual style:
+- Painterly aerospace illustration: a deep Prussian-indigo nebula with warm amber and dusty-rose dust lanes, subtle film grain, and spectral stars instead of a flat dark-slate neon look.
+- Continuously spinning, procedurally textured 3D planets with directional sunlight, crescent terminators, and soft atmospheric rim scattering: an ocean-and-cloud world with scrolling clouds, a banded amber gas giant with tilted translucent multi-band rings and the planet's curved shadow sliced across them, a cratered moon, and a golden-ivory relativistic gravity well with a dark photon shadow, plus tumbling faceted 3D asteroids.
+
+Gameplay and HUD:
+- Drag back from a sunlit brass-and-ivory spacecraft probe to aim with a marching dotted trajectory preview curve, radial delta-v tension arc, and capture-lock reticle, leaving a tapered luminous golden flight ribbon with fading ion motes and a crisp golden ring burst on capture.
+- Use an understated editorial HUD fitting 1440x900 with a single-row header (plain 01–06 chart tabs, mute and reset buttons, and Sign in with Google) and a narrow right-hand telemetry and public leaderboard rail seeded with ordinary display names (no email addresses).
+
+Auth, data, and deployment:
+- Let visitors play right away and view the public leaderboard without signing in, and sign in with Google to save their best score per chart in Cloud Firestore.
+- Deploy it live to Google Cloud Run and suggest a custom .cloud.run domain to map.
+```
 
 ## What’s included
 
@@ -154,8 +175,6 @@ Custom `.cloud.run` subdomains must follow these rules:
 
 **Bringing your own code?** Apps must listen on `0.0.0.0:${PORT:-8080}` in Cloud Run (Antigravity configures this automatically for apps it builds). Starter Tier direct uploads support Node.js (`nodejs24` / `nodejs22`), Python (`python314` / `python313`), and Go (`go126`, or `osonly24` for precompiled binaries).
 
-* * *
-
 ## Troubleshooting
 
 | Symptom | What to do |
@@ -167,8 +186,6 @@ Custom `.cloud.run` subdomains must follow these rules:
 | **Existing repo fails to start on Starter Tier** | Starter Tier uploads your prebuilt workspace directly (`--no-build`). Make sure `.gcloudignore` does not exclude runtime dependencies such as `node_modules/` or built output folders. |
 | **`.cloud.run` domain rejected** | Verify the subdomain is 6–63 lowercase letters, numbers, or hyphens, doesn’t start or end with `-`, isn’t already taken by another app, and follows the reserved-name rules in [Custom `.cloud.run` domains](#custom-cloudrun-domains). |
 | **Google Sign-In fails after changing a `.cloud.run` domain** | Mapping or changing a `.cloud.run` domain in the **Apps** sidecar doesn’t update Firebase Auth automatically. Ask Antigravity in chat to authorize the new domain, then wait up to a minute for it to propagate. |
-
-* * *
 
 ## Next steps
 

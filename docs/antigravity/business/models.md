@@ -6,7 +6,7 @@ Configure which first-party Gemini and third-party partner models are available 
 
 *   **All business plans** (**[Gemini Team plans](/docs/teams)**, **[Workspace pay-as-you-go](/docs/workspace)**, and **[Gemini Enterprise](/docs/enterprise)**):
     *   **First-party Gemini**: **Gemini Neon**, **Gemini Carbon**, **Gemini Helium**, **Gemini Hydrogen**, and **[Orchestrator](/docs/models#orchestrator)** _(dynamically pairs enabled planner and executor models)_.
-    *   **Third-party models**: **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)** _(via pay-as-you-go prepaid credits in [Gemini Admin Console](/docs/business/gemini-admin-console), or Google Cloud console opt-in on Enterprise; see [FAQ](/docs/faq#how-can-i-access-third-party-models-with-a-work-account))_.
+    *   **Third-party models**: **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)** _(via pay-as-you-go in [Gemini Admin Console](/docs/business/gemini-admin-console)—with prepaid credits on Team/Workspace, or Google Cloud Anthropic terms on Gemini Enterprise—or Google Cloud console opt-in on Enterprise; see [FAQ](/docs/faq#how-can-i-access-third-party-models-with-a-work-account))_.
 *   **Gemini Enterprise only** _(exclusive to **[Gemini Enterprise plans](/docs/enterprise)**; not available on Gemini Team plans or Workspace pay-as-you-go)_: **Gemini Argon** and **Gemini 3.8 Flash**.
 
 ### Gemini Enterprise model list
@@ -19,7 +19,7 @@ The table below lists all **Gemini Enterprise** models and their CLI / API ident
 | ![](/assets/image/icons/models/gemini.png)[Gemini Carbon](/blog/gemini-4-carbon-in-google-antigravity) | `gemini-4-carbon` | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini Helium](/blog/gemini-helium-in-google-antigravity) | `gemini-helium` | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini Hydrogen](/blog/gemini-4-hydrogen-in-google-antigravity) | `gemini-4-hydrogen` | ✅ |
-| ![](/assets/image/icons/models/orchestrator.svg)[Orchestrator](/docs/models#orchestrator) | `gemini-pro-orchestrator` | ✅† |
+| [Orchestrator](/docs/models#orchestrator) | `gemini-pro-orchestrator` | ✅† |
 | ![](/assets/image/icons/models/gemini.png)[Gemini Argon](/blog/gemini-4-argon-in-google-antigravity) | `gemini-4-argon` | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini 3.8 Flash](/blog/gemini-3-8-flash-in-google-antigravity) | `gemini-3.8-flash` | ✅ |
 | ![](/assets/image/icons/models/gemini.png)[Gemini 3.7 Flash](/blog/gemini-3-7-flash-in-google-antigravity) | `gemini-3.7-flash` | ✅ |
@@ -30,7 +30,7 @@ The table below lists all **Gemini Enterprise** models and their CLI / API ident
 
 \* Available at four thinking levels (<level>): low, medium (default), high, and max (for example, claude-opus-5-5-high or claude-sonnet-5-5-max).
 
-\*\* Off by default; requires [administrator opt-in](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings#enable-third-party-models) and pay-as-you-go billing. Available on Gemini Enterprise managed in the **Google Cloud console** (with **Pay-as-you-go usage above quota** enabled first on Standard and Plus), Google Cloud project Pay As You Go via Model Garden, and on **Gemini Team plans** and **Google Workspace pay-as-you-go** via prepaid credits in the Gemini Admin Console. First-party Gemini models are enabled by default; Gemini Team plans, Workspace pay-as-you-go, and Gemini Admin Console deployments include Gemini Neon, Gemini Carbon, Gemini Helium, and Gemini Hydrogen (plus Orchestrator), while Gemini Argon and Gemini 3.8 Flash are available in the Google Cloud console and Gemini Platform API only.
+\*\* Off by default; requires [administrator opt-in](https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings#enable-third-party-models) and pay-as-you-go billing. Available on Gemini Enterprise managed in the **Google Cloud console** (with **Pay-as-you-go usage above quota** enabled first on Standard and Plus) or in the **Gemini Admin Console** (after enabling pay-as-you-go and accepting the Google Cloud third-party terms for Anthropic), on Google Cloud project Pay As You Go via Model Garden, and on **Gemini Team plans** and **Google Workspace pay-as-you-go** via prepaid credits in the Gemini Admin Console. First-party Gemini models are enabled by default; Gemini Team plans, Workspace pay-as-you-go, and Gemini Admin Console deployments include Gemini Neon, Gemini Carbon, Gemini Helium, and Gemini Hydrogen (plus Orchestrator), while Gemini Argon and Gemini 3.8 Flash are available in the Google Cloud console and Gemini Platform API only.
 
 † In Gemini Enterprise, Google Cloud project pay-as-you-go, ADC, Gemini Team plans, and Google Workspace pay-as-you-go, Orchestrator resolves planner and executor models dynamically from your administrator-enabled catalog (defaulting to Gemini Neon (High) and Gemini Helium (High), or Gemini Hydrogen (High) where Gemini Helium isn't available) and supports custom selection in local App and CLI sessions on App v2.40.0+ and CLI v1.5.28+. Earlier builds on Gemini Enterprise, Google Cloud project pay-as-you-go, and ADC fall back to Gemini Carbon (High) and Gemini Hydrogen (High).
 

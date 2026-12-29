@@ -61,7 +61,7 @@ For **work and business accounts** (Google Workspace, Gemini Team plans, Gemini 
 
 *   **Google Workspace (with or without a Gemini Team plan)**: Your administrator turns on **Pay-as-you-go** and adds prepaid credits in the [Gemini Admin Console](https://gemini.admin.google.com) (**Usage & spend**), then enables third-party models under **Developer tools > Antigravity** (see [Google Workspace accounts](/docs/workspace#set-up-pay-as-you-go)). Usage bills directly from your organization’s prepaid credit balance.
 *   **Standalone Gemini Team plans (Team Standard or Team Premium)**: Base plan quota covers Google Gemini models only. To unlock third-party models, your administrator enables **Pay-as-you-go** with prepaid credits in the [Gemini Admin Console](https://gemini.admin.google.com) (see [Gemini Team plans](/docs/teams)).
-*   **Google Cloud and Gemini Enterprise**: Connect Antigravity to an eligible Google Cloud billing project with pay-as-you-go enabled (see [Gemini Enterprise plans](/docs/enterprise) or [Gemini API](/docs/gemini-api)). For Gemini Enterprise managed in the Gemini Admin Console, administrators can enable third-party models and accept the Google Cloud third-party model terms once available.
+*   **Google Cloud and Gemini Enterprise**: Connect Antigravity to an eligible Google Cloud billing project with pay-as-you-go enabled (see [Gemini Enterprise plans](/docs/enterprise) or [Gemini API](/docs/gemini-api)). For Gemini Enterprise managed in the Gemini Admin Console, administrators enable pay-as-you-go, turn on third-party models under **Developer tools > Antigravity > Model availability**, and accept the Google Cloud third-party model terms for Anthropic.
 
 Personal Google Accounts & eligibility
 

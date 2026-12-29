@@ -36,6 +36,13 @@ Developers in the Antigravity App can choose the selected preset or a stricter o
 *   **Browser access**: Turn **Browser** on or off _(enabled by default)_, set **Browser JavaScript** (**Disabled**, **Request review**, or **Allow** \[default\]—applies to Chrome-based `/browser` sessions), and restrict agent navigation with **Allowed URLs**. Controls both the [built-in browser and browser agent](/docs/browser) in the Antigravity App and Chrome DevTools `/browser` access.
 *   **MCP servers**: Turn **MCP servers** on or off, with an optional **Allowed server configuration** JSON allowlist.
 
+### Plug-ins
+
+On **Gemini Enterprise** plans managed in the Gemini Admin Console, the **Plug-ins** card controls [agent plugins](/docs/plugins) and marketplace access _(both enabled by default)_:
+
+*   **Allow plug-ins**: Allow or block developers from adding plug-ins that bundle agents, skills, and connectors.
+*   **Marketplace**: Allow or block developers from browsing and installing plug-ins from the [marketplace](/docs/marketplace).
+
 ### Voice dictation
 
 Built-in voice dictation is available in the Antigravity App and [Antigravity CLI](/docs/cli/commands/voice) (`v1.6.0+`) for **Gemini Enterprise** plans managed in the Gemini Admin Console. Voice dictation is always on with no separate admin toggle and isn’t controlled by model allowlists.
@@ -59,14 +66,16 @@ Under **Allowed models**, choose which models developers can access:
 | Setting | Included models |
 | --- | --- |
 | **All Gemini models** _(default)_ | First-party Gemini models (**Gemini Carbon**, **Gemini Neon**, **Gemini Helium**, and **Gemini Hydrogen**). _(**Gemini Argon** is available in the Google Cloud console and Gemini Platform API only.)_ |
-| **All models, including third-party models** | First-party Gemini models plus **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)** on **Gemini Team plans** and **Google Workspace pay-as-you-go** (off by default; pay-as-you-go with prepaid credits under the [Antigravity Terms of Service](/terms), no separate Anthropic clickthrough required). Third-party models aren’t available during free trials or on Gemini Enterprise plans managed in the Gemini Admin Console—use the [Google Cloud console](/docs/enterprise) path for Enterprise third-party models. |
+| **All models, including third-party models** | First-party Gemini models plus **Claude Sonnet 5.5 (thinking)** and **Claude Opus 5.5 (thinking)** _(off by default; requires pay-as-you-go)_:  
+• **Gemini Team plans and Google Workspace pay-as-you-go**: Uses prepaid credits under the [Antigravity Terms of Service](/terms) (no separate Anthropic clickthrough required).  
+• **Gemini Enterprise (Gemini Admin Console)**: Turn on **Allow all models** or individual models under **Third-party models (Anthropic)**, enable pay-as-you-go, and accept the Google Cloud third-party model terms for Anthropic. |
 | **Only selected models** | Allow specific models and thinking levels; disallowed models are removed from the model picker. |
 
 **[Orchestrator](/docs/models#orchestrator)** appears automatically in the App and CLI under **All Gemini models** and **All models, including third-party models** (and under **Only selected models** on Gemini Enterprise whenever at least one eligible planner and one eligible executor model are allowed). Custom planner and executor selection is available in local sessions on **Antigravity App `v2.40.0+`** and **CLI `v1.5.28+`**.
 
 Third-party model billing
 
-On **Gemini Team** plans, base plan quota covers Google Gemini models only—third-party partner models such as Claude require **Pay-as-you-go** with prepaid credits enabled in the Gemini Admin Console. See [How do I access third-party models with a work account?](/docs/faq#how-can-i-access-third-party-models-with-a-work-account).
+Base plan quotas cover first-party Google Gemini models only. Third-party partner models such as Claude require **Pay-as-you-go** enabled in the Gemini Admin Console (with prepaid credits on **Gemini Team** and **Workspace** plans, or pay-as-you-go plus Google Cloud third-party model terms for Anthropic on **Gemini Enterprise**). See [How do I access third-party models with a work account?](/docs/faq#how-can-i-access-third-party-models-with-a-work-account).
 
 ## Usage, spend, and prepaid credits
 

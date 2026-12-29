@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T05:07:51Z",
+  "generated_at": "2026-12-29T06:14:54Z",
   "tool": "scripts/fetch_agy_docs.py",
   "strict_fetch": false,
   "is_degraded": false,
@@ -32,9 +32,9 @@
       "slug": "apps",
       "label": "Deploy and host apps",
       "url": "https://antigravity.google/docs/apps.md",
-      "sha256": "e868736255933caecb3ac27d74c1929290639d7549364805ba480f0e4bc28c32",
-      "bytes": 18692,
-      "fetched_at": "2026-12-28T05:07:35Z",
+      "sha256": "b07a2635b5e8f0ad92670a21ff0197a1b5d7adb67d845c100fca8bd78b1f0684",
+      "bytes": 21433,
+      "fetched_at": "2026-12-29T06:14:39Z",
       "sidebar_label": "Deploy and host apps"
     },
     "antigravity/artifacts.md": {
@@ -172,9 +172,9 @@
       "slug": "business/gemini-admin-console",
       "label": "Gemini Admin Console",
       "url": "https://antigravity.google/docs/business/gemini-admin-console.md",
-      "sha256": "251dd5c4f23bfaab3f37bec5c5413c70cba7394cdc9d1072127e66520ead2e13",
-      "bytes": 10571,
-      "fetched_at": "2026-12-27T04:42:46Z",
+      "sha256": "a6e46a295e5d4ff00a1efe2f8367526e50e840ab71d297fb9f971cdd75173a76",
+      "bytes": 11173,
+      "fetched_at": "2026-12-29T06:14:39Z",
       "sidebar_label": "Gemini Admin Console"
     },
     "antigravity/business/models.md": {
@@ -186,9 +186,9 @@
       "slug": "business/models",
       "label": "Models and hybrid execution",
       "url": "https://antigravity.google/docs/business/models.md",
-      "sha256": "82ad7d0d2ca801d568f3bb957b163ea392c8f929fce25f0a424e984d21638b65",
-      "bytes": 9007,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "28628f66931cff53eebf5a98f64da644dda4c36bd6236dfa8ee9d187c919a776",
+      "bytes": 9171,
+      "fetched_at": "2026-12-29T06:14:39Z",
       "sidebar_label": "Models and hybrid execution"
     },
     "antigravity/business/networking.md": {
@@ -242,9 +242,9 @@
       "slug": "changelog",
       "label": "Changelog",
       "url": "https://antigravity.google/docs/changelog.md",
-      "sha256": "e71f7f27174658f01f73adb9d00682e7a277780586f495475e884660662100d2",
-      "bytes": 829108,
-      "fetched_at": "2026-12-24T05:11:46Z",
+      "sha256": "1ffde1d7060d33a790f1690a74d4a1a2dbd1eb7f344b31ab4d90e7254be4fb78",
+      "bytes": 847202,
+      "fetched_at": "2026-12-29T06:14:39Z",
       "sidebar_label": "Changelog"
     },
     "antigravity/cheatsheet.md": {
@@ -816,9 +816,9 @@
       "slug": "enterprise",
       "label": "Gemini Enterprise plans",
       "url": "https://antigravity.google/docs/enterprise.md",
-      "sha256": "b1e40c4fbe79324d0bb04ec11564ffe5409ec5537639ab193a99a2bbe6e15705",
-      "bytes": 12151,
-      "fetched_at": "2026-12-24T05:11:46Z",
+      "sha256": "7431b52300a24feb58065f3fa4dd10fa4c57b5e8024dc4816e3d8b41c9123dfa",
+      "bytes": 12287,
+      "fetched_at": "2026-12-29T06:14:39Z",
       "sidebar_label": "Gemini Enterprise plans"
     },
     "antigravity/faq.md": {
@@ -830,9 +830,9 @@
       "slug": "faq",
       "label": "FAQ",
       "url": "https://antigravity.google/docs/faq.md",
-      "sha256": "9d497e2d14dff32d9b6dbc42e149e263353d6e747b6f46bb661ef3f781270b17",
-      "bytes": 20689,
-      "fetched_at": "2026-12-27T04:42:46Z",
+      "sha256": "b9b8b0345be782923f37928315669d43a13280ac848351ab549dad12a87e8b03",
+      "bytes": 20769,
+      "fetched_at": "2026-12-29T06:14:39Z",
       "sidebar_label": "FAQ"
     },
     "antigravity/features.md": {
@@ -1390,9 +1390,9 @@
       "slug": "marketplace",
       "label": "Marketplace",
       "url": "https://antigravity.google/docs/marketplace.md",
-      "sha256": "b1a6d6496a8d13d106f9ac167c43202af6d30c66c1cf897ce72e34d65077c270",
-      "bytes": 85983,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "512a1b2b112fcb5952a1adf1a93d162dd9a989ca1ab27d584b80cb4a9fee8c9d",
+      "bytes": 86482,
+      "fetched_at": "2026-12-29T06:14:39Z",
       "sidebar_label": "Marketplace"
     },
     "antigravity/mcp-apps.md": {
@@ -1544,9 +1544,9 @@
       "slug": "models",
       "label": "Choose a model",
       "url": "https://antigravity.google/docs/models.md",
-      "sha256": "f2ac2a542efb85aa553878461e3e2daf7b9b09843dc4c1c2df1f5c803e251891",
-      "bytes": 24446,
-      "fetched_at": "2026-12-26T04:54:50Z",
+      "sha256": "f3fa3739e7c19bfc8d9244b7e17a95ea9ecdcade3ef55bfd4a58177786156393",
+      "bytes": 24398,
+      "fetched_at": "2026-12-29T06:14:39Z",
       "sidebar_label": "Choose a model"
     },
     "antigravity/overview.md": {
@@ -1990,9 +1990,9 @@
       "slug": "settings",
       "label": "Settings",
       "url": "https://antigravity.google/docs/settings.md",
-      "sha256": "0541daae8e39920ba6cd24d0986f721223e671131ab9146ba7a618376de71ff8",
-      "bytes": 67673,
-      "fetched_at": "2026-12-28T05:07:35Z",
+      "sha256": "cb909744439c3b71196f605f7c987eac8341ec820a9398c5ed680907741b48b4",
+      "bytes": 67495,
+      "fetched_at": "2026-12-29T06:14:39Z",
       "sidebar_label": "Settings"
     },
     "antigravity/side-panel.md": {

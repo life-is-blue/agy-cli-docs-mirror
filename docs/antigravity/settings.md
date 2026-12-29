@@ -25,7 +25,7 @@ If you have an active project open, clicking **Settings** opens that project’s
 
 Global settings in the Antigravity App are grouped into three sidebar sections—**Preferences**, **Agent**, and **System**—along with **Account** and **Give Feedback** at the bottom of the sidebar and per-project overrides for individual workspaces. Switch tabs below and select any region to highlight what it controls:
 
-### General
+#### General
 
 ![Settings > General in the Antigravity App showing Search settings and the Preferences, Agent, and System sidebar alongside Interface Layout (Knowledge Work and Software Engineering), Input Box, and Application controls](/assets/image/docs/settings/settings-general.png?v=31f2dceb)
 
@@ -36,7 +36,7 @@ General settings cover Search settings in the sidebar, Knowledge Work vs. Softwa
 * **Input box:** Configure queued messages and choose Enter or Cmd/Ctrl + Enter to send. ([Common settings](#common-app-settings))
 * **Account and feedback:** Switch plans, hide name and email, toggle telemetry, or send feedback. ([Data collection](#data-collection-settings))
 
-### Appearance
+#### Appearance
 
 ![Settings > Appearance in the Antigravity App showing Chat conversation steps, Language (System default), Theme, Contrast, Font, Font size, and Dark Theme preset controls](/assets/image/docs/settings/settings-appearance.png?v=17234328)
 
@@ -47,7 +47,7 @@ Appearance controls conversation step verbosity, display language, theme, contra
 * **Theme, contrast, and font:** Set system, light, or dark mode, contrast level, font family, and UI font size. ([Custom themes](/docs/themes?tab=app))
 * **Theme presets:** Pick a built-in dark or light preset or select a custom theme plugin. ([Theme docs](/docs/themes?tab=app))
 
-### Permissions
+#### Permissions
 
 ![Settings > Permissions in the Antigravity App showing Global Permissions with Permission preset, Tool permissions, and Network access rules](/assets/image/docs/settings/settings-permissions.png?v=6571a1c4)
 
@@ -57,7 +57,7 @@ Global permissions set the default autonomy preset and open granular tool and ne
 * **Tool permissions:** Manage allow and deny rules for file, terminal, and MCP tools. ([Agent permissions](/docs/permissions))
 * **Network access rules:** Allow or block specific URLs when the agent reads web content. ([Network rules](/docs/permissions))
 
-### Browser
+#### Browser
 
 ![Settings > Browser in the Antigravity App showing Built-in Browser preferences (Open links in, Download location, Browsing data Manage and Clear) and Browser Subagent execution policy and actuation rules](/assets/image/docs/settings/settings-browser.png?v=489def5b)
 
@@ -66,7 +66,7 @@ Browser settings separate built-in link, download, and browsing data controls fr
 * **Built-in browser:** Choose where clicked links open, set your download folder, and manage or clear browsing data. ([Browser docs](/docs/browser#configure-browser-settings))
 * **Browser subagent:** Control JavaScript execution policy and allowed or denied actuation URLs. ([Browser subagent](/docs/browser#configure-browser-settings))
 
-### Environments
+#### Environments
 
 ![Settings > Environments in the Antigravity App showing the Remote Control section with Enable Remote Control toggled on, Device name, and the pairing QR code](/assets/image/docs/remote-control-settings-environments.png?v=6b9376d5)
 
@@ -180,19 +180,36 @@ The Antigravity App can automatically match your operating system’s display la
 
 The Antigravity App and Antigravity Web interface support 30 languages:
 
-| A–G | H–P | R–V |
-| --- | --- | --- |
-| Bengali | Hindi | Romanian |
-| Chinese (Simplified) | Indonesian | Russian |
-| Chinese (Traditional) | Italian | Sinhala |
-| Czech | Japanese | Spanish (Latin America) |
-| Dutch | Kazakh | Spanish (Spain) |
-| English | Korean | Swedish |
-| Filipino | Malay | Thai |
-| Finnish | Polish | Turkish |
-| French | Portuguese (Brazil) | Ukrainian |
-| German |  | Uzbek |
-|  |  | Vietnamese |
+*   Bengali
+*   Chinese (Simplified)
+*   Chinese (Traditional)
+*   Czech
+*   Dutch
+*   English
+*   Filipino
+*   Finnish
+*   French
+*   German
+*   Hindi
+*   Indonesian
+*   Italian
+*   Japanese
+*   Kazakh
+*   Korean
+*   Malay
+*   Polish
+*   Portuguese (Brazil)
+*   Romanian
+*   Russian
+*   Sinhala
+*   Spanish (Latin America)
+*   Spanish (Spain)
+*   Swedish
+*   Thai
+*   Turkish
+*   Ukrainian
+*   Uzbek
+*   Vietnamese
 
 ### Context and quota indicator
 
@@ -228,7 +245,7 @@ The native **Antigravity Mobile** apps use mobile-tailored Settings screens focu
 
 Switch between **Settings** and **Connected machines** below and select any region to inspect what it controls on Android:
 
-### Settings
+#### Settings
 
 ![Antigravity Mobile Settings on Android showing the Google Account card, Manage plugins, Appearance, Data & privacy telemetry and Terms of Service, and About diagnostics](/assets/image/docs/settings/mobile-settings-android-overview.jpg?v=5cce4342)
 
@@ -239,7 +256,7 @@ Settings on Android opens as a full-screen sheet with dedicated cards for Accoun
 * **Data & privacy:** Toggle Enable telemetry and review Terms of Service. ([Mobile overview](/docs/mobile/overview))
 * **About and diagnostics:** Check Version, open How Remote Agents work, send feedback, copy debug info, or view open source licenses. ([Mobile workflows](/docs/mobile/workflows))
 
-### Connected machines
+#### Connected machines
 
 ![Connected machines section inside Android Settings showing the QR scanner button, Require authentication toggle, and paired computers with Retry actions](/assets/image/docs/settings/mobile-settings-android-connected.jpg?v=225b8670)
 
@@ -260,7 +277,7 @@ Connected machines appears inline inside Settings on Android so you can scan pai
 
 Switch between **Settings** and **Connected Machines** below and select any region to inspect what it controls on iOS and iPadOS:
 
-### Settings
+#### Settings
 
 ![Antigravity Mobile Settings on iOS showing the Account card, grouped Usage, Plugins, Appearance, and Notifications rows, Data & privacy, About, and Sign out](/assets/image/docs/settings/mobile-settings-ios-overview.jpg?v=523b1cc2)
 
@@ -271,7 +288,7 @@ Settings on iOS and iPadOS groups Usage, Plugins, Appearance, and Notifications 
 * **Data & privacy:** Toggle Enable telemetry for interaction, usage, and diagnostic data. ([Mobile overview](/docs/mobile/overview))
 * **About and Sign out:** Check the Antigravity version, view How Remote Agents work, send feedback, copy debug info, or sign out. ([Mobile workflows](/docs/mobile/workflows))
 
-### Connected Machines
+#### Connected Machines
 
 ![Connected Machines sub-screen in iOS Settings showing the top-right + pairing button, Require authentication toggle for Face ID, Touch ID, or passcode, and paired computers with Reconnect and Retry buttons](/assets/image/docs/settings/mobile-settings-ios-connected.jpg?v=5b29cb99)
 
@@ -443,8 +460,6 @@ Note
 
 The interactive settings panel (`/config`) and `settings.json` allow you to customize the CLI’s behavior across several categories. Each option lists its `settings.json` key in parentheses. For one table of every key with its type and default, refer to the [CLI reference](/docs/cli/reference#configuration-keys-settingsjson).
 
-**5 settings:**
-
 #### Safety and permissions
 
 Manage how the agent interacts with your system and codebase:
@@ -469,8 +484,6 @@ Manage how the agent interacts with your system and codebase:
 Note
 
 `auto` mode is available on **macOS, Linux, and Windows** for individual accounts and [Google Cloud project pay-as-you-go](/docs/gemini-api) (it isn’t available on organization-managed [Google Workspace](/docs/workspace) or [Gemini Enterprise](/docs/business/security) accounts yet). If `agentMode` is set to `auto` where `auto` isn’t available, the CLI starts in `default` mode. If the sandbox isn’t available on your machine (for example, on Windows 10, earlier Windows 11 builds, or Linux hosts and some containers that block unprivileged user namespaces), Sandbox Mode has no effect, `/config` hides it along with `proceed-in-sandbox` and `auto`, and a saved `proceed-in-sandbox` behaves like `request-review`.
-
-**7 settings:**
 
 #### Display and rendering
 
@@ -503,8 +516,6 @@ Customize the visual experience of the TUI:
     ![Antigravity CLI showing opt-in usage indicators with ctx 3% on the bottom prompt divider and a 96% quota bar with a 5h reset countdown next to Gemini Helium in the status line](/assets/image/docs/cli/usage-indicators-statusline.png)
     
 
-**6 settings:**
-
 #### Editor and notifications
 
 Configure integrations with your host environment:
@@ -515,8 +526,6 @@ Configure integrations with your host environment:
 *   **Notifications (`notifications`)**: When enabled (`on`), rings the terminal bell and shows a desktop notification when the agent needs your approval or an answer, or finishes its turn. Off by default.
 *   **Terminal progress bar (`AGY_CLI_OSC94`)**: Automatically emits OSC 9;4 progress bar sequences in supported terminals (**Ghostty**, **iTerm2 3.6.6+**, **Windows Terminal**, and **ConEmu** locally; **Ghostty** and **iTerm2 3.6.6+** over SSH) so your terminal tab or taskbar shows when a session needs input, hits an error, or is capturing voice. Skipped inside terminal multiplexers (`tmux`, `screen`, Zellij, `shpool`) and unknown terminals. There is no `/config` setting; override auto-detection with `AGY_CLI_OSC94=on` or `AGY_CLI_OSC94=off`. Refer to [Terminal progress bar (OSC 9;4)](/docs/cli/statusline#terminal-progress-bar-osc-94) for the full state mapping.
 *   **Terminal graphics (`AGY_CLI_GRAPHICS`)**: Overrides auto-detection for inline terminal graphics (replaces the older `CLI_GRAPHICS` variable). Set `AGY_CLI_GRAPHICS=kitty` or `AGY_CLI_GRAPHICS=iterm2` to force a graphics protocol, or set `off`, `none`, `false`, or `0` to disable inline graphics. Inside `tmux` 3.3+, auto-detection leaves inline graphics off; to enable opt-in Kitty graphics passthrough, add `set -g allow-passthrough on` to your `tmux` configuration and launch with `AGY_CLI_GRAPHICS=kitty`.
-
-**4 settings:**
 
 #### Conversations
 
@@ -530,8 +539,6 @@ Control how follow-up messages are sent and how past conversations are listed:
     *   `attach`: Attaches to a running shared CLI server when one is active; otherwise stays standalone.
     *   `auto-start`: Attaches to a running shared CLI server, or starts one in the background when inactive (falling back to standalone if startup fails).
 
-**4 settings:**
-
 #### AI credits and feedback
 
 Manage usage, tips, and telemetry:
@@ -540,8 +547,6 @@ Manage usage, tips, and telemetry:
 *   **Enable Telemetry**: When enabled (`on`), the CLI collects usage data to help Google improve Antigravity. This choice is saved with your account instead of in `settings.json`, and it’s always off for business accounts.
 *   **Show Tips (`showTips`)**: Toggles the display of helpful usage tips while the agent is generating responses. On by default.
 *   **Show Feedback Survey (`showFeedbackSurvey`)**: Enables periodic brief surveys after task completions to help improve the experience. On by default.
-
-**8 settings:**
 
 ### Settings available only in settings.json
 
@@ -578,8 +583,6 @@ Allow, ask, and deny rules for the agent’s tools. Each rule is an `action(targ
 
 These are the rules in the **Global** scope of [`/permissions`](/docs/cli/commands/permissions). The CLI combines them with the rules in the **Project** and **Shared** scopes.
 
-**5 settings:**
-
 #### `statusLine` and `title`
 
 Run your own script to draw the status line below the prompt box, or to set the terminal window title. Both keys take an object with these properties:
@@ -609,14 +612,10 @@ Sends network traffic from sandboxed terminal commands through your own HTTP pro
 
 Set `address` (the proxy’s `host:port`) together with `certFile` (the proxy’s CA certificate), and `username` together with `password` if your proxy needs them. If either pair is incomplete, the CLI ignores `sandboxProxy`.
 
-**2 settings:**
-
 #### `customModelsConfig` and `gcp`
 
 *   **`customModelsConfig`**: Adds models to `/model` when you use a [Gemini API key](/docs/install#using-a-gemini-api-key). The CLI reads it only when `modelProvider` is `"gemini"` and `GEMINI_API_KEY` is set, and ignores it when you sign in with a Google Account. Each entry under `customModels` needs a `modelName` in the form `gemini-api://<base_url>/models/<model>`, and can set a `label` for `/model`.
 *   **`gcp`**: Saved by the **Use a Google Cloud project** sign-in option: `project` is the project ID, and `location` is `global`, `us`, or `eu`. The CLI uses them to fill in the next sign-in, so you don’t need to edit them.
-
-**2 settings:**
 
 #### `orchestrator`
 
@@ -633,8 +632,6 @@ Configures the models that Orchestrator mode uses for planning and execution. Le
 
 *   **`planner`** (string, default `""`): Model label or ID for the Orchestrator planner role.
 *   **`executor`** (string, default `""`): Model label or ID for the Orchestrator executor role.
-
-**5 settings:**
 
 #### `voice`
 

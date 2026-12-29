@@ -1878,6 +1878,18 @@ Deploy, configure, monitor, and troubleshoot apps, databases, and infrastructure
 
 [Docs](https://docs.railway.com/agents "Docs / repository")
 
+### Relativity aiR
+
+Partner
+
+Business
+
+Connect Antigravity to your Relativity aiR instance through the Relativity MCP server. Search and manage workspaces, matters, users and usage reports with your own Relativity permissions.
+
+[Open in Antigravity](antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/relativity "Open Relativity aiR in the Antigravity App")
+
+[Docs](https://help.relativity.com/RelativityaiR/Content/Relativity/MCP/Google_Gemini.htm "Docs / repository")
+
 ### Remote Desktop Commander
 
 Partner
