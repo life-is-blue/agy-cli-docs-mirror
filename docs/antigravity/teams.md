@@ -14,13 +14,13 @@ Team Standard
 
 Per-seat subscription with per-user quota (shared with Gemini agent) for teams getting started.
 
-[Buy Team Standard →](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtstandard)
+[Get Team Standard →](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtstandard)
 
 Team Premium
 
 Per-seat subscription with **5x more usage** per user for high-volume engineering teams.
 
-[Buy Team Premium →](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtpremium)
+[Get Team Premium →](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtpremium)
 
 | Feature | How it works |
 | --- | --- |
@@ -32,7 +32,7 @@ Per-seat subscription with **5x more usage** per user for high-volume engineerin
 
 1.  **Subscribe to Team Standard or Team Premium**
     
-    Choose **[Buy Team Standard](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtstandard)** or **[Buy Team Premium](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtpremium)** and sign in with your `@yourcompany.com` work email. No existing Google Workspace subscription or Google Cloud project is required.
+    Choose **[Get Team Standard](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtstandard)** or **[Get Team Premium](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtpremium)** and sign in with your `@yourcompany.com` work email. No existing Google Workspace subscription or Google Cloud project is required.
     
 2.  **Confirm Antigravity access is turned on**
     

@@ -19,10 +19,7 @@ Make sure you are using the desktop **Antigravity App**. If you have not install
 On a personal Google Account in the Antigravity App, turn on **Knowledge Work** during setup or anytime in Settings:
 
 *   At first launch, Antigravity asks what best describes your work. Picking **Knowledge Work**, **Science**, **Design**, or **Other** opens the **Knowledge Work** layout automatically. Selecting **Knowledge Work** also adds three optional starter prompts above the Home message box (for Google Calendar, Google Drive, and Google Slides). Clicking one installs its matching app connection (called a **plugin** in Antigravity) if needed and fills in a ready-to-edit message without sending it.
-*   Already signed in? Open **Settings** at the bottom of the left sidebar (or press Cmd + , on macOS, Ctrl + , on Windows and Linux), choose **General** > **Interface Layout**, and select **Knowledge Work**. Open and new conversations update right away with no restart. You can also switch between light and dark themes under **Settings**
-    
-    > **Appearance**.
-    
+*   Already signed in? Open **Settings** at the bottom of the left sidebar (or press Cmd + , on macOS, Ctrl + , on Windows and Linux), choose **General** > **Interface Layout**, and select **Knowledge Work**. Open and new conversations update right away with no restart. You can also switch between light and dark themes under **Settings** > **Appearance**.
 
 Two ways to turn on Knowledge Work in the Antigravity App: selecting Knowledge Work in the first-launch role picker (Flow 1), or switching later under Settings > General > Interface Layout (Flow 2).
 

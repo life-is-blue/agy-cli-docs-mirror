@@ -9,7 +9,7 @@ Use Google Antigravity with your Google Workspace `@yourcompany.com` account—n
 
 Prefer predictable per-seat usage instead of (or stacked with) Workspace pay-as-you-go? Subscribe directly and manage seats in the Gemini Admin Console—no Google Cloud setup required:
 
-*   **[Buy Team Standard](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtstandard)** or **[Buy Team Premium](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtpremium)** (5x more usage; see [Plans and pricing](/pricing?tab=business)).
+*   **[Get Team Standard](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtstandard)** or **[Get Team Premium](https://workspace.google.com/solutions/routing?uj=agy&uj=entrypoint-xpaxs-agymarketinggtpremium)** (5x more usage; see [Plans and pricing](/pricing?tab=business)).
 *   **Shared per-user quota**: Each seat includes a per-user quota shared between Antigravity and Gemini agent.
 *   **Terms and privacy**: Governed by the [Antigravity Terms of Service](/terms) and [Google Privacy Policy](/privacy); by default, data processed by Antigravity in Gemini Team plans is not used to train AI models.
 

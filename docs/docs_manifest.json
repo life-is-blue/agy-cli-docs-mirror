@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T06:14:54Z",
+  "generated_at": "2026-12-30T05:20:39Z",
   "tool": "scripts/fetch_agy_docs.py",
   "strict_fetch": false,
   "is_degraded": false,
@@ -1096,9 +1096,9 @@
       "slug": "ide/workflows",
       "label": "Workflows",
       "url": "https://antigravity.google/docs/ide/workflows.md",
-      "sha256": "2c4f642e0c93a678d30dac58d203761f7c60129cb96c50951b1db695f503c4c8",
-      "bytes": 2371,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "ffae75bb3e4f3e9107ca8949feb6975ee91baf1b34947f64eff7c665faf04839",
+      "bytes": 2376,
+      "fetched_at": "2026-12-30T05:20:16Z",
       "sidebar_label": "Workflows"
     },
     "antigravity/implementation-plan.md": {
@@ -1194,9 +1194,9 @@
       "slug": "learn/build-cozy-main-street",
       "label": "Build and host your own shareable main street",
       "url": "https://antigravity.google/docs/learn/build-cozy-main-street.md",
-      "sha256": "5cd3e5713965d0b27d3943ab3a6b02ba21ac2233b89cfe736adede6c3aa148bb",
-      "bytes": 27623,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "2710edc43784561ba5bd5a19e89aee21a9fdd9ed9aaef0a152a2f713b9d92eb1",
+      "bytes": 27625,
+      "fetched_at": "2026-12-30T05:20:16Z",
       "sidebar_label": "Build and host your own shareable main street"
     },
     "antigravity/learn/build-interactive-quarterly-review.md": {
@@ -1320,9 +1320,9 @@
       "slug": "learn/knowledge-work",
       "label": "Getting started with Knowledge Work",
       "url": "https://antigravity.google/docs/learn/knowledge-work.md",
-      "sha256": "75520a90cec015bbb318303fe5479fba0f4126172b132bdf535bd60f389162b6",
-      "bytes": 20589,
-      "fetched_at": "2026-12-27T04:42:46Z",
+      "sha256": "586052ca07f4e6866eb487e6e09f11b86b372f9ac1c5a47777ace28d40de36c5",
+      "bytes": 20575,
+      "fetched_at": "2026-12-30T05:20:16Z",
       "sidebar_label": "Getting started with Knowledge Work"
     },
     "antigravity/learn/permissions-and-unattended-runs.md": {
@@ -1390,9 +1390,9 @@
       "slug": "marketplace",
       "label": "Marketplace",
       "url": "https://antigravity.google/docs/marketplace.md",
-      "sha256": "512a1b2b112fcb5952a1adf1a93d162dd9a989ca1ab27d584b80cb4a9fee8c9d",
-      "bytes": 86482,
-      "fetched_at": "2026-12-29T06:14:39Z",
+      "sha256": "94c19fce0d87d320da89478357b114cc0d969492e44c924f4833480a7ccfd5ba",
+      "bytes": 21088,
+      "fetched_at": "2026-12-30T05:20:16Z",
       "sidebar_label": "Marketplace"
     },
     "antigravity/mcp-apps.md": {
@@ -1544,9 +1544,9 @@
       "slug": "models",
       "label": "Choose a model",
       "url": "https://antigravity.google/docs/models.md",
-      "sha256": "f3fa3739e7c19bfc8d9244b7e17a95ea9ecdcade3ef55bfd4a58177786156393",
-      "bytes": 24398,
-      "fetched_at": "2026-12-29T06:14:39Z",
+      "sha256": "d0bc27221a98991e52bfc4d382fcdb51028c5881f2c42b024fe8cff1a3f5a850",
+      "bytes": 24400,
+      "fetched_at": "2026-12-30T05:20:16Z",
       "sidebar_label": "Choose a model"
     },
     "antigravity/overview.md": {
@@ -2102,9 +2102,9 @@
       "slug": "teams",
       "label": "Gemini Team plans",
       "url": "https://antigravity.google/docs/teams.md",
-      "sha256": "c02a017d9821985fe07b913511beac931634ed2d12fc01e9a3cef9cf259a300c",
+      "sha256": "ed886a123236bb445471e13f67ca02355b26a48e93bcd7b9ca26cd79a9881a71",
       "bytes": 6973,
-      "fetched_at": "2026-12-24T05:11:46Z",
+      "fetched_at": "2026-12-30T05:20:16Z",
       "sidebar_label": "Gemini Team plans"
     },
     "antigravity/teamwork.md": {
@@ -2130,9 +2130,9 @@
       "slug": "themes",
       "label": "Custom themes",
       "url": "https://antigravity.google/docs/themes.md",
-      "sha256": "c37d04baf7300fff9f59397707753fbcc2cf74f553bebf2213445e7ec47f9ba9",
-      "bytes": 20447,
-      "fetched_at": "2026-12-28T05:07:35Z",
+      "sha256": "ee9cd41e6ab059d8bd979d99e0b98bed8fad9ca85ecc7ae0d1351472291fd012",
+      "bytes": 20445,
+      "fetched_at": "2026-12-30T05:20:16Z",
       "sidebar_label": "Custom themes"
     },
     "antigravity/troubleshooting.md": {
@@ -2200,9 +2200,9 @@
       "slug": "workspace",
       "label": "Google Workspace accounts",
       "url": "https://antigravity.google/docs/workspace.md",
-      "sha256": "6b05f5333438128bf8eb468739f701091e7b36d94d678e9bc03b8621ccee38e4",
+      "sha256": "7a3c9e88d3b5cc8956ea70240badd110c6f800912c6abd95dbeaccd29e8c7ace",
       "bytes": 16513,
-      "fetched_at": "2026-12-26T04:54:50Z",
+      "fetched_at": "2026-12-30T05:20:16Z",
       "sidebar_label": "Google Workspace accounts"
     }
   }

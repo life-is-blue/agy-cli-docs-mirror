@@ -206,4 +206,4 @@ Your Gemini API key is stored locally on your computer. The full key is write-on
 
 Antigravity uses other models for various parts of the stack that aren’t customizable:
 
-*   **[Nano Banana 2](/blog/nano-banana-pro)**: Used by the generative image tool when the agent produces a UI mockup, generates images to populate a web page or application, creates system or architecture diagrams, or performs other generative image tasks.
+*   **[Nano Banana Pro](/blog/nano-banana-pro)**: Used by the generative image tool when the agent produces a UI mockup, generates images to populate a web page or application, creates system or architecture diagrams, or performs other generative image tasks.

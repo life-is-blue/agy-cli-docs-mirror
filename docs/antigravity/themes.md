@@ -189,7 +189,7 @@ You can also ask the agent directly in Antigravity CLI chat to design and write 
 Create a custom dark CLI theme called "Amber Dusk" in ~/.gemini/antigravity-cli/themes/amber-dusk.json with a deep warm charcoal background, amber accents, teal links, and paintScreen enabled.
 ```
 
-Generating the Amber Dusk custom color scheme in Antigravity CLI with Gemini 4 Neon and activating it live from the /theme Color Scheme picker.
+Generating the Amber Dusk custom color scheme in Antigravity CLI with Gemini Neon and activating it live from the /theme Color Scheme picker.
 
 ### Create a theme file
 
