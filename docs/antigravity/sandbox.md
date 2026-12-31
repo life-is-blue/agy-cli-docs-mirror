@@ -156,9 +156,9 @@ The sandbox is built on native operating system primitives, so there are no virt
 | **`enableTerminalSandbox`** | `boolean` (`false`) | Runs agent commands inside the sandbox (`auto` mode turns this on automatically). |
 | **`toolPermission`** | `string` (`"request-review"`) | Outside `auto` mode, `"proceed-in-sandbox"` runs sandboxed commands automatically and asks before commands outside it ([Settings](/docs/settings)). |
 
-Note
+Auto availability
 
-`auto` mode is available on **macOS, Linux, and Windows** for personal accounts and [Google Cloud project pay-as-you-go](/docs/gemini-api) when the sandbox is available.
+`auto` mode requires the terminal sandbox on **macOS, Linux, and Windows**. It is available on personal accounts, [Google Cloud pay-as-you-go](/docs/gemini-api), and [Gemini Team](/docs/teams) or [Google Workspace pay-as-you-go](/docs/workspace) organizations whose [Gemini Admin Console](/docs/business/gemini-admin-console) **Permission preset** allows **Auto** or **Turbo** (default is **Auto**). It isn’t available on Google Cloud console-managed [Gemini Enterprise](/docs/enterprise) accounts.
 
 #### CLI flags
 
@@ -187,6 +187,73 @@ The following applies if the sandbox isn’t available on your machine (for exam
 *   `/config` hides **Sandbox Mode**, `proceed-in-sandbox`, and `auto`.
 
 Your saved settings aren’t changed, so they take effect once the sandbox is available.
+
+##### Ubuntu AppArmor user namespace restriction
+
+On Ubuntu 24.04 and later (and other Linux hosts where `kernel.unprivileged_userns_clone = 1` and `kernel.apparmor_restrict_unprivileged_userns = 1`), AppArmor strips capabilities inside new unprivileged user namespaces.
+
+**How to diagnose**
+
+1.  Check the CLI logs in `~/.gemini/antigravity-cli/cli.log` (or `~/.gemini/antigravity-cli/log/cli-*.log`) for `Terminal sandbox unavailable` (for example, `Terminal sandbox unavailable: AppArmor restricts unprivileged user namespaces`).
+    
+2.  Confirm the kernel sysctl values and test unprivileged user namespaces directly:
+    
+    ```bash
+    sysctl kernel.unprivileged_userns_clone kernel.apparmor_restrict_unprivileged_userns
+    unshare --user --map-root-user true
+    ```
+    
+
+When AppArmor blocks unprivileged user namespaces, `kernel.apparmor_restrict_unprivileged_userns` is `1` and `unshare` fails with `write failed /proc/self/uid_map: Operation not permitted`.
+
+**Recommended fix (scoped AppArmor profile for `agy` only)**
+
+Grant `userns` permission to the `agy` binary without relaxing AppArmor for other processes:
+
+1.  Resolve the real `agy` executable path, because AppArmor matches the resolved binary target rather than symlinks:
+    
+    ```bash
+    readlink -f "$(command -v agy)"
+    ```
+    
+2.  Create `/etc/apparmor.d/agy`, replacing `/path/to/agy` with the resolved path from step 1:
+    
+    ```text
+    abi <abi/4.0>,
+    include <tunables/global>
+    
+    profile agy /path/to/agy flags=(unconfined) {
+      userns,
+      include if exists <local/agy>
+    }
+    ```
+    
+3.  Load the profile and verify that AppArmor lists it:
+    
+    ```bash
+    sudo apparmor_parser -r /etc/apparmor.d/agy
+    sudo aa-status | grep agy
+    ```
+    
+4.  Restart `agy` (and run `agy server restart` if you use a shared local `agy server`) and open `/config` to confirm that **Sandbox Mode** appears, `proceed-in-sandbox` appears under **Tool Permission**, and `auto` appears under **Agent Mode** (for eligible accounts, see [CLI configuration](#cli-configuration)).
+    
+
+Note
+
+If an `agy` upgrade moves the resolved binary to a new path, update the path in `/etc/apparmor.d/agy` and reload the profile with `sudo apparmor_parser -r /etc/apparmor.d/agy`.
+
+**Alternative (dedicated development hosts or VMs only)**
+
+On a dedicated development host or VM, disable the restriction persistently and apply it immediately:
+
+```bash
+echo 'kernel.apparmor_restrict_unprivileged_userns = 0' | sudo tee /etc/sysctl.d/20-apparmor-donotrestrict.conf
+sudo sysctl -p /etc/sysctl.d/20-apparmor-donotrestrict.conf
+```
+
+Caution
+
+Setting `kernel.apparmor_restrict_unprivileged_userns = 0` weakens the system-wide AppArmor user namespace mitigation for all processes on the host. Use the scoped `/etc/apparmor.d/agy` profile instead on shared or general-purpose machines.
 
 ### CLI permissions integration
 

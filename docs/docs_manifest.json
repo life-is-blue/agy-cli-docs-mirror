@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T05:20:39Z",
+  "generated_at": "2026-12-31T05:22:48Z",
   "tool": "scripts/fetch_agy_docs.py",
   "strict_fetch": false,
   "is_degraded": false,
@@ -242,9 +242,9 @@
       "slug": "changelog",
       "label": "Changelog",
       "url": "https://antigravity.google/docs/changelog.md",
-      "sha256": "1ffde1d7060d33a790f1690a74d4a1a2dbd1eb7f344b31ab4d90e7254be4fb78",
-      "bytes": 847202,
-      "fetched_at": "2026-12-29T06:14:39Z",
+      "sha256": "4dbc83f9baad6af5c03fa122ce9576eb4c9194f846a6cddeb1fd5c5dfe0cdaf2",
+      "bytes": 978523,
+      "fetched_at": "2026-12-31T05:22:29Z",
       "sidebar_label": "Changelog"
     },
     "antigravity/cheatsheet.md": {
@@ -1696,9 +1696,9 @@
       "slug": "sandbox",
       "label": "Terminal sandbox",
       "url": "https://antigravity.google/docs/sandbox.md",
-      "sha256": "1c1a647976ed578149d5cab4a39e2263cbf3a9c6b54e88b93925b29f200f872a",
-      "bytes": 16703,
-      "fetched_at": "2026-12-25T04:56:46Z",
+      "sha256": "61a77d712a1e66c383feb55669f53a744888de253ce6e1a5415f88dbaef1564f",
+      "bytes": 19913,
+      "fetched_at": "2026-12-31T05:22:29Z",
       "sidebar_label": "Terminal sandbox"
     },
     "antigravity/screenshots.md": {
