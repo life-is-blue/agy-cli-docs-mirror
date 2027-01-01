@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T05:22:48Z",
+  "generated_at": "2027-01-01T05:44:21Z",
   "tool": "scripts/fetch_agy_docs.py",
   "strict_fetch": false,
   "is_degraded": false,
@@ -242,9 +242,9 @@
       "slug": "changelog",
       "label": "Changelog",
       "url": "https://antigravity.google/docs/changelog.md",
-      "sha256": "4dbc83f9baad6af5c03fa122ce9576eb4c9194f846a6cddeb1fd5c5dfe0cdaf2",
-      "bytes": 978523,
-      "fetched_at": "2026-12-31T05:22:29Z",
+      "sha256": "89355218d32352cbf987f3ad9350821e595c347563754c5a31a3bcf7adb0f4c6",
+      "bytes": 1002717,
+      "fetched_at": "2027-01-01T05:44:09Z",
       "sidebar_label": "Changelog"
     },
     "antigravity/cheatsheet.md": {
