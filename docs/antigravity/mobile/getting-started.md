@@ -22,6 +22,8 @@ Select your mobile operating system below:
     
     [](https://play.google.com/store/apps/details?id=com.google.android.apps.antigravity&referrer=utm_source%3Dantigravity%26utm_medium%3Dqr%26utm_campaign%3Dantigravity_mobile%26utm_content%3Ddocs_mobile)Google Play
     
+    [Not available in your region→](/docs/faq/#mobile-regional-availability)
+    
     Google Play serves both Android mobile devices (phones, foldables, and tablets) and Googlebook desktop from the same listing (`com.google.android.apps.antigravity`), automatically matching your device form factor.
     
 2.  Open **Antigravity** and choose your personal Google Account or eligible [Google Workspace](/docs/workspace) account (for example, tap **Continue as <name>**).
@@ -41,6 +43,8 @@ Select your mobile operating system below:
     iOS and iPadOS
     
     [](https://apps.apple.com/app/google-antigravity/id6825611661?pt=9008&ct=agy-mobile-docs-mobile-qr&mt=8)App Store
+    
+    [Not available in your region→](/docs/faq/#mobile-regional-availability)
     
 2.  Open **Antigravity** and tap **Continue with Google** with your personal Google Account or eligible [Google Workspace](/docs/workspace) account.
     

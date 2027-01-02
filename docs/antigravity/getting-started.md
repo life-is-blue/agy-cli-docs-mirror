@@ -142,7 +142,7 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     **Android:**
     
-    [Get it on Google Play](https://play.google.com/store/apps/details?id=com.google.android.apps.antigravity) · [Mobile setup guide](/docs/mobile/getting-started/)
+    [Get it on Google Play](https://play.google.com/store/apps/details?id=com.google.android.apps.antigravity) · [Not available in your region→](/docs/faq/#mobile-regional-availability) · [Mobile setup guide](/docs/mobile/getting-started/)
     
     **Requirements:** Android 14 or later (phones, foldables, and tablets; personal Google Account or eligible Google Workspace account)
     
@@ -150,7 +150,7 @@ Using a `@yourcompany.com` Google Workspace or work account? See [Google Workspa
     
     **iOS and iPadOS:**
     
-    [Download on the App Store](https://apps.apple.com/app/google-antigravity/id6825611661) · [Mobile setup guide](/docs/mobile/getting-started/?os=ios)
+    [Download on the App Store](https://apps.apple.com/app/google-antigravity/id6825611661) · [Not available in your region→](/docs/faq/#mobile-regional-availability) · [Mobile setup guide](/docs/mobile/getting-started/?os=ios)
     
     **Requirements:** iOS 26 or later / iPadOS 26 or later (iPhone, iPhone Duo, and iPad; personal Google Account or eligible Google Workspace account)
     

@@ -26,7 +26,7 @@ Inspect Review diffs, Files, Terminal, Plugins, and generated Walkthrough or Imp
 
 ### Implementation plans
 
-![Antigravity App showing an Implementation Plan artifact with proposed code diff beside the conversation stream and Proceed approval button](/assets/image/docs/getting-started-redesign/app-implementation-plan.png?v=e50ea2fe)
+![Antigravity App showing an Implementation Plan artifact with proposed code diff beside the conversation stream and Proceed approval button](/assets/image/docs/getting-started-redesign/app-implementation-plan.png?v=91bfdccf)
 
 Review proposed changes and inline code diffs in a structured Implementation Plan before clicking Proceed.
 
@@ -154,7 +154,7 @@ Multi-agent Swarm coordination directly in your terminal with live member roster
 
 ### Web UI (--hub)
 
-![Antigravity CLI Web UI served with agy --hub inside Google Chrome at localhost:4400 showing the checkout-api Idempotency-Key task and verified unit tests on the left alongside the multi-file Review diff panel on the right](/assets/image/docs/cli/cli-hub-workspace.png?v=50c5e8e3)
+![Antigravity CLI Web UI served with agy --hub inside Google Chrome at localhost:4400 showing the checkout-api Idempotency-Key task and verified unit tests on the left alongside the multi-file Review diff panel on the right](/assets/image/docs/cli/cli-hub-workspace.png?v=796ef0c7)
 
 Run agy --hub to open Antigravity’s visual workspace in any browser at http://localhost:4400—ideal for headless Linux, WSL, containers, ssh -L devboxes, or non-VS Code editors.
 
